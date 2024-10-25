@@ -38,6 +38,16 @@ layout: default
             <p class="fw-lighter">
                 {{ page.description }}
             </p>
+            <hr>
+            <div class="list-group">
+                {%- assign posts = site.posts | where:"lang",page.lang -%}
+                {%- for post in posts -%}
+                    <a href="{{ post.url }}"title="{{ post.title }}" class="list-group-item list-group-item-action" >
+                        <i class="bi bi-journals"></i> {{ post.title }}
+                    </a>
+                {%- endfor -%}
+            </div>
+            <br>
             {%- capture imgAlt -%}
                 {{ page.title }} - {{ site.countries['ma'][page.lang] }} - {{ page.startDate | date: '%Y' }}
             {%- endcapture -%}
@@ -71,7 +81,7 @@ layout: default
                 {%- endif -%}
             {%- endif -%}
 
-            {{ content }}
+            <p>{{ content }}</p>
         </div>
     </div>
 </div>

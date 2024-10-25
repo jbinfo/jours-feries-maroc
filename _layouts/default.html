@@ -3,7 +3,17 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="{%- if page.description -%}{{ page.description }}{%- else -%}{{ site.description[page.lang] }}{%- endif -%}" />
+        <meta name="description" content="
+            {%- if page.description -%}
+                {{ page.description | strip_html }}
+            {%- else -%}
+                {%- if page.excerpt -%}
+                    {{ page.excerpt | strip_html }}
+                {%- else -%}
+                    {{ site.description[page.lang] }}
+                {%- endif -%}
+            {%- endif -%}" 
+        />
         <meta name="author" content="" />
         <meta name="yandex-verification" content="1eac0ebc70806899" />
         <title>
@@ -59,7 +69,18 @@
                 {%- endif -%}
             {%- endif -%}
         ">
-        <meta property="og:description" content="{%- if page.description -%}{{ page.description }}{%- else -%}{{ site.description[page.lang] }}{%- endif -%}">
+
+        <meta property="og:description" content="
+            {%- if page.description -%}
+                {{ page.description | strip_html }}
+            {%- else -%}
+                {%- if page.excerpt -%}
+                    {{ page.excerpt | strip_html }}
+                {%- else -%}
+                    {{ site.description[page.lang] }}
+                {%- endif -%}
+            {%- endif -%}" 
+        />
         {%- assign imgFound = 0 -%}
         {%- for static_file in site.static_files -%}
             {%- assign imgSlug = page.slug -%}
@@ -94,7 +115,7 @@
         <link href="/css/styles.css" rel="stylesheet" />
         <link href="/css/styles-bis.css" rel="stylesheet" />
         <script src="/js/lazysizes.min.js" async=""></script>
-        {%- if jekyll.environment != "development" -%}
+        {%- if jekyll.environment == "production" -%}
             <!-- Google tag (gtag.js) -->
             <script async src="https://www.googletagmanager.com/gtag/js?id=G-E1ZP7C5QDY"></script>
             <script>
