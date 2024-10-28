@@ -3,7 +3,7 @@ lang: en
 layout: holiday
 religious: true
 title: Eid Al Mawlid
-description: A Muslim festival, Mawlid commemorates the birth of the prophet Mohamed.
+description: This holiday celebrates the birth of the Prophet Muhammad. Special prayers, poetry readings, and religious gatherings mark this day.
 image: aid-al-mawlid-2025.webp
 permalink: /en/feries/2025/:title:output_ext
 startDate: 2025-09-05

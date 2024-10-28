@@ -2,7 +2,8 @@
 lang: fr
 layout: holiday
 title: Nouvel an
-description: Il marque le début de la nouvelle année pour de nombreuses cultures. Cette date a été fixée par l'empereur romain Jules César en 46 avant notre ère.
+description: >
+   Le Maroc célèbre le début de la nouvelle année civile avec des festivités et des rassemblements familiaux. C'est un moment de réflexion et de nouveaux départs pour beaucoup.
 image: nouvel-an-2025.webp
 permalink: /fr/feries/2025/:title:output_ext
 startDate: 2025-01-01

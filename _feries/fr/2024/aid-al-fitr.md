@@ -3,7 +3,8 @@ lang: fr
 layout: holiday
 religious: true
 title: Aïd Al Fitr
-description: Aïd Al Fitr est la fête musulmane marquant la rupture du jeûne du mois de ramadan. Elle est célébrée le premier jour du mois de chawwal.
+description: > 
+    Cette fête religieuse marque la fin du Ramadan, le mois de jeûne islamique. Les familles se réunissent pour des repas festifs, des prières spéciales et des échanges de cadeaux. Elle est célébrée le premier jour du mois de chawwal.
 permalink: /fr/feries/2024/:title:output_ext
 startDate: 2024-04-10
 endDate: 2024-04-12

@@ -2,7 +2,7 @@
 lang: en
 layout: holiday
 title: Allegiance Oued Eddahab
-description: Anniversary of the recovery of the Oued Eddahab province.
+description: This day commemorates the return of the Oued Eddahab region to Morocco in 1979. Ceremonies and patriotic activities are organized to celebrate this historic event.
 permalink: /en/feries/2025/:title:output_ext
 startDate: 2025-08-14
 endDate: 2025-08-14

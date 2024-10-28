@@ -2,7 +2,8 @@
 lang: fr
 layout: holiday
 title: Fête de l’indépendance
-description: Le jour de l'indépendance ou fête de l'indépendance est le jour commémorant l'obtention ou la déclaration d'indépendance.
+description: >
+    Ce jour marque la fin du protectorat français en 1956. Des célébrations nationales, des discours et des événements culturels sont organisés pour honorer cette date.
 permalink: /fr/feries/2024/:title:output_ext
 startDate: 2024-11-18
 endDate: 2024-11-18

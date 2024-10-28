@@ -1,9 +1,10 @@
 ---
 lang: fr
 layout: holiday
+year: 2024
 title: Allégeance Oued Eddahab
-description: Anniversaire de la récupération du province Oued Eddahab.
-permalink: /fr/feries/2024/:title:output_ext
+description: Anniversaire de l'Allégeance Oued Eddahab 2024. Ce jour commémore le retour de la région de Oued Eddahab au Maroc en 1979. Des cérémonies et des activités patriotiques sont organisées pour célébrer cet événement historique.
+permalink: /fr/feries/:year/:title:output_ext
 startDate: 2024-08-14
 endDate: 2024-08-14
 ---

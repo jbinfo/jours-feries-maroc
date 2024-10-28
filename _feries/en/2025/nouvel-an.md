@@ -2,7 +2,7 @@
 lang: en
 layout: holiday
 title: New Year
-description: It marks the start of the new year for many cultures. This date was set by the Roman Emperor Julius Caesar in 46 BCE.
+description: Morocco celebrates the beginning of the new civil year with festivities and family gatherings. It is a time for reflection and new beginnings for many.
 image: nouvel-an-2025.webp
 permalink: /en/feries/2025/:title:output_ext
 startDate: 2025-01-01

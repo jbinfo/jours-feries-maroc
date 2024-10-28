@@ -5,22 +5,21 @@
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="
             {%- if page.description -%}
-                {{ page.description | strip_html }}
+                {{- page.description | strip_html | strip_newlines -}}
             {%- else -%}
                 {%- if page.excerpt -%}
-                    {{ page.excerpt | strip_html }}
+                    {{- page.excerpt | strip_html | strip_newlines -}}
                 {%- else -%}
-                    {{ site.description[page.lang] }}
+                    {{- site.description[page.lang] | strip_newlines -}}
                 {%- endif -%}
-            {%- endif -%}" 
-        />
+            {%- endif -%}" />
         <meta name="author" content="" />
         <meta name="yandex-verification" content="1eac0ebc70806899" />
         <title>
             {%- if page.url == '/ar/' -%}
                 {{ site.name }} | {{ site.title[page.lang] }}
             {%- elsif page.url == '/' or page.url == '/fr/' or page.url == '/en/' -%}
-                {{ site.title[page.lang] }} | {{ site.name }}
+                {{ site.title[page.lang] | strip_newlines }} | {{ site.name }}
             {%- else -%}                
                 {%- if page.lang == 'ar' -%}
                     {{ site.name }} - {{ site.countries['ma'][page.lang] }}: {{ page.title }}{%- if page.startDate %} {{ page.startDate | date: '%Y' }}{%- endif %}
@@ -72,15 +71,14 @@
 
         <meta property="og:description" content="
             {%- if page.description -%}
-                {{ page.description | strip_html }}
+                {{- page.description | strip_html | strip_newlines -}}
             {%- else -%}
                 {%- if page.excerpt -%}
-                    {{ page.excerpt | strip_html }}
+                    {{- page.excerpt | strip_html | strip_newlines -}}
                 {%- else -%}
-                    {{ site.description[page.lang] }}
+                    {{- site.description[page.lang] | strip_newlines -}}
                 {%- endif -%}
-            {%- endif -%}" 
-        />
+            {%- endif -%}" />
         {%- assign imgFound = 0 -%}
         {%- for static_file in site.static_files -%}
             {%- assign imgSlug = page.slug -%}
@@ -170,7 +168,7 @@
                                 {%- assign privateEndDate = "new Date('" | append: item.privateEndDate | append: "')" -%}
                             {%- endif -%}
                 
-                            {"startDate": new Date('{{ item.startDate }}'), "endDate": new Date('{{ item.endDate }}'), "privateEndDate": {{ privateEndDate }}, "publicEndDate": {{ publicEndDate }}, "name": "{{ item.title }}", "description": "{{ item.description }}", "url": "{{ item.url }}"}
+                            {"startDate": new Date('{{ item.startDate }}'), "endDate": new Date('{{ item.endDate }}'), "privateEndDate": {{ privateEndDate }}, "publicEndDate": {{ publicEndDate }}, "name": {{ item.title | remove: '-' | strip | jsonify }}, "description": {{ item.description | jsonify }}, "url": {{ item.url | jsonify }}}
                             {%- unless forloop.last -%},{%- endunless -%}
                         {%- endif -%}
                     {%- endfor -%}

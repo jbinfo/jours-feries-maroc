@@ -3,7 +3,7 @@ lang: fr
 layout: holiday
 religious: true
 title: 1er Moharram 1446 -
-description: Premier jour du nouvel an de l'hégire.
+description: Le Nouvel An islamique est célébré le premier jour du mois de Moharram. C'est un moment de réflexion et de prière pour les musulmans.
 permalink: /fr/feries/2024/:title:output_ext
 startDate: 2024-07-07
 endDate: 2024-07-07

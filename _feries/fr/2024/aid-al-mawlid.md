@@ -3,7 +3,8 @@ lang: fr
 layout: holiday
 religious: true
 title: Aïd Al Mawlid
-description: Fête musulmane, le Mawlid commémore la naissance du prophète Mohamed.
+description: > 
+    Cette fête célèbre la naissance du prophète Mahomet. Des prières spéciales, des lectures de poèmes et des rassemblements religieux marquent cette journée.
 image: aid-al-mawlid-2024.webp
 permalink: /fr/feries/2024/:title:output_ext
 startDate: 2024-09-16

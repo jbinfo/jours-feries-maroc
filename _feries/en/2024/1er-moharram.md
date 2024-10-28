@@ -3,7 +3,7 @@ lang: en
 layout: holiday
 religious: true
 title: 1st Moharram 1446 -
-description: First day of the New Year of the Hegira.
+description: The Islamic New Year is celebrated on the first day of the month of Muharram. It is a time of reflection and prayer for Muslims.
 permalink: /en/feries/2024/:title:output_ext
 startDate: 2024-07-07
 endDate: 2024-07-07

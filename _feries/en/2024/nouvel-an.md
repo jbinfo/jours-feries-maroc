@@ -2,7 +2,7 @@
 lang: en
 layout: holiday
 title: New Year
-description: It marks the start of the new year for many cultures. This date was set by the Roman Emperor Julius Caesar in 46 BCE.
+description: Morocco celebrates the beginning of the new civil year with festivities and family gatherings. It is a time for reflection and new beginnings for many.
 image: nouvel-an-2024.webp
 permalink: /en/feries/2024/:title:output_ext
 startDate: 2024-01-01
@@ -12,7 +12,7 @@ endDate: 2024-01-01
 
 As Morocco ushers in the new year of 2024, there is a moment of reflection on the remarkable strides made in 2023 and the ambitious plans set for the year ahead. Morocco, a nation known for its rich cultural heritage, strategic positioning in North Africa, and forward-thinking leadership, continues to evolve across various sectors, from economy and infrastructure to social welfare and sustainability. The transition from 2023 to 2024 marks a pivotal moment of progress, resilience, and optimism for the future.
 
-### **Key Achievements in 2023**
+## Key Achievements in 2023
 
 1. **Economic Growth and Trade Agreements:**
    Morocco's economy showed robust growth in 2023, despite global uncertainties and economic slowdowns experienced by many nations. The government’s efforts to diversify the economy and attract foreign investment paid off. New trade agreements, particularly with African nations and strategic European partners, have strengthened Morocco's position as a major economic hub in Africa. The automotive and aerospace sectors continued to flourish, with increased production and exports contributing significantly to the country’s GDP.
@@ -29,7 +29,7 @@ As Morocco ushers in the new year of 2024, there is a moment of reflection on th
 5. **Tourism Recovery:**
    The tourism sector, which faced significant setbacks due to the COVID-19 pandemic, saw a remarkable recovery in 2023. Morocco’s rich history, diverse landscapes, and vibrant culture continued to attract millions of visitors. The government's initiatives to promote sustainable tourism and preserve cultural heritage contributed to the sector's resurgence. Events such as the Marrakesh International Film Festival and the Fez Festival of World Sacred Music returned with vigor, drawing international attention to Morocco’s cultural wealth.
 
-### **What’s Planned for 2024?**
+## What’s Planned for 2024?
 
 As Morocco steps into 2024, the focus is on building upon the successes of 2023 while addressing the remaining challenges. The new year is expected to bring transformative projects and policies that will propel the country further into regional and global prominence.
 
@@ -51,6 +51,6 @@ As Morocco steps into 2024, the focus is on building upon the successes of 2023 
 6. **Regional Cooperation and Diplomacy:**
    On the international stage, Morocco will strengthen its diplomatic ties and regional cooperation in 2024. The country will continue to play a key role in African Union initiatives, particularly in areas related to economic integration, peace, and security. Morocco’s ongoing contributions to peacekeeping and mediation efforts in Africa, along with its partnerships with Europe, the Middle East, and Asia, will further solidify its status as a bridge between Africa and the wider world.
 
-### **Looking Forward**
+## Looking Forward
 
 As Morocco embarks on 2024, the sense of optimism is palpable. The achievements of 2023 serve as a solid foundation for continued progress in the year ahead. With strategic initiatives focused on economic growth, sustainability, social development, and international cooperation, Morocco is well-positioned to achieve its long-term vision of becoming a leading regional power. The country’s forward-thinking leadership and commitment to progress ensure that 2024 will be a year of transformation, resilience, and new opportunities for all Moroccans.
