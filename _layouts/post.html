@@ -2,8 +2,8 @@
 layout: default
 ---
 <div class="container px-5">
-    <div class="row gx-5 align-items-center justify-content-center justify-content-lg-between post">
-        <div class="col-12">
+    <div class="row gx-5 post">
+        <div class="col-12 align-items-center justify-content-center justify-content-lg-between">
             <h1 class="bd-title mt-5" id="content">{{ page.title }}</h1>
             <p class="lead mb-4">
                 {%- if page.lang == 'en' -%}
@@ -76,6 +76,16 @@ layout: default
                 {{- imgTag -}}
             {%- endif -%}
         </div>
-        {{ content }}
+        <div class="col-8">
+            {{ content }}
+        </div>
+        <div class="col-4">
+            {%- assign posts = site.posts | where:"lang",page.lang | slice: 0, 20 -%}
+            {%- for post in posts -%}
+                <a href="{{ post.url }}"title="{{ post.title }}" class="list-group-item" >
+                    <i class="bi bi-journals"></i> {{ post.title }}
+                </a>
+            {%- endfor -%}
+        </div>
     </div>
 </div>

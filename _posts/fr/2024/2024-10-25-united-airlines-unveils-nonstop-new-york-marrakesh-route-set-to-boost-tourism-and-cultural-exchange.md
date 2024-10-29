@@ -3,7 +3,7 @@ lang: fr
 layout: post
 holiday_link: anniversaire-de-la-marche-verte
 title: >
-    United Airlines dévoile une liaison directe entre New York et Marrakech, visant à stimuler le tourisme et les échanges culturels
+    Vol direct New York-Marrakech : United Airlines booste le tourisme
 permalink: /fr/feries/2024/:title:output_ext
 image: united-airline-newyork-marrakesh-nonstop-flight.webp
 excerpt_separator: <!--more-->

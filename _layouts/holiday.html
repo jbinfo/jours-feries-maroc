@@ -39,14 +39,14 @@ layout: default
                 {{ page.description }}
             </p>
             <hr>
-            <p>
-                {%- assign posts = site.posts | where:"lang",page.lang | slice: 0, 5 -%}
+            <div>
+                {%- assign posts = site.posts | where:"lang",page.lang | slice: 0, 10 -%}
                 {%- for post in posts -%}
                     <a href="{{ post.url }}"title="{{ post.title }}" class="list-group-item" >
                         <i class="bi bi-journals"></i> {{ post.title }}
                     </a>
                 {%- endfor -%}
-            </p>
+            </div>
             <hr>
 
             {%- capture imgAlt -%}

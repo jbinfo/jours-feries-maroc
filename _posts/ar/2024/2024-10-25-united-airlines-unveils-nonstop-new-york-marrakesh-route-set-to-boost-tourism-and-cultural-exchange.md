@@ -3,7 +3,7 @@ lang: ar
 layout: post
 holiday_link: anniversaire-de-la-marche-verte
 title: >
-    طيران يونايتد تطلق خطاً مباشراً بين نيويورك ومراكش لتعزيز السياحة والتبادل الثقافي
+    خط جديد مباشر بين نيويورك ومراكش من يونايتد إيرلاينز لدعم السياحة
 permalink: /ar/feries/2024/:title:output_ext
 image: united-airline-newyork-marrakesh-nonstop-flight.webp
 excerpt_separator: <!--more-->

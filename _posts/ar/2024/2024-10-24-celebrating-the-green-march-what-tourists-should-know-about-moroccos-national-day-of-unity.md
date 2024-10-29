@@ -2,8 +2,8 @@
 lang: ar
 layout: post
 holiday_link: anniversaire-de-la-marche-verte
-title: >
-    الاحتفال بذكرى المسيرة الخضراء: ما يجب على السائح معرفته عن هذا اليوم الوطني المغربي
+title: > 
+    ما يجب أن يعرفه السياح عن المسيرة الخضراء في المغرب
 permalink: /ar/feries/2024/:title:output_ext
 excerpt_separator: <!--more-->
 ---

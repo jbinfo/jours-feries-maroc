@@ -3,7 +3,7 @@ lang: en
 layout: post
 holiday_link: anniversaire-de-la-marche-verte
 title: >
-    Celebrating the Green March: What Tourists Should Know About Morocco’s National Day of Unity
+    Morocco’s Green March: A Guide for Tourists on Unity Day
 permalink: /en/feries/2024/:title:output_ext
 excerpt_separator: <!--more-->
 ---

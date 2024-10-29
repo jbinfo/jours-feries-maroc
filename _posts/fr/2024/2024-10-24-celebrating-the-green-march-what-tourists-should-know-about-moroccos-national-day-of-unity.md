@@ -3,7 +3,7 @@ lang: fr
 layout: post
 holiday_link: anniversaire-de-la-marche-verte
 title: >
-    Célébrer la Marche Verte : Ce que les touristes doivent savoir sur cette journée nationale marocaine
+    Marche Verte au Maroc : Guide touristique pour l'Unité
 permalink: /fr/feries/2024/:title:output_ext
 excerpt_separator: <!--more-->
 ---

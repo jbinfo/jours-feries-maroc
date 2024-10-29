@@ -3,7 +3,7 @@ lang: en
 layout: post
 holiday_link: anniversaire-de-la-marche-verte
 title: >
-    United Airlines Unveils Nonstop New York-Marrakesh Route, Set to Boost Tourism and Cultural Exchange
+    New York-Marrakesh Nonstop Flights by United Airlines
 permalink: /en/feries/2024/:title:output_ext
 image: united-airline-newyork-marrakesh-nonstop-flight.webp
 excerpt_separator: <!--more-->

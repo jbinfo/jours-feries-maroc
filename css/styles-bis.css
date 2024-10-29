@@ -1,3 +1,6 @@
+aside.bd-sidebar {
+    left:auto; 
+}
 .post p, .row p, .row li {
     font-weight: 300 !important;
 }
