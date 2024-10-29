@@ -26,4 +26,4 @@ Here is a detailed description of each holiday:
 {% endfor %}
 </ol>
 
-In conclusion, the number of public holidays in Morocco reflects the country's rich cultural and historical heritage. Each holiday, whether religious or civil, is an opportunity to celebrate and remember significant events in Moroccan history.
+In conclusion, the number of [public holidays in Morocco](/{{ page.lang }}/) reflects the country's rich cultural and historical heritage. Each holiday, whether religious or civil, is an opportunity to celebrate and remember significant events in Moroccan history.

@@ -10,13 +10,13 @@ description: >
 permalink: /fr/feries/2024/:title:output_ext
 image: nombre-de-jours-feries-maroc.webp
 ---
-Les jours fériés au Maroc, comme l’Aïd el-Fitr, l’Aïd el-Adha, et la Fête du Trône, offrent une occasion unique de découvrir la culture vibrante du pays. Cependant, ces jours de fête impliquent aussi des changements dans les horaires d’ouverture, les transports et les coutumes locales, ce qui peut affecter l’expérience des visiteurs.
+Les [jours fériés au Maroc](/{{ page.lang }}/), comme [l’Aïd el-Fitr](/{{ page.lang }}/feries/{{ page.year }}/aid-al-fitr.html), [l’Aïd al-Adha](/{{ page.lang }}/feries/{{ page.year }}/aid-al-adha.html), et la Fête du Trône, offrent une occasion unique de découvrir la culture vibrante du pays. Cependant, ces jours de fête impliquent aussi des changements dans les horaires d’ouverture, les transports et les coutumes locales, ce qui peut affecter l’expérience des visiteurs.
 
 ## Comprendre l’impact des fêtes sur la vie quotidienne
 
-Certaines fêtes marocaines sont très célébrées et entraînent des changements à l’échelle nationale, tandis que d’autres ont un impact moindre. Les fêtes religieuses majeures comme **l’Aïd el-Fitr** (fin du Ramadan) et **l’Aïd el-Adha** (fête du sacrifice) comptent parmi les plus importantes. Pendant ces périodes, beaucoup de Marocains se consacrent aux prières, aux rassemblements familiaux et aux actes de charité ; de nombreux magasins, banques et bureaux publics ferment pendant un ou deux jours.
+Certaines fêtes marocaines sont très célébrées et entraînent des changements à l’échelle nationale, tandis que d’autres ont un impact moindre. Les fêtes religieuses majeures comme **[l’Aïd el-Fitr](/{{ page.lang }}/feries/{{ page.year }}/aid-al-fitr.html)** (fin du Ramadan) et **[l’Aïd al-Adha](/{{ page.lang }}/feries/{{ page.year }}/aid-al-adha.html)** (fête du sacrifice) comptent parmi les plus importantes. Pendant ces périodes, beaucoup de Marocains se consacrent aux prières, aux rassemblements familiaux et aux actes de charité ; de nombreux magasins, banques et bureaux publics ferment pendant un ou deux jours.
 
-Les fêtes laïques, comme la **Fête du Trône** le 30 juillet et la **Fête de l’Indépendance** le 18 novembre, impliquent souvent des célébrations publiques comme des parades et des feux d’artifice, avec un impact moindre sur les services.
+Les fêtes laïques, comme la **[Fête du Trône](/{{ page.lang }}/feries/{{ page.year }}/fete-du-trone.html)** le 30 juillet et la **[Fête de l’Indépendance](/{{ page.lang }}/feries/{{ page.year }}/fete-de-lindependance)** le 18 novembre, impliquent souvent des célébrations publiques comme des parades et des feux d’artifice, avec un impact moindre sur les services.
 
 ### Adapter son emploi du temps pendant le Ramadan
 
@@ -38,7 +38,7 @@ Dans les grandes villes comme **Marrakech** et **Casablanca**, certains restaura
 
 ### Participer aux célébrations et traditions locales
 
-Visiter le Maroc pendant une fête offre une occasion unique de découvrir la culture marocaine. Par exemple, durant l’Aïd el-Adha, les familles sacrifient traditionnellement un mouton ou une chèvre, un rituel symbolique commémorant l’histoire d’Abraham.
+Visiter le Maroc pendant une fête offre une occasion unique de découvrir la culture marocaine. Par exemple, durant [l’Aïd al-Adha](/{{ page.lang }}/feries/{{ page.year }}/aid-al-adha.html), les familles sacrifient traditionnellement un mouton ou une chèvre, un rituel symbolique commémorant l’histoire d’Abraham.
 
 Si vous êtes au Maroc pendant la Fête du Trône ou la Fête de l’Indépendance, vous pourrez assister à des **événements publics comme des parades, des concerts de musique traditionnelle et des décorations de rue**. Ces événements, particulièrement dans des villes comme Rabat ou Marrakech, offrent une atmosphère festive où les visiteurs sont les bienvenus.
 
@@ -48,4 +48,4 @@ L’un des aspects les plus marquants des fêtes marocaines est l’accent mis s
 
 Considérez de **séjourner dans un riad (maison d’hôtes traditionnelle)**, où vos hôtes pourront vous inviter à célébrer avec eux. Cela permet une expérience plus intime des traditions marocaines, des repas festifs aux histoires locales.
 
-Voyager pendant les jours fériés marocains peut vous offrir une immersion unique dans le patrimoine culturel du pays et dans la chaleur de ses habitants. En planifiant à l’avance, en respectant les coutumes locales et en participant aux célébrations, vous tirerez le meilleur parti de votre expérience. Que ce soit en découvrant la solennité de l’Aïd ou la joie de la Fête de l’Indépendance, vous repartirez avec une compréhension plus profonde des valeurs et traditions qui animent la vie marocaine.
+Voyager pendant les [jours fériés marocains](/{{ page.lang }}/) peut vous offrir une immersion unique dans le patrimoine culturel du pays et dans la chaleur de ses habitants. En planifiant à l’avance, en respectant les coutumes locales et en participant aux célébrations, vous tirerez le meilleur parti de votre expérience. Que ce soit en découvrant la solennité de l’Aïd ou la joie de la Fête de l’Indépendance, vous repartirez avec une compréhension plus profonde des valeurs et traditions qui animent la vie marocaine.

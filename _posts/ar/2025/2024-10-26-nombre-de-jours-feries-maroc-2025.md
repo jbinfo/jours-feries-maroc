@@ -10,6 +10,7 @@ description: >
 permalink: /ar/feries/2025/:title:output_ext
 image: nombre-de-jours-feries-maroc.webp
 ---
+
 {%- assign feries = site.feries | where:"lang",page.lang | where:"visible_in_holidays_accordion",nil | sort: "startDate" -%}
 
 إليكم وصفًا مفصلًا لكل عطلة:
@@ -26,4 +27,4 @@ image: nombre-de-jours-feries-maroc.webp
 {% endfor %}
 </ol>
 
-في الختام، يعكس عدد أيام العطل الرسمية في المغرب التراث الثقافي والتاريخي الغني للبلاد. كل عطلة، سواء كانت دينية أو مدنية، هي فرصة للاحتفال وتذكر الأحداث الهامة في تاريخ المغرب.
+في الختام، يعكس عدد [أيام العطل الرسمية في المغرب](/{{ page.lang }}/) التراث الثقافي والتاريخي الغني للبلاد. كل عطلة، سواء كانت دينية أو مدنية، هي فرصة للاحتفال وتذكر الأحداث الهامة في تاريخ المغرب.

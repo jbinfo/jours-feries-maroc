@@ -10,13 +10,13 @@ description: >
 permalink: /en/feries/2024/:title:output_ext
 image: nombre-de-jours-feries-maroc.webp
 ---
-Morocco’s public holidays, such as Eid al-Fitr, Eid al-Adha, and Throne Day, create unique opportunities to experience the country’s vibrant culture. However, these holidays also bring changes to business hours, transportation, and local customs, which can impact a visitor’s experience.
+[Morocco’s public holidays](/{{ page.lang }}/), such as [Eid al-Fitr](/{{ page.lang }}/feries/{{ page.year }}/aid-al-fitr.html), [Eid al-Adha](/{{ page.lang }}/feries/{{ page.year }}/aid-al-adha.html), and [Throne Day](/{{ page.lang }}/feries/{{ page.year }}/fete-du-trone.html), create unique opportunities to experience the country’s vibrant culture. However, these holidays also bring changes to business hours, transportation, and local customs, which can impact a visitor’s experience.
 
 ## Understand Which Holidays Impact Daily Life
 
-Some Moroccan holidays are widely celebrated and cause nationwide changes, while others might have a lighter impact. Major Islamic holidays like **Eid al-Fitr** (celebrating the end of Ramadan) and **Eid al-Adha** (the Feast of Sacrifice) are among the most important. During these times, many locals focus on religious observances, family gatherings, and charitable acts, and shops, banks, and public offices often close for one to two days. Likewise, **Ramadan** is a significant time in Morocco, where people fast from sunrise to sunset, and most cafes and restaurants close during the day.
+Some Moroccan holidays are widely celebrated and cause nationwide changes, while others might have a lighter impact. Major Islamic holidays like **[Eid al-Fitr](/{{ page.lang }}/feries/{{ page.year }}/aid-al-fitr.html)** (celebrating the end of Ramadan) and **[Eid al-Adha](/{{ page.lang }}/feries/{{ page.year }}/aid-al-adha.html)** (the Feast of Sacrifice) are among the most important. During these times, many locals focus on religious observances, family gatherings, and charitable acts, and shops, banks, and public offices often close for one to two days. Likewise, **Ramadan** is a significant time in Morocco, where people fast from sunrise to sunset, and most cafes and restaurants close during the day.
 
-Secular holidays, such as **Throne Day** (celebrating the king's accession) on July 30 and **Independence Day** on November 18, tend to involve more public celebrations and festivals, with parades, firework displays, and official events. While these holidays don’t close as many services, certain businesses might close or have reduced hours.
+Secular holidays, such as **[Throne Day](/{{ page.lang }}/feries/{{ page.year }}/fete-du-trone.html)** (celebrating the king's accession) on July 30 and **[Independence Day](/{{ page.lang }}/feries/{{ page.year }}/fete-de-lindependance)** on November 18, tend to involve more public celebrations and festivals, with parades, firework displays, and official events. While these holidays don’t close as many services, certain businesses might close or have reduced hours.
 
 ### Adjust Your Travel Schedule for Ramadan
 
@@ -38,7 +38,7 @@ In larger cities like **Marrakech** and **Casablanca**, you may find restaurants
 
 ### Experience Local Celebrations and Traditions
 
-Visiting during a holiday offers a unique chance to experience Moroccan culture firsthand. During Eid al-Adha, for example, families traditionally sacrifice a sheep or goat, a practice that is deeply symbolic and commemorates the story of Abraham. While it might not be for everyone, some travelers find witnessing these practices an insightful look into local customs.
+Visiting during a holiday offers a unique chance to experience Moroccan culture firsthand. During [Eid al-Adha](/{{ page.lang }}/feries/{{ page.year }}/aid-al-adha.html), for example, families traditionally sacrifice a sheep or goat, a practice that is deeply symbolic and commemorates the story of Abraham. While it might not be for everyone, some travelers find witnessing these practices an insightful look into local customs.
 
 If you’re in Morocco on Throne Day or Independence Day, look for public events like **parades, traditional music performances, and street decorations**. These events, especially in cities like Rabat or Marrakech, can offer a festive atmosphere where visitors are welcome to join the celebration.
 
@@ -50,4 +50,4 @@ Many families welcome guests to share a meal, especially during holidays. **Cons
 
 ### Final Thoughts
 
-Traveling during Morocco’s public holidays can give you an unforgettable insight into the country’s rich cultural heritage and the warmth of its people. By planning ahead, showing respect for local customs, and embracing the celebrations, you’ll make the most of your Moroccan holiday experience. Whether witnessing the solemnity of Eid or the pageantry of Independence Day, you’ll leave with a deeper appreciation for the traditions and values that define Moroccan life.
+Traveling during [Morocco’s public holidays](/{{ page.lang }}/) can give you an unforgettable insight into the country’s rich cultural heritage and the warmth of its people. By planning ahead, showing respect for local customs, and embracing the celebrations, you’ll make the most of your Moroccan holiday experience. Whether witnessing the solemnity of Eid or the pageantry of Independence Day, you’ll leave with a deeper appreciation for the traditions and values that define Moroccan life.
