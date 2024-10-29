@@ -4,7 +4,7 @@ layout: post
 year: 2025
 holiday_link: anniversaire-de-la-marche-verte
 title: >
-    Nombre de jours fériés Maroc 2025
+    Number of Public Holidays in Morocco 2025
 description: >
     Morocco, rich in traditions and history, celebrates several public holidays throughout the year. The number of public holidays in Morocco is 16, divided between religious and civil holidays.
 permalink: /en/feries/2025/:title:output_ext
