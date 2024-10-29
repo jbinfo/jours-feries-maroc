@@ -76,10 +76,15 @@ layout: default
                 {{- imgTag -}}
             {%- endif -%}
         </div>
-        <div class="col-8">
+        <div class="col-12 col-md-8 order-md-1">
             {{ content }}
         </div>
-        <div class="col-4">
+        <div class="col-12 col-md-4 order-md-2">
+            <strong class="d-block h6 my-2 pb-2 border-bottom">
+                {%- if page.lang == 'en' -%}Related{%- endif -%}
+                {%- if page.lang == 'fr' -%}À LA UNE{%- endif -%}
+                {%- if page.lang == 'ar' -%}ذات صلة{%- endif -%}
+            </strong>
             {%- assign posts = site.posts | where:"lang",page.lang | slice: 0, 20 -%}
             {%- for post in posts -%}
                 <a href="{{ post.url }}"title="{{ post.title }}" class="list-group-item" >

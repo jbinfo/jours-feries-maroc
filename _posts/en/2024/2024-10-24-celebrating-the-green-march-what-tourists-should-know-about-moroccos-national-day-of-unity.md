@@ -7,12 +7,12 @@ title: >
 permalink: /en/feries/2024/:title:output_ext
 excerpt_separator: <!--more-->
 ---
-The **Green March**, celebrated on **November 6th** each year, is one of the most significant national holidays in Morocco. It commemorates the peaceful protest that took place in **1975**, when 350,000 unarmed Moroccans marched into the Sahara to reclaim the territory from Spanish control.<!--more--> The Green March symbolizes unity, patriotism, and Morocco’s commitment to peacefully asserting its territorial rights. For tourists visiting Morocco during this time, the holiday offers a unique opportunity to witness the country’s rich history, vibrant culture, and strong national spirit. However, there are certain things to keep in mind when traveling during this important holiday.
+The **[Green March](/{{ page.lang }}/feries/2024/anniversaire-de-la-marche-verte.html)**, celebrated on **November 6th** each year, is one of the most significant [national holidays in Morocco](/{{ page.lang }}/). It commemorates the peaceful protest that took place in **1975**, when 350,000 unarmed Moroccans marched into the Sahara to reclaim the territory from Spanish control.<!--more--> The Green March symbolizes unity, patriotism, and Morocco’s commitment to peacefully asserting its territorial rights. For tourists visiting Morocco during this time, the holiday offers a unique opportunity to witness the country’s rich history, vibrant culture, and strong national spirit. However, there are certain things to keep in mind when traveling during this important holiday.
 
 ## Understanding the Significance of the Green March Holiday
 Before diving into practical tips for tourists, it’s essential to understand the significance of **November 6th** in Morocco. The Green March was a non-violent demonstration organized by King Hassan II to pressure Spain into relinquishing its control over the Sahara. The marchers, waving Moroccan flags and carrying copies of the Qur'an, symbolized Morocco’s unity and determination to peacefully reclaim its land. This bold and peaceful approach was successful, and by the end of 1975, Morocco had gained administrative control over the Sahara. 
 
-Today, **Green March Day** is more than a historical commemoration—it’s a celebration of Moroccan unity and pride. For Moroccans, it’s a reminder of their national identity and a testament to their peaceful approach to political disputes. Understanding this context can help tourists better appreciate the holiday and the spirit of the celebrations.
+Today, **[Green March Day](/{{ page.lang }}/feries/2024/anniversaire-de-la-marche-verte.html)** is more than a historical commemoration—it’s a celebration of Moroccan unity and pride. For Moroccans, it’s a reminder of their national identity and a testament to their peaceful approach to political disputes. Understanding this context can help tourists better appreciate the holiday and the spirit of the celebrations.
 
 ## Public Celebrations and Events
 During Green March Day, visitors can expect to see various celebrations across Morocco. Here’s what to look out for:
@@ -43,7 +43,7 @@ As a tourist, it’s essential to be respectful of local customs and practices d
 - **Be Mindful of Conversations**: While the Green March is widely celebrated in Morocco, the issue of the Sahara is still a sensitive topic in certain contexts. As a tourist, it’s best to avoid engaging in political discussions unless you’re fully informed and can navigate the complexities of the issue with care.
 
 ## Visiting Historical Sites
-If you’re in Morocco during Green March Day, consider visiting some of the historical sites connected to the country’s struggle for independence and territorial integrity. These locations offer deeper insight into Morocco’s national story:
+If you’re in Morocco during [Green March Day](/{{ page.lang }}/feries/2024/anniversaire-de-la-marche-verte.html), consider visiting some of the historical sites connected to the country’s struggle for independence and territorial integrity. These locations offer deeper insight into Morocco’s national story:
 - **The Hassan II Mosque (Casablanca)**: As one of the largest mosques in the world, this iconic structure symbolizes both Morocco’s religious devotion and its architectural brilliance. Visiting on Green March Day can offer a unique atmosphere of reflection and national pride.
 
 - **Rabat’s Mausoleum of Mohammed V**: This royal mausoleum, located in the capital, is a place of great significance for Moroccans. It houses the tombs of King Mohammed V and his sons, including King Hassan II, the architect of the Green March. The site is particularly poignant during national holidays, when visitors pay their respects to Morocco’s former leaders.
@@ -52,4 +52,4 @@ If you’re in Morocco during Green March Day, consider visiting some of the his
 
 The **Green March Day** is a time of national pride and celebration in Morocco, offering tourists a unique glimpse into the country’s history and culture. While it’s a festive occasion, it also serves as a reminder of Morocco’s peaceful struggle for territorial unity. For visitors, this holiday provides an opportunity to witness public parades, cultural performances, and displays of patriotism while respecting local customs and traditions.
  
-By planning ahead, being mindful of closures, and approaching the celebrations with respect, tourists can fully enjoy the vibrant and patriotic atmosphere that defines Green March Day in Morocco.
+By planning ahead, being mindful of closures, and approaching the celebrations with respect, tourists can fully enjoy the vibrant and patriotic atmosphere that defines [Green March Day in Morocco](/{{ page.lang }}/feries/2024/anniversaire-de-la-marche-verte.html).
