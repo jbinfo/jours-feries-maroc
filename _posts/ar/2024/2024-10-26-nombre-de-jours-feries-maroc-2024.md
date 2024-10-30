@@ -19,7 +19,7 @@ image: nombre-de-jours-feries-maroc.webp
 {% assign itemYear = item.startDate | date: "%Y" | plus: 0 %}
 {% if itemYear == page.year %}
     <li class="list-group-item bg-transparent border-0">
-        <a href="{{ item.url }}" title="{{ item.title | remove: '-' | strip }}"><strong>{{ item.title | remove: '-' | strip }}</strong></a> <time datetime="{{ item.startDate }}">({{ item.startDate | date: "%d / %m / %Y" }})</time>
+        <a href="{{ item.url }}" title="{{ item.title | remove: '-' | strip }}"><strong>{{ item.title | remove: '-' | strip }}</strong></a> <time datetime="{{ item.startDate }}"> ({{ item.startDate | date: "%d / %m / %Y" }})</time>
         <p class="fw-light">{{ item.description }}</p>
     </li>  
 {% endif %}

@@ -34,9 +34,11 @@
 
         <link rel="preload" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,600;1,600&amp;display=swap" as="style" />
         
-        <link rel="preload" href="/css/bootstrap-icons.css" as="style" />
-        <link rel="preload" href="/css/styles.css" as="style" />
-        <link rel="preload" href="/css/styles-bis.css" as="style" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="/css/styles.css" rel="stylesheet" type="text/css" />
+        <!-- Bootstrap icons-->
+        <link href="/css/bootstrap-icons.css" rel="stylesheet" />
+        <link href="/css/styles-bis.css" rel="stylesheet" />
         <!--<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js" as="script" />-->
         <!--<link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" as="script" />-->
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js" async></script>
@@ -48,8 +50,13 @@
             <!--<link rel="preload" href="https://cdn.jsdelivr.net/npm/custom-js-year-calendar@2.0.0/dist/js-year-calendar.min.js" as="script" />-->
         {%- endif -%}
 
-        {%- if page.lang != 'en' and page.include_calendar -%}
-            <!--<link rel="preload" href="/js/js-year-calendar.{{ page.lang }}.js" as="script" />-->
+        <link rel="preload" href="/js/scripts.js" as="script" />
+
+        {%- if page.include_calendar -%}
+            <link rel="preload" href="/js/js-year-calendar.min.js" as="script" />
+            {%- if page.lang != 'en' -%}
+                <link rel="preload" href="/js/js-year-calendar.{{ page.lang }}.js" as="script" />
+            {%- endif -%}
         {%- endif -%}
 
         <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🇲🇦</text></svg>">
@@ -98,17 +105,11 @@
         
         <!-- Google fonts-->
         <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,600;1,600&amp;display=swap" rel="stylesheet" />
-                
-        <!-- Bootstrap icons-->
-        <link href="/css/bootstrap-icons.css" rel="stylesheet" />
         
         {%- if page.include_calendar -%}
             <link href="/css/js-year-calendar.min.css" rel="stylesheet" />
         {%- endif -%}
 
-        <!-- Core theme CSS (includes Bootstrap)-->
-        <link href="/css/styles.css" rel="stylesheet" />
-        <link href="/css/styles-bis.css" rel="stylesheet" />
         <script src="/js/lazysizes.min.js" async=""></script>
         {%- if jekyll.environment == "production" -%}
             <!-- Google tag (gtag.js) -->

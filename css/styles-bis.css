@@ -55,4 +55,5 @@ p.lead time {
 img.card-img-top {
     height: auto;
     width: 100%;
+    min-height: 170px;
 }
