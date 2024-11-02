@@ -16,9 +16,7 @@ holidays_years:
         <p>
             <h1 class="titre my-4">{{ page.title }}</h1>
         </p>
-        <div data-provide="calendar" class="calendar"></div>
+        <div data-provide="calendar" class="calendar d-none"></div>
     </div>
-    <hr>
-
     {%- include holidays_cardgroup.html include_holidays_accordion=page.include_holidays_accordion years=page.holidays_years -%}
 </div>

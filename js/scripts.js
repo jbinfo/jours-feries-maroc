@@ -76,7 +76,7 @@ window.onload = function () {
                         let currentMonth = new Date().getMonth();
                         let currentDay = new Date().getDate();
                         $('div.month-container[data-month-id="'+ currentMonth +'"]')
-                            .css('border', '1px solid rgba(0,0,0,.25)')
+                            .css('border', '1px solid #dee2e6')
                             .find('td')
                             .each(function() {
                                 if (currentDay == $(this).text()) {
@@ -91,6 +91,8 @@ window.onload = function () {
                         $(e.target).find('.calendar-header').attr('dir', 'rtl');
                         $(e.target).find('.months-container').attr('dir', 'rtl');
                     }
+
+                    $(e.target).removeClass('d-none');
                 }
             });
     

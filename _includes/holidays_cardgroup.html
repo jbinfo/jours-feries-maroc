@@ -2,7 +2,7 @@
 {%- assign feries = site.feries | where:"lang",page.lang | sort: "startDate" -%}
 {%- for year in include.years -%}
     <div class="holidays-cards d-none{% if forloop.first %}{% endif %}" id="holidays_{{ year }}">
-        <h2 class="my-5">
+        <h2 class="my-4 py-4 border-top">
             {%- if page.lang == 'fr' -%}
                 Les fêtes nationales, religieuses et jours fériés au Maroc {{ year }}
             {%- endif -%}

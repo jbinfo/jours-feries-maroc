@@ -36,11 +36,8 @@ main .bg {
 .calendar {
     min-height: 400px;
 }
-.calendar.calendar-header {
-    display: none;
-}
 .calendar .months-container .month-container {
-    padding-bottom: 14px;
+    padding-bottom: 14px !important;
 }
 .calendar .calendar-header table th:hover {
     background: none;
