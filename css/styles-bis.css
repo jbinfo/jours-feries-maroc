@@ -33,6 +33,12 @@ main .bg {
     background: url(../assets/img/bg-min-3.jpg) center center;
     opacity: 0.02;
 }
+.calendar {
+    min-height: 400px;
+}
+.calendar.calendar-header {
+    display: none;
+}
 .calendar .months-container .month-container {
     padding-bottom: 14px;
 }

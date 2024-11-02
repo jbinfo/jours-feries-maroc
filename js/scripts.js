@@ -38,7 +38,7 @@ window.onload = function () {
                 dataSource: holidays,
                 language: document.documentElement.lang,
                 style: 'background',
-                displayHeader: calendarDisplayHeader,
+                displayHeader: false,
                 minDate: new Date(calendarYear, 0, 1),
                 maxDate: new Date(calendarYear + 1, 11, 31),
                 yearChanged: function(e) {
