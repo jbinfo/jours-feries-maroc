@@ -32,6 +32,12 @@
                 {%- endif -%}
             {%- endif -%}</title>
         
+        <link href="/css/bootstrap-icons.css" rel="stylesheet" />
+        <link rel="preload" href="/css/styles.css" as="style" />
+        <link rel="preload" href="/css/styles-bis.css" as="style" />
+        <link href="/css/styles.css" rel="stylesheet" type="text/css" />
+        <link href="/css/styles-bis.css" rel="stylesheet" />
+
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js" async></script>
         <!-- Bootstrap core JS-->
         <script src="/js/bootstrap.bundle.min.js" async></script>
@@ -41,10 +47,6 @@
         <link rel="preconnect" href="//cdnjs.cloudflare.com" crossorigin>
 
         <link rel="preload" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,600;1,600&amp;display=swap" as="style" />
-                
-        <link rel="preload" href="/css/styles.css" as="style" />
-        <link rel="preload" href="/css/bootstrap-icons.css" as="style" />
-        <link rel="preload" href="/css/styles-bis.css" as="style" />
 
         <!--<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js" as="script" />-->
         <!--<link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" as="script" />-->
@@ -112,11 +114,7 @@
         
         <!-- Google fonts-->
         <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,600;1,600&amp;display=swap" rel="stylesheet" />
-        
-        <link href="/css/styles.css" rel="stylesheet" type="text/css" />
-        <link href="/css/bootstrap-icons.css" rel="stylesheet" />
-        <link href="/css/styles-bis.css" rel="stylesheet" />
-        
+                
         {%- if page.include_calendar -%}
             <link href="/css/js-year-calendar.min.css" rel="stylesheet" />
         {%- endif -%}
