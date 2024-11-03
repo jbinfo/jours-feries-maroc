@@ -8,7 +8,7 @@ title: >
 description: >
     Découvrez la Journée de la Marche Verte à Marrakech : immersion dans la culture marocaine, avec des visites, restaurants, et hébergements pour un séjour mémorable.
 permalink: /fr/feries/2024/:title:output_ext
-image: experience-green-march-day-in-marrakech-culture-and-top-stays.webp
+image: red-city-marrakech-morocco.webp
 ---
 ## Introduction à la Journée de la Marche Verte à Marrakech
 
