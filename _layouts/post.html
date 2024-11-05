@@ -27,7 +27,8 @@ layout: default
 
             {%- if page.image -%}
                 {%- for static_file in site.static_files -%}
-                    {%- if static_file.path contains page.image -%}
+                    {% assign imgPath = '/assets/img/' | append: page.image %}
+                    {%- if static_file.path contains imgPath -%}
                         {%- picture holiday_article "{{ static_file.path }}" --alt {{ imgAlt }} -%}
                     {%- endif -%}
                 {%- endfor -%}

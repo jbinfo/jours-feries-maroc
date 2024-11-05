@@ -3,16 +3,6 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="
-            {%- if page.description -%}
-                {{- page.description | strip_html | strip_newlines -}}
-            {%- else -%}
-                {%- if page.excerpt -%}
-                    {{- page.excerpt | strip_html | strip_newlines -}}
-                {%- else -%}
-                    {{- site.description[page.lang] | strip_newlines -}}
-                {%- endif -%}
-            {%- endif -%}" />
         <meta name="author" content="" />
         <meta name="yandex-verification" content="1eac0ebc70806899" />
         <title>
@@ -31,7 +21,16 @@
                     {%- endif -%}
                 {%- endif -%}
             {%- endif -%}</title>
-        
+        <meta name="description" content="
+            {%- if page.description -%}
+                {{- page.description | strip_html | strip_newlines -}}
+            {%- else -%}
+                {%- if page.excerpt -%}
+                    {{- page.excerpt | strip_html | strip_newlines -}}
+                {%- else -%}
+                    {{- site.description[page.lang] | strip_newlines -}}
+                {%- endif -%}
+            {%- endif -%}" />
         <link href="/css/bootstrap-icons.css" rel="stylesheet" />
         <link rel="preload" href="/css/styles.css" as="style" />
         <link rel="preload" href="/css/styles-bis.css" as="style" />
