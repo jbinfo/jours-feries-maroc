@@ -80,9 +80,9 @@ window.onload = function () {
                             .find('td')
                             .each(function() {
                                 if (currentDay == $(this).text()) {
-                                    $(this).css('background-color', '#060606')
-                                    .css('color', '#fff')
-                                    .css('font-weight', 'bold');
+                                    $(this).css('border', '1px solid #060606')
+                                        .css('font-weight', 'bold')
+                                    ;
                                 }
                             });
                     }
