@@ -61,8 +61,7 @@ p.lead time {
 .card-title a {
     text-decoration: none;
 }
-img.card-img-top {
-    min-height: 170px;
+img.card-img-top, .post img {
     max-width: 100%;
     height: auto;
 }

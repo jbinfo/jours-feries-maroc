@@ -13,7 +13,7 @@ presets:
         1280: 100
   
   holiday_article:
-    markup: data_auto
+    markup: auto
     formats: [webp]
     widths: [200, 400, 800, 1280]
     link_source: false
@@ -25,7 +25,7 @@ presets:
         800: 100
         1280: 100
     attributes:
-      img: 'class="img-fluid mb-3 lazyload" width="100%" loading="lazy"'
+      img: 'class="img-fluid mb-3"'
 
   cardcover:
     markup: data_auto
