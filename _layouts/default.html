@@ -44,8 +44,11 @@
         <link rel="preconnect" href="//fonts.gstatic.com" crossorigin>
         <link rel="preconnect" href="//www.googletagmanager.com" crossorigin>
         <link rel="preconnect" href="//cdnjs.cloudflare.com" crossorigin>
-
-        <link rel="preload" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,600;1,600&amp;display=swap" as="style" />
+        
+        <!-- Google fonts-->
+        <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,600;1,600&amp;display=swap" rel="stylesheet" />
+        
+        <!--<link rel="preload" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,600;1,600&amp;display=swap" as="style" />-->
 
         <!--<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js" as="script" />-->
         <!--<link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" as="script" />-->
@@ -111,9 +114,7 @@
         <meta property="og:url" content="{{ site.url }}{{ page.url }}">
         <meta property="og:site_name" content="{{ site.slogan[page.lang] }} - {{ site.name }}">
         
-        <!-- Google fonts-->
-        <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,600;1,600&amp;display=swap" rel="stylesheet" />
-                
+            
         {%- if page.include_calendar -%}
             <link href="/css/js-year-calendar.min.css" rel="stylesheet" />
         {%- endif -%}
