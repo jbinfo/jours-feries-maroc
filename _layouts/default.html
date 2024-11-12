@@ -6,7 +6,8 @@
         <meta name="author" content="" />
         <meta name="yandex-verification" content="1eac0ebc70806899" />
         <meta name="p:domain_verify" content="c6b2f0aa8571c7d50472367b9af3038e"/>
-        <title>
+        
+        {%- capture titleTagContent -%}
             {%- if page.url == '/ar/' -%}
                 {{ site.name }} | {{ site.title[page.lang] }}
             {%- elsif page.url == '/' or page.url == '/fr/' or page.url == '/en/' -%}
@@ -21,8 +22,10 @@
                         {{ site.countries['ma'][page.lang] }}: {{ page.title }}{%- if page.startDate %} {{ page.startDate | date: '%Y' }}{%- endif %} - {{ site.name }}
                     {%- endif -%}
                 {%- endif -%}
-            {%- endif -%}</title>
-        <meta name="description" content="
+            {%- endif -%}
+        {%- endcapture -%}
+
+        {%- capture descriptionTagContent -%}
             {%- if page.description -%}
                 {{- page.description | strip_html | strip_newlines -}}
             {%- else -%}
@@ -31,7 +34,11 @@
                 {%- else -%}
                     {{- site.description[page.lang] | strip_newlines -}}
                 {%- endif -%}
-            {%- endif -%}" />
+            {%- endif -%}
+        {%- endcapture -%}
+
+        <title>{{ titleTagContent }}</title>
+        <meta name="description" content="{{ descriptionTagContent }}" />
         <link href="/css/bootstrap-icons.css" rel="stylesheet" />
         <link rel="preload" href="/css/styles.css" as="style" />
         <link rel="preload" href="/css/styles-bis.css" as="style" />
@@ -69,34 +76,11 @@
         <link rel="canonical" href="{{ site.url }}{{ page.url }}">
         <meta property="og:locale" content="{{ site.locales[page.lang] }}">
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="
-            {%- if page.url == '/ar/' -%}
-                {{ site.name }} | {{ site.title[page.lang] }}
-            {%- elsif page.url == '/' or page.url == '/fr/' or page.url == '/en/' -%}
-                {{ site.title[page.lang] | strip_newlines }} | {{ site.name }}
-            {%- else -%} 
-                {%- if page.layout == 'post' -%}
-                    {{- page.title -}}
-                {%- else -%}
-                    {%- if page.lang == 'ar' -%}
-                        {{ site.name }} - {{ site.countries['ma'][page.lang] }}: {{ page.title }}{%- if page.startDate %} {{ page.startDate | date: '%Y' }}{%- endif %}
-                    {%- else -%}
-                        {{ site.countries['ma'][page.lang] }}: {{ page.title }}{%- if page.startDate %} {{ page.startDate | date: '%Y' }}{%- endif %} - {{ site.name }}
-                    {%- endif -%}
-                {%- endif -%}
-            {%- endif -%}">
+        <meta property="og:title" content="{{ titleTagContent }}">
 
-        <meta property="og:description" content="
-            {%- if page.description -%}
-                {{- page.description | strip_html | strip_newlines -}}
-            {%- else -%}
-                {%- if page.excerpt -%}
-                    {{- page.excerpt | strip_html | strip_newlines -}}
-                {%- else -%}
-                    {{- site.description[page.lang] | strip_newlines -}}
-                {%- endif -%}
-            {%- endif -%}" />
+        <meta property="og:description" content="{{ descriptionTagContent }}" />
         {%- assign imgFound = 0 -%}
+        {%- assign imgUrl = nil  -%}
         {%- for static_file in site.static_files -%}
             {%- assign imgSlug = page.slug -%}
 
@@ -106,19 +90,25 @@
 
             {%- if static_file.path contains imgSlug and imgFound == 0 -%}
                 {%- assign imgFound = 1 -%}
-                <meta property="og:image" content="{{ site.url }}{{ static_file.path }}" />
+                {%- assign imgUrl = site.url | append: static_file.path  -%}
+                <meta property="og:image" content="{{ imgUrl }}" />
             {%- endif -%}
         {%- endfor -%}
         
         <meta property="og:url" content="{{ site.url }}{{ page.url }}">
         <meta property="og:site_name" content="{{ site.slogan[page.lang] }} - {{ site.name }}">
         <meta property="article:publisher" content="https://www.facebook.com/joursferiesmaroc" />
-	    <meta property="article:modified_time" content="{%- if page.date -%}{{ page.date }}{%- else -%}{{ 'now' | date_to_xmlschema }}{%- endif -%}" />
+        {%- capture modifiedTime -%}
+            {%- if page.date -%}{{ page.date }}{%- else -%}{{ 'now' | date_to_xmlschema }}{%- endif -%}
+        {%- endcapture -%}
+        <meta property="article:modified_time" content="{{ modifiedTime }}" />
         <meta name="twitter:card" content="summary_large_image" />
 	    <meta name="twitter:site" content="@FeriesMA" />
         <!-- Google fonts-->
         <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,600;1,600&amp;display=swap" rel="stylesheet" />
-                
+        
+        {%- include schema.org.html title=titleTagContent description=descriptionTagContent imgUrl=imgUrl  -%}
+        
         {%- if page.include_calendar -%}
             <link href="/css/js-year-calendar.min.css" rel="stylesheet" />
         {%- endif -%}
