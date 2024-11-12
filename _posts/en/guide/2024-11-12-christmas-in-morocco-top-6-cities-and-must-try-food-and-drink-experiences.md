@@ -72,7 +72,7 @@ Fes is renowned for its ancient medina and handicrafts, creating a historical ho
 The “Blue City” offers breathtaking views and a calm, festive atmosphere in the cooler December air.  
 
 <p>
-{%- picture holiday_article "/assets/img/christmas-in-morocco-top-6-cities-and-must-try-food-and-drink-experiences-Chefchaouen.webp" --alt Christmas In Chefchaouen, Morocco -%}
+{%- picture holiday_article "/assets/img/christmas-in-morocco-top-6-cities-and-must-try-food-and-drink-experiences-chefchaouen.webp" --alt Christmas In Chefchaouen, Morocco -%}
 </p>
 
 **Things to Do**  
