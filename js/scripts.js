@@ -9,7 +9,7 @@
 
 window.onload = function () {
     $(function() {
-        if ($.isFunction(displayNotFoundMessage)) {
+        if (typeof displayNotFoundMessage !== 'undefined' && $.isFunction(displayNotFoundMessage)) {
             displayNotFoundMessage();
         }
         // Activate Bootstrap scrollspy on the main nav element
