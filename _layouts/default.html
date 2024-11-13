@@ -107,8 +107,9 @@
         <!-- Google fonts-->
         <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,600;1,600&amp;display=swap" rel="stylesheet" />
         
-        {%- include schema.org.html title=titleTagContent description=descriptionTagContent imgUrl=imgUrl  -%}
-        
+        {%- include hreflang.html -%}
+        {%- include schema.org.html title=titleTagContent description=descriptionTagContent imgUrl=imgUrl -%}
+
         {%- if page.include_calendar -%}
             <link href="/css/js-year-calendar.min.css" rel="stylesheet" />
         {%- endif -%}

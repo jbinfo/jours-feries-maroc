@@ -1,0 +1,28 @@
+{%- capture stringToRemove -%}
+    /{{- page.lang -}}/
+{%- endcapture -%}
+
+{%- capture pageUrlWithoutLang -%}
+    {{- page.url | remove: stringToRemove -}}
+{%- endcapture -%}
+
+{%- assign allPages = site.pages | concat: site.posts | concat: site.feries -%}
+
+{%- for link in allPages -%}
+    {%- capture stringToRemove -%}
+        /{{- link.lang -}}/
+    {%- endcapture -%}
+
+    {%- capture linkWithoutLang -%}
+        {{- link.url | remove: stringToRemove -}}
+    {%- endcapture -%}
+
+    {%- if linkWithoutLang == pageUrlWithoutLang or (pageUrlWithoutLang == '/' and linkWithoutLang == '') -%}
+        <link rel="alternate" href="{{ site.url }}{{ link.url }}" hreflang="{{ link.lang }}" />
+        {%- comment -%}
+            {%- if link.lang == site.default_language and linkWithoutLang != '' -%}
+                <link rel="alternate" href="{{ site.url }}{{ link.url }}" hreflang="x-default" />
+            {%- endif -%}
+        {%- endcomment -%}
+    {%- endif -%}
+{%- endfor -%}
