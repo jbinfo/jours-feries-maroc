@@ -3,6 +3,11 @@ layout: default
 lang: fr
 title: Page non trouvée | Page Not Found | الصفحة غير موجودة
 ---
+<div class="container px-5">
+    <div class="row gx-5 align-items-center justify-content-center justify-content-lg-between">
+        <p class="fs-3 my-4" id="not-found-message"></p>
+    </div>
+</div>
 <script>
     // Function to get the browser's default language
     function getBrowserLanguage() {
@@ -56,12 +61,4 @@ title: Page non trouvée | Page Not Found | الصفحة غير موجودة
 
         messageContainer.textContent = message;
     }
-
-    // Run the function when the page loads
-    window.onload = displayNotFoundMessage;
 </script>
-<div class="container px-5">
-    <div class="row gx-5 align-items-center justify-content-center justify-content-lg-between">
-        <p class="fs-3 my-4" id="not-found-message"></p>
-    </div>
-</div>
