@@ -96,7 +96,7 @@
         {%- endfor -%}
         
         <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-        <meta property="og:site_name" content="{{ site.slogan[page.lang] }} - {{ site.name }}">
+        <meta property="og:site_name" content="{{ site.name }}">
         <meta property="article:publisher" content="https://www.facebook.com/joursferiesmaroc" />
         {%- capture modifiedTime -%}
             {%- if page.date -%}{{ page.date }}{%- else -%}{{ 'now' | date_to_xmlschema }}{%- endif -%}
