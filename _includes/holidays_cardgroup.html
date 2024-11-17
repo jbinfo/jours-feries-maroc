@@ -54,7 +54,7 @@
                                 {%- endif -%}
                                 <div class="card-body">
                                     <h3 class="card-title h5">
-                                        <a href="{{ item.url }}" title="{{ item.title }} {{ item.endDate | date: '%Y' }}" class="link-dark">
+                                        <a href="{{ item.url }}" title="{{ item.title }} {{ item.endDate | date: '%Y' }}" class="">
                                             {{- item.title | remove: '-' | strip -}}
                                         </a>
                                         {%- assign startDate = item.startDate | date: '%s' -%}
@@ -91,6 +91,7 @@
                                         {% endif -%}
                                         <p>
                                             {{ item.description }}
+                                            {%- comment -%}
                                             <small>
                                                 {%- if page.lang == 'fr' -%}
                                                         Lire plus sur cette 
@@ -113,6 +114,7 @@
                                                     {%- endif -%}
                                                 </a>
                                             </small>
+                                            {%- endcomment -%}
                                         </p>
                                     </p>
                                 </div>
