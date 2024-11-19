@@ -20,10 +20,10 @@ presets:
     dimension_attributes: true
     format_quality:
       webp: 
-        200: 80
-        400: 80
-        800: 80
-        1280: 80
+        200: 40
+        400: 40
+        800: 40
+        1280: 40
     attributes:
       img: 'class="img-fluid mb-3"'
 
@@ -37,7 +37,7 @@ presets:
     dimension_attributes: true
     format_quality:
       webp: 
-        400: 80
+        400: 70
     attributes:
       img: 'class="card-img-top lazyload" width="100%" loading="lazy"'
 
