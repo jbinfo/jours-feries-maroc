@@ -2,7 +2,7 @@
 lang: en
 layout: holiday
 title: Throne Party
-description: Throne Day aims to celebrate the accession to the throne of the Moroccan sovereign, and is therefore celebrated on July 30 of each year, thus commemorating July 30, 1999, the date of the enthronement of Mohammed VI.
+description: In 2025, Throne Day will commemorate the 26th anniversary of King Mohammed VI's enthronement on July 30, 1999, with national celebrations across Morocco.
 image: fete-du-trone-2025.webp
 permalink: /en/feries/2025/:title:output_ext
 startDate: 2025-07-30

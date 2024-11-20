@@ -6,7 +6,7 @@ holiday_link: anniversaire-de-la-marche-verte
 title: >
     Nombre de jours fériés Maroc 2025
 description: >
-    Le Maroc, riche en traditions et en histoire, célèbre plusieurs jours fériés tout au long de l'année. Le nombre de jours fériés au Maroc est de 16, répartis entre fêtes religieuses et fêtes civiles.
+    En 2025, le Maroc célébrera 16 jours fériés, alliant traditions et histoire, avec des fêtes religieuses et civiles tout au long de l'année.
 permalink: /fr/feries/2025/:title:output_ext
 image: nombre-de-jours-feries-maroc.webp
 ---

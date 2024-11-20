@@ -2,7 +2,7 @@
 lang: en
 layout: holiday
 title: Youth Day
-description: The Youth Day offers the opportunity to highlight the constant commitment of His Majesty King Mohammed VI to promoting the place of young people, the true wealth of the Kingdom, in societal dynamics and their political participation and economic.
+description: In 2025, Youth Day will highlight King Mohammed VI's efforts to empower young people in Morocco’s social, political, and economic development.
 image: fete-de-la-jeunesse-2025.webp
 permalink: /en/feries/2025/:title:output_ext
 startDate: 2025-08-21

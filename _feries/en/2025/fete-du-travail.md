@@ -2,7 +2,7 @@
 lang: en
 layout: holiday
 title: Labor Day
-description: International Workers' Day, now Labor Day, is an annual international holiday celebrating workers. It is the occasion for major demonstrations of the labor movement.
+description: In 2025, Labor Day on May 1st will honor workers worldwide, with significant demonstrations highlighting the strength and achievements of the labor movement.
 image: fete-du-travail-2025.webp
 permalink: /en/feries/2025/:title:output_ext
 startDate: 2025-05-01

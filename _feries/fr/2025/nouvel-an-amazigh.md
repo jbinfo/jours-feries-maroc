@@ -14,7 +14,7 @@ Le Nouvel An Amazigh, marquant l’an 2975 selon le calendrier traditionnel amaz
 
 ### Quand est célébré le Nouvel An Amazigh ?
 
-Le Nouvel An Amazigh est célébré chaque année le **12 ou 13 janvier**, selon les régions. Ce jour correspond au début de l'année agricole amazighe, et marque l’espoir d’une année prospère et fertile. Enracinée dans un calendrier agricole, cette date symbolise la relation forte que le peuple amazigh entretient avec la terre et les saisons.
+Le Nouvel An Amazigh est célébré chaque année le **14 janvier**, selon les régions. Ce jour correspond au début de l'année agricole amazighe, et marque l’espoir d’une année prospère et fertile. Enracinée dans un calendrier agricole, cette date symbolise la relation forte que le peuple amazigh entretient avec la terre et les saisons.
 
 ### Traditions et Événements
 

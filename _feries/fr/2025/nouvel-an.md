@@ -3,7 +3,7 @@ lang: fr
 layout: holiday
 title: Nouvel an
 description: >
-   Le Maroc célèbre le début de la nouvelle année civile avec des festivités et des rassemblements familiaux. C'est un moment de réflexion et de nouveaux départs pour beaucoup.
+   En 2025, le Maroc fêtera le Nouvel An avec des festivités et des rassemblements familiaux, marquant un moment de réflexion et de nouveaux départs.
 image: nouvel-an-2025.webp
 permalink: /fr/feries/2025/:title:output_ext
 startDate: 2025-01-01

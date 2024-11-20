@@ -2,7 +2,7 @@
 lang: fr
 layout: holiday
 title: Fête du trône
-description: La fête du trône vise à célébrer l'accession au trône du souverain marocain, et se célèbre donc le 30 juillet de chaque année, commémorant ainsi le 30 juillet 1999, date de l'intronisation de Mohammed VI.
+description: En 2025, la fête du Trône célébrera le 26ème anniversaire de l'accession de Mohammed VI au trône, le 30 juillet 1999, avec des festivités nationales.
 image: fete-du-trone-2025.webp
 permalink: /fr/feries/2025/:title:output_ext
 startDate: 2025-07-30

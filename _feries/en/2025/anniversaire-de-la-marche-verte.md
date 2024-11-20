@@ -2,7 +2,7 @@
 lang: en
 layout: holiday
 title: Anniversary of the Green March
-description: The Green March is a large peaceful march that left Morocco on November 6, 1975 towards the Moroccan Sahara launched by King Hassan II with the aim of recovering it.
+description: Celebrate the 50th Green March anniversary in Morocco in 2025, honoring unity and patriotism with events, parades, and national pride.
 permalink: /en/feries/2025/:title:output_ext
 startDate: 2025-11-06
 endDate: 2025-11-06

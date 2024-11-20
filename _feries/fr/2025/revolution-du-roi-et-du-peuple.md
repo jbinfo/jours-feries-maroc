@@ -2,7 +2,7 @@
 lang: fr
 layout: holiday
 title: Révolution du Roi et du peuple
-description: La Révolution du Roi et du Peuple est, dans l'histoire du Maroc, la suite d'événements qui virent notamment les autorités coloniales françaises tenter de placer Mohammed ben Arafa sur le Trône alaouite.
+description: En 2025, la Révolution du Roi et du Peuple commémorera la lutte contre les autorités coloniales françaises et la résistance pour préserver la monarchie alaouite.
 image: revolution-du-roi-et-du-peuple-2025.webp
 permalink: /fr/feries/2025/:title:output_ext
 startDate: 2025-08-20
