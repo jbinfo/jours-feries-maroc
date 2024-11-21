@@ -5,6 +5,7 @@ holiday_link: anniversaire-de-la-marche-verte
 title: >
     Morocco’s Green March: A Guide for Tourists on Unity Day
 permalink: /en/feries/2024/:title:output_ext
+image: 49-anniversaire-de-la-marche-verte.webp
 excerpt_separator: <!--more-->
 ---
 The **[Green March](/{{ page.lang }}/feries/2024/anniversaire-de-la-marche-verte.html)**, celebrated on **November 6th** each year, is one of the most significant [national holidays in Morocco](/{{ page.lang }}/). It commemorates the peaceful protest that took place in **1975**, when 350,000 unarmed Moroccans marched into the Sahara to reclaim the territory from Spanish control.<!--more--> The Green March symbolizes unity, patriotism, and Morocco’s commitment to peacefully asserting its territorial rights. For tourists visiting Morocco during this time, the holiday offers a unique opportunity to witness the country’s rich history, vibrant culture, and strong national spirit. However, there are certain things to keep in mind when traveling during this important holiday.

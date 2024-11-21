@@ -90,7 +90,7 @@
 
             {%- if static_file.path contains imgSlug and imgFound == 0 -%}
                 {%- assign imgFound = 1 -%}
-                {%- assign imgUrl = site.url | append: static_file.path  -%}
+                {%- assign imgUrl = static_file.path | absolute_url  -%}
                 <meta property="og:image" content="{{ imgUrl }}" />
             {%- endif -%}
         {%- endfor -%}

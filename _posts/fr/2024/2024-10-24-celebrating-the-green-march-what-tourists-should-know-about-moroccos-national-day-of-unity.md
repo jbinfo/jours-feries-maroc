@@ -5,6 +5,7 @@ holiday_link: anniversaire-de-la-marche-verte
 title: >
     Marche Verte au Maroc : Guide touristique pour l'Unité
 permalink: /fr/feries/2024/:title:output_ext
+image: 49-anniversaire-de-la-marche-verte.webp
 excerpt_separator: <!--more-->
 ---
 La **[Marche Verte](/{{ page.lang }}/feries/2024/anniversaire-de-la-marche-verte.html)**, célébrée chaque année le **6 novembre**, est l'une des [fêtes nationales les plus importantes au Maroc](/{{ page.lang }}/). Elle commémore la marche pacifique de **1975**, lorsque 350 000 Marocains non armés ont marché vers le Sahara pour le récupérer sous contrôle espagnol.<!--more--> La Marche Verte symbolise l'unité, le patriotisme et l'engagement du Maroc à défendre ses droits territoriaux de manière pacifique. Pour les touristes visitant le Maroc à cette période, cette fête offre une occasion unique de découvrir l'histoire riche, la culture vibrante et l'esprit national fort du pays. Cependant, il y a certaines choses à prendre en compte lors de la visite pendant cette journée importante.

@@ -86,7 +86,7 @@ layout: default
                         {%- if page.lang == 'fr' -%}À LA UNE{%- endif -%}
                         {%- if page.lang == 'ar' -%}ذات صلة{%- endif -%}
                     </strong>
-                    {%- assign posts = site.posts | where:"lang",page.lang | slice: 0, 30 -%}
+                    {%- assign posts = site.posts | where:"lang",page.lang | slice: 0, 40 -%}
                     {%- for post in posts -%}
                         <a href="{{ post.url }}"title="{{ post.title }}" class="list-group-item" >
                             <i class="bi bi-journals"></i> {{ post.title }}

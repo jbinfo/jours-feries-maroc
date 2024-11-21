@@ -2,7 +2,7 @@
 lang: en
 layout: holiday
 title: Independence Day
-description: Independence Day is the day commemorating the achievement or declaration of independence.
+description: In 2025, Morocco celebrates the 70th anniversary of Independence Day, honoring its 1956 liberation from colonial rule with historic events and national pride.
 permalink: /en/feries/2025/:title:output_ext
 startDate: 2025-11-18
 endDate: 2025-11-18

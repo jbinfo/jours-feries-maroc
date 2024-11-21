@@ -8,6 +8,7 @@ permalink: /fr/feries/2024/:title:output_ext
 include_calendar: true
 visible_in_holidays_accordion: false
 include_holidays_accordion: true
+image: public-holidays-morocco.jpeg
 holidays_years: 
     - 2024
 ---

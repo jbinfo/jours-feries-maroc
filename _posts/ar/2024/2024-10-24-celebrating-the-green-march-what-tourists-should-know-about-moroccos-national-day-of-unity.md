@@ -5,6 +5,7 @@ holiday_link: anniversaire-de-la-marche-verte
 title: > 
     ما يجب أن يعرفه السياح عن المسيرة الخضراء في المغرب
 permalink: /ar/feries/2024/:title:output_ext
+image: 49-anniversaire-de-la-marche-verte.webp
 excerpt_separator: <!--more-->
 ---
 
