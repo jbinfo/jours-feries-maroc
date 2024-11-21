@@ -2,7 +2,7 @@
 lang: fr
 layout: holiday
 title: Allégeance Oued Eddahab
-description: Anniversaire de la récupération du province Oued Eddahab.
+description: Le 14 août célèbre le retour de la région d’Oued Eddahab au Maroc en 1979, avec des cérémonies et des activités patriotiques marquant cet événement historique.
 permalink: /fr/feries/2025/:title:output_ext
 startDate: 2025-08-14
 endDate: 2025-08-14

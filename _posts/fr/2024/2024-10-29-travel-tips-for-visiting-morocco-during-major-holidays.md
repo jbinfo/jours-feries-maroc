@@ -6,7 +6,7 @@ holiday_link: anniversaire-de-la-marche-verte
 title: >
     Conseils pour visiter le Maroc pendant les grandes fêtes
 description: >
-    Voici un guide pour profiter au mieux de votre voyage au Maroc durant ces périodes festives.
+    Découvrez notre guide pour profiter pleinement de votre voyage au Maroc pendant les fêtes, en explorant les traditions et événements uniques du pays.
 permalink: /fr/feries/2024/:title:output_ext
 image: nombre-de-jours-feries-maroc.webp
 ---
