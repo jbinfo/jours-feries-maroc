@@ -65,3 +65,10 @@ img.card-img-top, .post img {
     max-width: 100%;
     height: auto;
 }
+.form-control,
+.btn {
+  border-radius: 0;
+}
+.search-lang-nav .lang {
+    font-size: .9rem;
+}

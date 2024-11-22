@@ -2,19 +2,53 @@
     <!-- Navigation-->
     <nav class="navbar navbar-expand-lg navbar-light fixed-top shadow-sm" id="mainNav">
         <div class="container px-5">
-            <a class="navbar-brand fw-bold" href="/{{ page.lang }}/">{{ site.name }}</a>
-            <span class="text-body-secondary fw-lighter {% if page.lang == 'ar' %}rtl{% endif %} d-none d-sm-block" style="margin-top: 2px;">{{ site.slogan[page.lang] }}</span>
+            <div class="navbar-logo mr-2 mb-3 mb-md-0">
+                <a class="navbar-brand fw-bold" href="/{{ page.lang }}/">{{ site.name }}</a>
+                <span class="text-body-secondary fw-lighter d-block {% if page.lang == 'ar' %}rtl{% endif %}" style="font-size: 0.9rem;">{{ site.slogan[page.lang] }}</span>
+            </div>
+            
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
                 <i class="bi-list"></i>
             </button>
             <div class="collapse navbar-collapse" id="navbarResponsive">
-                <ul class="navbar-nav {% if page.lang == 'ar' %}me-auto{% else %}ms-auto{% endif %} me-4 my-3 my-lg-0">
-                    {%- for lang in site.languages -%}
-                        {%- if lang != page.lang -%}
-                            <li class="nav-item"><a class="nav-link me-lg-3" href="/{{ lang }}/">{{ lang | upcase }}</a></li>
-                        {% endif %}
-                    {%- endfor -%}
+                <ul class="navbar-nav {% if page.lang != 'ar' %}me-auto{% else %}ms-auto{% endif %}">
+                    
                 </ul>
+                <div class="d-flex align-items-stretch search-lang-nav">
+                    <ul class="navbar-nav flex-row flex-wrap ms-md-auto">
+                        {%- capture flag -%}
+                            {%- if page.lang == 'ar' -%}ma{%- endif -%}
+                            {%- if page.lang == 'fr' -%}fr{%- endif -%}
+                            {%- if page.lang == 'en' -%}us{%- endif -%}
+                        {%- endcapture -%}
+                        {%- for lang in site.languages -%}
+                            {%- capture flag -%}
+                                {%- if lang == 'ar' -%}ma{%- endif -%}
+                                {%- if lang == 'fr' -%}fr{%- endif -%}
+                                {%- if lang == 'en' -%}us{%- endif -%}
+                            {%- endcapture -%}
+                            {%- if lang != page.lang -%}
+                                <li class="nav-item lang"><a class="nav-link" href="/{{ lang }}/">
+                                    {%- if page.lang == 'ar' -%}
+                                        {{ lang | upcase }} <img src="https://flagcdn.com/w40/{{ flag }}.png" alt="{{ flag | upcase }} Flag" width="20" class="me-2"></a>
+                                    {%- else -%}
+                                    <img src="https://flagcdn.com/w40/{{ flag }}.png" alt="{{ flag | upcase }} Flag" width="20" class="me-2"> {{ lang | upcase }}</a>
+                                    {%- endif -%}
+                                </li>
+                            {%- endif -%}
+                        {%- endfor -%}
+                        <li class="nav-item">
+                            <div class="vr d-none d-lg-flex h-100 mx-lg-2 text-black"></div>
+                            <hr class="d-lg-none my-2 text-black-50">
+                        </li>
+                    </ul>
+                    <form class="d-flex" role="search" method="GET" action="/{{ page.lang }}/search.html">
+                        <div class="input-group">
+                            <input class="form-control" name="q" type="search" placeholder="{% if page.lang == 'en' %}Search{% endif %}{% if page.lang == 'fr' %}Recherche{% endif %}{% if page.lang == 'ar' %}بحث{% endif %}" aria-label="Search">
+                            <button class="btn btn-outline-success" type="submit"><i class="bi bi-search"></i></button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </nav>
