@@ -184,9 +184,31 @@
         {%- include navigation.html -%}
         
         <main role="main" class="flex-shrink-0">
-            <div class="bg"></div>
+            <div class="bg {% if page.path contains '/search' %}search{% endif %}"></div>
             <section>
-                {{- content -}}
+                <div class="container gx-4 gx-lg-5">
+                    <div class="row align-items-center justify-content-center justify-content-lg-between">
+                        <div class="col-12 {% if page.path contains '/search' %}gx-0{% endif %}">
+                            {{- content -}}
+                        </div>
+                    </div>
+                </div>
+                {%- comment -%}
+                <!-- Full screen modal -->
+                <div id="searchModal" class="modal fade" aria-hidden="true" aria-labelledby="searchModal" tabindex="-1">
+                    <div class="modal-dialog modal-fullscreen">
+                        <div class="modal-content">
+                          <div class="modal-header">
+                            <h1 class="modal-title fs-4" id="exampleModalFullscreenLabel">Full screen modal</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                          </div>
+                          <div class="modal-body">
+                            ...
+                          </div>
+                        </div>
+                    </div>
+                </div>
+                {%- endcomment -%}
             </section>
         </main>
             

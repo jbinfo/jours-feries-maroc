@@ -2,7 +2,7 @@
 lang: fr
 layout: holiday
 title: Anniversaire de la Marche verte
-description: La Marche verte est une grande marche pacifique partie du Maroc le 6 novembre 1975 vers le Sahara marocain lancée par le roi Hassan II dans le but de le récupérer.
+description: Célébrez le 50ème anniversaire de la Marche Verte au Maroc en 2025, honorant l'unité et le patriotisme avec des événements, des défilés et une fierté nationale.
 permalink: /fr/feries/2025/:title:output_ext
 startDate: 2025-11-06
 endDate: 2025-11-06

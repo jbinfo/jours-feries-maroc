@@ -39,6 +39,10 @@ main .bg {
     background: url(../assets/img/bg-min-3.jpg) center center;
     opacity: 0.02;
 }
+main .bg.search {
+    background: #FFF;
+    opacity: 1;
+}
 .calendar {
     min-height: 450px;
 }
