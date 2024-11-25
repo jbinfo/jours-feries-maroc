@@ -9,9 +9,13 @@
 
 window.onload = function () {
     $(function() {
+        // Search input
+        $('form[role="search"] input').val((new URL(location.href)).searchParams.get('q'));
+
         if (typeof displayNotFoundMessage !== 'undefined' && $.isFunction(displayNotFoundMessage)) {
             displayNotFoundMessage();
         }
+
         // Activate Bootstrap scrollspy on the main nav element
         const mainNav = document.body.querySelector('#mainNav');
         if (mainNav) {
