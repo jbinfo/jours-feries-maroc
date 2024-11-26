@@ -11,6 +11,9 @@ window.onload = function () {
     $(function() {
         // Search input
         $('form[role="search"] input').val((new URL(location.href)).searchParams.get('q'));
+        $('button.btn-search').on('click', function() {
+            $('form[role="search"] input').focus();
+        });
 
         if (typeof displayNotFoundMessage !== 'undefined' && $.isFunction(displayNotFoundMessage)) {
             displayNotFoundMessage();
