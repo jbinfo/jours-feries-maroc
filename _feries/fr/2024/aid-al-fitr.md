@@ -4,7 +4,7 @@ layout: holiday
 religious: true
 title: Aïd Al Fitr
 description: > 
-    Cette fête religieuse marque la fin du Ramadan, le mois de jeûne islamique. Les familles se réunissent pour des repas festifs, des prières spéciales et des échanges de cadeaux. Elle est célébrée le premier jour du mois de chawwal.
+    En 2024, l'Aïd Al-Fitr marquera la fin du Ramadan, célébrée le premier jour de Chawwal avec des prières et des rassemblements familiaux pour cette fête importante.
 permalink: /fr/feries/2024/:title:output_ext
 startDate: 2024-04-10
 endDate: 2024-04-12
@@ -36,4 +36,4 @@ Les moyens de communication modernes, tels que les smartphones et Internet, ont 
 ### Préservation de l'identité à l'ère de la modernité
 Malgré les changements qui ont eu lieu dans la société marocaine, les traditions de l'Aïd al-Fitr demeurent profondément enracinées et vivantes, les Marocains maintenant des liens sociaux et familiaux forts tout en préservant leurs rituels religieux. Cette fête illustre l'équilibre que les Marocains ont su établir entre modernité et développement, tout en conservant leurs traditions et leur identité culturelle.
 
-L'Aïd al-Fitr au Maroc n'est pas seulement une occasion religieuse, mais aussi une célébration qui unit la spiritualité et l'humanité, reflétant la richesse culturelle et sociale de ce pays.
+L’Aïd al-Fitr au Maroc, en 2024, dépasse largement le cadre d’une simple fête religieuse. Elle incarne l’unité nationale, la solidarité sociale et le respect des valeurs islamiques fondamentales. Cette célébration souligne l’importance des liens familiaux, des traditions culturelles et de la générosité, tout en restant ouverte aux influences de la modernité. En 2024, l’Aïd continue de renforcer les connexions intergénérationnelles, offrant une occasion unique de promouvoir un Maroc solidaire et unifié, dans le respect de sa diversité culturelle.

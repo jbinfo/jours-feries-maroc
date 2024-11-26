@@ -4,7 +4,7 @@ layout: holiday
 religious: true
 title: Aïd Al Adha
 description: > 
-    Aussi connue sous le nom de Fête du Sacrifice, cette fête commémore la volonté d'Ibrahim de sacrifier son fils en obéissance à Dieu. Les familles sacrifient un animal (généralement un mouton) et partagent la viande avec les nécessiteux.
+    La Fête du Sacrifice 2024 commémore la volonté d'Ibrahim de sacrifier son fils par obéissance à Dieu. Les familles sacrifient un mouton et partagent la viande avec les pauvres.
 permalink: /fr/feries/2024/:title:output_ext
 startDate: 2024-06-17
 endDate: 2024-06-18

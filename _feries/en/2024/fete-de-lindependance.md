@@ -2,7 +2,7 @@
 lang: en
 layout: holiday
 title: Independence Day
-description: Independence Day is the day commemorating the achievement or declaration of independence.
+description: Independence Day 2024 commemorates the achievement or declaration of Morocco's independence, marking a significant moment in the nation's history and freedom.
 permalink: /en/feries/2024/:title:output_ext
 startDate: 2024-11-18
 endDate: 2024-11-18

@@ -2,7 +2,7 @@
 lang: fr
 layout: holiday
 title: Nouvel an Amazigh 2974 -
-description: Yennayer marque le Premier jour de l'année selon le calendrier agraire amazigh, remontant à l'Antiquité. Célébré entre le 12 et les 14 janvier de chaque année, le nouvel an Amazigh correspond au calendrier julien, décalé de treize jours par rapport au calendrier grégorien.
+description: Yennayer 2974, célébré le 14 janvier 2024, marque le Nouvel An Amazigh. Basé sur l'ancien calendrier agricole, il suit le calendrier julien, 13 jours avant le grégorien.
 image: nouvel-an-amazigh-2024.webp
 permalink: /fr/feries/2024/:title:output_ext
 startDate: 2024-01-14

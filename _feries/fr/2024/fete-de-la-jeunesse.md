@@ -2,7 +2,7 @@
 lang: fr
 layout: holiday
 title: Fête de la jeunesse
-description: La Fête de la Jeunesse offre l'occasion de mettre en exergue l'engagement constant de Sa Majesté le Roi Mohammed VI en faveur de la promotion de la place des jeunes, véritable richesse du Royaume, dans la dynamique sociétale et de leur participation politique et économique.
+description: En 2024, la Fête de la Jeunesse mettra en lumière les efforts du Roi Mohammed VI pour favoriser l'implication des jeunes dans le développement du Maroc.
 image: fete-de-la-jeunesse-2024.webp
 permalink: /fr/feries/2024/:title:output_ext
 startDate: 2024-08-21

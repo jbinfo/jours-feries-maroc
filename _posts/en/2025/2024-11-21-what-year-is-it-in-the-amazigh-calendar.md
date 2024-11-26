@@ -6,7 +6,7 @@ holiday_link: anniversaire-de-la-marche-verte
 title: >
     What Year Is It in the Amazigh Calendar?  
 description: >
-    What year is it in the Amazigh calendar? Discover the current Amazigh year, 2975, the history of "Yennayer," and the traditions of this national holiday in Morocco.
+    Discover Amazigh year 2975 in 2025! Explore Yennayer's history, vibrant traditions, and how this national holiday is celebrated in Morocco.
 permalink: /en/feries/2025/:title:output_ext
 image: nouvel-an-amazigh-2025.webp
 ---

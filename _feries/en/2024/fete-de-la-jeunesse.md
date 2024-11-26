@@ -2,7 +2,7 @@
 lang: en
 layout: holiday
 title: Youth Day
-description: The Youth Day offers the opportunity to highlight the constant commitment of His Majesty King Mohammed VI to promoting the place of young people, the true wealth of the Kingdom, in societal dynamics and their political participation and economic.
+description: In 2024, Youth Day highlights King Mohammed VI's ongoing commitment to empowering young people, celebrating their role as the Kingdom's wealth in society, politics, and the economy.
 image: fete-de-la-jeunesse-2024.webp
 permalink: /en/feries/2024/:title:output_ext
 startDate: 2024-08-21

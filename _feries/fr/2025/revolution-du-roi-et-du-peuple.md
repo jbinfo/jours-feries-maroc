@@ -8,9 +8,9 @@ permalink: /fr/feries/2025/:title:output_ext
 startDate: 2025-08-20
 endDate: 2025-08-20
 ---
-### Le 72e anniversaire de la Révolution du Roi et du Peuple en 2025 : Traditions et événements de cette journée
+### Le 72ème anniversaire de la Révolution du Roi et du Peuple en 2025 : Traditions et événements de cette journée
 
-Le **20 août** marque chaque année un moment crucial dans l’histoire du Maroc : la **Révolution du Roi et du Peuple**, célébrée pour souligner l’union indéfectible entre le peuple marocain et son roi lors de la lutte pour l’indépendance contre la colonisation française. En 2025, le Maroc célébrera le **72e anniversaire** de cet événement historique, un jour de **fête nationale** officielle dans le pays. Cette journée symbolise non seulement le souvenir de la résistance mais aussi l’affirmation de l’identité et de l’unité nationales.
+Le **20 août** marque chaque année un moment crucial dans l’histoire du Maroc : la **Révolution du Roi et du Peuple**, célébrée pour souligner l’union indéfectible entre le peuple marocain et son roi lors de la lutte pour l’indépendance contre la colonisation française. En 2025, le Maroc célébrera le **72ème anniversaire** de cet événement historique, un jour de **fête nationale** officielle dans le pays. Cette journée symbolise non seulement le souvenir de la résistance mais aussi l’affirmation de l’identité et de l’unité nationales.
 
 #### Contexte historique : la lutte pour l’indépendance
 
@@ -36,6 +36,6 @@ La **Révolution du Roi et du Peuple** est commémorée chaque année par une s�
 
 La Révolution du Roi et du Peuple est bien plus qu’un simple jour férié. C’est une journée de **réflexion nationale** où les Marocains se souviennent de l’importance du lien entre le roi et son peuple. Sous le règne de **Mohammed VI**, ce lien demeure au cœur de la stabilité et du développement du pays. Le roi, en suivant l’exemple de son grand-père, continue de promouvoir la solidarité et le progrès social tout en renforçant la place du Maroc sur la scène internationale.
 
-En 2025, pour le **72e anniversaire**, les festivités mettront en lumière la continuité de cet héritage et la vision tournée vers l’avenir. Ce jour rappelle le long chemin parcouru pour l’indépendance et souligne l’importance de l’unité nationale dans la construction d’un Maroc moderne et prospère.
+En 2025, pour le **72ème anniversaire**, les festivités mettront en lumière la continuité de cet héritage et la vision tournée vers l’avenir. Ce jour rappelle le long chemin parcouru pour l’indépendance et souligne l’importance de l’unité nationale dans la construction d’un Maroc moderne et prospère.
 
-Le 72e anniversaire de la Révolution du Roi et du Peuple en 2025 sera une nouvelle occasion de célébrer l’histoire et l’avenir du Maroc. Par le biais des discours royaux, des célébrations populaires, et des activités éducatives et sociales, les Marocains continueront de rendre hommage à cette page glorieuse de leur passé. Le 20 août restera à jamais un symbole de la résilience, de l’unité et de l’engagement partagé pour un avenir meilleur sous la direction éclairée de la monarchie marocaine.
+Le 72ème anniversaire de la Révolution du Roi et du Peuple en 2025 sera une nouvelle occasion de célébrer l’histoire et l’avenir du Maroc. Par le biais des discours royaux, des célébrations populaires, et des activités éducatives et sociales, les Marocains continueront de rendre hommage à cette page glorieuse de leur passé. Le 20 août restera à jamais un symbole de la résilience, de l’unité et de l’engagement partagé pour un avenir meilleur sous la direction éclairée de la monarchie marocaine.
