@@ -14,12 +14,12 @@
                 {{ site.title[page.lang] | strip_newlines }} | {{ site.name }}
             {%- else -%} 
                 {%- if page.layout == 'post' -%}
-                    {{- page.title -}}
+                    {{- page.title | xml_escape -}}
                 {%- else -%}
                     {%- if page.lang == 'ar' -%}
-                        {{ site.name }} - {{ site.countries['ma'][page.lang] }}: {{ page.title }}{%- if page.startDate %} {{ page.startDate | date: '%Y' }}{%- endif %}
+                        {{ site.name }} - {{ site.countries['ma'][page.lang] }}: {{ page.title | xml_escape }}{%- if page.startDate %} {{ page.startDate | date: '%Y' }}{%- endif %}
                     {%- else -%}
-                        {{ site.countries['ma'][page.lang] }}: {{ page.title }}{%- if page.startDate %} {{ page.startDate | date: '%Y' }}{%- endif %} - {{ site.name }}
+                        {{ site.countries['ma'][page.lang] }}: {{ page.title | xml_escape }}{%- if page.startDate %} {{ page.startDate | date: '%Y' }}{%- endif %} - {{ site.name }}
                     {%- endif -%}
                 {%- endif -%}
             {%- endif -%}
@@ -27,12 +27,12 @@
 
         {%- capture descriptionTagContent -%}
             {%- if page.description -%}
-                {{- page.description | strip_html | strip_newlines | escape -}}
+                {{- page.description | strip_html | strip_newlines | xml_escape -}}
             {%- else -%}
                 {%- if page.excerpt -%}
-                    {{- page.excerpt | strip_html | strip_newlines | escape -}}
+                    {{- page.excerpt | strip_html | strip_newlines | xml_escape -}}
                 {%- else -%}
-                    {{- site.description[page.lang] | strip_newlines | escape -}}
+                    {{- site.description[page.lang] | strip_newlines | xml_escape -}}
                 {%- endif -%}
             {%- endif -%}
         {%- endcapture -%}
