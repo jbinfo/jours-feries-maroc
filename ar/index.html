@@ -10,5 +10,8 @@ holidays_years:
 <h1 class="titre my-4 mt-5">
     العطل الرسمية في المغرب لعامي <a href="/ar/feries/2024/" title="مواعيد العطل الوطنية والدينية لعام 2024 بالمغرب" class="link-dark">2024</a> و <a href="/ar/feries/2025/" title="مواعيد العطل الوطنية والدينية لعام 2025 بالمغرب" class="link-dark">2025</a>
 </h1>
+
+{%- include next_holiday.html -%}
+
 <div data-provide="calendar" class="calendar d-none"></div>
 {%- include holidays_cardgroup.html include_holidays_accordion=page.include_holidays_accordion years=page.holidays_years -%}

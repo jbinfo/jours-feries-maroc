@@ -1,0 +1,28 @@
+{%- assign todayDate = 'now' | date: '%s' -%}
+{%- assign feries = site.feries | where:"lang",page.lang | sort: "startDate" -%}
+{%- assign nextHolidayFound = false -%}
+{%- for it in feries -%}
+    {%- assign startDate = it.startDate | date: '%s' -%}
+    {%- if startDate > todayDate and nextHolidayFound == false -%}
+        {%- assign nextHolidayFound = true -%}
+        <div class="alert alert-warning d-flex align-items-center" role="alert">
+            <div>
+                {%- if page.lang == 'fr' -%}
+                    <i class="bi bi-info-circle"></i> Le prochain jour férié au Maroc est:
+                    <strong>{{ it.title }}</strong> - 
+                    <strong><time datetime="{{ it.startDate }}">{{ it.startDate | date: "%d / %m / %Y" }}</time></strong>
+                {%- endif -%}
+                {%- if page.lang == 'en' -%}
+                    <i class="bi bi-info-circle"></i> The next public holiday in Morocco is:
+                    <strong>{{ it.title }}</strong> - 
+                    <strong><time datetime="{{ it.startDate }}">{{ it.startDate | date: "%b %d, %Y" }}</time></strong>
+                {%- endif -%}
+                {%- if page.lang == 'ar' -%}
+                    <i class="bi bi-info-circle"></i> العطلة الرسمية القادمة في المغرب هي:
+                    <strong>{{ it.title }}</strong> - 
+                    <strong><time datetime="{{ it.startDate }}">{{ it.startDate | date: "%d / %m / %Y" }}</time></strong>
+                {%- endif -%}
+            </div>
+        </div>
+    {%- endif -%}
+{%- endfor -%}

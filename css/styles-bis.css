@@ -76,3 +76,8 @@ img.card-img-top, .post img {
 .search-lang-nav .lang {
     font-size: .9rem;
 }
+.alert-warning {
+    --bs-alert-color: #664d03;
+    --bs-alert-bg: #fff6dc;
+    --bs-alert-border-color: #efe8d4;
+}
