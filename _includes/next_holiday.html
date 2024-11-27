@@ -5,7 +5,7 @@
     {%- assign startDate = it.startDate | date: '%s' -%}
     {%- if startDate > todayDate and nextHolidayFound == false -%}
         {%- assign nextHolidayFound = true -%}
-        <div class="alert alert-warning d-flex align-items-center" role="alert">
+        <div class="alert alert-warning d-flex align-items-center alert-next-holiday" role="alert">
             <div>
                 {%- if page.lang == 'fr' -%}
                     <i class="bi bi-info-circle"></i> Le prochain jour férié au Maroc est:

@@ -81,3 +81,6 @@ img.card-img-top, .post img {
     --bs-alert-bg: #fff6dc;
     --bs-alert-border-color: #efe8d4;
 }
+.alert-next-holiday {
+    padding: .5rem;
+}
