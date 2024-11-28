@@ -8,19 +8,13 @@
         <meta name="p:domain_verify" content="c6b2f0aa8571c7d50472367b9af3038e"/>
         
         {%- capture titleTagContent -%}
-            {%- if page.url == '/ar/' -%}
-                {{ site.name }} | {{ site.title[page.lang] }}
-            {%- elsif page.url == '/' or page.url == '/fr/' or page.url == '/en/' -%}
-                {{ site.title[page.lang] | strip_newlines }} | {{ site.name }}
+            {%- if page.url == '/' or page.url == '/fr/' or page.url == '/en/' or page.url == '/ar/' -%}
+                {{ site.title[page.lang] | strip_newlines | xml_escape }}
             {%- else -%} 
                 {%- if page.layout == 'post' or page.path contains '/search' -%}
                     {{- page.title | xml_escape -}}
                 {%- else -%}
-                    {%- if page.lang == 'ar' -%}
-                        {{ site.name }} - {{ site.countries['ma'][page.lang] }}: {{ page.title | xml_escape }}{%- if page.startDate %} {{ page.startDate | date: '%Y' }}{%- endif %}
-                    {%- else -%}
-                        {{ site.countries['ma'][page.lang] }}: {{ page.title | xml_escape }}{%- if page.startDate %} {{ page.startDate | date: '%Y' }}{%- endif %} - {{ site.name }}
-                    {%- endif -%}
+                    {{ site.countries['ma'][page.lang] }}: {{ page.title | xml_escape }}{%- if page.startDate %} {{ page.startDate | date: '%Y' }}{%- endif %}
                 {%- endif -%}
             {%- endif -%}
         {%- endcapture -%}
