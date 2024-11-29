@@ -1,93 +1,102 @@
 ---
 layout: default
 ---
-<h1 class="bd-title mt-5" id="content">{{ page.title }}</h1>
-<p class="lead mb-4">
-    {%- if page.lang == 'en' -%}
-        <time datetime="{{ page.date }}">{{ page.date | date: "%B %d, %Y" }}</time>
-    {%- endif -%}
-
-    {%- if page.lang == 'fr' -%}
-        <time datetime="{{ page.date }}">{{ page.date | date: "%d / %m / %Y" }}</time>
-    {%- endif -%}
-
-    {%- if page.lang == 'ar' -%}
-        <time datetime="{{ page.date }}">{{ page.date | date: "%d / %m / %Y" }}</time>
-    {%- endif -%}
-</p>
-<p>
-    {{ page.description }}
-</p>
-{%- capture imgAlt -%}
-    {{ page.title }}
-{%- endcapture -%}
-
-{%- if page.image -%}
-    {%- for static_file in site.static_files -%}
-        {% assign imgPath = '/assets/img/' | append: page.image %}
-        {%- if static_file.path contains imgPath -%}
-            {%- picture holiday_article "{{ static_file.path }}" --alt {{ imgAlt }} -%}
+<article>
+    <h1 class="bd-title mt-5" id="content">{{ page.title }}</h1>
+    <p class="lead mb-4">
+        {%- if page.lang == 'en' -%}
+            <time datetime="{{ page.date }}">{{ page.date | date: "%B %d, %Y" }}</time>
         {%- endif -%}
-    {%- endfor -%}
-{%- else -%}
-    {%- for static_file in site.static_files -%}
-        {% assign imgPath = page.slug | append: '.'  | append: page.lang | append: '.webp' %}
-        {%- if static_file.path contains imgPath -%}
-            {%- capture imgTag -%}
+
+        {%- if page.lang == 'fr' -%}
+            <time datetime="{{ page.date }}">{{ page.date | date: "%d / %m / %Y" }}</time>
+        {%- endif -%}
+
+        {%- if page.lang == 'ar' -%}
+            <time datetime="{{ page.date }}">{{ page.date | date: "%d / %m / %Y" }}</time>
+        {%- endif -%}
+    </p>
+    <p>
+        {{ page.description }}
+    </p>
+    {%- capture imgAlt -%}
+        {{ page.title }}
+    {%- endcapture -%}
+
+    {%- if page.image -%}
+        {%- for static_file in site.static_files -%}
+            {% assign imgPath = '/assets/img/' | append: page.image %}
+            {%- if static_file.path contains imgPath -%}
                 {%- picture holiday_article "{{ static_file.path }}" --alt {{ imgAlt }} -%}
-            {%- endcapture -%}
-        {%- endif -%}
-
-        {%- if imgTag == nil -%}
-            {%- for static_file in site.static_files -%}
-                {% assign imgPath = page.slug | append: '.webp' %}
-                {%- if static_file.path contains imgPath -%}
-                    {%- capture imgTag -%}
-                        {%- picture holiday_article "{{ static_file.path }}" --alt {{ imgAlt }} -%}
-                    {%- endcapture -%}
-                {%- endif -%}
-            {%- endfor -%}
-        {%- endif -%}
-
-        {%- if imgTag == nil -%}
-            {% assign imgPath = page.holiday_link | append: '.'  | append: page.lang | append: '.webp' %}
+            {%- endif -%}
+        {%- endfor -%}
+    {%- else -%}
+        {%- for static_file in site.static_files -%}
+            {% assign imgPath = page.slug | append: '.'  | append: page.lang | append: '.webp' %}
             {%- if static_file.path contains imgPath -%}
                 {%- capture imgTag -%}
                     {%- picture holiday_article "{{ static_file.path }}" --alt {{ imgAlt }} -%}
                 {%- endcapture -%}
             {%- endif -%}
-        {%- endif -%}
 
-        {%- if imgTag == nil -%}
-            {%- for static_file in site.static_files -%}
-                {% assign imgPath = page.holiday_link | append: '.webp' %}
+            {%- if imgTag == nil -%}
+                {%- for static_file in site.static_files -%}
+                    {% assign imgPath = page.slug | append: '.webp' %}
+                    {%- if static_file.path contains imgPath -%}
+                        {%- capture imgTag -%}
+                            {%- picture holiday_article "{{ static_file.path }}" --alt {{ imgAlt }} -%}
+                        {%- endcapture -%}
+                    {%- endif -%}
+                {%- endfor -%}
+            {%- endif -%}
+
+            {%- if imgTag == nil -%}
+                {% assign imgPath = page.holiday_link | append: '.'  | append: page.lang | append: '.webp' %}
                 {%- if static_file.path contains imgPath -%}
                     {%- capture imgTag -%}
                         {%- picture holiday_article "{{ static_file.path }}" --alt {{ imgAlt }} -%}
                     {%- endcapture -%}
                 {%- endif -%}
-            {%- endfor -%}
-        {%- endif -%}
+            {%- endif -%}
 
-    {%- endfor -%}
+            {%- if imgTag == nil -%}
+                {%- for static_file in site.static_files -%}
+                    {% assign imgPath = page.holiday_link | append: '.webp' %}
+                    {%- if static_file.path contains imgPath -%}
+                        {%- capture imgTag -%}
+                            {%- picture holiday_article "{{ static_file.path }}" --alt {{ imgAlt }} -%}
+                        {%- endcapture -%}
+                    {%- endif -%}
+                {%- endfor -%}
+            {%- endif -%}
 
-    {{- imgTag -}}
-{%- endif -%}
-<div class="row">
-    <div class="col-12 col-md-8">
-        {{ content }}
-    </div>
-    <div class="col-12 col-md-4">
-        <strong class="d-block h6 my-2 pb-2 border-bottom">
-            {%- if page.lang == 'en' -%}Related{%- endif -%}
-            {%- if page.lang == 'fr' -%}À LA UNE{%- endif -%}
-            {%- if page.lang == 'ar' -%}ذات صلة{%- endif -%}
-        </strong>
-        {%- assign posts = site.posts | where:"lang",page.lang | slice: 0, 40 -%}
-        {%- for post in posts -%}
-            <a href="{{ post.url }}"title="{{ post.title }}" class="list-group-item" >
-                <i class="bi bi-journals"></i> {{ post.title }}
-            </a>
         {%- endfor -%}
+
+        {{- imgTag -}}
+    {%- endif -%}
+    <div class="row">
+        <div class="col-12 col-md-8">
+            {{ content }}
+            {%- include social.html -%}
+        </div>
+        <div class="col-12 col-md-4">
+            <aside class="py-0">
+                <p class="h4 p-2 pb-2 border-bottom border-dark border-2 related">
+                    {%- if page.lang == 'en' -%}Related{%- endif -%}
+                    {%- if page.lang == 'fr' -%}À la une{%- endif -%}
+                    {%- if page.lang == 'ar' -%}ذات صلة{%- endif -%}
+                </p>
+                <ul class="list-unstyled p-0">
+                    {%- assign posts = site.posts | where:"lang",page.lang | slice: 0, 40 -%}
+                    {%- for post in posts -%}
+                        <li>
+                            <a href="{{ post.url }}"title="{{ post.title }}" class="list-group-item" >
+                                <i class="bi bi-journals"></i> {{ post.title }}
+                            </a>
+                        </li>
+                    {%- endfor -%}
+                </ul>
+            </aside>
+        </div>
     </div>
-</div>
+</article>

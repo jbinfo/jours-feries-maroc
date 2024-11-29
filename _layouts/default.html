@@ -14,7 +14,11 @@
                 {%- if page.layout == 'post' or page.path contains '/search' -%}
                     {{- page.title | xml_escape -}}
                 {%- else -%}
-                    {{ site.countries['ma'][page.lang] }}: {{ page.title | xml_escape }}{%- if page.startDate %} {{ page.startDate | date: '%Y' }}{%- endif %}
+                    {%- if page.url contains 'feries' and page.url contains '.html'  -%}
+                        {{ site.countries['ma'][page.lang] }}: {{ page.title | xml_escape }}{%- if page.startDate %} {{ page.startDate | date: '%Y' }}{%- endif %}
+                    {%- else -%}
+                        {{ page.title | xml_escape }}{%- if page.startDate %} {{ page.startDate | date: '%Y' }}{%- endif %}
+                    {%- endif -%}
                 {%- endif -%}
             {%- endif -%}
         {%- endcapture -%}
