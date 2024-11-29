@@ -3,7 +3,7 @@ layout: default
 ---
 <article>
     <h1 class="bd-title mt-5" id="content">{{ site.countries['ma'][page.lang] }}: {{ page.title }} {{ page.startDate | date: '%Y' }}</h1>
-    <p class="lead mb-4">
+    <p class="lead mb-2">
         {%- if page.lang == 'fr' -%}
             <span>
                 {%- if page.startDate != page.endDate -%}Début: {% endif -%}<time datetime="{{ page.startDate }}">{{ page.startDate | date: "%d / %m / %Y" }}</time>
@@ -32,6 +32,8 @@ layout: default
             {%- endif -%}
         {%- endif -%}
     </p>
+
+    {%- include social.html -%}
 
     <p class="fw-lighter">
         {{ page.description }}
