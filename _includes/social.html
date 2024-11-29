@@ -1,0 +1,35 @@
+<div class="dropdown d-inline-flex">
+    <button type="button" class="btn btn-sm btn-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-share-fill" viewBox="0 0 16 16">
+            <path d="M11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.5 2.5 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5"></path>
+        </svg>
+        Share it
+    </button>
+    <ul class="dropdown-menu py-0">
+        <li>
+            <a class="dropdown-item" target="_blank" rel="nofollow" href="https://api.whatsapp.com/send?text={{ page.url | absolute_url }}?utm_campaign%3Dw_share">
+                <small><i class="bi bi-whatsapp"></i> WhatsApp</small>
+            </a>
+        </li>
+        <li>
+            <a class="dropdown-item" rel="nofollow" href="https://www.facebook.com/sharer/sharer.php?u={{ page.url | absolute_url }}?utm_campaign%3Dfb_share&title={{ page.title }}" target="_blank">
+                <small><i class="bi bi-facebook"></i> Facebook</small>
+            </a>
+        </li>
+        <li>
+            <a class="dropdown-item" target="_blank" rel="nofollow" href="http://twitter.com/share?text={{ page.title }}&url={{ page.url | absolute_url }}?utm_campaign%3Dx_share&hashtags=Morocco,Maroc,Marrakech{% if page.lang == 'ar' %},المغرب{% endif %}">
+                <small><i class="bi bi-twitter-x"></i> X (Twitter)</small>
+            </a>
+        </li>
+        <li>
+            <a class="dropdown-item" target="_blank" rel="nofollow" href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url }}?utm_campaign%3Dli_share">
+                <small><i class="bi bi-linkedin"></i> LinkedIn</small>
+            </a>
+        </li>
+        <li>
+            <a class="dropdown-item" target="_blank" rel="nofollow" href="mailto:?subject={{ post.title }}&body={{ page.url | absolute_url }}?utm_campaign%3Dmail_share">
+                <small><i class="bi bi-envelope"></i> Email</small>
+            </a>
+        </li>
+    </ul>
+</div>
