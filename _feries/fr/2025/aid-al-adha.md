@@ -3,7 +3,7 @@ lang: fr
 layout: holiday
 religious: true
 title: Aïd Al Adha
-description: Fête religieuse musulmane commémorant le sacrifice d'Abraham, célébrée à l'époque du pèlerinage annuel à la Mecque.
+description: En 2025 - 1447, l'Aïd al-Adha célèbre le sacrifice d'Abraham avec des rites religieux et partages, coïncidant avec le pèlerinage annuel à la Mecque.
 permalink: /fr/feries/2025/:title:output_ext
 startDate: 2025-06-06
 endDate: 2025-06-07

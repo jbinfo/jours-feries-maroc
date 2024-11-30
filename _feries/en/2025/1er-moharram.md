@@ -3,7 +3,7 @@ lang: en
 layout: holiday
 religious: true
 title: 1st Moharram 1447 -
-description: In 1447, the Islamic New Year, Moharram, will be a time of spiritual reflection and celebration for Muslim communities around the world.
+description: In 2025 - 1447, the Islamic New Year, Moharram, will be a time of spiritual reflection and celebration for Muslim communities around the world.
 permalink: /en/feries/2025/:title:output_ext
 startDate: 2025-06-27
 endDate: 2025-06-27

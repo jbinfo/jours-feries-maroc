@@ -3,7 +3,7 @@ lang: fr
 layout: holiday
 religious: true
 title: 1er Moharram 1447 -
-description: En 1447, le Nouvel An de l’Hégire, Moharram, marquera un moment de réflexion spirituelle et de célébration pour les communautés musulmanes.
+description: En 2025 - 1447, le Nouvel An de l’Hégire, Moharram, marquera un moment de réflexion spirituelle et de célébration pour les communautés musulmanes.
 permalink: /fr/feries/2025/:title:output_ext
 startDate: 2025-06-27
 endDate: 2025-06-27

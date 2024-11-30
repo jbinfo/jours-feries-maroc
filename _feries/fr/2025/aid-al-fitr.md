@@ -3,7 +3,7 @@ lang: fr
 layout: holiday
 religious: true
 title: Aïd Al Fitr
-description: En 2025, l'Aïd Al-Fitr marquera la fin du jeûne du Ramadan, célébrée le premier jour du mois de Chawwal avec des prières et des rassemblements familiaux.
+description: En 2025 - 1447, l'Aïd Al-Fitr marquera la fin du jeûne du Ramadan, célébrée le premier jour du mois de Chawwal avec des prières et des rassemblements familiaux.
 permalink: /fr/feries/2025/:title:output_ext
 startDate: 2025-03-30
 endDate: 2025-03-31

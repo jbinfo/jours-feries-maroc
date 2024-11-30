@@ -3,7 +3,7 @@ lang: en
 layout: holiday
 religious: true
 title: Eid Al Fitr
-description: Eid Al Fitr is the Muslim holiday marking the breaking of the fast in the month of Ramadan. It is celebrated on the first day of the month of Shawwal.
+description: In 2025 - 1447, Eid al-Fitr marks the end of Ramadan and is celebrated on the first day of Shawwal with prayers, feasts, and community gatherings.
 permalink: /en/feries/2025/:title:output_ext
 startDate: 2025-03-30
 endDate: 2025-03-31

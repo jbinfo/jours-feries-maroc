@@ -3,7 +3,7 @@ lang: fr
 layout: holiday
 religious: true
 title: Aïd Al Mawlid
-description: En 1447, l’Aïd Al-Mawlid honorera la naissance du Prophète Muhammad avec des prières, des rassemblements communautaires et des actes de dévotion.
+description: En 2025 - 1447, l’Aïd Al-Mawlid honorera la naissance du Prophète Muhammad avec des prières, des rassemblements communautaires et des actes de dévotion.
 image: aid-al-mawlid-2025.webp
 permalink: /fr/feries/2025/:title:output_ext
 startDate: 2025-09-05

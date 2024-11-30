@@ -3,7 +3,7 @@ lang: en
 layout: holiday
 religious: true
 title: Eid Al Mawlid
-description: This holiday celebrates the birth of the Prophet Muhammad. Special prayers, poetry readings, and religious gatherings mark this day.
+description: In 2025 and 1447, Mawlid al-Nabi commemorates the birth of Prophet Muhammad with special prayers, poetry readings, and gatherings celebrating his teachings.
 image: aid-al-mawlid-2025.webp
 permalink: /en/feries/2025/:title:output_ext
 startDate: 2025-09-05

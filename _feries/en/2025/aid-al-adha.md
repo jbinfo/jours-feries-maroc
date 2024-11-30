@@ -3,7 +3,7 @@ lang: en
 layout: holiday
 religious: true
 title: Eid Al Adha
-description: Muslim religious festival commemorating the sacrifice of Abraham, celebrated at the time of the annual pilgrimage to Mecca.
+description: In 2025 - 1447, Eid al-Adha honors Abraham's sacrifice and coincides with the Hajj pilgrimage, celebrated with prayers, animal sacrifices, and sharing with the needy.
 permalink: /en/feries/2025/:title:output_ext
 startDate: 2025-06-06
 endDate: 2025-06-07

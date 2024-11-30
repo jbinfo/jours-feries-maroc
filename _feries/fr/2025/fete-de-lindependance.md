@@ -2,7 +2,7 @@
 lang: fr
 layout: holiday
 title: Fête de l’indépendance
-description: In 2025, Morocco celebrates the 70th anniversary of Independence Day, honoring its 1956 liberation from colonial rule with historic events and national pride.
+description: En 2025, le Maroc célèbre les 70 ans de son indépendance, commémorant sa libération en 1956 avec des événements historiques et une grande fierté nationale.
 permalink: /fr/feries/2025/:title:output_ext
 startDate: 2025-11-18
 endDate: 2025-11-18
