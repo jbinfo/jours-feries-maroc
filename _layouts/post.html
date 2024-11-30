@@ -3,7 +3,7 @@ layout: default
 ---
 <article>
     <h1 class="bd-title mt-5" id="content">{{ page.title }}</h1>
-    <p class="lead mb-2">
+    <p class="small mb-2">
         {%- if page.lang == 'en' -%}
             <time datetime="{{ page.date }}">{{ page.date | date: "%B %d, %Y" }}</time>
         {%- endif -%}
@@ -18,7 +18,7 @@ layout: default
     </p>
 
     {%- include social.html -%}
-    
+
     <p>
         {{ page.description }}
     </p>
