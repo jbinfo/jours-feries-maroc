@@ -24,26 +24,18 @@
                 <div class="offcanvas-body p-4 pt-0 p-lg-0 justify-content-end">
                     <hr class="d-lg-none my-2 text-dark-50">
                     <ul class="navbar-nav flex-row flex-wrap bd-navbar-nav {% if page.lang == 'ar' %}px-0{% endif %}">
-                        {%- capture flag -%}
-                        {%- if page.lang == 'ar' -%}ma{%- endif -%}
-                        {%- if page.lang == 'fr' -%}fr{%- endif -%}
-                        {%- if page.lang == 'en' -%}us{%- endif -%}
-                        {%- endcapture -%}
                         {%- for lang in site.languages -%}
-                        {%- capture flag -%}
-                        {%- if lang == 'ar' -%}ma{%- endif -%}
-                        {%- if lang == 'fr' -%}fr{%- endif -%}
-                        {%- if lang == 'en' -%}us{%- endif -%}
-                        {%- endcapture -%}
-                        {%- if lang != page.lang -%}
-                        <li class="nav-item col-3 col-lg-auto lang"><a class="nav-link" href="/{{ lang }}/">
-                            {%- if page.lang == 'ar' -%}
-                            {{ lang | upcase }} <img src="https://flagcdn.com/w40/{{ flag }}.png" alt="{{ flag | upcase }} Flag" width="20" class="me-2"></a>
-                            {%- else -%}
-                            <img src="https://flagcdn.com/w40/{{ flag }}.png" alt="{{ flag | upcase }} Flag" width="20" class="me-2"> {{ lang | upcase }}</a>
+                            {%- if lang != page.lang -%}
+                            <li class="nav-item col-3 col-lg-auto lang">
+                                <a class="nav-link" href="/{{ lang }}/">
+                                    {%- if page.lang == 'ar' -%}
+                                        {{ lang | upcase }}<svg class="bi me-1" aria-hidden="true" width="20" height="18" viewbox="0 0 20 18"><use xlink:href="#flag-{{ lang }}"></use></svg>
+                                    {%- else -%}
+                                        <svg class="bi me-1" aria-hidden="true" width="20" height="18" viewbox="0 0 20 18"><use xlink:href="#flag-{{ lang }}"></use></svg>{{ lang | upcase }}
+                                    {%- endif -%}
+                                </a>
+                            </li>
                             {%- endif -%}
-                        </li>
-                        {%- endif -%}
                         {%- endfor -%}
                         <li class="nav-item py-1 py-lg-0 col-12 col-lg-auto">
                             <div class="vr d-none d-lg-flex h-100 mx-lg-2 text-dark"></div>

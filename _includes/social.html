@@ -3,7 +3,7 @@
         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-share-fill" viewBox="0 0 16 16">
             <path d="M11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.5 2.5 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5"></path>
         </svg>
-        <span class="px-1">{%- if page.lang == 'ar' -%}انشرها{%- else -%}Share it{%- endif -%}</span>
+        <span class="px-1">{%- if page.lang == 'ar' -%}انشرها{%- elsif page.lang == 'fr' -%}Partagez-le{%- else -%}Share it{%- endif -%}</span>
     </button>
     <ul class="dropdown-menu py-0 {% if page.lang == 'ar' -%}text-end{%- endif -%}">
         <li> 
