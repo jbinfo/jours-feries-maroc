@@ -90,7 +90,7 @@ layout: default
                     {%- if page.lang == 'ar' -%}ذات صلة{%- endif -%}
                 </p>
                 <ul class="list-unstyled p-0">
-                    {%- assign posts = site.posts | where:"lang",page.lang | slice: 0, 40 -%}
+                    {%- assign posts = site.posts | where:"lang",page.lang | slice: 0, 50 -%}
                     {%- for post in posts -%}
                         <li>
                             <a href="{{ post.url }}"title="{{ post.title }}" class="list-group-item" >
