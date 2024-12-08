@@ -55,7 +55,7 @@
                                 <div class="card-body">
                                     <h3 class="card-title h5">
                                         <a href="{{ item.url }}" title="{{ item.title }} {{ item.endDate | date: '%Y' }}" class="">
-                                            {{- item.title | remove: '-' | strip -}}
+                                            {{- item.title }} {{ item.startDate | date: '%Y' -}}
                                         </a>
                                         {%- assign startDate = item.startDate | date: '%s' -%}
                                         {%- if startDate > todayDate -%}

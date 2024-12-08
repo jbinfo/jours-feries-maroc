@@ -1,7 +1,7 @@
 ---
 lang: fr
 layout: holiday
-title: Nouvel an
+title: Nouvel An
 description: >
    En 2025, le Maroc fêtera le Nouvel An avec des festivités et des rassemblements familiaux, marquant un moment de réflexion et de nouveaux départs.
 image: nouvel-an-2025.webp

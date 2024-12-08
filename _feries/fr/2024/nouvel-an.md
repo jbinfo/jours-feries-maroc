@@ -1,7 +1,7 @@
 ---
 lang: fr
 layout: holiday
-title: Nouvel an
+title: Nouvel An
 description: Le Maroc célèbre le début de la nouvelle année civile avec des festivités et des rassemblements familiaux. C'est un moment de réflexion et de nouveaux départs pour beaucoup.
 image: nouvel-an-2024.webp
 permalink: /fr/feries/2024/:title:output_ext
