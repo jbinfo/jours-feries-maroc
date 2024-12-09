@@ -8,7 +8,7 @@ description: >
     Discover Rabat’s top 12 restaurants offering diverse cuisines, main dishes, and reviews, paired with must-see tourist spots, climate info, and Oued Bou Regreg charm.
 permalink: /en/morocco-travel-guide/:year/:title:output_ext
 image: the-ultimate-guide-to-the-top-12-restaurants-in-rabat.webp
-tags: morocco marrakech USA
+tags: morocco rabat restaurants
 ---
 ## Rabat: A Treasure Trove of History, Culture, and Charm  
 

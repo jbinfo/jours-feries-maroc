@@ -8,7 +8,7 @@ description: >
     Découvrez les 12 meilleurs restaurants de Rabat, de la cuisine marocaine authentique aux saveurs internationales, avec des plats incontournables, des avis et des adresses.
 permalink: /fr/morocco-travel-guide/:year/:title:output_ext
 image: the-ultimate-guide-to-the-top-12-restaurants-in-rabat.webp
-tags: morocco marrakech USA
+tags: maroc rabat restaurants
 ---
 ## Rabat : Un Trésor d'Histoire, de Culture et de Charme  
 
