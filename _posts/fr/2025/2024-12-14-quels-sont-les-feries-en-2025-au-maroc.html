@@ -1,0 +1,18 @@
+---
+lang: fr
+layout: default
+title: Quels sont les fériés en 2025 au Maroc?
+description: >
+    Consultez le calendrier des jours fériés au Maroc en 2025: fêtes nationales, religieuses et occasions spéciales pour organiser vos vacances et événements.
+permalink: /fr/feries/2025/:title:output_ext
+include_calendar: true
+visible_in_holidays_accordion: false
+include_holidays_accordion: true
+image: public-holidays-morocco.jpeg
+holidays_years: 
+    - 2025
+---
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+{%- include next_holiday.html -%}
+<div data-provide="calendar" class="calendar d-none"></div>
+{%- include holidays_cardgroup.html include_holidays_accordion=page.include_holidays_accordion years=page.holidays_years -%}
