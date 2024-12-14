@@ -4,7 +4,7 @@ layout: post
 year: 2024
 holiday_link: anniversaire-de-la-marche-verte
 title: >
-    What is celebrated on January 11 in Morocco?
+    What Happens on January 11 in Morocco?
 description: >
     January 11 in Morocco marks the Manifesto of Independence Day, a public holiday honoring the 1944 call for freedom. Discover its history, key figures, and celebrations.
 permalink: /en/feries/2024/:title:output_ext
