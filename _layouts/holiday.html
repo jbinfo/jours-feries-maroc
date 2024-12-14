@@ -43,9 +43,11 @@ layout: default
         <ul class="list-unstyled p-0">
             {%- assign posts = site.posts | where:"lang",page.lang | slice: 0, 10 -%}
             {%- for post in posts -%}
-                <a href="{{ post.url }}"title="{{ post.title }}" class="list-group-item" >
-                    <i class="bi bi-journals"></i> {{ post.title }}
-                </a>
+                <li>
+                    <a href="{{ post.url }}"title="{{ post.title }}" class="list-group-item" >
+                        <i class="bi bi-journals"></i> {{ post.title }}
+                    </a>
+                </li>
             {%- endfor -%}
         </ul>
     </aside>
