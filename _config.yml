@@ -59,7 +59,9 @@ default_language: fr
 collections:
   feries:
     output: true
-  
+
+enable_ads: 1
+
 jekyll-minifier:
   remove_multi_spaces: true
   remove_comments: true
