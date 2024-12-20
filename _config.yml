@@ -60,7 +60,7 @@ collections:
   feries:
     output: true
 
-enable_ads: 1
+enable_ads: 0
 
 jekyll-minifier:
   remove_multi_spaces: true
