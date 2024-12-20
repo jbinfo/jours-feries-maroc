@@ -38,6 +38,7 @@
         <title>{{ titleTagContent }}</title>
         <meta name="description" content="{{ descriptionTagContent }}" />
         
+        <link rel="preconnect" href="//pagead2.googlesyndication.com" crossorigin>
         <link rel="preconnect" href="//fonts.gstatic.com" crossorigin>
         <link rel="preconnect" href="//www.googletagmanager.com" crossorigin>
         <link rel="preconnect" href="//cdnjs.cloudflare.com" crossorigin>
@@ -147,7 +148,7 @@
             </script>
         {%- endif -%}
         {%- if site.enable_ads == 1 -%}
-            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7172355326416262" crossorigin="anonymous"></script>
+            <script async defer src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7172355326416262" crossorigin="anonymous"></script>
         {%- endif -%}
 
         <script>
