@@ -11,7 +11,7 @@ permalink: /fr/privacy-policy.html
 Feries.ma: Jours fériés et événements au Maroc  
 Propriétaire: Lhassan BAAZZI  
 Marques déposées: Feries.ma  
-Contact: contact@feries.ma
+Contact: [contact@feries.ma](mailto:contact@feries.ma)
 
 Feries.ma est bien plus qu’un simple site web, c’est votre plateforme dédiée aux jours fériés et événements au Maroc. Elle centralise les informations sur les dates et les célébrations nationales, garantissant ainsi un accès direct à une multitude d’opportunités de loisirs et de culture. Feries.ma propose également des guides de voyage sur le Maroc, avec des recommandations pratiques pour découvrir le pays à travers ses fêtes, traditions, et destinations touristiques incontournables.
 

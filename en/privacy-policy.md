@@ -11,7 +11,7 @@ permalink: /en/privacy-policy.html
 Feries.ma: Public Holidays and Events in Morocco  
 Owner: Lhassan BAAZZI  
 Trademarks: Feries.ma  
-Contact: contact@feries.ma
+Contact: [contact@feries.ma](mailto:contact@feries.ma)
 
 Feries.ma is more than just a website; it is your platform dedicated to public holidays and events in Morocco. It centralizes information on dates and national celebrations, providing direct access to a variety of leisure and cultural opportunities. Feries.ma also offers travel guides to Morocco, with practical recommendations for discovering the country through its festivals, traditions, and must-visit tourist destinations.
 
