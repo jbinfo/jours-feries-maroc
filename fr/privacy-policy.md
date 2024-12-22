@@ -9,7 +9,7 @@ permalink: /fr/privacy-policy.html
 
 ## Identification
 Feries.ma: Jours fériés et événements au Maroc  
-Propriétaire: Lhassan BAAZZI
+Propriétaire: Lhassan BAAZZI  
 Marques déposées: Feries.ma  
 Contact: contact@feries.ma
 
