@@ -1,9 +1,62 @@
 <!-- Footer-->
 <footer class="footer mt-auto bg-black text-center py-5">
-    <div class="container px-5">
-        <div class="text-white-50 small">
-            <div class="mb-2">&copy; {{ site.name }} {{ "now" | date: "%Y" }}</div>
-            <small>{{ site.footer[page.lang] }}</small>
+    <div class="container px-4 px-md-3">
+        <div class="row text-white-50 small">
+            <div class="d-flex">
+                <div class="{% if page.lang == 'ar' %}text-end{% else %}text-start{% endif %} p-2 small">
+                    <strong>&copy; {{ site.name }} {{ "now" | date: "%Y" }}</strong><p>{{ site.footer[page.lang] }}</p>
+                </div>
+                <div class="{% if page.lang == 'ar' %}me-auto{% else %}ms-auto{% endif %} p-2">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb small">
+                            <li class="breadcrumb-item {% if page.lang == 'ar' %}breadcrumb-item-rtl{% endif %} small">
+                                <a href="/{{ page.lang }}/">
+                                    {%- if page.lang == 'en' -%}
+                                        Home
+                                    {%- elsif page.lang == 'fr' -%}
+                                        Accueil
+                                    {%- elsif page.lang == 'ar' -%}
+                                        الرئيسية
+                                    {%- endif -%}
+                                </a>
+                            </li>
+                            <li class="breadcrumb-item {% if page.lang == 'ar' %}breadcrumb-item-rtl{% endif %} small">
+                                <a href="/{{ page.lang }}/contact.html">
+                                    {%- if page.lang == 'en' -%}
+                                        Contact
+                                    {%- elsif page.lang == 'fr' -%}
+                                        Contact
+                                    {%- elsif page.lang == 'ar' -%}
+                                        اتصل بنا
+                                    {%- endif -%}
+                                </a>
+                            </li>
+                            <li class="breadcrumb-item {% if page.lang == 'ar' %}breadcrumb-item-rtl{% endif %} small">
+                                <a href="/{{ page.lang }}/about.html">
+                                    {%- if page.lang == 'en' -%}
+                                        About
+                                    {%- elsif page.lang == 'fr' -%}
+                                        À propos
+                                    {%- elsif page.lang == 'ar' -%}
+                                        عن Feries.ma
+                                    {%- endif -%}
+                                </a>
+                            </li>
+                            <li class="breadcrumb-item {% if page.lang == 'ar' %}breadcrumb-item-rtl{% endif %} small">
+                                <a href="/{{ page.lang }}/privacy-policy.html">
+                                    {%- if page.lang == 'en' -%}
+                                        Privacy Policy
+                                    {%- elsif page.lang == 'fr' -%}
+                                        Politique de confidentialité
+                                    {%- elsif page.lang == 'ar' -%}
+                                        سياسة الخصوصية
+                                    {%- endif -%}
+                                </a>
+                            </li>
+                        </ol>
+                    </nav>
+                </div>
+              </div>
         </div>
     </div>
 </footer>

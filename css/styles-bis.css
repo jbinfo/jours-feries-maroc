@@ -85,3 +85,12 @@ padding: .5rem;
 font-family: "Kanit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 background-color: #dadada;
 }
+.breadcrumb-item-rtl::before {
+content: var(--bs-breadcrumb-divider, "") !important;
+padding-right: 0px !important;
+}
+.breadcrumb-item-rtl:not(:last-child)::after {
+content: var(--bs-breadcrumb-divider, "/");
+padding-left: var(--bs-breadcrumb-item-padding-x);
+padding-right: var(--bs-breadcrumb-item-padding-x);
+}
