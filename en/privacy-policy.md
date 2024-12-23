@@ -32,7 +32,7 @@ The Feries.ma site and its content (information, photos, videos, audio, trademar
 
 Unless otherwise stated, the intellectual property rights to the information contained on the site and each of the elements created for this site are the exclusive property of Feries.ma.
 
-The use of the words Feries, Feries.ma is subject to the prior agreement of Feries.ma. You can contact us at contact@feries.ma.
+The use of the words Feries.ma is subject to the prior agreement of Feries.ma. You can contact us at [contact@feries.ma](mailto:contact@feries.ma).
 
 The reproduction, in whole or in part, of the pages, data, and any other element of the site is authorized only for information purposes and strictly for personal, private, and non-commercial use, provided that the integrity of the reproduced documents is respected, the source and date of the document are clearly mentioned, and no intellectual property rights or other mentions concerning intellectual property rights are removed.
 

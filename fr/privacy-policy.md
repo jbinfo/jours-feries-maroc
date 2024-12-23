@@ -32,7 +32,7 @@ Le site Feries.ma ainsi que son contenu (informations, photos, vidéos, audio, m
 
 Ainsi, sauf mention contraire, les droits de propriété intellectuelle sur les informations contenues dans le site et chacun des éléments créés pour ce site sont la propriété exclusive de Feries.ma
 
-L’utilisation des mots Feries, Feries.ma sont soumis à l’accord préalable de Feries.ma. Vous pouvez nous contacter sur contact@feries.ma
+L’utilisation des mots Feries.ma sont soumis à l’accord préalable de Feries.ma. Vous pouvez nous contacter sur [contact@feries.ma](mailto:contact@feries.ma)
 
 La reproduction, intégrale ou partielle, des pages, des données et de tout autre élément constitutif du site est autorisée aux seules fins d’information pour un usage strictement personnel, privé et non commercial, à la condition de respecter l’intégrité des documents reproduits, de mentionner clairement la source et la date du document, et de ne pas supprimer les mentions relatives aux droits d’auteur ou autres mentions concernant les droits de propriété intellectuelle.
 
