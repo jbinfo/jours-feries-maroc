@@ -8,7 +8,8 @@
             </div>
             <div class="d-flex justify-content-end">
                 <button class="navbar-toggler mx-1 btn-search" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-                    <i class="bi bi-search"></i>
+                    {% if page.lang == 'en' %}Search{% endif %}{% if page.lang == 'fr' %}Recherche{% endif %}{% if page.lang == 'ar' %}بحث{% endif %}
+                    <i class="bi bi-search px-1"></i>
                 </button>
                 <button class="navbar-toggler order-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
                     <i class="bi bi-list"></i>
