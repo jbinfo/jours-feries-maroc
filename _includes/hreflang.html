@@ -7,6 +7,8 @@
 {%- endcapture -%}
 
 {%- assign allPages = site.pages | concat: site.posts | concat: site.feries -%}
+{%- assign langs = '' -%}
+{%- assign xdefaultlang = 0 -%}
 
 {%- for link in allPages -%}
     {%- capture stringToRemove -%}
@@ -18,11 +20,18 @@
     {%- endcapture -%}
 
     {%- if linkWithoutLang == pageUrlWithoutLang or (pageUrlWithoutLang == '/' and linkWithoutLang == '') -%}
-        <link rel="alternate" href="{{ site.url }}{{ link.url }}" hreflang="{{ link.lang }}" />
-        {%- comment -%}
-            {%- if link.lang == site.default_language and linkWithoutLang != '' -%}
-                <link rel="alternate" href="{{ site.url }}{{ link.url }}" hreflang="x-default" />
-            {%- endif -%}
-        {%- endcomment -%}
+        {%- if langs contains link.lang  -%}
+        {%- else -%}
+            
+            {%- capture langs -%}
+                {{ langs | append: link.lang | append: ',' }}
+            {%- endcapture -%}
+            <link rel="alternate" href="{{ site.url }}{{ link.url }}" hreflang="{{ link.lang }}" />
+        {%- endif -%}
+
+        {%- if link.lang == site.default_language and xdefaultlang == 0 -%}
+            {%- assign xdefaultlang = 1 -%}
+            <link rel="alternate" href="{{ site.url }}{{ link.url }}" hreflang="x-default" />
+        {%- endif -%}
     {%- endif -%}
 {%- endfor -%}
