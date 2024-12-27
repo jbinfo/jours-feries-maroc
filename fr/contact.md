@@ -1,10 +1,12 @@
 ---
 lang: fr
 layout: default
+title: Contactez-nous - Feries.ma
+description: Nous sommes ici pour vous aider et répondre à toutes vos questions concernant Feries.ma. Vos commentaires sont précieux pour nous, et nous sommes toujours ravis de vous entendre.
 permalink: /fr/contact.html
 ---
 <h1 class="titre my-4 mt-4 mt-lg-5">
-    Contactez-nous - Feries.ma
+    {{- page.title -}}
 </h1>
 
 Nous sommes ici pour vous aider et répondre à toutes vos questions concernant **Feries.ma**. Vos commentaires sont précieux pour nous, et nous sommes toujours ravis de vous entendre. Vous trouverez ci-dessous toutes les façons de nous contacter :

@@ -1,10 +1,12 @@
 ---
 lang: en
 layout: default
+title: Contact Us - Feries.ma
+description: We’re here to help and answer any questions you might have about Feries.ma. Your feedback is valuable to us, and we’re always eager to hear from you.
 permalink: /en/contact.html
 ---
 <h1 class="titre my-4 mt-4 mt-lg-5">
-    Contact Us - Feries.ma
+    {{- page.title -}}
 </h1>
 
 We’re here to help and answer any questions you might have about **Feries.ma**. Your feedback is valuable to us, and we’re always eager to hear from you. Below you will find all the ways you can get in touch with us:

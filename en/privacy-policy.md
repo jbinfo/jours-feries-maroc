@@ -1,10 +1,12 @@
 ---
 lang: en
 layout: default
+title: Privacy Policy - Feries.ma
+description: Feries.ma is more than just a website; it is your platform dedicated to public holidays and events in Morocco. It centralizes information on dates and national celebrations, providing direct access to a variety of leisure and cultural opportunities.
 permalink: /en/privacy-policy.html
 ---
 <h1 class="titre my-4 mt-4 mt-lg-5">
-    Privacy Policy - Feries.ma
+    {{- page.title -}}
 </h1>
 
 ## Identification

@@ -1,10 +1,12 @@
 ---
 lang: fr
 layout: default
+title: Politique de confidentialité - Feries.ma
+description: Feries.ma est bien plus qu’un simple site web, c’est votre plateforme dédiée aux jours fériés et événements au Maroc. Elle centralise les informations sur les dates et les célébrations nationales, garantissant ainsi un accès direct à une multitude d’opportunités de loisirs et de culture.
 permalink: /fr/privacy-policy.html
 ---
 <h1 class="titre my-4 mt-4 mt-lg-5">
-    Politique de confidentialité - Feries.ma
+    {{- page.title -}}
 </h1>
 
 ## Identification

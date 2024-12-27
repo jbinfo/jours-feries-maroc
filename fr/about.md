@@ -1,13 +1,15 @@
 ---
 lang: fr
 layout: default
+title: À propos de Feries.ma
+description: Bienvenue sur Feries.ma, votre guide ultime des jours fériés et des célébrations au Maroc! Nous sommes dédiés à fournir des informations précises et à jour sur le riche calendrier des jours fériés, des festivals et des événements importants du Maroc.
 permalink: /fr/about.html
 ---
 <h1 class="titre my-4 mt-4 mt-lg-5">
-    À propos de Feries.ma
+    {{- page.title -}}
 </h1>
 
-Bienvenue sur **Feries.ma**, votre guide ultime des jours fériés et des célébrations au Maroc ! Nous sommes dédiés à fournir des informations précises et à jour sur le riche calendrier des jours fériés, des festivals et des événements importants du Maroc.
+Bienvenue sur **Feries.ma**, votre guide ultime des jours fériés et des célébrations au Maroc! Nous sommes dédiés à fournir des informations précises et à jour sur le riche calendrier des jours fériés, des festivals et des événements importants du Maroc.
 
 ### Notre mission
 Chez Feries.ma, notre mission est de faciliter la planification de votre année en vous proposant une ressource complète sur tous les jours fériés au Maroc. Que vous organisiez des projets personnels, des activités familiales ou des agendas professionnels, notre plateforme vous garantit de disposer de toutes les informations nécessaires à portée de main.

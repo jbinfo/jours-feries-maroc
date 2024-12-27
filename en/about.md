@@ -1,10 +1,12 @@
 ---
 lang: en
 layout: default
+title: About Feries.ma
+description: Welcome to Feries.ma, your ultimate guide to public holidays and celebrations in Morocco! We are dedicated to providing accurate, up-to-date information about Morocco’s rich calendar of holidays, festivals, and significant events.
 permalink: /en/about.html
 ---
 <h1 class="titre my-4 mt-4 mt-lg-5">
-    About Feries.ma
+    {{- page.title -}}
 </h1>
 
 Welcome to **Feries.ma**, your ultimate guide to public holidays and celebrations in Morocco! We are dedicated to providing accurate, up-to-date information about Morocco’s rich calendar of holidays, festivals, and significant events.
