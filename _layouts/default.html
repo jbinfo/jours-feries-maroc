@@ -72,9 +72,9 @@
             <!-- Google CSE Search JS -->
             <script async src="https://cse.google.com/cse.js?cx=be4b9a411f33273ed"></script>
         {%- endif -%}
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js" async></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js" defer></script>
         <!-- Bootstrap core JS-->
-        <script src="/js/bootstrap.bundle.min.js" async></script>
+        <script src="/js/bootstrap.bundle.min.js" defer></script>
         
         <!--<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js" as="script" />-->
         <!--<link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" as="script" />-->
@@ -135,7 +135,7 @@
             <link href="/css/js-year-calendar.min.css" rel="stylesheet" />
         {%- endif -%}
 
-        <script src="/js/lazysizes.min.js" async=""></script>
+        <script src="/js/lazysizes.min.js" async></script>
         {%- if jekyll.environment == "production" -%}
             <!-- Google tag (gtag.js) -->
             <script async src="https://www.googletagmanager.com/gtag/js?id=G-E1ZP7C5QDY"></script>
@@ -148,7 +148,7 @@
             </script>
         {%- endif -%}
         {%- if site.enable_ads == 1 -%}
-            <script async defer src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7172355326416262" crossorigin="anonymous"></script>
+            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7172355326416262" crossorigin="anonymous"></script>
         {%- endif -%}
 
         <script>
