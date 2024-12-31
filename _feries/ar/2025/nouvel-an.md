@@ -7,6 +7,7 @@ image: nouvel-an-2025.webp
 permalink: /ar/feries/2025/:title:output_ext
 startDate: 2025-01-01
 endDate: 2025-01-01
+celebrate_effects: true
 ---
 ## المغرب في عام 2025: عام الإنجازات والتطلعات الطموحة
 

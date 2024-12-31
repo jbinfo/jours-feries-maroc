@@ -8,6 +8,7 @@ image: nouvel-an-2025.webp
 permalink: /fr/feries/2025/:title:output_ext
 startDate: 2025-01-01
 endDate: 2025-01-01
+celebrate_effects: true
 ---
 ## Le Maroc en 2025 : Une année d'accomplissements et d'ambitions
 

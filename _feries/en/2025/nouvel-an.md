@@ -7,6 +7,7 @@ image: nouvel-an-2025.webp
 permalink: /en/feries/2025/:title:output_ext
 startDate: 2025-01-01
 endDate: 2025-01-01
+celebrate_effects: true
 ---
 ## Morocco in 2025: A Year of Achievements and Ambitious Plans
 
