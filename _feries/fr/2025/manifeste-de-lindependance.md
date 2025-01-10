@@ -7,7 +7,7 @@ permalink: /fr/feries/2025/:title:output_ext
 startDate: 2025-01-11
 endDate: 2025-01-11
 ---
-## Titre : Célébration de la Journée du Manifeste : la Déclaration Historique de l’Indépendance du Maroc
+## Célébration de la Journée du Manifeste: la Déclaration Historique de l’Indépendance du Maroc
 
 Chaque année, le 11 janvier, le Maroc célèbre la *Journée du Manifeste*, une fête nationale qui honore le moment charnière de 1944, lorsque les nationalistes marocains ont officiellement présenté le Manifeste de l'Indépendance. Cette déclaration audacieuse revendiquait la liberté du pays vis-à-vis des protectorats français et espagnol, déclenchant un mouvement national qui a conduit le Maroc à l'indépendance. La détermination et le courage des signataires de ce jour ont tracé une voie irréversible vers la souveraineté et l’unité, un héritage précieusement célébré chaque année par les Marocains.
 
