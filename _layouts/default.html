@@ -251,7 +251,8 @@
         {%- assign flagCelebrationScript = false -%}
         {%- for it in feries -%}
             {%- assign startDate = it.startDate | date: '%s' -%}
-            {%- if startDate == todayDate and page.celebrate_effects and flagCelebrationScript == false -%}
+            {%- comment -%}startDate == todayDate and {%- endcomment -%}
+            {%- if page.celebrate_effects and flagCelebrationScript == false -%}
                 {%- assign flagCelebrationScript = true -%}
                 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
                 <script>

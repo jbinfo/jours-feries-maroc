@@ -7,6 +7,7 @@ image: nouvel-an-amazigh-2025.webp
 permalink: /fr/feries/2025/:title:output_ext
 startDate: 2025-01-14
 endDate: 2025-01-14
+celebrate_effects: true
 ---
 ### Le Nouvel An Amazigh 2975 : Une Fête Culturelle au Maroc
 
