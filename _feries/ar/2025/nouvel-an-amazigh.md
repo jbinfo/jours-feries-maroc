@@ -7,7 +7,7 @@ image: nouvel-an-amazigh-2025.webp
 permalink: /ar/feries/2025/:title:output_ext
 startDate: 2025-01-14
 endDate: 2025-01-14
-celebrate_effects: true
+celebrate_effects: false
 ---
 **رأس السنة الأمازيغية 2975: احتفال بالتراث والثقافة في المغرب**
 
