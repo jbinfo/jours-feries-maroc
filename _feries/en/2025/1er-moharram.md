@@ -7,6 +7,7 @@ description: In 2025 - 1447, the Islamic New Year, Moharram, will be a time of s
 permalink: /en/feries/2025/:title:output_ext
 startDate: 2025-06-27
 endDate: 2025-06-27
+celebrate_effects: true
 ---
 ## The New Year of the Hegira in Morocco: Tradition and Celebration
 

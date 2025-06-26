@@ -7,6 +7,7 @@ description: يصادف رأس السنة الهجرية 1447 في عام 2025 �
 permalink: /ar/feries/2025/:title:output_ext
 startDate: 2025-06-27
 endDate: 2025-06-27
+celebrate_effects: true
 ---
 ## رأس السنة الهجرية في المغرب: تقاليد واحتفالات
 

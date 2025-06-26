@@ -7,6 +7,7 @@ description: En 2025 - 1447, le Nouvel An de l’Hégire, Moharram, marquera un 
 permalink: /fr/feries/2025/:title:output_ext
 startDate: 2025-06-27
 endDate: 2025-06-27
+celebrate_effects: true
 ---
 ## Le Nouvel An de l’Hégire au Maroc : Tradition et Célébration
 
