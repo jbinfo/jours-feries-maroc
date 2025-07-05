@@ -243,16 +243,16 @@
                 <script src="/js/js-year-calendar.{{ page.lang }}.js" defer></script>
             {%- endif -%}
         {%- endif -%}
-        
+
         <!-- Core theme JS-->
         <script src="/js/scripts.js" defer></script>
-        {%- assign todayDate = 'now' | date: '%s' -%}
+        {%- assign todayDate = 'now' | date: "%Y-%m-%d" -%}
         {%- assign feries = site.feries | where:"lang",page.lang | sort: "startDate" -%}
         {%- assign flagCelebrationScript = false -%}
         {%- for it in feries -%}
-            {%- assign startDate = it.startDate | date: '%s' -%}
+            {%- assign startDate = it.startDate | date: "%Y-%m-%d" -%}
             {%- comment -%}startDate == todayDate and {%- endcomment -%}
-            {%- if page.celebrate_effects and flagCelebrationScript == false -%}
+            {%- if startDate == todayDate and page.celebrate_effects and flagCelebrationScript == false -%}
                 {%- assign flagCelebrationScript = true -%}
                 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
                 <script>
