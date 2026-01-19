@@ -7,7 +7,13 @@ image: public-holidays-morocco.jpeg
 description: Consultez le calendrier des jours fériés officiels au Maroc pour 2025 sur Feries.ma et planifiez vos congés pour profiter des jours de repos.
 celebrate_effects: true
 holidays_years: 
-    - 2025
+    - 2026
 ---
+<h1 class="titre my-4 mt-4 mt-lg-5">
+    Jours fériés Maroc <a href="/fr/feries/2026/" title="Calendrier des jours fériés au Maroc pour l'année 2026" class="link-dark">2026</a>
+</h1>
 
-{%- include index_fr.html include_holidays_accordion=page.include_holidays_accordion -%}
+{%- include next_holiday.html -%}
+
+<div data-provide="calendar" class="calendar d-none"></div>
+{%- include holidays_cardgroup.html include_holidays_accordion=page.include_holidays_accordion years=page.holidays_years -%}
