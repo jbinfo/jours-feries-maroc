@@ -9,7 +9,9 @@
         
         {%- capture titleTagContent -%}
             {%- if page.url == '/' or page.url == '/fr/' or page.url == '/en/' or page.url == '/ar/' -%}
-                {{ site.title[page.lang] | strip_newlines | xml_escape }}
+                {%- assign current_year = 'now' | date: '%Y' -%}
+                {%- assign title_with_year = site.title[page.lang] | replace: '{YEAR}', current_year -%}
+                {{ title_with_year | strip_newlines | xml_escape }}
             {%- else -%} 
                 {%- if page.layout == 'post' or page.path contains '/search' -%}
                     {{- page.title | xml_escape -}}
@@ -30,7 +32,9 @@
                 {%- if page.excerpt -%}
                     {{- page.excerpt | strip_html | strip_newlines | xml_escape -}}
                 {%- else -%}
-                    {{- site.description[page.lang] | strip_newlines | xml_escape -}}
+                    {%- assign current_year = 'now' | date: '%Y' -%}
+                    {%- assign desc_with_year = site.description[page.lang] | replace: '{YEAR}', current_year -%}
+                    {{- desc_with_year | strip_newlines | xml_escape -}}
                 {%- endif -%}
             {%- endif -%}
         {%- endcapture -%}

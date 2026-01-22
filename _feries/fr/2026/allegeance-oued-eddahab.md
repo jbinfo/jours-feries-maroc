@@ -2,7 +2,9 @@
 lang: fr
 layout: holiday
 title: Allégeance Oued Eddahab
-description: Le 14 août 2026 célèbre le retour de la région d’Oued Eddahab au Maroc en 1979, avec des cérémonies et des activités patriotiques marquant cet événement historique.image: allegeance-oued-eddahab.webppermalink: /fr/feries/2026/:title:output_ext
+description: Le 14 août 2026 célèbre le retour de la région d'Oued Eddahab au Maroc en 1979, avec des cérémonies et des activités patriotiques marquant cet événement historique.
+image: allegeance-oued-eddahab.webp
+permalink: /fr/feries/2026/:title:output_ext
 startDate: 2026-08-14
 endDate: 2026-08-14
 ---

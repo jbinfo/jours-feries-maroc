@@ -20,16 +20,16 @@
 
 name: Feries.ma
 title: 
-  ar: العطل الرسمية في المغرب لعام 2025 
+  ar: العطل الرسمية في المغرب لعام {YEAR}
   en: >
-    Morocco Public Holidays 2025: Complete Calendar
+    Morocco Public Holidays {YEAR}: Complete Calendar
   fr: > 
-    Jours fériés Maroc 2025: le calendrier complet
+    Jours fériés Maroc {YEAR}: le calendrier complet
 email: your-email@example.com
 description: 
-  ar: اكتشف جدول العطل الرسمية في المغرب لعام 2025 على موقع Feries.ma، وخطط لعطلتك وفقًا لأيام العطل الرسمية في المغرب
-  en: Check the full calendar of public holidays in Morocco for 2025 on Feries.ma to plan your time off around official holidays in Morocco.
-  fr: Consultez le calendrier des jours fériés Maroc 2025 sur Feries.ma pour organiser vos congés et profiter des jours de repos officiels au Maroc.
+  ar: اكتشف جدول العطل الرسمية في المغرب لعام {YEAR} على موقع Feries.ma، وخطط لعطلتك وفقًا لأيام العطل الرسمية في المغرب
+  en: Check the full calendar of public holidays in Morocco for {YEAR} on Feries.ma to plan your time off around official holidays in Morocco.
+  fr: Consultez le calendrier des jours fériés Maroc {YEAR} sur Feries.ma pour organiser vos congés et profiter des jours de repos officiels au Maroc.
 slogan:
   ar: العطل الرسمية في المغرب 🇲🇦
   en: Public holidays in Morocco 🇲🇦

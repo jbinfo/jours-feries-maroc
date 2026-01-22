@@ -2,7 +2,9 @@
 lang: en
 layout: holiday
 title: Allegiance Oued Eddahab
-description: This day commemorates the return of the Oued Eddahab region to Morocco in 1979. Ceremonies and patriotic activities are organized to celebrate this historic event.image: allegeance-oued-eddahab.webppermalink: /en/feries/2026/:title:output_ext
+description: This day commemorates the return of the Oued Eddahab region to Morocco in 1979. Ceremonies and patriotic activities are organized to celebrate this historic event.
+image: allegeance-oued-eddahab.webp
+permalink: /en/feries/2026/:title:output_ext
 startDate: 2026-08-14
 endDate: 2026-08-14
 ---
