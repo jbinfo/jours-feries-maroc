@@ -5,8 +5,8 @@ religious: true
 title: Eid Al Adha
 description: In 2026 - 1448, Eid al-Adha honors Abraham's sacrifice and coincides with the Hajj pilgrimage, celebrated with prayers, animal sacrifices, and sharing with the needy.
 permalink: /en/feries/2026/:title:output_ext
-startDate: 2026-06-06
-endDate: 2026-06-07
+startDate: 2026-05-27
+endDate: 2026-05-28
 ---
 Eid al-Adha, celebrated across the Muslim world, holds special significance in Morocco as a religious and cultural event. The holiday takes place on the 10th day of Dhul-Hijja, following the culmination of the pilgrimage to Mecca. It commemorates the willingness of Ibrahim to sacrifice his son in obedience to God, marking the occasion with the symbolic act of sacrificing an animal. In Morocco, this day is celebrated with rich traditions and customs, blending religious practices with deep-rooted social values.
 
