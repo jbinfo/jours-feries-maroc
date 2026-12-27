@@ -53,7 +53,8 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Build with Jekyll
         # Outputs to the './_site' directory by default
-        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+        # baseurl comes from _config.yml ("/"): the site is served on its own domain
+        run: bundle exec jekyll build
         env:
           JEKYLL_ENV: production
       - name: Brotli html / css / js 
