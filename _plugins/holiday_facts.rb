@@ -74,6 +74,7 @@ module HolidayFacts
       "private" => private_text(first, last, days, private_days, lang),
       "practice" => holiday["practice"],
       "provisional" => provisional,
+      "religious" => holiday["lunar"] == true,
       "sources" => holiday["sources"] || %w[maroc mmsp bdj],
       "heading" => heading(names["name"], first.year, lang),
       "lead" => lead(names["the"], first, provisional, lang),
