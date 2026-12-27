@@ -10,7 +10,7 @@
                     <nav aria-label="breadcrumb">
                         <ol class="breadcrumb small">
                             <li class="breadcrumb-item {% if page.lang == 'ar' %}breadcrumb-item-rtl{% endif %} small">
-                                <a href="/{{ page.lang }}/">
+                                <a href="{% if page.lang == site.default_language %}/{% else %}/{{ page.lang }}/{% endif %}">
                                     {%- if page.lang == 'en' -%}
                                         Home
                                     {%- elsif page.lang == 'fr' -%}

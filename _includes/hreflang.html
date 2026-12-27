@@ -6,6 +6,8 @@
     {{- page.url | remove: stringToRemove -}}
 {%- endcapture -%}
 
+{%- if pageUrlWithoutLang == '' -%}{%- assign pageUrlWithoutLang = '/' -%}{%- endif -%}
+
 {%- assign allPages = site.pages | concat: site.posts | concat: site.feries -%}
 {%- assign langs = '' -%}
 {%- assign xdefaultlang = 0 -%}
@@ -19,7 +21,9 @@
         {{- link.url | remove: stringToRemove -}}
     {%- endcapture -%}
 
-    {%- if linkWithoutLang == pageUrlWithoutLang or (pageUrlWithoutLang == '/' and linkWithoutLang == '') -%}
+    {%- if linkWithoutLang == '' -%}{%- assign linkWithoutLang = '/' -%}{%- endif -%}
+
+    {%- if linkWithoutLang == pageUrlWithoutLang -%}
         {%- if langs contains link.lang  -%}
         {%- else -%}
             

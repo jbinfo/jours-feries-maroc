@@ -32,4 +32,4 @@ Le 21 août, [la Fête de la Jeunesse](/{{ page.lang }}/feries/2024/fete-de-la-j
 
 ---
 
-Ces trois [jours fériés](/{{ page.lang }}/) en août sont l’occasion pour les Marocains et les visiteurs de célébrer et de comprendre l’histoire du Maroc. Que vous soyez dans une grande ville ou un village reculé, ces jours de fête sont propices pour s’imprégner de la fierté et de la solidarité qui unissent le pays.
+Ces trois [jours fériés](/) en août sont l’occasion pour les Marocains et les visiteurs de célébrer et de comprendre l’histoire du Maroc. Que vous soyez dans une grande ville ou un village reculé, ces jours de fête sont propices pour s’imprégner de la fierté et de la solidarité qui unissent le pays.

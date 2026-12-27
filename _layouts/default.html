@@ -5,11 +5,13 @@
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="author" content="" />
         <meta name="yandex-verification" content="1eac0ebc70806899" />
+        <meta name="msvalidate.01" content="4876D36F6E86FE867DB0CBA7AD0C9295" />
         <meta name="p:domain_verify" content="c6b2f0aa8571c7d50472367b9af3038e"/>
         
         {%- capture titleTagContent -%}
-            {%- if page.url == '/' or page.url == '/fr/' or page.url == '/en/' or page.url == '/ar/' -%}
-                {%- assign current_year = 'now' | date: '%Y' -%}
+            {%- if page.url == '/' or page.url == '/en/' or page.url == '/ar/' -%}
+                {%- comment -%}Same year as the calendar shown on the page{%- endcomment -%}
+                {%- assign current_year = page.holidays_years.first -%}
                 {%- assign title_with_year = site.title[page.lang] | replace: '{YEAR}', current_year -%}
                 {{ title_with_year | strip_newlines | xml_escape }}
             {%- else -%} 
@@ -32,7 +34,8 @@
                 {%- if page.excerpt -%}
                     {{- page.excerpt | strip_html | strip_newlines | xml_escape -}}
                 {%- else -%}
-                    {%- assign current_year = 'now' | date: '%Y' -%}
+                    {%- assign this_year = 'now' | date: '%Y' -%}
+                    {%- assign current_year = page.holidays_years.first | default: this_year -%}
                     {%- assign desc_with_year = site.description[page.lang] | replace: '{YEAR}', current_year -%}
                     {{- desc_with_year | strip_newlines | xml_escape -}}
                 {%- endif -%}
@@ -123,10 +126,10 @@
         <meta property="og:url" content="{{ site.url }}{{ page.url }}">
         <meta property="og:site_name" content="{{ site.name }}">
         <meta property="article:publisher" content="https://www.facebook.com/joursferiesmaroc" />
-        {%- capture modifiedTime -%}
-            {%- if page.date -%}{{ page.date }}{%- else -%}{{ 'now' | date_to_xmlschema }}{%- endif -%}
-        {%- endcapture -%}
-        <meta property="article:modified_time" content="{{ modifiedTime }}" />
+        {%- comment -%}Real dates from Git, set by _plugins/git_dates.rb{%- endcomment -%}
+        {%- if page.last_modified_at -%}
+            <meta property="article:modified_time" content="{{ page.last_modified_at | date_to_xmlschema }}" />
+        {%- endif -%}
         <meta name="twitter:card" content="summary_large_image" />
 	    <meta name="twitter:site" content="@FeriesMA" />
         <!-- Google fonts-->

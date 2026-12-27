@@ -1,18 +1,6 @@
 ---
-layout: default
-lang: fr
-include_calendar: true
-include_holidays_accordion: true
-image: public-holidays-morocco.jpeg
-celebrate_effects: true
-holidays_years: 
-    - 2027
+layout: redirect
+permalink: /fr/
+redirect_to: /
+sitemap: false
 ---
-<h1 class="titre my-4 mt-4 mt-lg-5">
-    Jours fériés Maroc <a href="/fr/feries/2027/" title="Calendrier des jours fériés au Maroc pour l'année 2027" class="link-dark">2027</a>
-</h1>
-
-{%- include next_holiday.html -%}
-
-<div data-provide="calendar" class="calendar d-none"></div>
-{%- include holidays_cardgroup.html include_holidays_accordion=page.include_holidays_accordion years=page.holidays_years -%}

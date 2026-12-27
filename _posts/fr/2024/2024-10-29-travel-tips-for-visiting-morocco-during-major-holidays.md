@@ -10,7 +10,7 @@ description: >
 permalink: /fr/feries/2024/:title:output_ext
 image: nombre-de-jours-feries-maroc.webp
 ---
-Les [jours fériés au Maroc](/{{ page.lang }}/), comme [l’Aïd el-Fitr](/{{ page.lang }}/feries/{{ page.year }}/aid-al-fitr.html), [l’Aïd al-Adha](/{{ page.lang }}/feries/{{ page.year }}/aid-al-adha.html), et la Fête du Trône, offrent une occasion unique de découvrir la culture vibrante du pays. Cependant, ces jours de fête impliquent aussi des changements dans les horaires d’ouverture, les transports et les coutumes locales, ce qui peut affecter l’expérience des visiteurs.
+Les [jours fériés au Maroc](/), comme [l’Aïd el-Fitr](/{{ page.lang }}/feries/{{ page.year }}/aid-al-fitr.html), [l’Aïd al-Adha](/{{ page.lang }}/feries/{{ page.year }}/aid-al-adha.html), et la Fête du Trône, offrent une occasion unique de découvrir la culture vibrante du pays. Cependant, ces jours de fête impliquent aussi des changements dans les horaires d’ouverture, les transports et les coutumes locales, ce qui peut affecter l’expérience des visiteurs.
 
 ## Comprendre l’impact des fêtes sur la vie quotidienne
 
@@ -48,4 +48,4 @@ L’un des aspects les plus marquants des fêtes marocaines est l’accent mis s
 
 Considérez de **séjourner dans un riad (maison d’hôtes traditionnelle)**, où vos hôtes pourront vous inviter à célébrer avec eux. Cela permet une expérience plus intime des traditions marocaines, des repas festifs aux histoires locales.
 
-Voyager pendant les [jours fériés marocains](/{{ page.lang }}/) peut vous offrir une immersion unique dans le patrimoine culturel du pays et dans la chaleur de ses habitants. En planifiant à l’avance, en respectant les coutumes locales et en participant aux célébrations, vous tirerez le meilleur parti de votre expérience. Que ce soit en découvrant la solennité de l’Aïd ou la joie de la Fête de l’Indépendance, vous repartirez avec une compréhension plus profonde des valeurs et traditions qui animent la vie marocaine.
+Voyager pendant les [jours fériés marocains](/) peut vous offrir une immersion unique dans le patrimoine culturel du pays et dans la chaleur de ses habitants. En planifiant à l’avance, en respectant les coutumes locales et en participant aux célébrations, vous tirerez le meilleur parti de votre expérience. Que ce soit en découvrant la solennité de l’Aïd ou la joie de la Fête de l’Indépendance, vous repartirez avec une compréhension plus profonde des valeurs et traditions qui animent la vie marocaine.

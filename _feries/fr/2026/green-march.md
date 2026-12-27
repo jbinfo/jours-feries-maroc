@@ -4,7 +4,7 @@ layout: holiday
 title: Anniversaire de la Marche verte
 description: Célébrez le 51ème anniversaire de la Marche Verte en 2026, marquant la réclamation pacifique du Sahara marocain et le développement transformateur depuis 1975.
 image: green-march.webp
-permlink: /fr/feries/2026/:title:output_ext
+permalink: /fr/feries/2026/:title:output_ext
 startDate: 2026-11-06
 endDate: 2026-11-06
 ---

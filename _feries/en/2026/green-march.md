@@ -4,7 +4,7 @@ layout: holiday
 title: Anniversary of the Green March
 description: Celebrate the 51th anniversary of Green March Day in 2026, honoring Morocco's peaceful reclamation of the Sahara and its transformative development since 1975.
 image: green-march.webp
-permlink: /en/feries/2026/:title:output_ext
+permalink: /en/feries/2026/:title:output_ext
 startDate: 2026-11-06
 endDate: 2026-11-06
 ---

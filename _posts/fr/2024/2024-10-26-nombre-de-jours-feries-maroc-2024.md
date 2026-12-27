@@ -25,4 +25,4 @@ Voici une description détaillée de chaque jour férié :
 {% endif %}
 {% endfor %}
 </ol>
-En conclusion, le nombre de [jours fériés au Maroc](/{{ page.lang }}/) reflète la richesse culturelle et historique du pays. Chaque fête, qu'elle soit religieuse ou civile, est une occasion de célébrer et de se souvenir des événements marquants de l'histoire marocaine.
+En conclusion, le nombre de [jours fériés au Maroc](/) reflète la richesse culturelle et historique du pays. Chaque fête, qu'elle soit religieuse ou civile, est une occasion de célébrer et de se souvenir des événements marquants de l'histoire marocaine.

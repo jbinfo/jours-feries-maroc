@@ -4,7 +4,7 @@ layout: holiday
 title: Manifeste de l’indépendance
 description: Le Manifeste du 11 janvier 1944 est un acte symbolique majeur au Maroc, consolidant la lutte pour l'indépendance et les revendications nationalistes contre le Dahir berbère de 1930.
 image: manifeste-independance-1944.webp
-permlink: /fr/feries/2026/:title:output_ext
+permalink: /fr/feries/2026/:title:output_ext
 startDate: 2026-01-11
 endDate: 2026-01-11
 ---

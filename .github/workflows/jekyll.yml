@@ -42,6 +42,8 @@ jobs:
         run: sudo apt-get install libvips-tools
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history: _plugins/git_dates.rb reads page dates from Git
       - name: Setup Ruby
         uses: ruby/setup-ruby@086ffb1a2090c870a3f881cc91ea83aa4243d408 # v1.195.0
         with:
