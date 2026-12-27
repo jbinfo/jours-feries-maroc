@@ -6,8 +6,8 @@ title: Aïd Al Mawlid
 description: En 2026 - 1447, l’Aïd Al-Mawlid honorera la naissance du Prophète Muhammad avec des prières, des rassemblements communautaires et des actes de dévotion.
 image: aid-al-mawlid.webp
 permalink: /fr/feries/2026/:title:output_ext
-startDate: 2026-09-05
-endDate: 2026-09-05
+startDate: 2026-08-26
+endDate: 2026-08-26
 ---
 ### L’Eid Al Mawlid au Maroc en 2026 : Un Temps de Recueillement et de Festivités
 

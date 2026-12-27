@@ -6,8 +6,8 @@ title: Eid Al Mawlid
 description: In 2026 and 1448, Mawlid al-Nabi commemorates the birth of Prophet Muhammad with special prayers, poetry readings, and gatherings celebrating his teachings.
 image: aid-al-mawlid.webp
 permalink: /en/feries/2026/:title:output_ext
-startDate: 2026-09-05
-endDate: 2026-09-05
+startDate: 2026-08-26
+endDate: 2026-08-26
 ---
 ### Eid Al Mawlid in Morocco 2026: A Time of Spiritual Reflection and Joyous Festivities
 

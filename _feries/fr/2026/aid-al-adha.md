@@ -5,8 +5,8 @@ religious: true
 title: Aïd Al Adha
 description: En 2026 - 1447, l'Aïd al-Adha célèbre le sacrifice d'Abraham avec des rites religieux et partages, coïncidant avec le pèlerinage annuel à la Mecque.
 permalink: /fr/feries/2026/:title:output_ext
-startDate: 2026-06-06
-endDate: 2026-06-07
+startDate: 2026-05-27
+endDate: 2026-05-28
 ---
 L'Aïd al-Adha, connu sous le nom de "fête du sacrifice", est l'une des fêtes religieuses les plus importantes au Maroc. Il est célébré le dixième jour du mois de Dhul-Hijja, après le grand rassemblement des pèlerins au mont Arafat lors du pèlerinage à La Mecque. Cette fête symbolise la soumission à Dieu à travers le sacrifice rituel d'un animal, généralement un mouton, en mémoire de l'histoire d'Ibrahim. Au Maroc, cet événement est marqué par une série de pratiques religieuses, sociales et culturelles qui varient légèrement d'une région à l'autre, mais qui partagent des éléments communs.
 

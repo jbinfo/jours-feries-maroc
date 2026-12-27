@@ -5,8 +5,8 @@ religious: true
 title: Aïd Al Fitr
 description: En 2026 - 1447, l'Aïd Al-Fitr marquera la fin du jeûne du Ramadan, célébrée le premier jour du mois de Chawwal avec des prières et des rassemblements familiaux.
 permalink: /fr/feries/2026/:title:output_ext
-startDate: 2026-03-30
-endDate: 2026-03-31
+startDate: 2026-03-20
+endDate: 2026-03-21
 ---
 **La Fête de l'Aïd al-Fitr au Maroc : Célébration de la spiritualité et des traditions ancrées**
 

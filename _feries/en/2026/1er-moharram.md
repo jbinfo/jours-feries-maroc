@@ -5,8 +5,8 @@ religious: true
 title: 1st Moharram 1448 -
 description: In 2026 - 1448, the Islamic New Year, Moharram, will be a time of spiritual reflection and celebration for Muslim communities around the world.
 permalink: /en/feries/2026/:title:output_ext
-startDate: 2026-06-27
-endDate: 2026-06-27
+startDate: 2026-06-17
+endDate: 2026-06-17
 ---
 ## The New Year of the Hegira in Morocco: Tradition and Celebration
 
