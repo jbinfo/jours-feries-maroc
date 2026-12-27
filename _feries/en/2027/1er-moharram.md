@@ -1,9 +1,9 @@
 ---
 lang: en
 layout: holiday
+ref: islamic-new-year
 religious: true
 title: 1st Moharram 1449 -
-description: In 2027 - 1449, the Islamic New Year, Moharram, will be a time of spiritual reflection and celebration for Muslim communities around the world.
 image: 1er-moharram-1449.webp
 permalink: /en/feries/2027/:title:output_ext
 startDate: 2027-06-06

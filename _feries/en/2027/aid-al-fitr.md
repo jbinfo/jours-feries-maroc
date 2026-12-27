@@ -1,9 +1,9 @@
 ---
 lang: en
 layout: holiday
+ref: eid-al-fitr
 religious: true
 title: Eid Al Fitr
-description: In 2027 - 1448, Eid al-Fitr marks the end of Ramadan and is celebrated on the first day of Shawwal with prayers, feasts, and community gatherings.
 permalink: /en/feries/2027/:title:output_ext
 startDate: 2027-03-10
 endDate: 2027-03-11

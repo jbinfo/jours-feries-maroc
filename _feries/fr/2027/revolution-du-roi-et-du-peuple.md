@@ -1,8 +1,8 @@
 ---
 lang: fr
 layout: holiday
+ref: revolution-day
 title: Révolution du Roi et du peuple
-description: En 2027, la Révolution du Roi et du Peuple commémorera la lutte contre les autorités coloniales françaises et la résistance pour préserver la monarchie alaouite.
 image: revolution-du-roi-et-du-peuple-2027.webp
 permalink: /fr/feries/2027/:title:output_ext
 startDate: 2027-08-20
@@ -22,7 +22,7 @@ Deux ans plus tard, en 1955, **le retour triomphal du Roi Mohammed V** fut un é
 
 La **Révolution du Roi et du Peuple** est commémorée chaque année par une série d’événements patriotiques et culturels qui mettent en avant l’unité entre la monarchie et la population. Ce jour est l’occasion de rappeler le courage et la solidarité qui ont marqué l’histoire du pays.
 
-1. **Discours royal :** L’un des moments forts de cette journée est le **discours du Roi Mohammed VI**, petit-fils de Mohammed V. Ce discours revêt une importance particulière, car il rappelle le rôle fondamental de la Révolution du Roi et du Peuple tout en abordant les défis contemporains que le Maroc doit relever. Le roi y exprime aussi sa vision pour l’avenir du pays, inspirée par l’esprit d’unité et de progrès.
+1. **Grâce royale :** Le roi Mohammed VI accorde traditionnellement sa grâce à l'occasion de cet anniversaire. Le discours royal, lui, n'est plus prononcé ce jour-là : le [communiqué du Cabinet royal du 4 novembre 2025](https://www.cg.gov.ma/fr/node/12600) le réserve à la fête du Trône et à l'ouverture du Parlement.
 
 2. **Célébrations populaires :** Dans les villes et villages du Maroc, la journée est marquée par des **défilés, des concerts et des expositions culturelles**. Les rues sont décorées de drapeaux marocains, et les chants patriotiques retentissent pour célébrer cette date historique. C’est un moment de fierté nationale où la mémoire collective est honorée à travers des manifestations joyeuses et festives.
 
@@ -38,4 +38,4 @@ La Révolution du Roi et du Peuple est bien plus qu’un simple jour férié. C�
 
 En 2027, pour le **74ème anniversaire**, les festivités mettront en lumière la continuité de cet héritage et la vision tournée vers l’avenir. Ce jour rappelle le long chemin parcouru pour l’indépendance et souligne l’importance de l’unité nationale dans la construction d’un Maroc moderne et prospère.
 
-Le 74ème anniversaire de la Révolution du Roi et du Peuple en 2027 sera une nouvelle occasion de célébrer l’histoire et l’avenir du Maroc. Par le biais des discours royaux, des célébrations populaires, et des activités éducatives et sociales, les Marocains continueront de rendre hommage à cette page glorieuse de leur passé. Le 20 août restera à jamais un symbole de la résilience, de l’unité et de l’engagement partagé pour un avenir meilleur sous la direction éclairée de la monarchie marocaine.
+Le 74ème anniversaire de la Révolution du Roi et du Peuple en 2027 sera une nouvelle occasion de célébrer l’histoire et l’avenir du Maroc. Par le biais des cérémonies officielles, des célébrations populaires, et des activités éducatives et sociales, les Marocains continueront de rendre hommage à cette page glorieuse de leur passé. Le 20 août restera à jamais un symbole de la résilience, de l’unité et de l’engagement partagé pour un avenir meilleur sous la direction éclairée de la monarchie marocaine.

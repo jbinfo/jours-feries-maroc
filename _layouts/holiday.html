@@ -2,6 +2,11 @@
 layout: default
 ---
 <article>
+    {%- if page.facts -%}
+    <h1 class="bd-title mt-4 mt-lg-5" id="content">{{ page.facts.heading }}</h1>
+    {%- include holiday_facts.html -%}
+    {%- include social.html -%}
+    {%- else -%}
     <h1 class="bd-title mt-4 mt-lg-5" id="content">{{ site.countries['ma'][page.lang] }}: {{ page.title }} {{ page.startDate | date: '%Y' }}</h1>
     <p class="lead mb-2">
         {%- if page.lang == 'fr' -%}
@@ -38,21 +43,7 @@ layout: default
     <p class="fw-lighter">
         {{ page.description }}
     </p>
-    <hr>
-    <aside class="py-0">
-        <ul class="list-unstyled p-0">
-            {%- assign posts = site.posts | where:"lang",page.lang | slice: 0, 10 -%}
-            {%- for post in posts -%}
-                <li>
-                    <a href="{{ post.url }}"title="{{ post.title }}" class="list-group-item" >
-                        <i class="bi bi-journals"></i> {{ post.title }}
-                    </a>
-                </li>
-            {%- endfor -%}
-        </ul>
-    </aside>
-    <hr>
-
+    {%- endif -%}
     {%- capture imgAlt -%}
         {{ page.title }} - {{ site.countries['ma'][page.lang] }} - {{ page.startDate | date: '%Y' }}
     {%- endcapture -%}
@@ -86,7 +77,36 @@ layout: default
         {%- endif -%}
     {%- endif -%}
 
-    <p>{{ content }}</p>
+    <div>{{ content }}</div>
+
+    {%- if page.facts.by_year -%}
+        <h2>{{ site.data.labels.other_years[page.lang] }}</h2>
+        <table class="table">
+            <thead>
+                <tr><th scope="col">{{ site.data.labels.year[page.lang] }}</th><th scope="col">{{ site.data.labels.date[page.lang] }}</th></tr>
+            </thead>
+            <tbody>
+                {%- for item in page.facts.by_year -%}
+                    <tr><th scope="row">{{ item.year }}</th><td>{{ item.date }}</td></tr>
+                {%- endfor -%}
+            </tbody>
+        </table>
+        {%- include calendar_download.html -%}
+    {%- endif -%}
 
     {%- include social.html -%}
+    <hr>
+    <aside class="py-0">
+        <p class="h5">{{ site.data.labels.related[page.lang] }}</p>
+        <ul class="list-unstyled p-0">
+            {%- assign posts = site.posts | where:"lang",page.lang | slice: 0, 10 -%}
+            {%- for post in posts -%}
+                <li>
+                    <a href="{{ post.url }}"title="{{ post.title }}" class="list-group-item" >
+                        <i class="bi bi-journals"></i> {{ post.title }}
+                    </a>
+                </li>
+            {%- endfor -%}
+        </ul>
+    </aside>
 </article>

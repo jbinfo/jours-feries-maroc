@@ -1,6 +1,7 @@
 ---
 lang: fr
 layout: holiday
+ref: green-march
 title: Anniversaire de la Marche verte
 description: Célébrez le 51ème anniversaire de la Marche Verte en 2026, marquant la réclamation pacifique du Sahara marocain et le développement transformateur depuis 1975.
 image: green-march.webp
@@ -8,9 +9,9 @@ permalink: /fr/feries/2026/:title:output_ext
 startDate: 2026-11-06
 endDate: 2026-11-06
 ---
-## Le 50ème Anniversaire du Jour de la Marche Verte : Honorer un Héritage Unifié**
+## Le 51ème Anniversaire du Jour de la Marche Verte : Honorer un Héritage Unifié**
 
-Le Jour de la Marche Verte, célébré chaque année le 6 novembre, occupe une place significative dans l'identité nationale du Maroc. En 2026, le pays commémorera le 50ème anniversaire de la Marche Verte, un moment décisif de son histoire qui a marqué la réclamation pacifique du Sahara marocain. Ce jour n'est pas seulement un moment de fierté nationale, mais aussi un moment pour réfléchir à l'incroyable développement et aux progrès réalisés par le Maroc dans cette région depuis 1975. La Marche Verte a été une manifestation pacifique sans précédent, où plus de 350 000 citoyens marocains non armés, accompagnés de soldats, ont marché vers le Sahara pour affirmer la souveraineté du Maroc sur ses provinces du sud. Cette action audacieuse, menée par le roi Hassan II, a été une réponse directe à l'avis consultatif de la Cour internationale de justice de 1975 qui remettait en question les revendications territoriales du Maroc.
+Le Jour de la Marche Verte, célébré chaque année le 6 novembre, occupe une place significative dans l'identité nationale du Maroc. En 2026, le pays commémorera le 51ème anniversaire de la Marche Verte, un moment décisif de son histoire qui a marqué la réclamation pacifique du Sahara marocain. Ce jour n'est pas seulement un moment de fierté nationale, mais aussi un moment pour réfléchir à l'incroyable développement et aux progrès réalisés par le Maroc dans cette région depuis 1975. La Marche Verte a été une manifestation pacifique sans précédent, où plus de 350 000 citoyens marocains non armés, accompagnés de soldats, ont marché vers le Sahara pour affirmer la souveraineté du Maroc sur ses provinces du sud. Cette action audacieuse, menée par le roi Hassan II, a été une réponse directe à l'avis consultatif de la Cour internationale de justice de 1975 qui remettait en question les revendications territoriales du Maroc.
 
 ### Le Contexte Historique de la Marche Verte
 
@@ -56,4 +57,4 @@ Dans le cadre de son engagement pour un développement durable, le Maroc a beauc
 
 ### Une Vision pour l'Avenir
 
-Alors que le Maroc se prépare à célébrer le 50ème anniversaire de la Marche Verte en 2026, il réfléchit aux progrès réalisés dans le Sahara au cours du dernier demi-siècle. Le développement de projets d'infrastructures clés, combiné à un solide soutien international et à l'engagement indéfectible du Maroc envers la région, a transformé le Sahara en une région prospère et intégrée au pays. La Marche Verte reste un puissant symbole de l'unité et de la détermination du Maroc, et elle continuera à inspirer les générations futures alors que le pays envisage un avenir encore plus radieux pour le Sahara.
+Alors que le Maroc se prépare à célébrer le 51ème anniversaire de la Marche Verte en 2026, il réfléchit aux progrès réalisés dans le Sahara au cours du dernier demi-siècle. Le développement de projets d'infrastructures clés, combiné à un solide soutien international et à l'engagement indéfectible du Maroc envers la région, a transformé le Sahara en une région prospère et intégrée au pays. La Marche Verte reste un puissant symbole de l'unité et de la détermination du Maroc, et elle continuera à inspirer les générations futures alors que le pays envisage un avenir encore plus radieux pour le Sahara.

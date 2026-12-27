@@ -1,6 +1,7 @@
 ---
 lang: en
 layout: holiday
+ref: independence-day
 title: Independence Day
 description: In 2026, Morocco celebrates the 71th anniversary of Independence Day, honoring its 1956 liberation from colonial rule with historic events and national pride.
 image: fete-de-lindependance-2026.webp

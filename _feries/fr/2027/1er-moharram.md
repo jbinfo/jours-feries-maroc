@@ -1,9 +1,9 @@
 ---
 lang: fr
 layout: holiday
+ref: islamic-new-year
 religious: true
 title: 1er Moharram 1449 -
-description: En 2027 - 1449, le Nouvel An de l'Hégire, Moharram, marquera un moment de réflexion spirituelle et de célébration pour les communautés musulmanes.
 image: 1er-moharram-1449.webp
 permalink: /fr/feries/2027/:title:output_ext
 startDate: 2027-06-06

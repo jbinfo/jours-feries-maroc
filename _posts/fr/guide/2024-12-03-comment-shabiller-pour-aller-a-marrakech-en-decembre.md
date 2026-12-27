@@ -4,12 +4,12 @@ layout: post
 holiday_link: anniversaire-de-la-marche-verte
 title: >
     Comment s'habiller pour aller à Marrakech en décembre?
-description: >
-    Prévoyez des vêtements légers pour la journée, des vestes chaudes pour le soir et des chaussures confortables pour Marrakech en décembre (19°C le jour, 6°C la nuit).  
+description: "Marrakech en décembre : environ 19 °C le jour et 6 °C la nuit. Quoi mettre dans la valise, pour homme et pour femme, et ce qui change en novembre et en janvier."
 permalink: /fr/morocco-travel-guide/:year/:title:output_ext
 image: how-to-dress-to-go-to-marrakech-in-december.webp
 tags: maroc marrakech décembre 
---- 
+translation_key: what-to-wear-december
+---
 Marrakech, avec son mélange unique de modernité et de tradition, est une destination idéale pour échapper au froid hivernal. En décembre, les températures varient entre des journées douces (environ 19°C) et des nuits fraîches (6°C). S'habiller correctement est essentiel pour profiter pleinement de votre séjour, tout en respectant la culture locale. Voici un guide détaillé pour vous aider à faire vos valises et quelques suggestions culinaires pour rester au chaud.  
 
 ## Comprendre le climat de Marrakech en décembre  
@@ -84,13 +84,10 @@ Découvrir la gastronomie locale est un excellent moyen de rester au chaud tout 
 - Bottines élégantes pour les soirées  
 - Bottes de randonnée pour les excursions  
 
-## Conseils pratiques des voyageurs  
+## Et en novembre ou en janvier ?
 
-1. **"Toujours avoir une écharpe"**  
-   - En plus de vous réchauffer, elle peut servir de voile dans les endroits traditionnels.  
-2. **"Privilégiez les couches"**  
-   - La variation des températures entre le jour et la nuit nécessite des vêtements polyvalents.  
-3. **"Investissez dans de bonnes chaussures"**  
-   - Les rues pavées et les excursions exigent des chaussures confortables et résistantes.  
+La valise est la même de novembre à février : des journées douces au soleil, des soirées froides. En novembre, une veste légère suffit souvent en journée. En janvier, le mois le plus froid, ajoutez un vrai manteau et un pull de plus, car beaucoup de riads sont peu chauffés. Pour les hommes, pantalon, chemise ou t-shirt et veste conviennent partout ; le short passe pour une tenue de plage, sauf en randonnée.
 
-En décembre, Marrakech offre une combinaison parfaite de climat agréable, de culture fascinante et de délices culinaires. Avec une préparation adéquate, vous vivrez une expérience inoubliable, alliant confort, respect des traditions locales et plaisir gustatif.  
+Une écharpe est l'objet le plus utile du sac : elle tient chaud le soir et couvre les épaules dans les lieux traditionnels.
+
+En décembre, Marrakech offre une combinaison parfaite de climat agréable, de culture fascinante et de délices culinaires. Avec une préparation adéquate, vous vivrez une expérience inoubliable, alliant confort, respect des traditions locales et plaisir gustatif.

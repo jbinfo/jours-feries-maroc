@@ -1,6 +1,7 @@
 ---
 lang: en
 layout: holiday
+ref: independence-manifesto
 title: Manifesto of independence
 description: The Manifesto of January 11, 1944 or the Manifesto of the Independence of Morocco is a greatly symbolic act in Morocco, which consolidates and formalizes the nationalist positions against French colonial rule.
 permalink: /en/feries/2026/:title:output_ext

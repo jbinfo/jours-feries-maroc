@@ -3,51 +3,44 @@ lang: en
 layout: post
 year: 2024
 holiday_link: anniversaire-de-la-marche-verte
-title: >
-    Which SIM Card is Best in Morocco?
-description: >
-    Find the best SIM card in Morocco with options from Maroc Telecom, Orange, and Inwi. Ideal choices for tourists and digital nomads, with extensive data and coverage.
+title: "Which SIM Card Is Best in Morocco?"
+description: "Maroc Telecom, Orange or inwi: SIM and eSIM prices for visitors to Morocco, where to buy one and which to pick for your trip."
 permalink: /en/morocco-travel-guide/:year/:title:output_ext
 image: which-sim-card-is-best-in-morocco.webp
+translation_key: sim-card
 ---
-Staying connected in Morocco is essential for travelers, especially if you’re visiting a mix of vibrant cities and quieter rural areas. This guide explores the best options from top SIM card providers—[Maroc Telecom](https://www.iam.ma/index.aspx), [Orange](https://www.orange.ma/) Morocco, and [Inwi](https://inwi.ma/en/entreprise/esim). From data packages for short trips to extended plans for digital nomads, here’s everything you need to know to stay online, including details on Morocco’s high-speed café networks ideal for content creators.
+**Short answer:** Maroc Telecom if you are leaving the cities, inwi or Orange if you are staying in them. A prepaid SIM costs about 20 DH (around $2) in a shop, and 10 to 20 GB costs between 50 and 120 DH. You need your passport to buy one.
 
-### Top SIM Card Providers in Morocco
+## What the three operators charge
 
-   - **Maroc Telecom**: [Maroc Telecom](https://www.iam.ma/index.aspx) offers the widest coverage across Morocco, including remote regions and areas in the Moroccan Sahara. While its plans are generally more expensive, the coverage is hard to beat, especially for those planning to travel beyond major cities. Maroc Telecom also provides eSIM options, giving travelers the convenience of setting up their phone service online without needing a physical SIM.
+Prices taken from the operators' websites on October 4, 2026 by [Fly Inselair](https://www.fly-inselair.com/conseils/quelle-carte-sim-acheter-maroc/) (in French). They change often, so check before you buy.
 
-   - **Orange Morocco**: [Orange](https://www.orange.ma/) Morocco is well-regarded for its affordable data plans and reliable coverage in urban areas. While its reach doesn’t extend as far as Maroc Telecom’s in more rural zones, it performs excellently in cities like Marrakech and Casablanca. Orange also offers eSIM packages through providers like Holafly, which provide unlimited data—ideal for travelers wanting a hassle-free option with easy activation.
+| Operator | Offer | Price |
+|---|---|---|
+| [Maroc Telecom](https://www.iam.ma/) | Visitor offer, SIM or eSIM: 20 GB, 30 days | 120 DH |
+| Maroc Telecom | Visitor offer: 45 GB, 30 days | 200 DH |
+| [Orange](https://www.orange.ma/) | Marhaba, SIM or eSIM: unlimited data, 7 days | 120 DH |
+| Orange | Marhaba: unlimited, 14 or 30 days | 220 or 320 DH |
+| [inwi](https://inwi.ma/) | SIM card, then 11 GB | 20 DH + 50 DH |
+| inwi | SIM card, then 24 GB | 20 DH + 100 DH |
+{: .table}
 
-   - **Inwi**: [Inwi](https://inwi.ma/en/entreprise/esim) is known for competitive pricing and steady coverage in most cities and popular tourist spots. Although its reach in rural Morocco may be limited, Inwi’s prepaid packages are an excellent option for those on a budget or staying mainly in urban areas. 
+## Which one to pick
 
-### Where to Buy a SIM Card
+- **Desert, Atlas, back roads:** Maroc Telecom has the widest coverage outside the cities.
+- **City trip:** inwi gives the most data for the money.
+- **One week without counting:** Orange's 7-day unlimited offer is the simplest.
 
-   - **At the Airport**: For convenience, travelers can purchase SIM cards at Morocco’s main airports like Marrakech Menara and Casablanca’s Mohammed V Airport. While the prices here may be slightly higher, airport kiosks often offer multilingual staff and help with SIM activation, perfect for setting up data immediately for navigation or messaging apps.
+For a short trip, 5 GB is enough for maps, messages and social media. Take 20 GB or more if you work or watch videos.
 
-   - **Local Retail Stores**: In city centers, official stores for Maroc Telecom, Orange, and Inwi provide a slightly cheaper alternative than airport kiosks. You’ll need your passport for registration, but store representatives will typically help set up your SIM and data package, ensuring a smooth experience.
+## Where to buy it
 
-   - **Online eSIM Options**: For those with eSIM-compatible phones, providers like Airalo and Holafly offer digital eSIMs. Airalo’s plans start at around $9.50 for 1GB, while Holafly’s unlimited data packages provide ample data for remote work and travel needs without requiring a physical SIM.
+- **At the airport:** counters in Casablanca and Marrakech activate the line on the spot. It is quick and sometimes a little more expensive.
+- **In town:** operator stores and small phone shops sell the same cards. Ask the seller to activate the line in front of you.
+- **As an eSIM:** Maroc Telecom, Orange and inwi all have one. You install it before you leave, if your phone supports it.
 
-### Data Packages for Travelers and Nomads
+Stores can be closed on [public holidays](/en/feries/2027/), especially the first day of Eid. If you land that day, buy the card at the airport or use an eSIM.
 
-   - **Short Trips (3–7 days)**: For casual use, including navigation, social media, and emails, a 3GB to 5GB package is often sufficient. Orange and Inwi offer affordable short-term options that are ideal for quick stays, and Maroc Telecom provides robust coverage if you’re traveling through more rural regions.
+## What about WhatsApp?
 
-   - **Extended Stays (2 weeks or more)**: Travelers staying for a couple of weeks or longer may find a 10GB or larger plan more convenient. Orange and Inwi provide good options for longer use, while Maroc Telecom’s reliable coverage across Morocco can be worth the extra cost if you’re visiting more remote areas.
-
-   - **High Data Plans for Digital Nomads and Creators**: For digital nomads or content creators needing more data, Maroc Telecom and Orange offer high-data packages of up to 30GB for around $30. These plans are designed for heavier internet use, ideal for remote work, video calls, and regular uploads.
-
-### High-Speed Internet in Moroccan Cafés
-
-One great advantage in Morocco’s major cities, including Casablanca, Marrakech, and Rabat, is that many cafés offer fiber-optic internet. For digital nomads or vloggers needing high-speed internet to upload videos, this option can save a significant amount of SIM data. Café Wi-Fi often provides faster speeds than mobile data and is ideal for activities like uploading large files to platforms like YouTube. Fiber-optic connections are becoming more common, making Morocco’s urban cafés a reliable work environment for remote workers and content creators.
-
-### Comparing Costs and Data Offers
-
-   - **Maroc Telecom**: Known for widespread rural coverage and options such as 5GB for $5 and 10GB for $10, while larger data packages, such as 30GB, are available for approximately $30.
-   - **Orange Morocco**: Offers competitive rates, such as 5GB for $4, with larger plans of up to 30GB for about $30, making it a strong choice for those staying primarily in cities.
-   - **Inwi**: Inwi is budget-friendly, with options starting as low as $3 for 5GB, and provides additional data packages, including up to 30GB, perfect for moderate internet use in urban areas.
-
-### Additional Tips for Using a SIM Card in Morocco
-
-   - **Coverage Awareness**: For extensive travel, especially into rural areas or the Moroccan Sahara, Maroc Telecom provides the most consistent service. Orange and Inwi perform well in cities but may have limitations in less populated zones.
-   - **Using WhatsApp**: Changing to a Moroccan SIM card does not impact WhatsApp, as the app is tied to your phone number. Keep data active to maintain messaging.
-   - **Optimal Data Usage**: For a short stay, 5GB can generally cover basic usage. However, for those who need continuous internet for work or streaming, opting for a 30GB plan is advisable.
+You keep your account. WhatsApp stays linked to your usual number, even with a Moroccan card in the phone. If the app asks whether you changed your number, say no.

@@ -14,5 +14,12 @@ holidays_years:
 <h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
 <p class="lead mb-4">{{ page.description }}</p>
 {%- include next_holiday.html -%}
+{%- include year_summary.html year=2027 -%}
+{%- include calendar_download.html -%}
 <div data-provide="calendar" class="calendar d-none"></div>
+<h2 class="my-3">All the 2027 dates</h2>
+{%- include holiday_table.html year=2027 -%}
+{%- assign sourceKeys = "maroc,mmsp,bdj" | split: "," -%}
+{%- include official_sources.html keys=sourceKeys -%}
+<p>Other years: <a href="/en/feries/2026/">2026</a>, <a href="/en/feries/2025/">2025</a>, <a href="/en/feries/2024/">2024</a></p>
 {%- include holidays_cardgroup.html include_holidays_accordion=page.include_holidays_accordion years=page.holidays_years -%}

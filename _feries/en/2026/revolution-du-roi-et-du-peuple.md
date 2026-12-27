@@ -1,6 +1,7 @@
 ---
 lang: en
 layout: holiday
+ref: revolution-day
 title: Revolution of the King and the people
 description: The Revolution of the King and the People is, in the history of Morocco, the series of events which notably saw the French colonial authorities attempt to place Mohammed ben Arafa on the Alawite Throne.
 image: revolution-du-roi-et-du-peuple.webp

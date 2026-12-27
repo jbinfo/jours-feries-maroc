@@ -1,6 +1,7 @@
 ---
 lang: en
 layout: holiday
+ref: eid-al-fitr
 religious: true
 title: Eid Al Fitr
 description: In 2026 - 1447, Eid al-Fitr marks the end of Ramadan and is celebrated on the first day of Shawwal with prayers, feasts, and community gatherings.

@@ -76,3 +76,16 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # GitHub turns off scheduled workflows after 60 days without a commit in a public
+  # repository. Enabling this workflow again on each nightly run is meant to prevent that.
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+    steps:
+      - name: Keep the nightly build enabled
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/jekyll.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,13 +1,14 @@
 ---
 lang: ar
 layout: holiday
+ref: mawlid
 title: "عيد المولد النبوي الشريف"
 description: >
    يحتفل المغرب بالمولد النبوي الشريف 2026 بمناسبة ولادة الرسول محمد صلى الله عليه وسلم مع احتفالات دينية عامرة بالروحانية والبهجة.
 image: aid-al-mawlid.webp
 permalink: /ar/feries/2026/:title:output_ext
 startDate: 2026-08-26
-endDate: 2026-08-26
+endDate: 2026-08-27
 celebrate_effects: true
 ---
 ## عيد المولد النبوي الشريف 2026 في المغرب

@@ -1,8 +1,8 @@
 ---
 lang: en
 layout: holiday
+ref: independence-day
 title: Independence Day
-description: In 2027, Morocco celebrates the 71st anniversary of Independence Day, honoring its 1956 liberation from colonial rule with historic events and national pride.
 image: fete-de-lindependance-2027.webp
 permalink: /en/feries/2027/:title:output_ext
 startDate: 2027-11-18

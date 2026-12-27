@@ -1,8 +1,8 @@
 ---
 lang: fr
 layout: holiday
+ref: youth-day
 title: Fête de la jeunesse
-description: En 2027, la Fête de la Jeunesse mettra en lumière les efforts du Roi Mohammed VI pour favoriser l'implication des jeunes dans le développement du Maroc.
 image: fete-de-la-jeunesse-2027.webp
 permalink: /fr/feries/2027/:title:output_ext
 startDate: 2027-08-21

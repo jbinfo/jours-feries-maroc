@@ -1,0 +1,10 @@
+{%- comment -%}How many public holidays in a year, for each sector. include.year: number{%- endcomment -%}
+{%- assign totals = site.data.holiday_totals[include.year] -%}
+{%- assign workdays = totals.public | minus: totals.public_weekend -%}
+{%- if page.lang == 'fr' -%}
+    <p>En {{ include.year }}, le Maroc compte <strong>{{ totals.public }} jours fériés dans le secteur public</strong> et <strong>{{ totals.private }} dans le secteur privé</strong>. La seule différence est le deuxième jour de l'Aïd al-Mawlid, que certaines entreprises privées accordent aussi. Sur les {{ totals.public }} jours, {{ totals.public_weekend }} tombent un samedi ou un dimanche et {{ workdays }} en semaine.</p>
+{%- elsif page.lang == 'en' -%}
+    <p>In {{ include.year }}, Morocco has <strong>{{ totals.public }} public holidays in the public sector</strong> and <strong>{{ totals.private }} in the private sector</strong>. The only difference is the second day of Eid al-Mawlid, which some private companies also give. Of the {{ totals.public }} days, {{ totals.public_weekend }} fall on a Saturday or Sunday and {{ workdays }} on a weekday.</p>
+{%- else -%}
+    <p>تضم سنة {{ include.year }} في المغرب <strong>{{ totals.public }} يوم عطلة في القطاع العام</strong> و<strong>{{ totals.private }} يوما في القطاع الخاص</strong>. والفرق الوحيد هو اليوم الثاني من عيد المولد النبوي، الذي تمنحه بعض المقاولات الخاصة أيضا. ومن بين {{ totals.public }} يوما، تصادف {{ totals.public_weekend }} أيام السبت أو الأحد و{{ workdays }} يوما باقي أيام الأسبوع.</p>
+{%- endif -%}

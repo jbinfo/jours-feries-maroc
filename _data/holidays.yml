@@ -1,0 +1,76 @@
+# One entry per public holiday. `ref` in the front matter of a holiday page points here.
+#   private_days: days off in the private sector, when it is not the same as in the public sector
+#   practice: true -> the private-sector days come from common practice, not from the wording of the decree
+#   lunar: true -> provisional until the front matter of the page says confirmed: true
+#   sources: keys of official_sources.yml, when the holiday is not in all of them
+#   name:    used in titles and tables; the: used inside a sentence
+new-year:
+  practice: true
+  fr: { name: "Nouvel An", the: "le Nouvel An" }
+  en: { name: "New Year's Day", the: "New Year's Day" }
+  ar: { name: "رأس السنة الميلادية", the: "رأس السنة الميلادية" }
+independence-manifesto:
+  fr: { name: "Manifeste de l'Indépendance", the: "l'anniversaire du Manifeste de l'Indépendance" }
+  en: { name: "Independence Manifesto Day", the: "Independence Manifesto Day" }
+  ar: { name: "ذكرى تقديم وثيقة الاستقلال", the: "ذكرى تقديم وثيقة الاستقلال" }
+amazigh-new-year:
+  sources: [maroc, mmsp]
+  fr: { name: "Nouvel An amazigh", the: "le Nouvel An amazigh" }
+  en: { name: "Amazigh New Year", the: "the Amazigh New Year" }
+  ar: { name: "رأس السنة الأمازيغية", the: "رأس السنة الأمازيغية" }
+eid-al-fitr:
+  practice: true
+  lunar: true
+  fr: { name: "Aïd al-Fitr", the: "l'Aïd al-Fitr" }
+  en: { name: "Eid al-Fitr", the: "Eid al-Fitr" }
+  ar: { name: "عيد الفطر", the: "عيد الفطر" }
+labour-day:
+  fr: { name: "Fête du Travail", the: "la Fête du Travail" }
+  en: { name: "Labor Day", the: "Labor Day" }
+  ar: { name: "عيد الشغل", the: "عيد الشغل" }
+eid-al-adha:
+  practice: true
+  lunar: true
+  fr: { name: "Aïd al-Adha", the: "l'Aïd al-Adha" }
+  en: { name: "Eid al-Adha", the: "Eid al-Adha" }
+  ar: { name: "عيد الأضحى", the: "عيد الأضحى" }
+islamic-new-year:
+  lunar: true
+  fr: { name: "1er Moharram", the: "le 1er Moharram (Nouvel An de l'hégire)" }
+  en: { name: "Islamic New Year", the: "the Islamic New Year (1 Moharram)" }
+  ar: { name: "رأس السنة الهجرية", the: "رأس السنة الهجرية (فاتح محرم)" }
+throne-day:
+  fr: { name: "Fête du Trône", the: "la Fête du Trône" }
+  en: { name: "Throne Day", the: "Throne Day" }
+  ar: { name: "عيد العرش", the: "عيد العرش" }
+oued-eddahab:
+  fr: { name: "Journée de Oued Eddahab", the: "la journée de Oued Eddahab" }
+  en: { name: "Oued Eddahab Day", the: "Oued Eddahab Day" }
+  ar: { name: "يوم وادي الذهب", the: "يوم وادي الذهب" }
+mawlid:
+  private_days: 1
+  lunar: true
+  fr: { name: "Aïd al-Mawlid", the: "l'Aïd al-Mawlid" }
+  en: { name: "Eid al-Mawlid", the: "Eid al-Mawlid" }
+  ar: { name: "عيد المولد النبوي", the: "عيد المولد النبوي" }
+revolution-day:
+  fr: { name: "Révolution du Roi et du Peuple", the: "l'anniversaire de la Révolution du Roi et du Peuple" }
+  en: { name: "Revolution of the King and the People", the: "the anniversary of the Revolution of the King and the People" }
+  ar: { name: "ذكرى ثورة الملك والشعب", the: "ذكرى ثورة الملك والشعب" }
+youth-day:
+  fr: { name: "Fête de la Jeunesse", the: "la Fête de la Jeunesse" }
+  en: { name: "Youth Day", the: "Youth Day" }
+  ar: { name: "عيد الشباب", the: "عيد الشباب" }
+unity-day:
+  sources: [maroc]
+  fr: { name: "Aïd Al Wahda", the: "l'Aïd Al Wahda (Fête de l'Unité)" }
+  en: { name: "Aid Al Wahda", the: "Aid Al Wahda (Unity Day)" }
+  ar: { name: "عيد الوحدة", the: "عيد الوحدة" }
+green-march:
+  fr: { name: "Marche Verte", the: "l'anniversaire de la Marche Verte" }
+  en: { name: "Green March Day", the: "Green March Day" }
+  ar: { name: "عيد المسيرة الخضراء", the: "عيد المسيرة الخضراء" }
+independence-day:
+  fr: { name: "Fête de l'Indépendance", the: "la Fête de l'Indépendance" }
+  en: { name: "Independence Day", the: "Independence Day" }
+  ar: { name: "عيد الاستقلال", the: "عيد الاستقلال" }

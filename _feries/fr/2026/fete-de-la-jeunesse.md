@@ -1,6 +1,7 @@
 ---
 lang: fr
 layout: holiday
+ref: youth-day
 title: Fête de la jeunesse
 description: En 2026, la Fête de la Jeunesse mettra en lumière les efforts du Roi Mohammed VI pour favoriser l'implication des jeunes dans le développement du Maroc.
 image: fete-de-la-jeunesse.webp

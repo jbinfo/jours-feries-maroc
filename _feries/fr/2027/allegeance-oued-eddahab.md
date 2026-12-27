@@ -1,8 +1,8 @@
 ---
 lang: fr
 layout: holiday
+ref: oued-eddahab
 title: Allégeance Oued Eddahab
-description: Le 14 août 2027 célèbre le retour de la région d'Oued Eddahab au Maroc en 1979, avec des cérémonies et des activités patriotiques marquant cet événement historique.
 image: allegeance-oued-eddahab.webp
 permalink: /fr/feries/2027/:title:output_ext
 startDate: 2027-08-14

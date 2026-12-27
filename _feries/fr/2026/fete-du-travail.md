@@ -1,6 +1,7 @@
 ---
 lang: fr
 layout: holiday
+ref: labour-day
 title: Fête du travail
 description: En 2026, le 1er mai, la Journée internationale des travailleurs sera marquée par des événements et des manifestations, soulignant l'importance du mouvement ouvrier.
 image: fete-du-travail.webp

@@ -2,24 +2,24 @@
 lang: fr
 layout: post
 holiday_link: anniversaire-de-la-marche-verte
-title: >
-    Marche Verte au Maroc : Guide touristique pour l'Unité
+title: "Marche Verte au Maroc : guide pour les visiteurs"
 permalink: /fr/feries/2024/:title:output_ext
 image: 49-anniversaire-de-la-marche-verte.webp
 excerpt_separator: <!--more-->
+description: "Ce que représente la Marche Verte (6 novembre) au Maroc, ce qui ferme et ce qu'un visiteur doit savoir. En 2027, elle tombe un samedi."
 ---
-La **[Marche Verte](/{{ page.lang }}/feries/2024/anniversaire-de-la-marche-verte.html)**, célébrée chaque année le **6 novembre**, est l'une des [fêtes nationales les plus importantes au Maroc](/). Elle commémore la marche pacifique de **1975**, lorsque 350 000 Marocains non armés ont marché vers le Sahara pour le récupérer sous contrôle espagnol.<!--more--> La Marche Verte symbolise l'unité, le patriotisme et l'engagement du Maroc à défendre ses droits territoriaux de manière pacifique. Pour les touristes visitant le Maroc à cette période, cette fête offre une occasion unique de découvrir l'histoire riche, la culture vibrante et l'esprit national fort du pays. Cependant, il y a certaines choses à prendre en compte lors de la visite pendant cette journée importante.
+La **[Marche Verte](/fr/feries/2027/green-march.html)**, célébrée chaque année le **6 novembre**, est l'une des [fêtes nationales les plus importantes au Maroc](/). Elle commémore la marche pacifique de **1975**, lorsque 350 000 Marocains non armés ont marché vers le Sahara pour le récupérer sous contrôle espagnol.<!--more--> La Marche Verte symbolise l'unité, le patriotisme et l'engagement du Maroc à défendre ses droits territoriaux de manière pacifique. Pour les touristes visitant le Maroc à cette période, cette fête offre une occasion unique de découvrir l'histoire riche, la culture vibrante et l'esprit national fort du pays. En 2027, le 6 novembre tombe un samedi et le Maroc célèbre le 52e anniversaire. La date suit d'une semaine une autre fête nationale, l'[Aïd Al Wahda](/fr/feries/2027/aid-al-wahda.html) (Fête de l'Unité), le 31 octobre.
 
 ## Comprendre l'importance de la fête de la Marche Verte
 Avant de plonger dans les conseils pratiques pour les touristes, il est essentiel de comprendre la signification du **6 novembre** au Maroc. La Marche Verte était une manifestation non violente organisée par le roi Hassan II pour faire pression sur l'Espagne afin qu'elle renonce à son contrôle sur le Sahara. Les participants, brandissant des drapeaux marocains et portant des exemplaires du Coran, symbolisaient l'unité du Maroc et sa détermination à récupérer ses terres de manière pacifique. Cette approche audacieuse et pacifique a réussi, et à la fin de 1975, le Maroc a obtenu le contrôle administratif du Sahara.
 
-Aujourd'hui, la **[Journée de la Marche Verte](/{{ page.lang }}/feries/2024/anniversaire-de-la-marche-verte.html)** est bien plus qu'une commémoration historique, c'est une célébration de l'unité marocaine et de la fierté nationale. Pour les Marocains, c'est un rappel de leur identité nationale et un témoignage de leur approche pacifique des différends politiques. Comprendre ce contexte peut aider les touristes à mieux apprécier la fête et l'esprit des célébrations.
+Aujourd'hui, la **Journée de la Marche Verte** est bien plus qu'une commémoration historique, c'est une célébration de l'unité marocaine et de la fierté nationale. Pour les Marocains, c'est un rappel de leur identité nationale et un témoignage de leur approche pacifique des différends politiques. Comprendre ce contexte peut aider les touristes à mieux apprécier la fête et l'esprit des célébrations.
 
 ## Célébrations publiques et événements
-Pendant la [Journée de la Marche Verte](/{{ page.lang }}/feries/2024/anniversaire-de-la-marche-verte.html), les visiteurs peuvent s'attendre à voir diverses célébrations à travers tout le Maroc. Voici ce qu'il faut surveiller :
+Pendant la Journée de la Marche Verte, les visiteurs peuvent s'attendre à voir diverses célébrations à travers tout le Maroc. Voici ce qu'il faut surveiller :
 - **Défilés et manifestations patriotiques** : Des villes comme Rabat, Casablanca et Marrakech accueillent souvent des défilés où les participants brandissent le drapeau marocain et recréent des moments de la Marche Verte. Dans les places publiques, vous pourrez assister à des concerts en direct, des cérémonies de lever de drapeau et des expositions culturelles célébrant l'histoire de la nation.
   
-- **Discours et allocutions nationales** : Le roi du Maroc prononce généralement une allocution nationale ce jour-là, réfléchissant à la signification de l'événement et aux réalisations du pays. De nombreux Marocains se rassemblent en famille pour écouter ce discours, diffusé à la télévision et à la radio nationale.
+- **Plus de discours royal** : le roi s'adressait à la nation ce jour-là. Depuis le [communiqué du Cabinet royal du 4 novembre 2025](https://www.cg.gov.ma/fr/node/12600), le discours royal est prononcé à la fête du Trône et à l'ouverture du Parlement.
 
 - **Spectacles culturels** : Dans des villes comme Fès et Tanger, les touristes peuvent assister à des expositions de musique traditionnelle marocaine, de danse et d'art. Ces spectacles mettent souvent en lumière le riche patrimoine du Maroc, influencé par les cultures arabe, berbère et andalouse.
 
@@ -53,4 +53,4 @@ Si vous êtes au Maroc pendant la Journée de la Marche Verte, envisagez de visi
 
 La **Journée de la Marche Verte** est un moment de fierté et de célébration nationale au Maroc, offrant aux touristes une occasion unique de découvrir l'histoire et la culture du pays. Bien qu'il s'agisse d'une occasion festive, c'est aussi un rappel de la lutte pacifique du Maroc pour l'unité territoriale.
 
-En planifiant à l'avance, en tenant compte des fermetures, et en abordant les célébrations avec respect, les touristes peuvent pleinement profiter de l'atmosphère vibrante et patriotique qui définit la [Journée de la Marche Verte au Maroc](/{{ page.lang }}/feries/2024/anniversaire-de-la-marche-verte.html).
+En planifiant à l'avance, en tenant compte des fermetures, et en abordant les célébrations avec respect, les touristes peuvent pleinement profiter de l'atmosphère vibrante et patriotique qui définit la Journée de la Marche Verte au Maroc.

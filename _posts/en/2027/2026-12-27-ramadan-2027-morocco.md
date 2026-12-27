@@ -78,7 +78,7 @@ During Ramadan 2027, Morocco is on the same time as the UK and one hour behind F
 
 It suits you if you like quieter days and lively evenings, and want to see an important part of Moroccan life. Try *harira* soup, dates and *chebakia* pastries at sunset, then walk through the medina once the streets fill up again.
 
-Choose other dates if you want long lunches, a lot of nightlife or a very full daytime schedule. Our guide to [the best month to visit Morocco](/en/morocco-travel-guide/2024/which-month-is-best-to-visit-morocco.html) can help you compare.
+Choose other dates if you want long lunches, a lot of nightlife or a very full daytime schedule. The [2027 public holidays](/en/feries/2027/) can help you pick a period.
 
 ## Simple ways to show respect
 

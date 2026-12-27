@@ -1,0 +1,22 @@
+{%- comment -%}Short answer on top of a holiday page: when, who gets the day off, says who{%- endcomment -%}
+{%- assign labels = site.data.labels -%}
+<p class="lead mb-3">{{ page.facts.lead }}</p>
+<table class="table holiday-facts">
+    <tbody>
+        <tr>
+            <th scope="row">{{ labels.date[page.lang] }}</th>
+            <td><time datetime="{{ page.startDate | date: '%Y-%m-%d' }}">{{ page.facts.date }}</time>{% if page.facts.provisional %} ({{ labels.provisional[page.lang] }}*){% endif %}</td>
+        </tr>
+        <tr>
+            <th scope="row">{{ labels.public[page.lang] }}</th>
+            <td>{{ page.facts.public }}</td>
+        </tr>
+        <tr>
+            <th scope="row">{{ labels.private[page.lang] }}</th>
+            <td>{{ page.facts.private }}</td>
+        </tr>
+    </tbody>
+</table>
+{%- if page.facts.provisional -%}<p class="small">{{ labels.provisional_note[page.lang] }}</p>{%- endif -%}
+{%- if page.facts.practice -%}<p class="small">{{ labels.private_note[page.lang] }}</p>{%- endif -%}
+{%- include official_sources.html keys=page.facts.sources -%}

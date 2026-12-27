@@ -62,9 +62,9 @@ Both riads and kasbahs reflect Morocco’s rich history and diverse influences, 
 3. **Dar Seffarine:** A blend of historical charm and modern comfort in the heart of the medina.
 
 **Kasbahs:**
-1. **Kasbah of Chefchaouen:** While Chefchaouen is more renowned for its blue walls, its kasbah offers historical insights.
-2. **Kasbah Boulaouane:** A fortress overlooking the Oum Er-Rbia River, known for its strategic importance.
-3. **Kasbah Cherarda:** Situated near Fes, it once served as a military outpost.
+1. **Kasbah Cherarda:** Built in the 17th century next to the medina, it once served as a military outpost.
+
+Further away, the **kasbah of Chefchaouen** stands in the middle of the blue town, and **Kasbah Boulaouane** overlooks the Oum Er-Rbia River, between Casablanca and Marrakech.
 
 ### Ouarzazate
 **Riads:**

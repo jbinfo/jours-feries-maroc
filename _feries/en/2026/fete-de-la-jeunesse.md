@@ -1,6 +1,7 @@
 ---
 lang: en
 layout: holiday
+ref: youth-day
 title: Youth Day
 description: In 2026, Youth Day will highlight King Mohammed VI's efforts to empower young people in Morocco’s social, political, and economic development.
 image: fete-de-la-jeunesse.webp

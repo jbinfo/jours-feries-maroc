@@ -1,6 +1,7 @@
 ---
 lang: fr
 layout: holiday
+ref: eid-al-fitr
 religious: true
 title: Aïd Al Fitr
 description: En 2026 - 1447, l'Aïd Al-Fitr marquera la fin du jeûne du Ramadan, célébrée le premier jour du mois de Chawwal avec des prières et des rassemblements familiaux.

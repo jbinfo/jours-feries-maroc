@@ -1,6 +1,7 @@
 ---
 lang: fr
 layout: holiday
+ref: throne-day
 title: Fête du trône
 description: En 2026, la fête du Trône célébrera le 26ème anniversaire de l'accession de Mohammed VI au trône, le 30 juillet 1999, avec des festivités nationales.
 image: fete-du-trone.webp

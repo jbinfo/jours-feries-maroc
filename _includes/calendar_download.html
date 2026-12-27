@@ -1,0 +1,19 @@
+{%- comment -%}Free calendar: PDF to print and .ics subscription for phones{%- endcomment -%}
+{%- if page.lang == 'fr' -%}
+    {%- assign pdf = '/calendrier/calendrier-2027-maroc-jours-feries.pdf' -%}{%- assign ics = '/calendrier/jours-feries-maroc.ics' -%}
+    {%- assign pdfLabel = 'Calendrier 2027 à imprimer (PDF)' -%}{%- assign icsLabel = 'Ajouter à mon téléphone' -%}
+    {%- assign guide = '/fr/calendrier-2027-maroc-pdf.html' -%}{%- assign guideLabel = "Mode d'emploi" -%}
+{%- elsif page.lang == 'en' -%}
+    {%- assign pdf = '/calendrier/morocco-calendar-2027-public-holidays.pdf' -%}{%- assign ics = '/calendrier/morocco-public-holidays.ics' -%}
+    {%- assign pdfLabel = 'Printable 2027 calendar (PDF)' -%}{%- assign icsLabel = 'Add to my phone' -%}
+    {%- assign guide = '/en/morocco-calendar-2027-pdf.html' -%}{%- assign guideLabel = 'How it works' -%}
+{%- else -%}
+    {%- assign pdf = '/calendrier/calendrier-2027-maroc-ar.pdf' -%}{%- assign ics = '/calendrier/jours-feries-maroc-ar.ics' -%}
+    {%- assign pdfLabel = 'يومية 2027 للطباعة (PDF)' -%}{%- assign icsLabel = 'أضف العطل إلى هاتفي' -%}
+    {%- assign guide = '/ar/calendrier-2027-maroc-pdf.html' -%}{%- assign guideLabel = 'طريقة الاستعمال' -%}
+{%- endif -%}
+<p class="d-flex flex-wrap gap-2 my-3">
+    <a class="btn btn-success" href="{{ pdf }}"><i class="bi bi-file-earmark-pdf"></i> {{ pdfLabel }}</a>
+    <a class="btn btn-outline-dark" href="{{ site.url | replace: 'https://', 'webcal://' }}{{ ics }}"><i class="bi bi-calendar-plus"></i> {{ icsLabel }}</a>
+    {%- if page.url != guide -%}<a class="btn btn-link" href="{{ guide }}">{{ guideLabel }}</a>{%- endif -%}
+</p>

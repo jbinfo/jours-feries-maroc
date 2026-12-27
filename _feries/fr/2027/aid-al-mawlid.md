@@ -1,13 +1,13 @@
 ---
 lang: fr
 layout: holiday
+ref: mawlid
 religious: true
 title: Aïd Al Mawlid
-description: En 2027 - 1449, l’Aïd Al-Mawlid honorera la naissance du Prophète Muhammad avec des prières, des rassemblements communautaires et des actes de dévotion.
 image: aid-al-mawlid.webp
 permalink: /fr/feries/2027/:title:output_ext
 startDate: 2027-08-15
-endDate: 2027-08-15
+endDate: 2027-08-16
 ---
 ### L’Eid Al Mawlid au Maroc en 2027 : Un Temps de Recueillement et de Festivités
 

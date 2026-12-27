@@ -1,18 +1,13 @@
 ---
 lang: fr
 layout: default
-title: Jours fériés Maroc 2024
-description: Liste complète des jours fériés au Maroc pour l'année 2024 - Calendrier officiel des fêtes religieuses et nationales
+title: "Jours fériés Maroc 2024"
+description: "Dates des jours fériés au Maroc en 2024 : fêtes nationales et religieuses, avec le jour de la semaine."
 permalink: /fr/feries/2024/
-include_calendar: true
-visible_in_holidays_accordion: false
-include_holidays_accordion: true
 image: public-holidays-morocco.jpeg
-holidays_years: 
-    - 2024
 ---
 <h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
-<p class="lead mb-4">{{ page.description }}</p>
-{%- include next_holiday.html -%}
-<div data-provide="calendar" class="calendar d-none"></div>
-{%- include holidays_cardgroup.html include_holidays_accordion=page.include_holidays_accordion years=page.holidays_years -%}
+<p class="lead mb-4">Voici les dates des jours fériés au Maroc en 2024, telles qu'elles sont tombées. Chaque lien mène à la page de la fête, avec sa prochaine date.</p>
+{%- include holiday_table.html year=2024 -%}
+<p>Voir les <a href="/fr/feries/2027/">jours fériés 2027</a>.</p>
+{%- include calendar_download.html -%}

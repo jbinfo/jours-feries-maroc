@@ -1,6 +1,7 @@
 ---
 lang: fr
 layout: holiday
+ref: amazigh-new-year
 title: Nouvel an Amazigh 2976 -
 description: Yennayer 2976 marque le début de l'An Amazigh en 2026, célébré le 14 janvier. Il repose sur le calendrier agricole ancien, suivant le calendrier julien, 13 jours avant le grégorien.
 image: nouvel-an-amazigh-2026.webp

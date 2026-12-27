@@ -1,8 +1,8 @@
 ---
 lang: fr
 layout: holiday
+ref: green-march
 title: Anniversaire de la Marche verte
-description: Célébrez le 52ème anniversaire de la Marche Verte en 2027, marquant la réclamation pacifique du Sahara marocain et le développement transformateur depuis 1975.
 image: green-march.webp
 permalink: /fr/feries/2027/:title:output_ext
 startDate: 2027-11-06

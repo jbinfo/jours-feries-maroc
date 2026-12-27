@@ -1,0 +1,42 @@
+{%- comment -%}All the holidays of a year. include.year: number{%- endcomment -%}
+{%- assign labels = site.data.labels -%}
+{%- assign rows = site.data.holiday_years[include.year][page.lang] -%}
+{%- assign detailed = rows.first.facts -%}
+{%- assign provisional = false -%}
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">{{ labels.date[page.lang] }}</th>
+                <th scope="col">{{ labels.holiday[page.lang] }}</th>
+                {%- if detailed -%}
+                    <th scope="col">{{ labels.public[page.lang] }}</th>
+                    <th scope="col">{{ labels.private[page.lang] }}</th>
+                {%- endif -%}
+            </tr>
+        </thead>
+        <tbody>
+            {%- for row in rows -%}
+                <tr>
+                    <td><time datetime="{{ row.first | date: '%Y-%m-%d' }}">{{ row.date }}</time>{% if row.facts.provisional %}{% assign provisional = true %}*{% endif %}</td>
+                    <td><a href="{{ row.url }}">{{ row.name }}</a></td>
+                    {%- if detailed -%}
+                        <td>
+                            {%- if page.lang == 'fr' -%}{{ row.facts.public_days }} jour{% if row.facts.public_days > 1 %}s{% endif %}
+                            {%- elsif page.lang == 'en' -%}{{ row.facts.public_days }} day{% if row.facts.public_days > 1 %}s{% endif %}
+                            {%- else -%}{% if row.facts.public_days > 1 %}يومان{% else %}يوم واحد{% endif %}{%- endif -%}
+                        </td>
+                        <td>
+                            {%- if page.lang == 'fr' -%}{{ row.facts.private_days }} jour{% if row.facts.private_days > 1 %}s{% endif %}
+                            {%- elsif page.lang == 'en' -%}{{ row.facts.private_days }} day{% if row.facts.private_days > 1 %}s{% endif %}
+                            {%- else -%}{% if row.facts.private_days > 1 %}يومان{% else %}يوم واحد{% endif %}{%- endif -%}
+                            {%- if row.facts.private_days < row.facts.public_days %} {% if page.lang == 'fr' %}(2 dans certaines entreprises){% elsif page.lang == 'en' %}(2 in some companies){% else %}(يومان في بعض المقاولات){% endif %}{% endif -%}
+                        </td>
+                    {%- endif -%}
+                </tr>
+            {%- endfor -%}
+        </tbody>
+    </table>
+</div>
+{%- if provisional -%}<p class="small">{{ labels.provisional_note[page.lang] }}</p>{%- endif -%}
+{%- if detailed -%}<p class="small">{{ labels.private_note[page.lang] }}</p>{%- endif -%}

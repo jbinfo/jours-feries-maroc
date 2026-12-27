@@ -1,6 +1,7 @@
 ---
 lang: en
 layout: holiday
+ref: new-year
 title: New Year
 description: Celebrate Morocco's New Year 2026 with insights on 2025 achievements, economic growth, special events, and what’s ahead for the Kingdom's bright future.
 image: nouvel-an-2026-2.webp

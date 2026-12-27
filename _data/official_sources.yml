@@ -1,0 +1,21 @@
+# The only sources quoted for the public holidays, chosen by the site owner. Checked on 2026-12-27.
+# maroc: full national list. mmsp: days off per holiday in public offices (without October 31 so far).
+# bdj: text of the public-sector decree (without January 14 and October 31 so far).
+maroc:
+  url: "https://maroc.ma/fr/le-maroc/fetes-nationales-et-religieuses"
+  url_en: "https://maroc.ma/en/morocco/religious-and-national-holidays"
+  url_ar: "https://maroc.ma/ar/%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8/%D8%A7%D9%84%D8%A3%D8%B9%D9%8A%D8%A7%D8%AF-%D8%A7%D9%84%D8%AF%D9%8A%D9%86%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9"
+  fr: "Maroc.ma, portail officiel : fêtes nationales et religieuses"
+  en: "Maroc.ma, official portal: religious and national holidays"
+  ar: "Maroc.ma، البوابة الرسمية: الأعياد الدينية والوطنية"
+mmsp:
+  url: "https://www.mmsp.gov.ma/fr/nos-metiers/horaires-de-travail-et-jours-f%C3%A9ri%C3%A9s"
+  url_ar: "https://www.mmsp.gov.ma/ar/%D9%88%D8%B8%D8%A7%D8%A6%D9%81%D9%86%D8%A7/%D8%B3%D8%A7%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%B9%D9%85%D9%84-%D9%88%D8%A7%D9%84%D8%B9%D8%B7%D9%84-%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9"
+  fr: "Ministère de la Réforme de l'Administration : horaires de travail et jours fériés"
+  en: "Ministry of Administration Reform: working hours and public holidays (in French)"
+  ar: "وزارة إصلاح الإدارة: ساعات العمل والعطل الرسمية"
+bdj:
+  url: "https://bdj.mmsp.gov.ma/Fr/Document/9417-D%C3%A9cret-n-2-77-169-du-9-rebia-I-1397-28-f%C3%A9vrier-1.aspx?KeyPath=594%2F596%2F597%2F9417"
+  fr: "Décret n° 2-77-169 fixant la liste des jours fériés chômés dans les administrations"
+  en: "Decree no. 2-77-169, list of public holidays in government offices (in French)"
+  ar: "المرسوم رقم 2.77.169 بتحديد لائحة أيام الأعياد في الإدارات العمومية (بالفرنسية)"

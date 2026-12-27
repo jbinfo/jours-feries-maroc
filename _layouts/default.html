@@ -15,7 +15,9 @@
                 {%- assign title_with_year = site.title[page.lang] | replace: '{YEAR}', current_year -%}
                 {{ title_with_year | strip_newlines | xml_escape }}
             {%- else -%} 
-                {%- if page.layout == 'post' or page.path contains '/search' -%}
+                {%- if page.facts -%}
+                    {{- page.facts.heading | xml_escape -}}{%- if page.lang == 'fr' %} : {% else %}: {% endif -%}{{- page.facts.first_day -}}
+                {%- elsif page.layout == 'post' or page.path contains '/search' -%}
                     {{- page.title | xml_escape -}}
                 {%- else -%}
                     {%- if page.url contains 'feries' and page.url contains '.html'  -%}

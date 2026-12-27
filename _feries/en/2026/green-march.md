@@ -1,16 +1,17 @@
 ---
 lang: en
 layout: holiday
+ref: green-march
 title: Anniversary of the Green March
-description: Celebrate the 51th anniversary of Green March Day in 2026, honoring Morocco's peaceful reclamation of the Sahara and its transformative development since 1975.
+description: Celebrate the 51st anniversary of Green March Day in 2026, honoring Morocco's peaceful reclamation of the Sahara and its transformative development since 1975.
 image: green-march.webp
 permalink: /en/feries/2026/:title:output_ext
 startDate: 2026-11-06
 endDate: 2026-11-06
 ---
-## The 50th Anniversary of Green March Day: Honoring a Unified Legacy
+## The 51st Anniversary of Green March Day: Honoring a Unified Legacy
 
-Green March Day, celebrated annually on November 6, holds a significant place in Morocco’s national identity. In 2026, the country will commemorate the 50th anniversary of the Green March, a pivotal moment in its history that marked the peaceful reclaiming of the Moroccan Sahara. This day is not only a time for national pride but also a moment to reflect on the incredible development and progress that Morocco has made in the region since 1975. The Green March was an unprecedented peaceful demonstration, where over 350,000 unarmed Moroccan citizens, along with soldiers, marched into the Sahara to assert Morocco’s sovereignty over its southern provinces. This bold action, led by King Hassan II, was a direct response to the 1975 International Court of Justice advisory opinion that questioned Morocco’s territorial claims.
+Green March Day, celebrated annually on November 6, holds a significant place in Morocco’s national identity. In 2026, the country will commemorate the 51st anniversary of the Green March, a pivotal moment in its history that marked the peaceful reclaiming of the Moroccan Sahara. This day is not only a time for national pride but also a moment to reflect on the incredible development and progress that Morocco has made in the region since 1975. The Green March was an unprecedented peaceful demonstration, where over 350,000 unarmed Moroccan citizens, along with soldiers, marched into the Sahara to assert Morocco’s sovereignty over its southern provinces. This bold action, led by King Hassan II, was a direct response to the 1975 International Court of Justice advisory opinion that questioned Morocco’s territorial claims.
 
 ### The Historic Green March
 
@@ -56,4 +57,4 @@ As part of its commitment to sustainable development, Morocco has invested heavi
 
 ### A Vision for the Future
 
-As Morocco prepares to celebrate the 50th anniversary of the Green March in 2026, it reflects on the progress made in the Sahara over the past half-century. The development of key infrastructure projects, combined with strong international support and Morocco’s unwavering commitment to the region, has transformed the Sahara into a prosperous and integral part of the country. The Green March remains a powerful symbol of Morocco’s unity and determination, and it will continue to inspire future generations as Morocco looks toward an even brighter future for the Sahara.
+As Morocco prepares to celebrate the 51st anniversary of the Green March in 2026, it reflects on the progress made in the Sahara over the past half-century. The development of key infrastructure projects, combined with strong international support and Morocco’s unwavering commitment to the region, has transformed the Sahara into a prosperous and integral part of the country. The Green March remains a powerful symbol of Morocco’s unity and determination, and it will continue to inspire future generations as Morocco looks toward an even brighter future for the Sahara.

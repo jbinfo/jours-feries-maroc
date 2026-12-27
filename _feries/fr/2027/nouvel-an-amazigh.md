@@ -1,8 +1,8 @@
 ---
 lang: fr
 layout: holiday
+ref: amazigh-new-year
 title: Nouvel an Amazigh 2977 -
-description: Yennayer 2977 marque le début de l'An Amazigh en 2027, célébré le 14 janvier. Il repose sur le calendrier agricole ancien, suivant le calendrier julien, 13 jours avant le grégorien.
 image: nouvel-an-amazigh-2027.webp
 permalink: /fr/feries/2027/:title:output_ext
 startDate: 2027-01-14
@@ -39,7 +39,7 @@ Les mets préparés pour le Nouvel An Amazigh sont un élément essentiel de cet
 
 ### Reconnaissance Officielle du Nouvel An Amazigh
 
-En 2024, le Maroc a officiellement reconnu le Nouvel An Amazigh comme jour férié national. Cet événement marque une avancée majeure pour la reconnaissance de l’identité et de la culture amazighe au sein du pays. Ce geste symbolise l’intégration des traditions amazighes dans le cadre plus large de la diversité culturelle marocaine, renforçant ainsi l'importance du patrimoine amazigh dans l’histoire et l’avenir du pays.
+Le 3 mai 2023, le Cabinet royal a annoncé la décision du roi Mohammed VI de faire du Nouvel An amazigh un jour férié national officiel et payé. Il a été chômé pour la première fois le 14 janvier 2024. Cet événement marque une avancée majeure pour la reconnaissance de l’identité et de la culture amazighe au sein du pays. Ce geste symbolise l’intégration des traditions amazighes dans le cadre plus large de la diversité culturelle marocaine, renforçant ainsi l'importance du patrimoine amazigh dans l’histoire et l’avenir du pays.
 
 Le Nouvel An Amazigh 2977 est une fête qui réunit traditions, musique, gastronomie et célébration communautaire. Avec la reconnaissance officielle de cette journée comme fête nationale, le Maroc souligne la richesse de son héritage multiculturel. Cette célébration offre non seulement l'occasion de préserver les coutumes ancestrales, mais aussi de partager un moment de réflexion sur l'identité et l’unité des peuples amazighs au sein de la nation marocaine.
 

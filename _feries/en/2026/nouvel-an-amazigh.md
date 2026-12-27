@@ -1,6 +1,7 @@
 ---
 lang: en
 layout: holiday
+ref: amazigh-new-year
 title: Amazigh New Year 2976 -
 description: In 2026, Yennayer will celebrate the Amazigh New Year on January 14, marking the start of the year 2975 according to the ancient agrarian Amazigh calendar.
 image: nouvel-an-amazigh-2026.webp

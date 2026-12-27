@@ -1,6 +1,7 @@
 ---
 lang: fr
 layout: holiday
+ref: eid-al-adha
 religious: true
 title: Aïd Al Adha
 description: En 2026 - 1447, l'Aïd al-Adha célèbre le sacrifice d'Abraham avec des rites religieux et partages, coïncidant avec le pèlerinage annuel à la Mecque.

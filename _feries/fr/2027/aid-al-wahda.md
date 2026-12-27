@@ -1,8 +1,8 @@
 ---
 lang: fr
 layout: holiday
+ref: unity-day
 title: Aid Al Wahda - Journée de l'Unité
-description: Le 31 octobre 2027, le Maroc célèbre pour la deuxième fois Aid Al Wahda (Journée de l'Unité), la fête nationale proclamée par Sa Majesté le Roi Mohammed VI, symbolisant l'unité nationale et l'intégrité territoriale du Royaume.
 image: aid-al-wahda.webp
 permalink: /fr/feries/2027/:title:output_ext
 startDate: 2027-10-31

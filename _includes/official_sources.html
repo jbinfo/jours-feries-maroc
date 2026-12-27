@@ -1,0 +1,9 @@
+{%- comment -%}List of links to official texts. include.keys: keys of _data/official_sources.yml{%- endcomment -%}
+<p class="small mb-1"><strong>{{ site.data.labels.sources[page.lang] }}</strong></p>
+<ul class="small">
+    {%- for key in include.keys -%}
+        {%- assign source = site.data.official_sources[key] -%}
+        {%- assign localUrl = 'url_' | append: page.lang -%}
+        <li><a href="{{ source[localUrl] | default: source.url }}" target="_blank" rel="noopener">{{ source[page.lang] }}</a></li>
+    {%- endfor -%}
+</ul>

@@ -1,9 +1,9 @@
 ---
 lang: en
 layout: holiday
+ref: eid-al-adha
 religious: true
 title: Eid Al Adha
-description: In 2027 - 1448, Eid al-Adha honors Abraham's sacrifice and coincides with the Hajj pilgrimage, celebrated with prayers, animal sacrifices, and sharing with the needy.
 permalink: /en/feries/2027/:title:output_ext
 startDate: 2027-05-17
 endDate: 2027-05-18

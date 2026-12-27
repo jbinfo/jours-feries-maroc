@@ -23,7 +23,14 @@
 
     {%- if linkWithoutLang == '' -%}{%- assign linkWithoutLang = '/' -%}{%- endif -%}
 
-    {%- if linkWithoutLang == pageUrlWithoutLang -%}
+    {%- assign isTranslation = false -%}
+    {%- if page.translation_key or link.translation_key -%}
+        {%- if link.translation_key == page.translation_key -%}{%- assign isTranslation = true -%}{%- endif -%}
+    {%- elsif linkWithoutLang == pageUrlWithoutLang -%}
+        {%- assign isTranslation = true -%}
+    {%- endif -%}
+
+    {%- if isTranslation -%}
         {%- if langs contains link.lang  -%}
         {%- else -%}
             

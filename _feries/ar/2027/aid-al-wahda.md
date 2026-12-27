@@ -1,14 +1,13 @@
 ---
 lang: ar
 layout: holiday
+ref: unity-day
 title: "عيد الوحدة"
-description: >
-   في 31 أكتوبر 2027، يحتفل المغرب للمرة الثانية بعيد الوحدة، العيد الوطني الذي أعلنه صاحب الجلالة الملك محمد السادس، يرمز إلى الوحدة الوطنية والوحدة الترابية للمملكة.
 image: aid-al-wahda.webp
 permalink: /ar/feries/2027/:title:output_ext
 startDate: 2027-10-31
 endDate: 2027-10-31
-celebrate_effects: true
+celebrate_effects: false
 ---
 
 ## عيد الوحدة: العيد الوطني الجديد للوحدة والوحدة الترابية للمغرب

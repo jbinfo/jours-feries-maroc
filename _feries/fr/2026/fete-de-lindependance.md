@@ -1,6 +1,7 @@
 ---
 lang: fr
 layout: holiday
+ref: independence-day
 title: Fête de l’indépendance
 description: En 2026, le Maroc célèbre les 70 ans de son indépendance, commémorant sa libération en 1956 avec des événements historiques et une grande fierté nationale.
 image: fete-de-lindependance-2026.webp

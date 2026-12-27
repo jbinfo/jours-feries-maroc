@@ -1,8 +1,8 @@
 ---
 lang: fr
 layout: holiday
+ref: throne-day
 title: Fête du trône
-description: En 2027, la fête du Trône célébrera le 28ème anniversaire de l'accession de Mohammed VI au trône, le 30 juillet 1999, avec des festivités nationales.
 image: fete-du-trone-2027.webp
 permalink: /fr/feries/2027/:title:output_ext
 startDate: 2027-07-30

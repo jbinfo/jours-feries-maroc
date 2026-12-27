@@ -14,6 +14,8 @@ holidays_years:
 </h1>
 
 {%- include next_holiday.html -%}
+{%- include year_summary.html year=page.holidays_years.first -%}
+{%- include calendar_download.html -%}
 
 <div data-provide="calendar" class="calendar d-none"></div>
 {%- include holidays_cardgroup.html include_holidays_accordion=page.include_holidays_accordion years=page.holidays_years -%}

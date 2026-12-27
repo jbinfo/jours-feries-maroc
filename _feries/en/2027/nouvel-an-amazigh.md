@@ -1,8 +1,8 @@
 ---
 lang: en
 layout: holiday
+ref: amazigh-new-year
 title: Amazigh New Year 2977 -
-description: In 2027, Yennayer will celebrate the Amazigh New Year on January 14, marking the start of the year 2977 according to the ancient agrarian Amazigh calendar.
 image: nouvel-an-amazigh-2027.webp
 permalink: /en/feries/2027/:title:output_ext
 startDate: 2027-01-14
@@ -11,11 +11,11 @@ celebrate_effects: true
 ---
 ### Amazigh New Year 2977: A Cultural Celebration in Morocco
 
-The Amazigh New Year, marking the year 2977 in the traditional Amazigh calendar, is a significant cultural event in Morocco. Celebrated each year in mid-January, it highlights the deep-rooted history, traditions, and identity of the Amazigh people, who have inhabited North Africa for thousands of years. This celebration, also known as **Yennayer**, has grown in importance, and 2024 marks the first time it is recognized as an official public holiday in Morocco, a reflection of the country’s appreciation for its rich Amazigh heritage.
+The Amazigh New Year, marking the year 2977 in the traditional Amazigh calendar, is a significant cultural event in Morocco. Celebrated each year in mid-January, it highlights the deep-rooted history, traditions, and identity of the Amazigh people, who have inhabited North Africa for thousands of years. This celebration, also known as **Yennayer**, has grown in importance, and since 2024 it has been an official public holiday in Morocco, a reflection of the country’s appreciation for its rich Amazigh heritage.
 
 ### When is the Celebration?
 
-The Amazigh New Year is celebrated on **January 14** every year, depending on the region. This date corresponds to the beginning of the agricultural year, rooted in a traditional farming calendar. The celebration is symbolic of a new season of growth and abundance, a wish for good harvests, prosperity, and well-being in the year to come.
+The Amazigh New Year is officially celebrated on **January 14** every year in Morocco. This date corresponds to the beginning of the agricultural year, rooted in a traditional farming calendar. The celebration is symbolic of a new season of growth and abundance, a wish for good harvests, prosperity, and well-being in the year to come.
 
 ### Traditions and Events
 
@@ -39,6 +39,6 @@ Food is an integral part of the Amazigh New Year, with special dishes prepared t
 
 ### Official Recognition of Yennayer
 
-In 2024, the Moroccan government declared the Amazigh New Year an official holiday. This is a significant milestone in recognizing the cultural importance of the Amazigh community, which makes up a large portion of Morocco's population. The decision to make this day a national holiday has been celebrated as a step toward greater inclusion of Amazigh traditions and values in the broader Moroccan cultural landscape.
+On May 3, 2023, the Royal Office announced King Mohammed VI’s decision to make the Amazigh New Year an official paid holiday. It was first observed as a day off on January 14, 2024. This is a significant milestone in recognizing the cultural importance of the Amazigh community, which makes up a large portion of Morocco's population. The decision to make this day a national holiday has been celebrated as a step toward greater inclusion of Amazigh traditions and values in the broader Moroccan cultural landscape.
 
 The Amazigh New Year, 2977 in the Amazigh calendar, is a celebration that honors the ancient traditions of the Amazigh people, blending agricultural rites, community, and cultural pride. With its recognition as an official public holiday in Morocco, this day serves as a reminder of the country's rich multicultural identity and its commitment to preserving and celebrating its diverse heritage.

@@ -1,8 +1,8 @@
 ---
 lang: en
 layout: holiday
+ref: green-march
 title: Anniversary of the Green March
-description: Celebrate the 52nd anniversary of Green March Day in 2027, honoring Morocco's peaceful reclamation of the Sahara and its transformative development since 1975.
 image: green-march.webp
 permalink: /en/feries/2027/:title:output_ext
 startDate: 2027-11-06

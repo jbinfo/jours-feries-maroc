@@ -1,6 +1,7 @@
 ---
 lang: fr
 layout: holiday
+ref: unity-day
 title: Aid Al Wahda - Journée de l'Unité
 description: Le 31 octobre 2026, le Maroc célèbre pour la première fois Aid Al Wahda (Journée de l'Unité), une nouvelle fête nationale proclamée par Sa Majesté le Roi Mohammed VI, symbolisant l'unité nationale et l'intégrité territoriale du Royaume.
 image: aid-al-wahda.webp

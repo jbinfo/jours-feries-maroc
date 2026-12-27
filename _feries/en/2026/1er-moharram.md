@@ -1,6 +1,7 @@
 ---
 lang: en
 layout: holiday
+ref: islamic-new-year
 religious: true
 title: 1st Moharram 1448 -
 description: In 2026 - 1448, the Islamic New Year, Moharram, will be a time of spiritual reflection and celebration for Muslim communities around the world.

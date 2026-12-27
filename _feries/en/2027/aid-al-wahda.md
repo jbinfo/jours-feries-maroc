@@ -1,8 +1,8 @@
 ---
 lang: en
 layout: holiday
+ref: unity-day
 title: Aid Al Wahda - Unity Day
-description: On October 31, 2027, Morocco celebrates Aid Al Wahda (Unity Day) for the second time, the national holiday proclaimed by His Majesty King Mohammed VI, symbolizing the national unity and territorial integrity of the Kingdom.
 image: aid-al-wahda.webp
 permalink: /en/feries/2027/:title:output_ext
 startDate: 2027-10-31

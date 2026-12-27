@@ -60,6 +60,17 @@
                             </li>
                         </ol>
                     </nav>
+                    {%- assign footerYears = "2027,2026,2025,2024" | split: "," -%}
+                    <nav aria-label="{{ site.data.labels.holidays_by_year[page.lang] }}">
+                        <ol class="breadcrumb small mb-0">
+                            {%- for year in footerYears -%}
+                                {%- capture yearUrl -%}/{{ page.lang }}/feries/{{ year }}/{%- endcapture -%}
+                                <li class="breadcrumb-item {% if page.lang == 'ar' %}breadcrumb-item-rtl{% endif %} small">
+                                    <a href="{{ yearUrl }}"{% if page.url == yearUrl %} aria-current="page"{% endif %}>{{ site.data.labels.holidays[page.lang] }} {{ year }}</a>
+                                </li>
+                            {%- endfor -%}
+                        </ol>
+                    </nav>
                 </div>
               </div>
         </div>

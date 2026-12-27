@@ -15,6 +15,9 @@ layout: default
         {%- if page.lang == 'ar' -%}
             <time datetime="{{ page.date }}">{{ page.date | date: "%d / %m / %Y" }}</time>
         {%- endif -%}
+        {%- assign publishedDay = page.date | date: "%Y-%m-%d" -%}
+        {%- assign updatedDay = page.last_modified_at | date: "%Y-%m-%d" -%}
+        {%- if updatedDay > publishedDay %} · {{ site.data.labels.updated[page.lang] }} <time datetime="{{ updatedDay }}">{% if page.lang == 'en' %}{{ page.last_modified_at | date: "%B %d, %Y" }}{% else %}{{ page.last_modified_at | date: "%d / %m / %Y" }}{% endif %}</time>{%- endif -%}
     </p>
 
     {%- include social.html -%}

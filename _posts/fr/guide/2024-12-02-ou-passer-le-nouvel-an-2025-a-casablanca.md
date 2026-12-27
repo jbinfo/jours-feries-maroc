@@ -2,19 +2,25 @@
 lang: fr
 layout: post
 holiday_link: anniversaire-de-la-marche-verte
-title: >
-    Où passer le Nouvel An 2025 à Casablanca ?  
-description: >
-    Découvrez où passer le Nouvel An 2025 à Casablanca avec ces 12 lieux incontournables. Profitez de menus gastronomiques, musique live, vues spectaculaires et ambiance festive.
+title: "Où passer le réveillon du Nouvel An à Casablanca ?"
+description: "12 restaurants et bars où passer le 31 décembre à Casablanca, avec leur emplacement et les questions à poser avant de réserver."
 permalink: /fr/morocco-travel-guide/:year/:title:output_ext
-image: happy-new-year-2025-casablanca.webp
+image: nouvel-an-2027.webp
 ---
-Célébrer le passage à la nouvelle année 2025 dans une ville aussi vibrante que Casablanca est une expérience inoubliable. Cette métropole marocaine, connue pour son dynamisme et son mélange unique de modernité et de traditions, regorge de lieux extraordinaires pour accueillir 2025 avec style. Que vous soyez amateur de gastronomie raffinée, de musique live, ou simplement à la recherche d’une soirée animée, Casablanca a tout ce qu’il vous faut. Voici 12 endroits incontournables où passer le Nouvel An à Casablanca, ainsi que des conseils pratiques pour une soirée mémorable.  
+Casablanca fête le 31 décembre au restaurant, dans les bars avec vue et sur la Corniche. Voici 12 adresses connues. Leurs soirées de réveillon changent chaque année : vérifiez le programme et le prix avant de réserver.
 
-## 12 Restaurants et lieux à découvrir pour le Nouvel An 2025 à Casablanca
+## Avant de réserver
+
+- **Appelez.** Demandez si l'établissement ouvre le 31, le prix du menu et ce qu'il comprend.
+- **Réservez à l'avance**, surtout pour une table avec vue sur la mer.
+- **Prévoyez le retour** avec votre hôtel ou une application de transport : les petits taxis sont rares après minuit.
+
+Le lendemain, 1er janvier, est un jour férié dans le public comme dans le privé : voir la page [Nouvel An 2027](/fr/feries/2027/nouvel-an.html).
+
+## 12 adresses à Casablanca
 
 ### 1. Rick’s Café
-Inspiré par le célèbre film *Casablanca*, Rick’s Café offre une atmosphère vintage avec un décor Art déco. Le menu du Nouvel An inclut des plats internationaux et marocains accompagnés de musique jazz en live.  
+Inspiré par le célèbre film *Casablanca*, Rick’s Café offre une atmosphère vintage avec un décor Art déco. On y sert des plats marocains et internationaux, avec du jazz en live.  
 **Ce qui le rend spécial** : Son ambiance mythique et ses prestations musicales en font une option idéale pour une soirée romantique.  
 [Visiter le site](https://www.rickscafe.ma){:target="_blank"} | [Localisation sur Google Maps](https://maps.app.goo.gl/rCNXLeLZHa12x5Eb6){:target="_blank"}  
 
@@ -25,8 +31,8 @@ Situé dans une ancienne kasbah, ce restaurant propose une cuisine marocaine aut
 
 ### 3. Sky 28  
 Situé au 28e étage de l’hôtel Kenzi Tower, ce restaurant-bar offre une vue panoramique sur Casablanca.  
-**Ce qui le rend spécial** : La vue spectaculaire sur la ville illuminée à minuit est un moment à ne pas manquer.  
-[Visiter le site](https://www.kenzitowerhotel.com){:target="_blank"} | [Localisation sur Google Maps](https://maps.app.goo.gl/znC4naMYqZLE2axcA){:target="_blank"}  
+**Ce qui le rend spécial** : La vue sur la ville illuminée.  
+[Localisation sur Google Maps](https://maps.app.goo.gl/znC4naMYqZLE2axcA){:target="_blank"}  
 
 ### 4. Le Cabestan
 Ce restaurant emblématique en bord de mer propose une cuisine méditerranéenne et internationale raffinée.  
@@ -34,12 +40,12 @@ Ce restaurant emblématique en bord de mer propose une cuisine méditerranéenne
 [Visiter le site](https://www.lecabestan.com){:target="_blank"} | [Localisation sur Google Maps](https://maps.app.goo.gl/hR4mo4iqxnkBKgiC6){:target="_blank"}  
 
 ### 5. Boga Boga
-Un lieu convivial et animé, idéal pour les groupes. Le menu du Nouvel An inclut des spécialités marocaines et espagnoles.  
+Un lieu convivial et animé, idéal pour les groupes. La carte mêle spécialités marocaines et espagnoles.  
 **Ce qui le rend spécial** : L’atmosphère décontractée et les performances live séduisent les amateurs de fêtes dynamiques.  
 [Localisation sur Google Maps](https://maps.app.goo.gl/Wbg42vyNpZNa2UXt5){:target="_blank"}  
 
 ### 6. Oncle Blend
-Pour les amateurs de burgers et de steaks, ce restaurant propose une ambiance urbaine chic avec un menu spécial pour le Nouvel An.  
+Pour les amateurs de burgers et de steaks, ce restaurant propose une ambiance urbaine chic.  
 **Ce qui le rend spécial** : La qualité des ingrédients et le cadre moderne en font une option unique.  
 [Localisation sur Google Maps](https://maps.app.goo.gl/qgktZacGgvAzEkeC6){:target="_blank"}  
 
@@ -64,20 +70,11 @@ Ce bar-restaurant branché propose une fusion de saveurs internationales avec un
 [Localisation sur Google Maps](https://maps.app.goo.gl/qUNp5ypuUwahXBC37){:target="_blank"}  
 
 ### 11. Le Relais de Paris 
-Un restaurant français offrant une vue imprenable sur l’océan Atlantique et un menu gourmet pour le Nouvel An.  
+Un restaurant français offrant une vue imprenable sur l’océan Atlantique.  
 **Ce qui le rend spécial** : Le mariage du luxe et de la simplicité dans un cadre idyllique.  
 [Localisation sur Google Maps](https://maps.app.goo.gl/8zMUMwFy933dodAGA){:target="_blank"}  
 
 ### 12. Asia Bay
 Ce restaurant asiatique de luxe propose une fusion de saveurs japonaises et thaïlandaises dans un cadre moderne.  
 **Ce qui le rend spécial** : Une alternative unique pour ceux qui recherchent des saveurs exotiques.  
-[Localisation sur Google Maps](https://maps.app.goo.gl/ekcWmvgt52V4SrGM7){:target="_blank"}  
-
-## Conseils pour une Soirée Inoubliable  
-- **Réservez à l’avance** : Les places pour le Nouvel An partent vite.  
-- **Transport** : Utilisez des services comme inDrive pour faciliter vos déplacements.  
-- **Vérifiez les menus** : Certains lieux proposent des offres spéciales pour cette occasion.  
-
-**Partagez cet article!**
-
-Aidez vos amis à planifier une soirée mémorable à Casablanca.   
+[Localisation sur Google Maps](https://maps.app.goo.gl/ekcWmvgt52V4SrGM7){:target="_blank"}

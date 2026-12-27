@@ -1,13 +1,13 @@
 ---
 lang: en
 layout: holiday
+ref: mawlid
 religious: true
 title: Eid Al Mawlid
-description: In 2027 and 1449, Mawlid al-Nabi commemorates the birth of Prophet Muhammad with special prayers, poetry readings, and gatherings celebrating his teachings.
 image: aid-al-mawlid.webp
 permalink: /en/feries/2027/:title:output_ext
 startDate: 2027-08-15
-endDate: 2027-08-15
+endDate: 2027-08-16
 ---
 ### Eid Al Mawlid in Morocco 2027: A Time of Spiritual Reflection and Joyous Festivities
 

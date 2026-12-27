@@ -1,6 +1,7 @@
 ---
 lang: fr
 layout: holiday
+ref: revolution-day
 title: Révolution du Roi et du peuple
 description: En 2026, la Révolution du Roi et du Peuple commémorera la lutte contre les autorités coloniales françaises et la résistance pour préserver la monarchie alaouite.
 image: revolution-du-roi-et-du-peuple.webp

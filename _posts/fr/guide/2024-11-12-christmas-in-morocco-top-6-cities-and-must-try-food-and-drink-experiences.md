@@ -2,14 +2,14 @@
 lang: fr
 layout: post
 holiday_link: anniversaire-de-la-marche-verte
-title: >
-    Noël au Maroc : 6 Villes et Saveurs Festives à Découvrir
-description: >
-    Découvrez comment célébrer Noël au Maroc avec des activités et spécialités locales dans six villes, mélangeant charme et esprit festif.
+title: "Noël au Maroc : est-ce un jour férié, et où aller ?"
+description: "Le 25 décembre n'est pas férié au Maroc : administrations, banques et commerces restent ouverts. Que faire, manger et boire dans six villes à Noël."
 permalink: /fr/morocco-travel-guide/:year/:title:output_ext
 image: christmas-in-morocco-top-6-cities-and-must-try-food-and-drink-experiences.webp
 ---
-Noël au Maroc est une expérience unique, même si ce n’est pas une fête traditionnelle du pays. Avec son ambiance chaleureuse et ses paysages époustouflants, le Maroc se prête à des célébrations festives avec un mélange de culture et de gastronomie locale. Voici un guide des meilleures villes marocaines à visiter pendant Noël, avec des activités incontournables et des plats typiques pour savourer la saison.
+**Le 25 décembre n'est pas un jour férié au Maroc.** Il ne figure ni sur la liste officielle du public ni sur celle du privé : administrations, banques, commerces et transports fonctionnent comme un jour ordinaire. Dans les villes touristiques, beaucoup d'hôtels et de restaurants servent un dîner de Noël, souvent sur réservation. Les prochains jours fériés sont en janvier : voir la [liste 2027](/fr/feries/2027/).
+
+Voici quoi voir, manger et boire dans six villes si vous êtes au Maroc à Noël.
 
 ## Marrakech: L'Énergie des Souks et la Sérénité des Jardins
 

@@ -2,14 +2,14 @@
 lang: en
 layout: post
 holiday_link: anniversaire-de-la-marche-verte
-title: >
-    Christmas in Morocco: Top 6 Cities and Must-Try Food & Drink Experiences 
-description: >
-    Discover how to celebrate Christmas across six Moroccan cities with unique activities, foods, and drinks that bring local charm and holiday spirit together. 
+title: "Christmas in Morocco: Is It a Holiday, and Where to Go"
+description: "December 25 is not a public holiday in Morocco: offices, banks and shops stay open. What to do, eat and drink in six cities at Christmas."
 permalink: /en/morocco-travel-guide/:year/:title:output_ext
 image: christmas-in-morocco-top-6-cities-and-must-try-food-and-drink-experiences.webp
 ---
-Christmas in Morocco combines cultural exploration with a rich palette of flavors. While Christmas itself isn’t widely celebrated here, Morocco’s diverse landscapes, traditional foods, and famous hospitality create a warm, inviting holiday season. Here’s a guide to six Moroccan cities to experience Christmas activities paired with must-try local dishes and drinks.  
+**December 25 is not a public holiday in Morocco.** It is not on the official list for the public sector or the private sector, so offices, banks, shops and transport run as on any other working day. Hotels and restaurants in tourist cities often serve a Christmas dinner, usually with a booking. The next days off are in January: see the [2027 public holidays](/en/feries/2027/).
+
+Here is what to see, eat and drink in six cities if you are in Morocco at Christmas.
 
 ## Marrakech
 Marrakech is lively year-round, and during December, its souks and streets are full of festive energy.  

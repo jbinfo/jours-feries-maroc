@@ -16,12 +16,12 @@ At Feries.ma, our mission is to make planning your year easier by giving you a c
 
 ### What We Offer
 - **Public Holiday Calendar**: Stay informed about all official public holidays in Morocco, including their exact dates and significance.
-- **Festivals and Events**: Discover Morocco’s vibrant cultural celebrations and traditional festivals, offering insights into the country’s rich heritage.
+- **Free Calendar**: Download the [2027 calendar as a PDF](/en/morocco-calendar-2027-pdf.html) or add the public holidays to your phone.
 - **Travel Planning**: Learn how holidays might affect travel and services, helping you plan better for trips across Morocco.
 - **Traveler’s Guide**: Take advantage of our practical tips and recommendations for exploring Morocco, whether you’re a visitor or a resident eager to rediscover your country.
 
 ### Why Choose Feries.ma?
-- **Accurate Information**: We ensure all holiday dates and details are sourced from reliable and official channels.
+- **Sources You Can Check**: The list of holidays comes from the [official portal Maroc.ma](https://maroc.ma/en/morocco/religious-and-national-holidays), the [Ministry of Administration Reform](https://www.mmsp.gov.ma/fr/nos-metiers/horaires-de-travail-et-jours-f%C3%A9ri%C3%A9s) and [decree no. 2-77-169](https://bdj.mmsp.gov.ma/Fr/Document/9417-D%C3%A9cret-n-2-77-169-du-9-rebia-I-1397-28-f%C3%A9vrier-1.aspx?KeyPath=594%2F596%2F597%2F9417) (both in French). Religious dates come from the Ministry of Habous and Islamic Affairs. Until the ministry announces them, we mark them as provisional. Each page links to its sources.
 - **User-Friendly Interface**: Our platform is designed to provide information quickly and efficiently, making it accessible to everyone.
 - **Community Focus**: We celebrate Morocco’s culture and traditions, creating a space for sharing and learning.
 

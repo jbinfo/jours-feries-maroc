@@ -1,8 +1,8 @@
 ---
 lang: en
 layout: holiday
+ref: revolution-day
 title: Revolution of the King and the people
-description: The Revolution of the King and the People is, in the history of Morocco, the series of events which notably saw the French colonial authorities attempt to place Mohammed ben Arafa on the Alawite Throne.
 image: revolution-du-roi-et-du-peuple-2027.webp
 permalink: /en/feries/2027/:title:output_ext
 startDate: 2027-08-20
@@ -22,7 +22,7 @@ Two years later, in 1955, King Mohammed V returned triumphantly, signaling the b
 
 The **Revolution of the King and the People** is celebrated with great fervor every year, with events that reflect the unity between Morocco’s leadership and its citizens. The day is filled with patriotic activities that serve both to honor the past and to inspire future generations.
 
-1. **Royal Speech:** One of the most anticipated traditions on this day is the speech delivered by **King Mohammed VI**, the grandson of Mohammed V. This address typically reflects on the significance of the revolution and provides insights into Morocco’s current social, political, and economic state. It’s a moment for national reflection and future vision.
+1. **Royal pardon:** King Mohammed VI traditionally grants a pardon on this anniversary. The royal speech is no longer given on this day: the [Royal Office statement of November 4, 2025](https://maroc.ma/en/news/his-majesty-king-proclaims-october-31-unity-day-statement-royal-office) keeps it for Throne Day and the opening of Parliament.
 
 2. **Public Celebrations:** Across the country, towns and cities organize **parades, music performances, and cultural exhibitions**. Flags adorn streets and public spaces as a show of national pride. Patriotic songs, many of which were composed during the independence struggle, are played to evoke the spirit of resistance and solidarity.
 
@@ -38,4 +38,4 @@ More than just a holiday, the Revolution of the King and the People has become a
 
 As Moroccans commemorate the **74th anniversary** in 2027, the celebrations will not only honor the past but also look towards the future. The day emphasizes Morocco’s **journey toward freedom** and how the unity between the king and the people has shaped the nation’s trajectory.
 
-The 74th anniversary of the Revolution of the King and the People in 2027 marks yet another year of remembrance and national pride. Through speeches, parades, cultural events, and community initiatives, Morocco will celebrate this defining moment in its history with the same zeal as in years past. August 20th remains a symbol of unity, resilience, and a shared vision for a prosperous future under the continued leadership of the monarchy, forever enshrined in the hearts of the Moroccan people.
+The 74th anniversary of the Revolution of the King and the People in 2027 marks yet another year of remembrance and national pride. Through ceremonies, parades, cultural events, and community initiatives, Morocco will celebrate this defining moment in its history with the same zeal as in years past. August 20th remains a symbol of unity, resilience, and a shared vision for a prosperous future under the continued leadership of the monarchy, forever enshrined in the hearts of the Moroccan people.

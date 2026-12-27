@@ -4,11 +4,11 @@ layout: post
 holiday_link: anniversaire-de-la-marche-verte
 title: >
     How to Dress to Go to Marrakech in December?
-description: >
-    Pack light layers, warm jackets, and comfortable shoes for Marrakech in December, where mild days (19°C) and chilly nights (6°C) define the season.
+description: "Marrakech in December: about 19°C by day and 6°C at night. What to pack, for men and women, and what changes in November and January."
 permalink: /en/morocco-travel-guide/:year/:title:output_ext
 image: how-to-dress-to-go-to-marrakech-in-december.webp
 tags: morocco marrakech december
+translation_key: what-to-wear-december
 ---
 Marrakech is a city of contrasts, where the warm embrace of the midday sun gives way to chilly evenings. With daytime temperatures averaging 19°C (66°F) and nights dipping to around 6°C (43°F), dressing appropriately is essential to fully enjoy your December visit. Adding local dining experiences, especially dishes that provide warmth, can make your trip even more memorable.  
 
@@ -84,15 +84,10 @@ Marrakech is not just a visual and cultural delight but also a culinary haven. L
 - Stylish ankle boots for evenings  
 - Hiking boots for day trips  
 
-## Extra Tips From Travelers  
+## What about November or January?
 
-1. **"Always Carry a Scarf"**  
-   - Many Tripadvisor reviewers suggest carrying a scarf or shawl not only for warmth but also for modesty when visiting traditional areas.  
+The suitcase is the same from November to February: mild, sunny days and cold evenings. In November, a light jacket is often enough during the day. In January, the coldest month, add a proper coat and one more sweater, because many riads have little heating. For men, trousers with a shirt or T-shirt and a jacket work everywhere; shorts look like beachwear, except on a hike.
 
-2. **"Think in Layers"**  
-   - Morning markets, sunny afternoons, and cool evenings require clothing that can adapt to changing temperatures.  
+A scarf is the most useful thing in the bag: it keeps you warm in the evening and covers your shoulders in traditional places.
 
-3. **"Invest in Quality Footwear"**  
-   - Multiple reviewers emphasize the importance of comfortable shoes, as exploring Marrakech often means long walks on uneven surfaces.  
-
-December in Marrakech offers the perfect blend of cultural richness, mild weather, and culinary delights. With thoughtful packing and a taste for local cuisine, your winter escape will be both comfortable and unforgettable.  
+December in Marrakech offers the perfect blend of cultural richness, mild weather, and culinary delights. With thoughtful packing and a taste for local cuisine, your winter escape will be both comfortable and unforgettable.

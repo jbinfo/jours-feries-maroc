@@ -1,6 +1,7 @@
 ---
 lang: en
 layout: holiday
+ref: oued-eddahab
 title: Allegiance Oued Eddahab
 description: This day commemorates the return of the Oued Eddahab region to Morocco in 1979. Ceremonies and patriotic activities are organized to celebrate this historic event.
 image: allegeance-oued-eddahab.webp

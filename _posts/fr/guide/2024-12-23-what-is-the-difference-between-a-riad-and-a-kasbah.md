@@ -62,9 +62,9 @@ Les riads et les kasbahs reflètent tous deux l’histoire riche et les influenc
 3. **Dar Seffarine :** Alliant charme historique et confort moderne au cœur de la médina.
 
 **Kasbahs :**
-1. **Kasbah de Chefchaouen :** Bien que Chefchaouen soit célèbre pour ses murs bleus, sa kasbah offre des aperçus historiques.
-2. **Kasbah Boulaouane :** Une forteresse surplombant la rivière Oum Er-Rbia, connue pour son importance stratégique.
-3. **Kasbah Cherarda :** Située près de Fès, elle servait autrefois de poste militaire.
+1. **Kasbah Cherarda :** Construite au XVIIe siècle à côté de la médina, elle servait autrefois de poste militaire.
+
+Plus loin, la **kasbah de Chefchaouen** se dresse au milieu de la ville bleue, et la **kasbah Boulaouane** domine l'Oum Er-Rbia, entre Casablanca et Marrakech.
 
 ### Ouarzazate
 **Riads :**

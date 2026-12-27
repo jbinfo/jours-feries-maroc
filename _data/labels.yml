@@ -1,0 +1,20 @@
+date:       { fr: "Date", en: "Date", ar: "التاريخ" }
+holiday:    { fr: "Fête", en: "Holiday", ar: "العيد" }
+public:     { fr: "Secteur public", en: "Public sector", ar: "القطاع العام" }
+private:    { fr: "Secteur privé", en: "Private sector", ar: "القطاع الخاص" }
+sources:    { fr: "Sources officielles", en: "Official sources", ar: "المصادر الرسمية" }
+other_years: { fr: "Dates par année", en: "Dates by year", ar: "التواريخ حسب السنوات" }
+year:       { fr: "Année", en: "Year", ar: "السنة" }
+provisional: { fr: "date provisoire", en: "provisional date", ar: "تاريخ مؤقت" }
+provisional_note:
+  fr: "* Date provisoire, fixée par l'observation de la lune. Le ministère des Habous l'annonce la veille au soir pour l'Aïd al-Fitr et le 1er Moharram, une dizaine de jours avant pour l'Aïd al-Adha et l'Aïd al-Mawlid."
+  en: "* Provisional date, set by the moon sighting. The Ministry of Habous announces it the evening before for Eid al-Fitr and the Islamic New Year, and about ten days before for Eid al-Adha and Eid al-Mawlid."
+  ar: "* تاريخ مؤقت رهين بمراقبة الهلال. تعلنه وزارة الأوقاف والشؤون الإسلامية مساء اليوم السابق بالنسبة لعيد الفطر وفاتح محرم، وقبل نحو عشرة أيام بالنسبة لعيد الأضحى وعيد المولد النبوي."
+private_note:
+  fr: "Secteur privé : usage courant des entreprises. Votre contrat ou votre convention collective peut prévoir d'autres jours."
+  en: "Private sector: common company practice. Your contract or collective agreement may set different days."
+  ar: "القطاع الخاص: حسب المعمول به في المقاولات. قد ينص عقد الشغل أو الاتفاقية الجماعية على أيام أخرى."
+updated:    { fr: "Mis à jour le", en: "Updated", ar: "آخر تحديث" }
+related:    { fr: "À lire aussi", en: "Read also", ar: "اقرأ أيضا" }
+holidays:   { fr: "Jours fériés", en: "Public holidays", ar: "العطل الرسمية" }
+holidays_by_year: { fr: "Jours fériés par année", en: "Public holidays by year", ar: "العطل الرسمية حسب السنوات" }

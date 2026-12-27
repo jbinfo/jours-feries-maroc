@@ -1,6 +1,7 @@
 ---
 lang: fr
 layout: holiday
+ref: islamic-new-year
 religious: true
 title: 1er Moharram 1448 -
 description: En 2026 - 1448, le Nouvel An de l'Hégire, Moharram, marquera un moment de réflexion spirituelle et de célébration pour les communautés musulmanes.

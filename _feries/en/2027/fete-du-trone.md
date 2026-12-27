@@ -1,8 +1,8 @@
 ---
 lang: en
 layout: holiday
+ref: throne-day
 title: Throne Party
-description: In 2027, Throne Day will commemorate the 28th anniversary of King Mohammed VI's enthronement on July 30, 1999, with national celebrations across Morocco.
 image: fete-du-trone-2027.webp
 permalink: /en/feries/2027/:title:output_ext
 startDate: 2027-07-30

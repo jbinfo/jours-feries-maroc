@@ -1,6 +1,7 @@
 ---
 lang: fr
 layout: holiday
+ref: new-year
 title: Nouvel An
 description: >
    En 2026, le Maroc fêtera le Nouvel An avec des festivités et des rassemblements familiaux, marquant un moment de réflexion et de nouveaux départs.

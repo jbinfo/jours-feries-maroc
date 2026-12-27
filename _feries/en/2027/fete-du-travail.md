@@ -1,8 +1,8 @@
 ---
 lang: en
 layout: holiday
+ref: labour-day
 title: Labor Day
-description: In 2027, Labor Day on May 1st will honor workers worldwide, with significant demonstrations highlighting the strength and achievements of the labor movement.
 image: fete-du-travail.webp
 permalink: /en/feries/2027/:title:output_ext
 startDate: 2027-05-01

@@ -3,66 +3,42 @@ lang: fr
 layout: post
 year: 2025
 holiday_link: anniversaire-de-la-marche-verte
-title: >
-    Quelle est l'année Amazigh actuelle ?
-description: >
-    Quelle est l'année Amazigh actuelle ? Découvrez l'année Amazigh 2975, l'histoire de "Yennayer", et les traditions de cette fête nationale au Maroc.
+title: "Quelle est l'année amazighe actuelle ?"
+description: "L'année amazighe change le 14 janvier au Maroc : ajoutez 950 à l'année grégorienne. L'an 2977 commence le jeudi 14 janvier 2027."
 permalink: /fr/feries/2025/:title:output_ext
-image: nouvel-an-amazigh-2025.webp
+image: nouvel-an-amazigh-2027.webp
+translation_key: amazigh-calendar-year
 ---
-L'année Amazigh actuelle est **2975** (à partir de janvier 2025). Le Nouvel An amazigh, connu sous le nom de "Yennayer", marque le début du calendrier agricole des Amazighs au Maroc et en Afrique du Nord.  
+{%- assign today = 'now' | date: '%m%d' | plus: 0 -%}
+{%- assign amazighYear = 'now' | date: '%Y' | plus: 950 -%}
+{%- if today < 114 -%}{%- assign amazighYear = amazighYear | minus: 1 -%}{%- endif -%}
 
-Depuis peu, le **[14 janvier](/{{ page.lang }}/feries/2025/nouvel-an-amazigh.html)** est officiellement reconnu comme un [jour férié au Maroc](/{{ page.lang }}/feries/2025/), témoignant de l'importance nationale de cette célébration historique et culturelle. Cet article explore l'importance du calendrier amazigh, les traditions de "Yennayer", et les festivités organisées pour célébrer le Nouvel An amazigh.  
+**Nous sommes en {{ amazighYear }}.** Au Maroc, l'année amazighe change le 14 janvier : l'an 2977 commence le jeudi 14 janvier 2027.
 
-## Le calendrier amazigh : Un symbole de la terre et de la continuité  
+## Comment calculer l'année amazighe
 
-Le calendrier amazigh est un système solaire agricole utilisé depuis plus de 3000 ans. Il aurait vu le jour avec le couronnement du roi amazigh **Sheshonq** en Égypte ancienne, vers 950 av. J.-C.  
+Ajoutez 950 à l'année du calendrier grégorien. Avant le 14 janvier, enlevez 1, car la nouvelle année amazighe n'a pas encore commencé.
 
-Pour calculer l'année Amazigh actuelle, il suffit d'ajouter 950 à l'année grégorienne :  
-- 2025 (année grégorienne) + 950 = 2975 (année Amazigh).  
+| Date | Année amazighe |
+|---|---|
+| 13 janvier 2027 | 2976 |
+| 14 janvier 2027 | 2977 |
+| 31 décembre 2027 | 2977 |
+| 14 janvier 2028 | 2978 |
+{: .table}
 
-### Qu’est-ce que "Yennayer" ?  
+## D'où vient ce chiffre
 
-"Yennayer" marque le premier jour de l'année Amazigh et est célébré chaque année le **14 janvier** au Maroc. C'est une période pour honorer le lien profond entre les Amazighs et la terre, et pour célébrer leur identité culturelle.  
+Le compte des années part du règne de Chéchonq Ier, un pharaon d'origine libyenne monté sur le trône d'Égypte vers 950 avant J.-C. Ce point de départ est un choix moderne : ce sont des militants amazighs du XXe siècle qui l'ont adopté. Le calendrier agricole, lui, est bien plus ancien. Il suit l'année julienne, en retard de 13 jours sur le calendrier grégorien, ce qui place son premier jour à la mi-janvier.
 
-### Traditions de "Yennayer" au Maroc  
+C'est aussi pour cela que la date varie selon les pays : le Maroc a retenu le 14 janvier, l'Algérie le 12.
 
-#### 1. **Plats traditionnels**  
-Les familles Amazighs préparent des plats spéciaux symbolisant l'abondance et la prospérité. Parmi les plus populaires :  
-- **Couscous aux sept légumes** : Un plat représentant la fertilité et les bénédictions.  
-- **Takla** : Une bouillie traditionnelle à base de maïs, garnie d'huile d'olive ou d'argan, incontournable pour cette célébration.  
+## Yennayer, le premier jour de l'année
 
-#### 2. **Musique et danses traditionnelles**  
-Les villages amazighs s'animent avec des danses collectives telles que l'**Ahwach** et l'**Ahidous**, où les habitants se rassemblent pour interpréter des chansons racontant des histoires sur la terre et l'identité.  
+Yennayer est le nom du premier mois et, par extension, de la fête. Au Maroc, on l'appelle aussi *Id Yennayer* ou *Hagouza*. On y partage un couscous aux sept légumes ou une *tagoula*, bouillie d'orge ou de maïs servie avec du beurre, du miel ou de l'huile d'argan. Dans le Souss et l'Atlas, la soirée continue avec les danses collectives, *ahwach* et *ahidous*.
 
-#### 3. **Vêtements traditionnels**  
-Les femmes Amazighs portent des **robes takchita ornées** de broderies détaillées et des bijoux en argent traditionnels, tandis que les hommes arborent des robes Amazighs brodées, reflétant leur fierté culturelle.  
+Pour souhaiter une bonne année : **Asggas ameggaz !**
 
-#### 4. **Solidarité communautaire**  
-"Yennayer" est aussi un moment pour renforcer les liens sociaux. Les familles et les voisins partagent des repas et se réunissent dans une ambiance conviviale, favorisant l'unité et la solidarité.  
+## Un jour férié payé
 
-### "Yennayer" comme fête nationale au Maroc  
-
-Dans une démarche historique, le Maroc a officiellement reconnu le **14 janvier** comme jour férié national pour célébrer le Nouvel An amazigh. Cette décision met en lumière l'importance de la culture Amazigh comme partie intégrante de l'identité marocaine.  
-
-### La symbolique du Nouvel An amazigh  
-
-#### 1. **Un lien avec la terre**  
-"Yennayer" marque le début d'une nouvelle saison agricole, symbolisant le lien profond entre les communautés Amazighs et la nature.  
-
-#### 2. **Préserver le patrimoine**  
-Grâce à "Yennayer", les Amazighs honorent leur riche tradition et la transmettent aux générations futures.  
-
-#### 3. **Diversité culturelle**  
-"Yennayer" contribue à la richesse culturelle du Maroc, renforçant l'identité pluraliste de la nation.  
-
-### Comment célébrer l'année Amazigh 2975 ?  
-
-- **Visiter les villages amazighs** : Découvrez les festivités traditionnelles dans les villages qui préservent leur patrimoine culturel.  
-- **Goûter la cuisine traditionnelle** : Savourez les plats uniques préparés pour "Yennayer".  
-- **Participer aux événements culturels** : Prenez part aux spectacles de danse, festivals musicaux et expositions artistiques.  
-- **Apprendre l’histoire Amazigh** : Profitez de cette occasion pour approfondir vos connaissances sur le calendrier amazigh et ses origines.  
-
-La question "Quelle est l'année Amazigh actuelle ?" nous emmène dans un voyage à travers les traditions anciennes et le riche patrimoine célébré chaque année par les communautés Amazighs. L'année [2975](/{{ page.lang }}/feries/2025/nouvel-an-amazigh.html) apporte un nouvel espoir et un renouveau tout en honorant une identité culturelle fièrement préservée, essentielle au tissu national marocain.  
-
-**Bonne année Amazigh ! Asgas Ameggaz !**  
+Le Cabinet royal a annoncé le 3 mai 2023 que le Nouvel An amazigh devenait un jour férié national officiel et payé. Il a été chômé pour la première fois le 14 janvier 2024. Il concerne le secteur public et le secteur privé. Le détail et les textes officiels sont sur la page [Nouvel An amazigh 2027](/fr/feries/2027/nouvel-an-amazigh.html).
