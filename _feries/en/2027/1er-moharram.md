@@ -8,6 +8,7 @@ image: 1er-moharram-1449.webp
 permalink: /en/feries/2027/:title:output_ext
 startDate: 2027-06-06
 endDate: 2027-06-06
+celebrate_effects: true
 ---
 ## The New Year of the Hegira in Morocco: Tradition and Celebration
 

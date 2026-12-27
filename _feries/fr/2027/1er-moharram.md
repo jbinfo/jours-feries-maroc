@@ -8,6 +8,7 @@ image: 1er-moharram-1449.webp
 permalink: /fr/feries/2027/:title:output_ext
 startDate: 2027-06-06
 endDate: 2027-06-06
+celebrate_effects: true
 ---
 ## Le Nouvel An de l’Hégire au Maroc : Tradition et Célébration
 

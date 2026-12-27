@@ -7,6 +7,7 @@ image: nouvel-an-2027.webp
 permalink: /en/feries/2027/:title:output_ext
 startDate: 2027-01-01
 endDate: 2027-01-01
+celebrate_effects: true
 ---
 ## New Year 2027 in Morocco: A Look Ahead and a Reflection on 2026
 

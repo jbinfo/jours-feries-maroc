@@ -8,7 +8,7 @@ image: nouvel-an-2027.webp
 permalink: /ar/feries/2027/:title:output_ext
 startDate: 2027-01-01
 endDate: 2027-01-01
-celebrate_effects: false
+celebrate_effects: true
 ---
 ## رأس السنة الميلادية 2027 في المغرب
 

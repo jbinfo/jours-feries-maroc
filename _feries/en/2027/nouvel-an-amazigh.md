@@ -7,6 +7,7 @@ image: nouvel-an-amazigh-2027.webp
 permalink: /en/feries/2027/:title:output_ext
 startDate: 2027-01-14
 endDate: 2027-01-14
+celebrate_effects: true
 ---
 ### Amazigh New Year 2977: A Cultural Celebration in Morocco
 

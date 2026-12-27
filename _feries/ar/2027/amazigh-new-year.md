@@ -8,7 +8,7 @@ image: nouvel-an-amazigh-2027.webp
 permalink: /ar/feries/2027/:title:output_ext
 startDate: 2027-01-14
 endDate: 2027-01-14
-celebrate_effects: false
+celebrate_effects: true
 ---
 ## ينّاير - رأس السنة الأمازيغية 2027
 

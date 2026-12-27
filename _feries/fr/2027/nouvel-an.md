@@ -8,6 +8,7 @@ image: nouvel-an-2027.webp
 permalink: /fr/feries/2027/:title:output_ext
 startDate: 2027-01-01
 endDate: 2027-01-01
+celebrate_effects: true
 ---
 ## Le Maroc en 2027 : Une année d'accomplissements et d'ambitions
 

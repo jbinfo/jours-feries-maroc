@@ -8,7 +8,7 @@ image: 1er-moharram-1449.webp
 permalink: /ar/feries/2027/:title:output_ext
 startDate: 2027-06-06
 endDate: 2027-06-06
-celebrate_effects: false
+celebrate_effects: true
 ---
 ## رأس السنة الهجرية 2027 - فاتح محرم
 
