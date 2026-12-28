@@ -2,6 +2,7 @@
 # embassy in charge (see url). Checked on 2026-12-27. No news sites: some still copy the French calendar of May 11,
 # replaced on June 1.
 #   first, last: first and last day without class. moon: true -> depends on the moon sighting
+#   days: other days without class. unlisted_holidays: true -> the calendar leaves out some public holidays
 names:
   autumn:   { fr: "Automne", en: "Autumn break", ar: "عطلة الخريف" }
   october:  { fr: "Mi-trimestre d'octobre", en: "October break", ar: "عطلة أكتوبر" }
@@ -56,6 +57,7 @@ groups:
         note_fr: "Pas de classe non plus les 16 octobre, 12 février et 15 février."
         note_en: "No class on October 16, February 12 and February 15 either."
         note_ar: "لا دراسة أيضا أيام 16 أكتوبر و12 و15 فبراير."
+        days: [2026-10-16, 2027-02-12, 2027-02-15]
         breaks:
           - { name: october, first: 2026-10-19, last: 2026-10-23 }
           - { name: thanksgiving, first: 2026-11-26, last: 2026-11-27 }
@@ -94,6 +96,7 @@ groups:
         note_fr: "Pas de classe non plus les 28 octobre, 20 janvier et 8 février."
         note_en: "No class on October 28, January 20 and February 8 either."
         note_ar: "لا دراسة أيضا أيام 28 أكتوبر و20 يناير و8 فبراير."
+        days: [2026-10-28, 2027-01-20, 2027-02-08]
         breaks:
           - { name: october, first: 2026-10-19, last: 2026-10-23 }
           - { name: thanksgiving, first: 2026-11-26, last: 2026-11-27 }
@@ -118,6 +121,7 @@ groups:
         note_fr: "L'école présente ce calendrier comme provisoire. Il ne donne pas les jours de congé des deux Aïds ni des fêtes nationales. Il fixe la reprise d'octobre au 25, un dimanche."
         note_en: "The school calls this calendar provisional. It does not list the days off for the two Eids or the national holidays. It sets the October return on the 25th, a Sunday."
         note_ar: "تصف المدرسة هذا الجدول بأنه مؤقت. ولا يذكر أيام عطلة العيدين ولا الأعياد الوطنية. ويحدد الاستئناف في 25 أكتوبر، وهو يوم أحد."
+        unlisted_holidays: true
         breaks:
           - { name: october, first: 2026-10-16, last: 2026-10-24 }
           - { name: newyear, first: 2026-12-17, last: 2027-01-04 }
@@ -154,6 +158,8 @@ groups:
         note_fr: "L'école publie le même calendrier pour Casablanca (Bouskoura) et Rabat. Pas de classe non plus les 18 septembre, 18 décembre, 25 mars et 26 mars, réservés aux réunions avec les parents. L'école ferme aussi les 6 et 18 novembre et le 14 janvier ; son calendrier ne mentionne pas le 11 janvier."
         note_en: "The school publishes the same calendar for Casablanca (Bouskoura) and Rabat. No class either on September 18, December 18, March 25 and March 26, kept for parent-teacher meetings. The school also closes on November 6 and 18 and January 14; its calendar does not mention January 11."
         note_ar: "تنشر المدرسة الجدول نفسه للدار البيضاء (بوسكورة) والرباط. لا دراسة أيضا أيام 18 شتنبر و18 دجنبر و25 و26 مارس، المخصصة للقاءات مع الآباء. وتغلق المدرسة أيضا يومي 6 و18 نونبر ويوم 14 يناير، ولا يذكر جدولها يوم 11 يناير."
+        days: [2026-09-18, 2026-12-18, 2027-03-25, 2027-03-26]
+        unlisted_holidays: true
         breaks:
           - { name: october, first: 2026-10-26, last: 2026-11-01 }
           - { name: newyear, first: 2026-12-21, last: 2027-01-03 }

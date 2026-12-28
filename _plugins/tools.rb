@@ -133,8 +133,6 @@ Jekyll::Hooks.register :site, :post_read do |site|
       "hijri" => Tools.hijri(today, months, text, lang),
       "hijri_rows" => Tools.hijri_rows(months, text, lang, today),
       "json" => JSON.generate(Tools.data(site, lang, coming, months)).gsub("</", "<\\/"),
-      "json_all" => JSON.generate(Tools.data(site, lang, days, months)).gsub("</", "<\\/"),
-      "first_day" => Date.new(site.data["holiday_years"].keys.min, 1, 1).iso8601,
       "last_day" => Date.new(site.data["holiday_years"].keys.max, 12, 31).iso8601,
       "date" => today.iso8601,
     },]

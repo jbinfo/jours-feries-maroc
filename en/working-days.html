@@ -17,23 +17,25 @@ short: "Working days and leave"
 <p class="lead">Choose two dates: the result leaves out rest days and Moroccan public holidays.</p>
 <h2>Working days between two dates</h2>
 <form class="row g-3 mb-4" data-tool="working-days">
-    <div class="col-6 col-md-3"><label class="form-label" for="first">From</label><input class="form-control" type="date" id="first" name="first" value="{{ year }}-01-01" min="{{ tool.first_day }}" max="{{ tool.last_day }}"></div>
-    <div class="col-6 col-md-3"><label class="form-label" for="last">To</label><input class="form-control" type="date" id="last" name="last" value="{{ year }}-12-31" min="{{ tool.first_day }}" max="{{ tool.last_day }}"></div>
+    <div class="col-6 col-md-3"><label class="form-label" for="first">From</label><input class="form-control" type="date" id="first" name="first" value="{{ year }}-01-01" min="{{ tool.date }}" max="{{ tool.last_day }}"></div>
+    <div class="col-6 col-md-3"><label class="form-label" for="last">To</label><input class="form-control" type="date" id="last" name="last" value="{{ year }}-12-31" min="{{ tool.date }}" max="{{ tool.last_day }}"></div>
     <div class="col-6 col-md-3"><label class="form-label" for="sector1">Sector</label><select class="form-select" id="sector1" name="sector"><option value="public">Public</option><option value="private">Private</option></select></div>
     <div class="col-6 col-md-3"><label class="form-label" for="week1">Working week</label><select class="form-select" id="week1" name="week"><option value="5">Monday to Friday</option><option value="6">Monday to Saturday</option></select></div>
     <div class="col-12"><div class="alert alert-warning mb-0" data-result aria-live="polite"></div></div>
 </form>
 <h2>When should I take my leave in {{ year }}?</h2>
-<p>Enter your days of leave to get the five longest breaks that use a public holiday. Each break counts separately.</p>
+<p>Enter your days of leave to get the five longest breaks that use a public holiday. Each break counts separately. If you have children at school, choose their calendar: the breaks then fall when they have no class.</p>
 <form class="row g-3 mb-4" data-tool="leave" data-first="{{ year }}-01-01" data-last="{{ year }}-12-31">
     <div class="col-12 col-md-3"><label class="form-label" for="leave">Days of leave</label><input class="form-control" type="number" id="leave" name="leave" value="3" min="1" max="15"></div>
     <div class="col-6 col-md-3"><label class="form-label" for="sector2">Sector</label><select class="form-select" id="sector2" name="sector"><option value="public">Public</option><option value="private">Private</option></select></div>
     <div class="col-6 col-md-3"><label class="form-label" for="week2">Working week</label><select class="form-select" id="week2" name="week"><option value="5">Monday to Friday</option><option value="6">Monday to Saturday</option></select></div>
+    {%- include school_choice.html year=year label="Children at school?" no="No" ministry="Moroccan school (ministry)" -%}
     <div class="col-12" data-result aria-live="polite"></div>
 </form>
-{%- include tools_data.html all=true -%}
+{%- include tools_data.html -%}
 <p class="small">{{ labels.provisional_note[page.lang] }}</p>
 <p class="small">For the private sector, the calculator counts one day for Eid al-Mawlid. Some companies give the second one. Your contract or collective agreement may set other days. This is a help tool: for a legal deadline or a payslip, check with your employer.</p>
+<p class="small">School dates: <a href="/en/morocco-school-holidays.html">ministry calendar</a> and <a href="/en/international-school-holidays-morocco.html">calendars of the foreign schools</a>.</p>
 <h2>Working days per month in {{ year }}</h2>
 <p>For a Monday to Friday week.</p>
 <div class="table-responsive">

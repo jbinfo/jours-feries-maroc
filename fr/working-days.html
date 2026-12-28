@@ -17,23 +17,25 @@ short: "Jours ouvrables et congés"
 <p class="lead">Choisissez deux dates : le résultat enlève les jours de repos et les jours fériés du Maroc.</p>
 <h2>Jours de travail entre deux dates</h2>
 <form class="row g-3 mb-4" data-tool="working-days">
-    <div class="col-6 col-md-3"><label class="form-label" for="first">Du</label><input class="form-control" type="date" id="first" name="first" value="{{ year }}-01-01" min="{{ tool.first_day }}" max="{{ tool.last_day }}"></div>
-    <div class="col-6 col-md-3"><label class="form-label" for="last">Au</label><input class="form-control" type="date" id="last" name="last" value="{{ year }}-12-31" min="{{ tool.first_day }}" max="{{ tool.last_day }}"></div>
+    <div class="col-6 col-md-3"><label class="form-label" for="first">Du</label><input class="form-control" type="date" id="first" name="first" value="{{ year }}-01-01" min="{{ tool.date }}" max="{{ tool.last_day }}"></div>
+    <div class="col-6 col-md-3"><label class="form-label" for="last">Au</label><input class="form-control" type="date" id="last" name="last" value="{{ year }}-12-31" min="{{ tool.date }}" max="{{ tool.last_day }}"></div>
     <div class="col-6 col-md-3"><label class="form-label" for="sector1">Secteur</label><select class="form-select" id="sector1" name="sector"><option value="public">Public</option><option value="private">Privé</option></select></div>
     <div class="col-6 col-md-3"><label class="form-label" for="week1">Semaine de travail</label><select class="form-select" id="week1" name="week"><option value="5">Lundi à vendredi</option><option value="6">Lundi à samedi</option></select></div>
     <div class="col-12"><div class="alert alert-warning mb-0" data-result aria-live="polite"></div></div>
 </form>
 <h2>Quand poser mes congés en {{ year }} ?</h2>
-<p>Indiquez vos jours de congé : vous obtenez les cinq plus longues périodes de repos qui utilisent un jour férié. Chaque période compte séparément.</p>
+<p>Indiquez vos jours de congé : vous obtenez les cinq plus longues périodes de repos qui utilisent un jour férié. Chaque période compte séparément. Si vous avez des enfants à l'école, choisissez leur calendrier : les périodes tombent alors quand ils n'ont pas classe.</p>
 <form class="row g-3 mb-4" data-tool="leave" data-first="{{ year }}-01-01" data-last="{{ year }}-12-31">
     <div class="col-12 col-md-3"><label class="form-label" for="leave">Jours de congé</label><input class="form-control" type="number" id="leave" name="leave" value="3" min="1" max="15"></div>
     <div class="col-6 col-md-3"><label class="form-label" for="sector2">Secteur</label><select class="form-select" id="sector2" name="sector"><option value="public">Public</option><option value="private">Privé</option></select></div>
     <div class="col-6 col-md-3"><label class="form-label" for="week2">Semaine de travail</label><select class="form-select" id="week2" name="week"><option value="5">Lundi à vendredi</option><option value="6">Lundi à samedi</option></select></div>
+    {%- include school_choice.html year=year label="Enfants à l'école ?" no="Non" ministry="École marocaine (ministère)" -%}
     <div class="col-12" data-result aria-live="polite"></div>
 </form>
-{%- include tools_data.html all=true -%}
+{%- include tools_data.html -%}
 <p class="small">{{ labels.provisional_note[page.lang] }}</p>
 <p class="small">Dans le privé, le calcul compte un seul jour pour l'Aïd al-Mawlid. Certaines entreprises donnent le deuxième. Votre contrat ou votre convention collective peut prévoir d'autres jours. Ce calcul est une aide : pour un délai légal ou une paie, vérifiez avec votre employeur.</p>
+<p class="small">Dates scolaires : <a href="/fr/vacances-scolaires-maroc.html">calendrier du ministère</a> et <a href="/fr/vacances-mission-francaise-ecoles-internationales-maroc.html">calendriers des écoles étrangères</a>.</p>
 <h2>Jours de travail par mois en {{ year }}</h2>
 <p>Pour une semaine du lundi au vendredi.</p>
 <div class="table-responsive">

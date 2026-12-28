@@ -1,0 +1,17 @@
+{%- comment -%}"Children at school?" choice of the leave calculator. Hidden when the school dates are older than the calculator.{%- endcomment -%}
+{%- assign calendars = site.data.school_calendars[page.lang] -%}
+{%- if calendars.year >= include.year -%}
+<div class="col-12 col-md-3">
+    <label class="form-label" for="children">{{ include.label }}</label>
+    <select class="form-select" id="children" name="children">
+        <option value="">{{ include.no }}</option>
+        <option value="ministry">{{ include.ministry }}</option>
+        {%- for group in site.data.international[page.lang] -%}
+            <optgroup label="{{ group.name }}">
+                {%- for school in group.schools -%}<option value="{{ school.id }}">{{ school.name }}</option>{%- endfor -%}
+            </optgroup>
+        {%- endfor -%}
+    </select>
+    <script type="application/json" id="school-data">{{ calendars.json }}</script>
+</div>
+{%- endif -%}

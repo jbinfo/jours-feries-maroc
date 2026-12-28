@@ -1,0 +1,25 @@
+# Sentences of the "children at school?" choice in the leave calculator (js/tools.js, _plugins/tools_school.rb)
+fr:
+  free: "Sans école : {names}"
+  summer: "vacances d'été"
+  day: "jour sans classe"
+  until: "Avec ce choix, la recherche s'arrête au {date} : nous n'avons pas encore les dates de la rentrée suivante."
+  saturday: "Si votre enfant a classe le samedi, la période commence après la classe."
+  unlisted: "Le calendrier de cette école ne donne pas tous les jours fériés : confirmez-les avec elle."
+  none: "Les dates scolaires pour la suite de l'année ne sont pas encore connues."
+en:
+  free: "No school: {names}"
+  summer: "summer holidays"
+  day: "day without class"
+  until: "With this choice, the search stops on {date}: we do not have the start dates of the next school year yet."
+  saturday: "If your child has class on Saturday, the break starts after class."
+  unlisted: "This school's calendar does not list every public holiday: check them with the school."
+  none: "The school dates for the rest of the year are not known yet."
+ar:
+  free: "العطلة المدرسية: {names}"
+  summer: "عطلة الصيف"
+  day: "يوم بدون دراسة"
+  until: "مع هذا الاختيار، يتوقف البحث عند {date}، لأن تواريخ الدخول المدرسي المقبل غير متوفرة بعد."
+  saturday: "إذا كان طفلك يدرس يوم السبت، فتبدأ الفترة بعد انتهاء الدروس."
+  unlisted: "لا يذكر جدول هذه المدرسة جميع العطل الرسمية، فتأكد منها لدى المدرسة."
+  none: "تواريخ العطل المدرسية لما تبقى من السنة غير متوفرة بعد."

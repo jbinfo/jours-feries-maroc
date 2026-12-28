@@ -17,23 +17,25 @@ short: "أيام العمل والإجازة"
 <p class="lead">اختر تاريخين، وستحصل على عدد أيام العمل دون أيام الراحة والعطل الرسمية في المغرب.</p>
 <h2>أيام العمل بين تاريخين</h2>
 <form class="row g-3 mb-4" data-tool="working-days">
-    <div class="col-6 col-md-3"><label class="form-label" for="first">من</label><input class="form-control" type="date" id="first" name="first" value="{{ year }}-01-01" min="{{ tool.first_day }}" max="{{ tool.last_day }}"></div>
-    <div class="col-6 col-md-3"><label class="form-label" for="last">إلى</label><input class="form-control" type="date" id="last" name="last" value="{{ year }}-12-31" min="{{ tool.first_day }}" max="{{ tool.last_day }}"></div>
+    <div class="col-6 col-md-3"><label class="form-label" for="first">من</label><input class="form-control" type="date" id="first" name="first" value="{{ year }}-01-01" min="{{ tool.date }}" max="{{ tool.last_day }}"></div>
+    <div class="col-6 col-md-3"><label class="form-label" for="last">إلى</label><input class="form-control" type="date" id="last" name="last" value="{{ year }}-12-31" min="{{ tool.date }}" max="{{ tool.last_day }}"></div>
     <div class="col-6 col-md-3"><label class="form-label" for="sector1">القطاع</label><select class="form-select" id="sector1" name="sector"><option value="public">العام</option><option value="private">الخاص</option></select></div>
     <div class="col-6 col-md-3"><label class="form-label" for="week1">أسبوع العمل</label><select class="form-select" id="week1" name="week"><option value="5">من الاثنين إلى الجمعة</option><option value="6">من الاثنين إلى السبت</option></select></div>
     <div class="col-12"><div class="alert alert-warning mb-0" data-result aria-live="polite"></div></div>
 </form>
 <h2>متى آخذ إجازتي سنة {{ year }}؟</h2>
-<p>أدخل عدد أيام إجازتك، وستظهر أطول خمس فترات راحة تستفيد من عطلة رسمية. وتحسب كل فترة على حدة.</p>
+<p>أدخل عدد أيام إجازتك، وستظهر أطول خمس فترات راحة تستفيد من عطلة رسمية. وتحسب كل فترة على حدة. وإذا كان لديك أطفال في المدرسة، فاختر جدول مدرستهم لتظهر الفترات التي لا يدرسون فيها.</p>
 <form class="row g-3 mb-4" data-tool="leave" data-first="{{ year }}-01-01" data-last="{{ year }}-12-31">
     <div class="col-12 col-md-3"><label class="form-label" for="leave">عدد أيام الإجازة</label><input class="form-control" type="number" id="leave" name="leave" value="3" min="1" max="15"></div>
     <div class="col-6 col-md-3"><label class="form-label" for="sector2">القطاع</label><select class="form-select" id="sector2" name="sector"><option value="public">العام</option><option value="private">الخاص</option></select></div>
     <div class="col-6 col-md-3"><label class="form-label" for="week2">أسبوع العمل</label><select class="form-select" id="week2" name="week"><option value="5">من الاثنين إلى الجمعة</option><option value="6">من الاثنين إلى السبت</option></select></div>
+    {%- include school_choice.html year=year label="هل لديك أطفال في المدرسة؟" no="لا" ministry="مدرسة مغربية (جدول الوزارة)" -%}
     <div class="col-12" data-result aria-live="polite"></div>
 </form>
-{%- include tools_data.html all=true -%}
+{%- include tools_data.html -%}
 <p class="small">{{ labels.provisional_note[page.lang] }}</p>
 <p class="small">في القطاع الخاص، يحسب يوم واحد لعيد المولد النبوي، وتمنح بعض المقاولات اليوم الثاني. وقد ينص عقد الشغل أو الاتفاقية الجماعية على أيام أخرى. هذه الأداة للمساعدة فقط: في الآجال القانونية أو الأجور، تأكد من مشغلك.</p>
+<p class="small">التواريخ المدرسية: <a href="/ar/vacances-scolaires-maroc.html">جدول الوزارة</a> و<a href="/ar/vacances-mission-francaise-ecoles-internationales-maroc.html">جداول المدارس الأجنبية</a>.</p>
 <h2>أيام العمل في كل شهر سنة {{ year }}</h2>
 <p>لأسبوع عمل من الاثنين إلى الجمعة.</p>
 <div class="table-responsive">

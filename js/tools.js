@@ -108,23 +108,33 @@
         }
         return result;
     };
-    // The longest periods off, each with at most `leave` days of leave and at least one holiday on a working day
-    const bestLeave = function (first, last, sector, week, leave, count) {
+    // Children at school: `breaks` is the list of days without class of their school. Weekends and public holidays are free too.
+    const breaksOn = function (day, breaks) {
+        return weekday(day) % 6 === 0 ? [] : breaks.filter(function (item) { return item.f <= day && item.l >= day; });
+    };
+    // The longest periods off, each with at most `leave` days of leave and at least one holiday on a working day.
+    // With `breaks`: only days without class, and a school break (not the summer) is as good as a holiday.
+    const bestLeave = function (first, last, sector, week, leave, count, breaks) {
         const off = function (day) { return isRest(day, week) || holiday(day, sector); };
+        const free = function (day) { return !breaks || weekday(day) % 6 === 0 || byDay[day] || breaksOn(day, breaks).length > 0; };
         const found = [];
         for (let start = first; start <= last; start = add(start, 1)) {
-            if (start > first && off(add(start, -1))) {
+            if (start > first && off(add(start, -1)) && free(add(start, -1))) {
                 continue; // a longer period starts earlier
             }
             const taken = [];
             let end = null;
             let bonus = 0;
             for (let day = start; day <= last; day = add(day, 1)) {
+                if (!free(day)) {
+                    break;
+                }
                 if (!off(day)) {
                     if (taken.length === leave) {
                         break;
                     }
                     taken.push(day);
+                    bonus += breaks && breaksOn(day, breaks).some(function (item) { return !item.s; }) ? 1 : 0;
                 } else if (!isRest(day, week)) {
                     bonus += 1;
                 }
@@ -137,8 +147,8 @@
         found.sort(function (a, b) { return b.days - a.days || a.leave.length - b.leave.length || (a.first < b.first ? -1 : 1); });
         const best = [];
         found.forEach(function (item) {
-            const free = best.every(function (other) { return item.last < other.first || item.first > other.last; });
-            if (best.length < count && free) {
+            const alone = best.every(function (other) { return item.last < other.first || item.first > other.last; });
+            if (best.length < count && alone) {
                 best.push(item);
             }
         });
@@ -157,11 +167,24 @@
 
     each('working-days', function (form) {
         const result = form.querySelector('[data-result]');
-        const show = function () {
-            const first = form.elements.first.value;
-            const last = form.elements.last.value;
-            const min = form.elements.first.min;
-            const max = form.elements.first.max;
+        const from = form.elements.first;
+        const to = form.elements.last;
+        // From today to the end of the last known year; the end is never before the start
+        from.min = today;
+        if (from.value < today) {
+            from.value = today;
+        }
+        const show = function (event) {
+            const min = from.min;
+            const max = from.max;
+            if (from.value >= min && from.value <= max) {
+                to.min = from.value;
+                if (event && event.target === from && to.value < from.value) {
+                    to.value = from.value;
+                }
+            }
+            const first = from.value;
+            const last = to.value;
             if (!first || !last || first > last || first < min || last > max) {
                 result.innerHTML = '<p class="mb-0">' + fill(text.invalid, { min: period(min, min), max: period(max, max) }) + '</p>';
                 return;
@@ -181,18 +204,41 @@
 
     each('leave', function (form) {
         const result = form.querySelector('[data-result]');
+        const schoolNode = document.getElementById('school-data');
+        const calendars = schoolNode ? JSON.parse(schoolNode.textContent) : null;
+        // Why the children are free during this period: school breaks and public holidays
+        const reasons = function (item, breaks) {
+            const names = [];
+            for (let day = item.first; day <= item.last; day = add(day, 1)) {
+                const found = breaksOn(day, breaks).map(function (entry) { return entry.n; });
+                (found.length || weekday(day) % 6 === 0 || !byDay[day] ? found : [byDay[day].n]).forEach(function (name) {
+                    if (names.indexOf(name) < 0) {
+                        names.push(name);
+                    }
+                });
+            }
+            return names.map(escape).join(text.comma);
+        };
         const show = function () {
+            const school = calendars && form.elements.children.value ? calendars.schools[form.elements.children.value] : null;
+            const last = school && calendars.until < form.dataset.last ? calendars.until : form.dataset.last;
             const start = today > form.dataset.first ? today : form.dataset.first;
             const leave = Math.min(Math.max(Math.floor(+form.elements.leave.value) || 1, 1), 15);
-            const found = bestLeave(start, form.dataset.last, form.elements.sector.value, +form.elements.week.value, leave, 5);
+            const found = bestLeave(start, last, form.elements.sector.value, +form.elements.week.value, leave, 5, school && school.b);
             result.innerHTML = found.length ? '<ul class="list-group p-0">' + found.map(function (item) {
-                const provisional = data.holidays.some(function (day) { return day.p && day.d >= item.first && day.d <= item.last; });
+                const provisional = data.holidays.some(function (day) { return day.p && day.d >= item.first && day.d <= item.last; })
+                    || (school && school.b.some(function (entry) { return entry.m && entry.l >= item.first && entry.f <= item.last; }));
                 const dates = item.leave.length > 5
                     ? period(item.leave[0], item.leave[item.leave.length - 1], false) + ' (' + item.leave.length + ')'
                     : item.leave.map(function (day) { return dayAndMonth(day); }).join(text.comma);
                 return '<li class="list-group-item"><strong>' + period(item.first, item.last) + (provisional ? '*' : '') + '</strong><br>'
-                    + fill(text.plan_row, { days: item.days }) + '. ' + (item.leave.length ? fill(text.plan_leave, { dates: dates }) + '.' : '') + '</li>';
-            }).join('') + '</ul>' : '<p class="mb-0">' + text.plan_none + '</p>';
+                    + fill(text.plan_row, { days: item.days }) + '. ' + (item.leave.length ? fill(text.plan_leave, { dates: dates }) + '.' : '')
+                    + (school ? '<br>' + fill(calendars.text.free, { names: reasons(item, school.b) }) + '.' : '') + '</li>';
+            }).join('') + '</ul>' : '<p class="mb-0">' + (school ? calendars.text.none : text.plan_none) + '</p>';
+            if (school && found.length) {
+                result.innerHTML += '<p class="small mt-2 mb-0">' + [calendars.text.saturday].concat(school.u ? calendars.text.unlisted : [],
+                    last < form.dataset.last ? fill(calendars.text.until, { date: period(last, last) }) : []).join(' ') + '</p>';
+            }
         };
         form.addEventListener('input', show);
         form.addEventListener('submit', function (event) { event.preventDefault(); show(); });
