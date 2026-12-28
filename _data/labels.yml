@@ -42,5 +42,8 @@ last_day:   { fr: "Fin des cours", en: "Last day", ar: "نهاية الدراس�
 source:     { fr: "Source", en: "Source", ar: "المصدر" }
 moroccan_schools: { fr: "Écoles marocaines", en: "Moroccan schools", ar: "المدارس المغربية" }
 all_international: { fr: "Toutes les écoles internationales", en: "All international schools", ar: "كل المدارس الدولية" }
+kids:       { fr: "Enfants", en: "Kids", ar: "للأطفال" }
+kids_activities: { fr: "Tous les coloriages et activités", en: "All coloring pages and activities", ar: "كل رسوم التلوين والأنشطة" }
+kids_coloring: { fr: "Coloriages par fête", en: "Coloring pages by holiday", ar: "رسوم للتلوين حسب العيد" }
 international_schools: { fr: "Mission française et écoles internationales", en: "French, American and British schools", ar: "البعثة الفرنسية والمدارس الدولية" }
 first_day_of: { fr: "Premier jour", en: "First day", ar: "اليوم الأول" }

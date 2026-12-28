@@ -1,10 +1,10 @@
-{%- comment -%}School holidays menu of the header, built from _data/international_schools.yml{%- endcomment -%}
+{%- comment -%}School holidays menu of the header, built from _data/international_schools.yml, followed by the kids menu{%- endcomment -%}
 {%- assign labels = site.data.labels -%}
 {%- assign schoolPage = site.pages | where: "translation_key", "school-holidays" | where: "lang", page.lang | first -%}
 {%- assign internationalPage = site.pages | where: "translation_key", "international-school-holidays" | where: "lang", page.lang | first -%}
 <ul class="navbar-nav school-menu {% if page.lang == 'ar' %}px-0{% endif %}">
     <li class="nav-item dropdown">
-        <button type="button" class="nav-link dropdown-toggle btn" data-bs-toggle="dropdown" aria-expanded="false">{{ labels.school_holidays[page.lang] }}</button>
+        <button type="button" class="nav-link dropdown-toggle btn{% if page.url == schoolPage.url or page.url == internationalPage.url %} active{% endif %}" data-bs-toggle="dropdown" aria-expanded="false">{{ labels.school_holidays[page.lang] }}</button>
         <ul class="dropdown-menu {% if page.lang == 'ar' %}dropdown-menu-end text-end{% endif %}">
             <li><a class="dropdown-item" href="{{ schoolPage.url }}"{% if page.url == schoolPage.url %} aria-current="page"{% endif %}>{{ labels.moroccan_schools[page.lang] }}</a></li>
             {%- for group in site.data.international[page.lang] -%}
@@ -25,6 +25,7 @@
             <li><a class="dropdown-item" href="{{ internationalPage.url }}"{% if page.url == internationalPage.url %} aria-current="page"{% endif %}>{{ labels.all_international[page.lang] }}</a></li>
         </ul>
     </li>
+    {%- include kids_menu.html -%}
     <li class="nav-item py-1 py-lg-0">
         <div class="vr d-none d-lg-flex h-100 mx-lg-2 text-dark"></div>
         <hr class="d-lg-none my-2 text-dark-50">

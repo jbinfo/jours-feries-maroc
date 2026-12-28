@@ -1,0 +1,16 @@
+{%- comment -%}Kids menu of the header: the family game, then the coloring page and activities of each holiday (_data/activities.yml){%- endcomment -%}
+{%- assign gamePage = site.pages | where: "translation_key", "amazigh-game" | where: "lang", page.lang | first -%}
+{%- assign activitiesPage = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
+<li class="nav-item dropdown">
+    <button type="button" class="nav-link dropdown-toggle btn{% if page.url == gamePage.url or page.url == activitiesPage.url %} active{% endif %}" data-bs-toggle="dropdown" aria-expanded="false">{{ labels.kids[page.lang] }}</button>
+    <ul class="dropdown-menu {% if page.lang == 'ar' %}dropdown-menu-end text-end{% endif %}">
+        <li><a class="dropdown-item" href="{{ gamePage.url }}"{% if page.url == gamePage.url %} aria-current="page"{% endif %}><i class="bi bi-dice-5"></i> {{ gamePage.short }}</a></li>
+        <li><a class="dropdown-item" href="{{ activitiesPage.url }}"{% if page.url == activitiesPage.url %} aria-current="page"{% endif %}><i class="bi bi-palette"></i> {{ labels.kids_activities[page.lang] }}</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">{{ labels.kids_coloring[page.lang] }}</li>
+        {%- for item in site.data.activities.list -%}
+            {%- assign texts = item[page.lang] -%}
+            <li><a class="dropdown-item" href="{{ activitiesPage.url }}#{{ item.ref }}">{{ texts.name | default: site.data.holidays[item.ref][page.lang].name }}</a></li>
+        {%- endfor -%}
+    </ul>
+</li>
