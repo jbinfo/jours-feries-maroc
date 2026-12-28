@@ -30,6 +30,13 @@
 .maker-formats .ring { fill: none; stroke: #495057; stroke-width: 1.2; }
 .maker-formats strong, .maker-formats small { display: block; line-height: 1.3; }
 .maker-formats small { color: #5c636a; }
+.maker-photo { padding: 1rem; border-radius: .5rem; background: #f1f3f5; }
+.maker-photo-view { margin: .75rem 0 .4rem; }
+.maker-photo-view canvas { display: block; width: 100%; height: auto; border-radius: .35rem; box-shadow: 0 1px 6px rgba(0, 0, 0, .25); background: #fff; cursor: grab; touch-action: none; }
+.maker-photo-view canvas:active { cursor: grabbing; }
+/* Moving the photo with the keyboard: on the screen only while they are used */
+.maker-photo-key { display: block; }
+.maker-photo-key:not(:focus-within) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .maker-swatch { display: inline-block; width: 1em; height: 1em; border: 1px solid rgba(0, 0, 0, .3); border-radius: .2em; vertical-align: -.12em; }
 .maker-own { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem; margin-bottom: .75rem; }
 .maker-own label { flex: 1 1 130px; font-size: .8rem; }

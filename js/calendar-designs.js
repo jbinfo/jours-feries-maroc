@@ -460,6 +460,15 @@
                 gate: { top: top, head: head, side: side - 5 }
             };
         },
+        // The opening of the arch, also filled by the photo of the visitor (js/calendar-photo.js)
+        arch: function (W, box, wide) {
+            const w = box.arch || (wide ? 132 : W - box.side * 2 - 20);
+            return { x: (W - w) / 2, w: w, foot: box.top + box.head + 12, spring: box.top + box.head * (wide ? 0.88 : 0.86), top: box.top + 7.9 };
+        },
+        opening: function (ctx, arch) {
+            ctx.beginPath();
+            archPath(ctx, arch.x, arch.w, arch.foot, arch.spring, arch.top);
+        },
         draw: function (ctx, W, H, c, wide) {
             const box = this.layout(W, H, wide).gate, noise = random(41);
             const wallTop = wide ? 10.5 : 13;
@@ -484,11 +493,11 @@
             zellige(ctx, left + width, top, edge, H - top, edge, tiles);
             rect(ctx, left - 0.4, top - 0.4, width + 0.8, H, '#8c3d17');
             rect(ctx, left, top, width, H, '#e3a066');
-            const spring = box.top + box.head * (wide ? 0.88 : 0.86), arch = wide ? 132 : width - 20;
+            const opening = this.arch(W, box, wide), spring = opening.spring, arch = opening.w;
             sebka(ctx, left, top, width, box.head + 8, wide ? 7.4 : 8.4, '#b96a35', 0.75);
             sebka(ctx, left, top, width, box.head + 8, wide ? 7.4 : 8.4, '#f3c594', 0.24);
             // Arch: wide band, coloured stones, then the opening
-            const ax = (W - arch) / 2, peak = box.top - 0.5;
+            const ax = opening.x, peak = opening.top - 8.4;
             const layers = [[8.4, '#8c3d17'], [7.8, '#f7e6c8'], [6.6, null], [1.5, '#8c3d17'], [1, '#e6b34a']];
             layers.forEach(function (layer) {
                 const e = layer[0];
@@ -514,8 +523,7 @@
                 }
                 ctx.restore();
             });
-            ctx.beginPath();
-            archPath(ctx, ax, arch, box.top + box.head + 12, spring, peak + 8.4);
+            this.opening(ctx, opening);
             ctx.fillStyle = c.paper;
             ctx.fill();
             // Two medallions in the corners above the arch
@@ -1326,7 +1334,7 @@
     // options: id, group, color, second, paper, ink, line, head (text on the picture), soft, low, edge, base, back, middle, sides
     function trade(options) {
         const design = {
-            id: options.id, group: options.group, color: options.color, picture: true, layout: options.low ? low : scenic,
+            id: options.id, group: options.group, color: options.color, picture: true, layout: options.low ? low : scenic, edge: options.edge,
             colors: function (main) {
                 const ink = options.low || options.mainWall ? textOn(main) : options.head, dark = ink === '#ffffff';
                 return {
@@ -1367,6 +1375,7 @@
     window.CalendarDesigns = {
         list: designs,
         trade: trade,
+        edges: edges,
         tools: {
             mix: mix, alpha: alpha, light: light, textOn: textOn, readable: readable, rect: rect, fill: fill, path: path, disc: disc, ring: ring,
             roundRect: roundRect, card: card, khatam: khatam, starPoints: starPoints, clipped: clipped, gradient: gradient,

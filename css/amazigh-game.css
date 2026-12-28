@@ -47,11 +47,16 @@
 .ag-slots span { flex: 0 1 34px; opacity: .28; filter: grayscale(1); }
 .ag-slots .is-won { opacity: 1; filter: none; }
 .ag-icon { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--red); color: #fff !important; font-size: 1.25rem !important; line-height: 1 !important; }
+.ag-icon.is-off { background: #a98b74; }
+.ag-icon.is-off .bi-music-note-beamed { padding: 12px; margin: -12px; border-radius: 50%; background: linear-gradient(to top right, transparent 47%, #fff 47% 53%, transparent 53%); }
 .ag-icon.is-dark { margin-inline-start: auto; background: #2f7f9e; }
 .ag-board { position: relative; width: var(--board); height: var(--board); direction: ltr; }
 .ag-board > svg { position: absolute; inset: 0; }
 .ag-dish { position: absolute; left: 50%; top: 50%; width: 30%; height: 30%; transform: translate(-50%, -50%); }
 .ag-dish.is-new { animation: ag-pop .9s; }
+/* Notes that rise from the dish when a musician joins */
+.ag-dish.has-notes::before, .ag-dish.has-notes::after { content: "\266A"; position: absolute; z-index: 4; left: 30%; top: 10%; color: var(--red); font: 700 clamp(28px, 6vmin, 52px)/1 Cairo, sans-serif; animation: ag-notes 1.5s forwards; }
+.ag-dish.has-notes::after { content: "\266B"; left: 60%; animation-delay: .3s; opacity: 0; }
 .ag-goat { position: absolute; z-index: 3; width: 15%; height: 15%; transform: translate(-50%, -50%); transition: left .7s ease-in-out, top .7s ease-in-out; }
 .ag-goat svg { animation: ag-breathe 1.8s infinite ease-in-out; transform-origin: 50% 100%; }
 .ag-goat.is-back { transform: translate(-50%, -50%) scaleX(-1); }
@@ -184,6 +189,7 @@
 @keyframes ag-fall { to { top: 100%; } }
 @keyframes ag-caught { to { opacity: 0; transform: scale(1.7); } }
 @keyframes ag-time { to { transform: scaleX(0); } }
+@keyframes ag-notes { 0% { opacity: 0; transform: translateY(20%) rotate(-12deg); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-170%) rotate(14deg); } }
 @keyframes ag-rain { to { top: 105%; transform: rotate(720deg); } }
 @media (prefers-reduced-motion: reduce) {
     .ag-play *, .ag * { transition-duration: .01s !important; }

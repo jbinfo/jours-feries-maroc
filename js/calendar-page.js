@@ -276,7 +276,7 @@
             const both = state.lang === 'fr+ar', big = monthly ? monthName(state, lang, index) : yearOf(state);
             const half = count === 2 ? monthName(state, lang, index * 6) + ' – ' + monthName(state, lang, index * 6 + 5) : '', kind = state.from ? 'school_year' : 'calendar';
             const small = monthly ? (both ? monthName(state, 'ar', index) + ' ' : '') + monthOf(state, index).year : half || text[kind] + (both ? ' · ' + data.text.ar[kind] : '');
-            const name = state.name || (state.logo ? '' : text.title), share = { s: 0.52, m: 0.74, l: 0.96 }[state.logoSize] || 0.74;
+            const name = state.name || (state.logo || design.photo ? '' : text.title), share = { s: 0.52, m: 0.74, l: 0.96 }[state.logoSize] || 0.74;
             if (design.center) return centered(box, state, c, name, monthly ? big + (both ? ' · ' + monthName(state, 'ar', index) : '') + ' ' + monthOf(state, index).year : (half || text[kind]) + ' ' + yearOf(state), share, hijriTitle(state, index));
 
             // Year on one side
@@ -291,8 +291,9 @@
             if (other) write(other, yearX, yearTop + smallSize * 1.25 + bigSize * (monthly ? 0.98 : 0.84) + otherSize * 1.05, { size: otherSize, weight: 700, color: c.headSoft, align: yearAlign, dir: direction(other) });
 
             // Logo and name on the other side
-            const logo = logoSize(state, box.w * (share * 0.36), box.h * share);
-            const room = box.w - yearWidth - 7 - (logo ? logo.w + 4 : 0);
+            // side: the name stays beside the photo
+            const logo = logoSize(state, Math.min(box.w * 0.36, (box.side || box.w) * 0.6) * share, box.h * share);
+            const room = Math.min(box.w - yearWidth - 7, box.side || box.w) - (logo ? logo.w + 4 : 0);
             const start = rtl ? box.x + box.w : box.x, side = rtl ? -1 : 1;
             if (logo) drawLogo(state, logo, rtl ? start - logo.w : start, box.y + (box.h - logo.h) / 2);
             const x = start + side * (logo ? logo.w + 4 : 0), align = rtl ? 'right' : 'left';
@@ -791,13 +792,18 @@
             drawList(plan, { x: side.x + 4, y: side.y + 2.4, w: side.w - 8 }, state, c);
         }
 
+        // With the photo of the visitor in place of the picture, if there is one (js/calendar-photo.js)
+        function designOf(state) {
+            const design = designs.find(function (item) { return item.id === state.design; }) || designs[0];
+            return state.photo ? window.CalendarPhoto.dress(design, state.photo) : design;
+        }
+
         /* ---------- The whole page ---------- */
         function draw(context, scale, state, index, found) {
             ctx = context;
             k = scale;
             links = found || null;
-            const design = designs.find(function (item) { return item.id === state.design; }) || designs[0];
-            const W = sizeOf(state)[0], H = sizeOf(state)[1], c = design.colors(state.color || design.color);
+            const design = designOf(state), W = sizeOf(state)[0], H = sizeOf(state)[1], c = design.colors(state.color || design.color);
             const lang = state.lang === 'fr+ar' ? 'fr' : state.lang;
             // White card behind the logo: only on a picture, the other designs already have a light paper
             state.framed = state.plate && design.picture;
@@ -809,7 +815,7 @@
             design.draw(ctx, W, H, c, state.wide, foot.h);
             const bottom = layout.foot.y + layout.foot.h, days = daysOf(state, lang), own = ownDates(state);
             layout.foot.y = bottom - foot.h;
-            header(layout.head, state, c, design, index);
+            header(layout.head, state, design.photo ? design.words(c, layout) : c, design, index);
             drawFoot(foot, layout.foot, state, c, W, H);
 
             // From the bottom to the top: legend, note, list; the months take the rest
@@ -868,6 +874,11 @@
             year: yearOf,
             month: monthTitle,
             deskTitles: deskTitles,
+            // Place of the photo on the page, and what can still move in each direction
+            photo: function (state) {
+                const size = sizeOf(state), frame = designOf(state).layout(size[0], size[1], size[0] > size[1]).photo;
+                return { frame: frame, fit: window.CalendarPhoto.fit(frame, state.photo) };
+            },
             size: sizeOf,
             count: countOf,
             papers: function (format) { return FORMATS[format].papers; },

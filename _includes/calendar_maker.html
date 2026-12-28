@@ -35,6 +35,21 @@
             <input class="form-control form-control-color" type="color" id="maker-color" name="color" value="#1f4e9e">
             <button type="button" class="btn btn-sm btn-link" data-color-reset hidden>{{ ui.color_reset }}</button>
         </div>
+        <div class="maker-photo mt-3">
+            <label class="form-label" for="maker-photo"><i class="bi bi-camera"></i> {{ ui.photo }}</label>
+            <input class="form-control" type="file" id="maker-photo" name="photo" accept="image/png,image/jpeg,image/webp" aria-describedby="maker-photo-help">
+            <div class="form-text" id="maker-photo-help">{{ ui.photo_help }}</div>
+            <p class="small text-danger mb-0" data-photo-error role="alert" hidden>{{ ui.logo_error }}</p>
+            <div data-photo-tools hidden>
+                <div class="maker-photo-view"><canvas data-photo-view role="img" aria-label="{{ ui.photo }}"></canvas></div>
+                <p class="small text-muted mb-2"><i class="bi bi-arrows-move"></i> {{ ui.photo_move }}</p>
+                <label class="d-flex align-items-center gap-3 mb-2">{{ ui.photo_zoom }}<input class="form-range" type="range" name="photozoom" min="100" max="300" step="5" value="100"></label>
+                <label class="maker-photo-key">{{ ui.photo_x }}<input class="form-range" type="range" name="photox" min="0" max="100" step="any" value="50"></label>
+                <label class="maker-photo-key">{{ ui.photo_y }}<input class="form-range" type="range" name="photoy" min="0" max="100" step="any" value="50"></label>
+                <p class="small text-danger mb-2" data-photo-small role="status" hidden>{{ ui.photo_small }}</p>
+                <button type="button" class="btn btn-sm btn-outline-danger" data-photo-remove><i class="bi bi-arrow-counterclockwise"></i> {{ ui.photo_remove }}</button>
+            </div>
+        </div>
 
         <h2 class="h4">{{ ui.step_format }}</h2>
         <div class="maker-formats">
@@ -182,5 +197,5 @@
 </div>
 {%- endif -%}
 <script type="application/json" id="calendar-maker-data">{{ tool.json }}</script>
-{%- assign scripts = "calendar-designs,calendar-amazigh,calendar-food,calendar-trades,calendar-school,calendar-page,calendar-maker" | split: "," -%}
+{%- assign scripts = "calendar-designs,calendar-amazigh,calendar-food,calendar-trades,calendar-school,calendar-photo,calendar-page,calendar-maker" | split: "," -%}
 {%- for script in scripts -%}<script src="/js/{{ script }}.js" defer></script>{%- endfor -%}

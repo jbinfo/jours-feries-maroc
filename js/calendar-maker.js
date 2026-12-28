@@ -1,4 +1,4 @@
-/*! Feries.ma custom calendar. Everything happens in the browser: the logo and the details are never sent. */
+/*! Feries.ma custom calendar. Everything happens in the browser: the logo, the photo and the details are never sent. */
 (function () {
     'use strict';
 
@@ -18,7 +18,7 @@
         if (window.gtag) window.gtag('event', name, values || {});
     }
 
-    let logo = null, logoColor = null, ownColor = false, ownLang = false, month = 0, waiting = false, busy = false, file = null, pending = null, zoomed = false, saving = 0, schoolTicked = false;
+    let logo = null, photo = null, logoColor = null, ownColor = false, ownLang = false, month = 0, waiting = false, busy = false, file = null, pending = null, zoomed = false, saving = 0, schoolTicked = false;
 
     /* ---------- What the visitor chose ---------- */
     function field(name) {
@@ -43,6 +43,7 @@
             format: field('format') || 'wall', size: field('size') || 'a4', wide: field('direction') === 'landscape', columns: [field('column1'), field('column2'), field('column3')],
             name: field('name'), slogan: field('slogan'), note: field('note'), phone1: field('phone1'), phone2: field('phone2'),
             address: field('address').replace(/\s+/g, ' '), website: field('website').replace(/\s+/g, ''), email: field('email').replace(/\s+/g, ''),
+            photo: photo && { image: photo, x: +field('photox'), y: +field('photoy'), zoom: +field('photozoom') },
             logo: logo, plate: field('plate'), logoSize: field('logosize'), qr: field('qr'), qrCode: null,
             list: field('list'), school: field('school'), kind: field('kind'), exams: field('exams'), hijri: field('hijri'), weeks: field('weeks'), mawlid: field('mawlid'), credit: field('credit'), own: ownDates()
         };
@@ -69,15 +70,42 @@
             if (!logo) return;
             let picture = logo.toDataURL('image/png');
             if (picture.length > 1500000) picture = logo.toDataURL('image/webp', 0.9);
-            localStorage.setItem(STORE + '-logo', picture);
+            // The photo gives its place to the logo, then comes back smaller if needed
+            try {
+                localStorage.setItem(STORE + '-logo', picture);
+            } catch (error) {
+                localStorage.removeItem(STORE + '-photo');
+                localStorage.setItem(STORE + '-logo', picture);
+                savePhoto();
+            }
         } catch (error) { /* Same */ }
     }
+    // The largest copy that the browser accepts, with some room left for the fields
+    function savePhoto() {
+        try { localStorage.removeItem(STORE + '-photo'); } catch (error) { return; }
+        if (!photo) return;
+        [[2200, 0.84], [1700, 0.8], [1300, 0.76], [900, 0.72]].some(function (size) {
+            try {
+                const picture = resized(photo, size[0]).toDataURL('image/jpeg', size[1]);
+                if (picture.length > 2200000) return false;
+                localStorage.setItem(STORE + '-photo', picture);
+                localStorage.setItem(STORE + '-room', new Array(20000).join(' '));
+                localStorage.removeItem(STORE + '-room');
+                return true;
+            } catch (error) {
+                try { localStorage.removeItem(STORE + '-photo'); } catch (other) { /* Same */ }
+                return false;
+            }
+        });
+    }
     function restore() {
-        let saved = null, picture = null;
+        let saved = null, picture = null, header = null;
         try {
             saved = JSON.parse(localStorage.getItem(STORE));
             picture = localStorage.getItem(STORE + '-logo');
+            header = localStorage.getItem(STORE + '-photo');
         } catch (error) { return; }
+        if (header) openPhoto(header).then(update).catch(function () { });
         if (picture) openLogo(picture).then(update).catch(function () { });
         if (!saved) return;
         if (saved.fields && ui['format_' + saved.fields.format]) form.elements.format.value = saved.fields.format;
@@ -96,6 +124,69 @@
         schoolTicked = Boolean(saved.school);
         (saved.own || []).forEach(function (item) { if (item.d || item.t) addOwn(item); });
     }
+
+    /* ---------- Photo at the top ---------- */
+    function resized(image, most) {
+        const w = image.naturalWidth || image.width, h = image.naturalHeight || image.height, scale = Math.min(1, most / Math.max(w, h));
+        const canvas = document.createElement('canvas'), context = canvas.getContext('2d');
+        canvas.width = Math.max(1, Math.round(w * scale));
+        canvas.height = Math.max(1, Math.round(h * scale));
+        // The empty parts of a PNG become white, as on the paper
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.imageSmoothingQuality = 'high';
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        return canvas;
+    }
+    function openPhoto(source) {
+        return new Promise(function (resolve, reject) {
+            const image = new Image();
+            image.onload = function () {
+                if (!image.naturalWidth) { reject(new Error('photo')); return; }
+                photo = resized(image, 3000);
+                resolve();
+            };
+            image.onerror = reject;
+            image.src = source;
+        });
+    }
+    // In the middle, without zoom
+    function centerPhoto() {
+        form.elements.photox.value = form.elements.photoy.value = 50;
+        form.elements.photozoom.value = 100;
+    }
+    const strip = find('[data-photo-view]');
+    let held = null;
+    // The top of the calendar, next to the button: on a phone the whole preview is far below
+    function drawPhoto(state) {
+        find('[data-photo-tools]').hidden = !photo;
+        if (!photo) return;
+        const size = page.size(state), frame = page.photo(state).frame, ratio = Math.min(2, window.devicePixelRatio || 1);
+        const width = Math.round(Math.max(260, strip.parentNode.clientWidth) * ratio), scale = width / size[0];
+        strip.width = width;
+        strip.height = Math.round((frame.y + frame.h + (frame.hem || 0) + (frame.y ? 5 : 1)) * scale);
+        page.draw(strip.getContext('2d'), scale, state, sheet(state));
+    }
+    // The finger or the mouse moves the photo, as far as its edges
+    strip.addEventListener('pointerdown', function (event) {
+        if (!photo || event.button) return;
+        const state = read(), fit = page.photo(state).fit, scale = strip.clientWidth / page.size(state)[0];
+        held = { id: event.pointerId, x: event.clientX, y: event.clientY, startX: state.photo.x, startY: state.photo.y, spareX: fit.spareX * scale, spareY: fit.spareY * scale };
+        strip.setPointerCapture(event.pointerId);
+        event.preventDefault();
+    });
+    strip.addEventListener('pointermove', function (event) {
+        if (!held || held.id !== event.pointerId) return;
+        const move = function (name, start, way, spare) {
+            if (spare > 1) form.elements[name].value = Math.min(100, Math.max(0, start - way / spare * 100));
+        };
+        move('photox', held.startX, event.clientX - held.x, held.spareX);
+        move('photoy', held.startY, event.clientY - held.y, held.spareY);
+        render();
+    });
+    ['pointerup', 'pointercancel'].forEach(function (name) {
+        strip.addEventListener(name, function () { if (held) { held = null; save(); } });
+    });
 
     /* ---------- Logo ---------- */
     function openLogo(source) {
@@ -307,6 +398,7 @@
         preview.height = Math.round(size[1] * scale);
         preview.parentNode.classList.toggle('is-zoomed', zoomed);
         page.draw(preview.getContext('2d'), scale, state, sheet(state));
+        drawPhoto(state);
         find('[data-pager]').hidden = count === 1;
         const half = Math.floor(month / 6) * 6, name = function (index) { return page.month(state, data.lang, index); };
         find('[data-month]').textContent = (count === 2 ? name(half) + ' – ' + name(half + 5) : name(month)) + (state.from ? '' : ' ' + state.year);
@@ -332,7 +424,8 @@
         find('[data-logo-tools]').hidden = !logo;
         find('[data-logo-color]').hidden = !logoColor;
         find('[data-swatch]').style.backgroundColor = logoColor || '';
-        find('[data-plate]').hidden = !design.picture;
+        find('[data-plate]').hidden = !design.picture && !photo;
+        find('[data-photo-small]').hidden = !photo || photo.width >= 1000;
         find('[data-list]').hidden = state.format !== 'wall' && state.format !== 'desk';
         find('[data-hijri]').hidden = !page.hasHijri(state);
         find('[data-school-options]').hidden = !state.school;
@@ -536,7 +629,7 @@
             find('[data-done]').hidden = false;
             made = true;
             remember('count', String((+remember('count') || 0) + 1));
-            track('calendar_download', { design: state.design, category: currentDesign().group, format: state.format, paper: state.size, file: kind, calendar_lang: state.lang, hijri: state.hijri && page.hasHijri(state) ? 'yes' : 'no', period: state.from ? 'school_year' : 'year', school_dates: state.school ? state.kind : 'no', with_logo: state.logo ? 'yes' : 'no' });
+            track('calendar_download', { design: state.design, category: currentDesign().group, format: state.format, paper: state.size, file: kind, calendar_lang: state.lang, hijri: state.hijri && page.hasHijri(state) ? 'yes' : 'no', period: state.from ? 'school_year' : 'year', school_dates: state.school ? state.kind : 'no', with_photo: state.photo ? 'yes' : 'no', with_logo: state.logo ? 'yes' : 'no' });
         } catch (error) {
             status.textContent = ui.error;
             track('calendar_error', { design: state.design, format: state.format, paper: state.size, file: kind });
@@ -668,9 +761,15 @@
         else if (event.target.type !== 'file' && event.target.value) count(name || 'own_dates');
         if (event.target.dataset.check) check(event.target, true);
         if (event.target.type !== 'file') { update(); return; }
-        const chosen = event.target.files[0], problem = find('[data-logo-error]');
+        const chosen = event.target.files[0], header = name === 'photo', problem = find(header ? '[data-photo-error]' : '[data-logo-error]');
         problem.hidden = true;
         if (!chosen) return;
+        if (header) {
+            const input = event.target, address = URL.createObjectURL(chosen);
+            openPhoto(address).then(function () { centerPhoto(); update(); count('photo'); window.setTimeout(savePhoto, 300); })
+                .catch(function () { problem.hidden = false; input.value = ''; }).then(function () { URL.revokeObjectURL(address); });
+            return;
+        }
         const reader = new FileReader();
         const fail = function () { problem.hidden = false; event.target.value = ''; };
         reader.onload = function () { openLogo(reader.result).then(function () { saveLogo(); update(); count('logo'); }).catch(fail); };
@@ -689,6 +788,14 @@
             input.focus();
         }
         else if (button.hasAttribute('data-logo-remove')) { logo = logoColor = null; form.elements.logo.value = ''; saveLogo(); update(); }
+        else if (button.hasAttribute('data-photo-remove')) {
+            photo = null;
+            form.elements.photo.value = '';
+            centerPhoto();
+            savePhoto();
+            update();
+            form.elements.photo.focus();
+        }
         else if (button.hasAttribute('data-logo-color')) { form.elements.color.value = logoColor; ownColor = true; update(); }
         else if (button.hasAttribute('data-color-reset')) { ownColor = false; update(); }
         else if (button.hasAttribute('data-own-add')) { addOwn().querySelector('input').focus(); update(); }
@@ -704,10 +811,11 @@
         else if (button.hasAttribute('data-clear') && window.confirm(ui.clear_ask)) {
             form.reset();
             all('[data-check]').forEach(function (input) { check(input, true); });
-            logo = logoColor = null;
+            logo = logoColor = photo = null;
             ownColor = ownLang = schoolTicked = false;
             find('[data-own-list]').textContent = '';
             saveLogo();
+            savePhoto();
             update();
             gallery(currentDesign().group);
         }

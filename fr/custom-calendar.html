@@ -5,7 +5,7 @@ title: "Calendrier {year} personnalisé avec logo et jours fériés du Maroc"
 description: "Créez le calendrier {year} de votre entreprise ou école avec logo, téléphones et jours fériés du Maroc : {count} modèles, affiche, sous-main ou chevalet, en PDF gratuit."
 permalink: /fr/calendrier-personnalise-maroc.html
 translation_key: custom-calendar
-image: custom-calendar-morocco.jpg
+image: calendrier-personnalise-maroc.jpg
 tools: true
 short: "Calendrier avec logo"
 ---
@@ -29,7 +29,8 @@ short: "Calendrier avec logo"
     </tbody>
 </table></div>
 <h2>{{ maker.designs.size }} modèles, dont un pour votre métier</h2>
-<p>{%- picture holiday_article "/assets/img/custom-calendar-morocco.jpg" --alt Modèles de calendriers personnalisés du Maroc avec le logo de l'entreprise -%}</p>
+{%- assign alt = "Calendriers YEAR personnalisés avec logo, téléphones et jours fériés du Maroc : affiches murales, chevalet et sous-main de bureau" | replace: "YEAR", year -%}
+{%- include calendar_picture.html name="calendrier-personnalise-maroc" alt=alt -%}
 {%- assign colon = " :" -%}{%- assign comma = "," -%}
 <ul>{%- for group in maker.groups -%}
     <li><strong>{{ group[1][page.lang] }}{{ colon }}</strong> {% assign first = true %}{% for design in maker.designs %}{% if design[1].group == group[0] %}{% unless first %}{{ comma }} {% endunless %}{{ design[1][page.lang] }}{% assign first = false %}{% endif %}{% endfor %}.</li>
@@ -38,6 +39,8 @@ short: "Calendrier avec logo"
 <h2>Questions fréquentes</h2>
 <h3 class="h5">Puis-je offrir ce calendrier à mes clients ?</h3>
 <p>Oui. Vous pouvez l'imprimer en autant d'exemplaires que vous voulez et l'offrir à vos clients.</p>
+<h3 class="h5">Puis-je mettre la photo de mon magasin ?</h3>
+<p>Oui. À l'étape 1, sous les modèles, choisissez la photo de votre magasin, café, restaurant ou école. Elle prend la place du dessin en haut du calendrier. Faites-la glisser pour la placer, ou retirez-la pour retrouver le modèle d'origine.</p>
 <h3 class="h5">Peut-on faire le calendrier d'une école ?</h3>
 <p>Oui, pour une école publique ou privée. Choisissez un modèle dans « Écoles et crèches » : les vacances scolaires, la rentrée et les examens sont déjà cochés.{% if term %} À l'étape 5, vous pouvez aussi prendre l'année scolaire {{ term }}, de septembre à août, ou les vacances d'une école française, américaine, britannique ou espagnole.{% endif %}</p>
 <h3 class="h5">Où imprimer un sous-main en A2 ?</h3>

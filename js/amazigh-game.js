@@ -41,6 +41,28 @@
     }
     function track(name, values) { if (window.gtag) window.gtag('event', name, values || {}); }
 
+    /* ---------- Full screen: at once on phones and tablets, with a button on computers ---------- */
+    // The iPhone has no full screen for web pages: there the game fills the page and the button is not shown
+    const page = document.documentElement, touch = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    const enterFull = page.requestFullscreen || page.webkitRequestFullscreen, leaveFull = document.exitFullscreen || document.webkitExitFullscreen;
+    const canFull = !!enterFull && !!leaveFull && (document.fullscreenEnabled || document.webkitFullscreenEnabled) === true;
+    const isFull = function () { return !!(document.fullscreenElement || document.webkitFullscreenElement); };
+    let leftFull = 0;
+    function fullScreen(wanted) {
+        if (!canFull || wanted === isFull()) return;
+        // Some browsers refuse or answer without a promise: the game goes on in the page
+        try {
+            const answer = wanted ? enterFull.call(page, { navigationUI: 'hide' }) : leaveFull.call(document);
+            if (answer && answer.catch) answer.catch(function () { return null; });
+        } catch (error) { return; }
+    }
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (name) {
+        document.addEventListener(name, function () {
+            if (!isFull()) leftFull = Date.now();
+            if (view) view.paintSwitches();
+        });
+    });
+
     /* ---------- What the browser keeps: players, game in progress, questions already seen ---------- */
     let store = {};
     try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (error) { store = {}; }
@@ -55,11 +77,23 @@
     let audio = null;
     function startAudio() {
         if (store.mute) return;
+        const first = !audio;
         try {
             audio = audio || new (window.AudioContext || window.webkitAudioContext)();
             if (audio.state === 'suspended') audio.resume();
-        } catch (error) { audio = null; }
+            if (first && window.AmazighGameMusic) music = window.AmazighGameMusic(audio);
+        } catch (error) { audio = music = null; }
+        tune();
     }
+    // The music follows the game: one more musician for each vegetable, faster when the goat is near, a lullaby when it sleeps
+    let music = null, loudness = 1;
+    function tune(level) {
+        if (level !== undefined) loudness = level;
+        if (!music) return;
+        const on = !!game && !store.mute && store.music !== false && document.documentElement.classList.contains('ag-open');
+        music.set(on ? { on: true, band: game.dish.length, mood: game.feast ? 'calm' : game.asleep ? 'asleep' : game.steps - game.goat < 2 ? 'near' : 'calm', level: loudness } : { on: false });
+    }
+    document.addEventListener('visibilitychange', function () { if (audio) { if (document.hidden) audio.suspend(); else audio.resume(); } });
     function tone(frequency, after, length, type, volume, last) {
         if (!audio || store.mute) return;
         const start = audio.currentTime + after, source = audio.createOscillator(), gain = audio.createGain();
@@ -97,6 +131,8 @@
         words.voice = chosen;
         words.lang = chosen.lang;
         words.rate = 0.9;
+        words.onstart = function () { tune(0.15); };
+        words.onend = words.onerror = function () { tune(openCard ? 0.6 : 1); };
         window.speechSynthesis.cancel();
         window.speechSynthesis.speak(words);
     }
@@ -193,21 +229,35 @@
     }
     let run = 0, view = null;
     function buildScreen() {
-        const soundButton = el('button', { type: 'button', class: 'ag-icon', 'aria-label': ui.sound, 'aria-pressed': store.mute ? 'false' : 'true', html: '<i class="bi ' + (store.mute ? 'bi-volume-mute' : 'bi-volume-up') + '"></i>', onclick: function () {
-            store.mute = !store.mute;
-            save();
-            startAudio();
-            soundButton.setAttribute('aria-pressed', store.mute ? 'false' : 'true');
-            soundButton.firstChild.className = 'bi ' + (store.mute ? 'bi-volume-mute' : 'bi-volume-up');
-        } });
+        // Two switches: the music alone, or all the sounds
+        const toggle = function (label, icons, isOn, change) {
+            const button = el('button', { type: 'button', class: 'ag-icon', 'aria-label': label, title: label, onclick: function () { change(); save(); startAudio(); tune(); paintSwitches(); } }, [el('i')]);
+            return { node: button, paint: function () { button.setAttribute('aria-pressed', isOn() ? 'true' : 'false'); button.firstChild.className = 'bi ' + icons[isOn() ? 0 : 1]; button.classList.toggle('is-off', !isOn()); } };
+        };
+        const switches = [
+            toggle(ui.music, ['bi-music-note-beamed', 'bi-music-note-beamed'], function () { return !store.mute && store.music !== false; }, function () { if (store.mute) { store.mute = false; store.music = true; } else store.music = store.music === false; }),
+            toggle(ui.sound, ['bi-volume-up', 'bi-volume-mute'], function () { return !store.mute; }, function () { store.mute = !store.mute; })
+        ];
+        const full = canFull ? el('button', { type: 'button', class: 'ag-icon ag-full', onclick: function () { fullScreen(!isFull()); } }, [el('i')]) : null;
+        const paintSwitches = function () {
+            switches.forEach(function (item) { item.paint(); });
+            if (!full) return;
+            const label = isFull() ? ui.full_leave : ui.full;
+            full.title = label;
+            full.setAttribute('aria-label', label);
+            full.firstChild.className = 'bi ' + (isFull() ? 'bi-fullscreen-exit' : 'bi-fullscreen');
+            // On a phone the button comes back only when the player has left the full screen
+            full.hidden = touch && isFull();
+        };
+        paintSwitches();
         view = {
-            slots: el('div', { class: 'ag-slots', role: 'img' }), dish: el('div', { class: 'ag-dish' }), goat: el('div', { class: 'ag-goat' }), bubble: el('div', { class: 'ag-bubble', hidden: true }),
+            paintSwitches: paintSwitches, slots: el('div', { class: 'ag-slots', role: 'img' }), dish: el('div', { class: 'ag-dish' }), goat: el('div', { class: 'ag-goat' }), bubble: el('div', { class: 'ag-bubble', hidden: true }),
             tokens: game.players.map(function (player) { return el('div', { class: 'ag-token', style: '--c:' + art.animals[player.animal].color, html: face(player.animal) }); }),
             die: el('button', { type: 'button', class: 'ag-die' }), who: el('div', { class: 'ag-who' }), message: el('p', { class: 'ag-message', role: 'status' }), choice: el('div', { class: 'ag-choice' }), line: el('div', { class: 'ag-line', 'aria-hidden': 'true' })
         };
         view.board = el('div', { class: 'ag-board', html: boardPicture() }, [view.dish].concat(view.tokens, [view.goat, view.bubble]));
         view.area = el('div', { class: 'ag-area' }, [
-            el('header', { class: 'ag-top' }, [view.slots, soundButton, el('button', { type: 'button', class: 'ag-icon', 'aria-label': ui.close, title: ui.close, html: '<i class="bi bi-x-lg"></i>', onclick: close })]),
+            el('header', { class: 'ag-top' }, [view.slots, switches[0].node, switches[1].node, full, el('button', { type: 'button', class: 'ag-icon', 'aria-label': ui.close, title: ui.close, html: '<i class="bi bi-x-lg"></i>', onclick: close })]),
             view.board,
             el('div', { class: 'ag-panel' }, [view.line, view.who, view.message, el('div', { class: 'ag-throw' }, [view.die, view.choice])])
         ]);
@@ -232,6 +282,7 @@
             token.classList.toggle('is-small', here.length > 1);
         });
         renderGoat();
+        tune();
         view.line.replaceChildren.apply(view.line, game.players.length < 2 ? [] : game.players.map(function (item, i) { return el('span', { class: i === game.turn ? 'is-turn' : '', style: '--c:' + art.animals[item.animal].color, html: face(item.animal) }); }));
         view.who.replaceChildren(el('span', { class: 'ag-face', style: '--c:' + art.animals[player().animal].color, html: face(player().animal) }), el('strong', { text: fill(ui.turn, { NAME: inText(player(), game.turn) }) }));
     }
@@ -262,6 +313,7 @@
         ]);
         const veil = el('div', { class: 'ag-veil' }, [box]);
         view.area.inert = true;
+        tune(0.6);
         view.screen.append(veil);
         title.focus({ preventScroll: true });
         openCard = { body: body, box: box, title: title, close: function () {
@@ -269,6 +321,7 @@
             veil.remove();
             view.area.inert = false;
             openCard = null;
+            tune(1);
         } };
         return openCard;
     }
@@ -400,6 +453,8 @@
             const beat = function (i) { play.drum(i); pads[i].classList.add('is-hit'); setTimeout(function () { pads[i].classList.remove('is-hit'); }, 260); };
             shown.body.append(el('div', { class: 'ag-pads', dir: 'ltr' }, pads), dots);
             await buttons(shown, [[ui.ready, true]]);
+            // Silence, to hear the drum
+            tune(0);
             while (true) {
                 text.textContent = ui.drum_text;
                 Array.from(dots.children).forEach(function (dot) { dot.className = ''; });
@@ -418,7 +473,7 @@
                 hit = null;
                 pads.forEach(function (pad) { pad.disabled = true; });
                 await wait(350);
-                if (good || --tries < 1) return result(shown, good, '', prize);
+                if (good || --tries < 1) { tune(0.6); return result(shown, good, '', prize); }
                 play.wrong();
                 text.textContent = ui.retry;
                 await wait(1300);
@@ -482,6 +537,12 @@
         say(fill(ui.won, { VEG: ui.vegetables[vegetable] }));
         await wait(900);
         view.dish.classList.remove('is-new');
+        if (music && music.state.on && game.dish.length < 8) {
+            view.dish.classList.add('has-notes');
+            say(fill(ui.musician, { NAME: ui.musicians[game.dish.length - 1] }));
+            await wait(1500);
+            view.dish.classList.remove('has-notes');
+        }
     }
     async function moveGoat(steps) {
         if (steps > 0 && game.asleep) {
@@ -651,6 +712,7 @@
     /* ---------- The end: the date stone hidden in the tagoula, then the picture ---------- */
     async function feast(mine) {
         const shown = card({ title: game.feast.opened.length ? ui.squares.family : ui.feast, style: 'is-end', read: ui.feast_text }), text = el('p', { class: 'ag-text', role: 'status', text: ui.feast_text });
+        tune(1);
         if (!game.feast.opened.length) {
             shown.body.append(el('div', { class: 'ag-big', html: art.svg(art.dish([0, 1, 2, 3, 4, 5, 6])) }), text);
             play.party();
@@ -783,12 +845,14 @@
         run++;
         if (view) view.screen.remove();
         openCard = null;
+        loudness = 1;
         buildScreen();
         document.documentElement.classList.add('ag-open');
         loop();
     }
     function open(fresh) {
         startAudio();
+        if (touch) fullScreen(true);
         history.pushState({ amazighGame: true }, '');
         if (fresh) begin(store.players); else show();
     }
@@ -799,11 +863,14 @@
         if (window.speechSynthesis) window.speechSynthesis.cancel();
         view.screen.remove();
         document.documentElement.classList.remove('ag-open');
+        fullScreen(false);
+        tune(1);
         game = store.game || null;
         drawSetup('.ag-actions .is-main');
     }
     function close() { if (history.state && history.state.amazighGame) history.back(); else hide(); }
     window.addEventListener('popstate', hide);
-    document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && document.documentElement.classList.contains('ag-open')) close(); });
+    // In full screen, Escape leaves the full screen; once more closes the game
+    document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && page.classList.contains('ag-open') && !isFull() && Date.now() - leftFull > 600) close(); });
     drawSetup();
 })();

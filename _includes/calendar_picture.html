@@ -1,0 +1,7 @@
+{%- comment -%}Calendars of the tool in an office: a square picture on phones, a wide one elsewhere. Made by scripts/calendar_picture.rb. name: file name, alt: text{%- endcomment -%}
+{%- assign file = include.name | prepend: "/assets/img/" -%}
+<picture>
+    <source media="(max-width: 575px)" type="image/webp" srcset="{{ file }}-phone.webp" width="1080" height="1200">
+    <source type="image/webp" srcset="{{ file }}-1100.webp 1100w, {{ file }}-2000.webp 2000w" sizes="(max-width: 1200px) 95vw, 1100px" width="2000" height="1050">
+    <img class="img-fluid rounded mb-3" src="{{ file }}.jpg" width="1600" height="840" alt="{{ include.alt }}" loading="lazy">
+</picture>

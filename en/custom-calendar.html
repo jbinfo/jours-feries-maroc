@@ -29,7 +29,8 @@ short: "Calendar with your logo"
     </tbody>
 </table></div>
 <h2>{{ maker.designs.size }} designs, with one for your business</h2>
-<p>{%- picture holiday_article "/assets/img/custom-calendar-morocco.jpg" --alt Custom Morocco calendar designs with a company logo -%}</p>
+{%- assign alt = "Custom YEAR calendars with a logo, phone numbers and Morocco public holidays: wall posters, desk stand and desk pad" | replace: "YEAR", year -%}
+{%- include calendar_picture.html name="custom-calendar-morocco" alt=alt -%}
 {%- assign colon = ":" -%}{%- assign comma = "," -%}
 <ul>{%- for group in maker.groups -%}
     <li><strong>{{ group[1][page.lang] }}{{ colon }}</strong> {% assign first = true %}{% for design in maker.designs %}{% if design[1].group == group[0] %}{% unless first %}{{ comma }} {% endunless %}{{ design[1][page.lang] }}{% assign first = false %}{% endif %}{% endfor %}.</li>
@@ -38,6 +39,8 @@ short: "Calendar with your logo"
 <h2>Frequently asked questions</h2>
 <h3 class="h5">Can I give this calendar to my customers?</h3>
 <p>Yes. You can print as many copies as you like and give them to your customers.</p>
+<h3 class="h5">Can I add a photo of my shop?</h3>
+<p>Yes. In step 1, below the designs, choose a photo of your shop, café, restaurant or school. It takes the place of the drawing at the top of the calendar. Drag it into position, or remove it to get the original design back.</p>
 <h3 class="h5">Can I make a calendar for a school?</h3>
 <p>Yes, for a public or private school. Choose a design under “Schools”: the school holidays, the first and last day of class and the exams are already ticked.{% if term %} In step 5, you can also choose the {{ term }} school year, from September to August, or the holidays of a French, American, British or Spanish school.{% endif %}</p>
 <h3 class="h5">Where can I print an A2 desk pad?</h3>

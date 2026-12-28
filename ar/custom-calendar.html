@@ -5,7 +5,7 @@ title: "يومية {year} بشعار مقاولتك مع العطل الرسمي
 description: "صمم يومية {year} لمقاولتك أو مدرستك مجانا بشعارك وأرقام هاتفك مع العطل الرسمية بالمغرب: {count} تصميما، ملصق حائطي أو يومية مكتبية كبيرة أو يومية قائمة، بصيغة PDF."
 permalink: /ar/calendrier-personnalise-maroc.html
 translation_key: custom-calendar
-image: custom-calendar-morocco.jpg
+image: calendrier-personnalise-maroc-ar.jpg
 tools: true
 short: "يومية بشعارك"
 ---
@@ -29,7 +29,8 @@ short: "يومية بشعارك"
     </tbody>
 </table></div>
 <h2>{{ maker.designs.size }} تصميما، ومنها ما يناسب مجال عملك</h2>
-<p>{%- picture holiday_article "/assets/img/custom-calendar-morocco.jpg" --alt تصاميم يومية المغرب بشعار المقاولة -%}</p>
+{%- assign alt = "يوميات YEAR بشعار المقاولة وهواتفها والعطل الرسمية في المغرب: ملصقات حائطية ويومية قائمة ويومية مكتبية كبيرة" | replace: "YEAR", year -%}
+{%- include calendar_picture.html name="calendrier-personnalise-maroc-ar" alt=alt -%}
 {%- assign colon = ":" -%}{%- assign comma = "،" -%}
 <ul>{%- for group in maker.groups -%}
     <li><strong>{{ group[1][page.lang] }}{{ colon }}</strong> {% assign first = true %}{% for design in maker.designs %}{% if design[1].group == group[0] %}{% unless first %}{{ comma }} {% endunless %}{{ design[1][page.lang] }}{% assign first = false %}{% endif %}{% endfor %}.</li>
@@ -38,6 +39,8 @@ short: "يومية بشعارك"
 <h2>أسئلة متكررة</h2>
 <h3 class="h5">هل يمكنني إهداء هذه اليومية لزبنائي؟</h3>
 <p>نعم. يمكنك طباعة العدد الذي تريده من النسخ وإهداؤها لزبنائك.</p>
+<h3 class="h5">هل يمكنني وضع صورة متجري؟</h3>
+<p>نعم. في الخطوة 1، تحت التصاميم، اختر صورة متجرك أو مقهاك أو مطعمك أو مدرستك، فتأخذ مكان الرسم في أعلى اليومية. اسحبها لتضعها في المكان المناسب، أو أزلها للرجوع إلى التصميم الأصلي.</p>
 <h3 class="h5">هل يمكنني إعداد يومية لمدرسة؟</h3>
 <p>نعم، لمدرسة عمومية أو خصوصية. اختر تصميما من فئة «المدارس والحضانات»: العطل المدرسية وبداية الدراسة ونهايتها والامتحانات مفعلة مسبقا.{% if term %} وفي الخطوة 5 يمكنك أيضا اختيار السنة الدراسية {{ term }}، من شتنبر إلى غشت، أو عطل مدرسة فرنسية أو أمريكية أو بريطانية أو إسبانية.{% endif %}</p>
 <h3 class="h5">أين أطبع يومية مكتبية بحجم A2؟</h3>
