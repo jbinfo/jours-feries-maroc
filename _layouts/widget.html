@@ -9,7 +9,9 @@
         <base target="_blank" />
         <style>
             * { box-sizing: border-box; }
-            body { margin: 0; padding: 12px 14px; border: 1px solid #dee2e6; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #212529; background: #fff; }
+            /* The box is not the body: below it the frame stays transparent */
+            body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #212529; }
+            main { padding: 12px 14px; border: 1px solid #dee2e6; background: #fff; }
             h1 { margin: 0 0 6px; font-size: 16px; }
             p { margin: 0 0 8px; }
             table { width: 100%; border-collapse: collapse; }
@@ -21,6 +23,7 @@
     </head>
     <body>
         {%- assign tool = site.data.tool[page.lang] -%}
+        <main>
         <h1>{{ page.title }}</h1>
         <p data-tool="today">{{ tool.today }}</p>
         <table>
@@ -31,6 +34,7 @@
             </tbody>
         </table>
         <p class="credit"><a href="{{ site.url }}{% if page.lang == site.default_language %}/{% else %}/{{ page.lang }}/{% endif %}">Feries.ma</a></p>
+        </main>
         {%- include tools_data.html -%}
         <script src="/js/tools.js"></script>
     </body>

@@ -11,13 +11,7 @@ short: "أداة مجانية"
 ---
 <h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
 <p class="lead">هل لديك موقع لمدرسة أو فندق أو مقاولة أو مدونة؟ اعرض العطل الرسمية القادمة في المغرب برمز واحد. الخدمة مجانية.</p>
-<h2>معاينة</h2>
-<iframe src="/widget/ar.html" title="العطل الرسمية في المغرب" width="100%" height="340" style="border:0;max-width:380px" loading="lazy"></iframe>
-<h2>الرمز الذي ستنسخه</h2>
-<p>ألصق هذا الرمز في صفحتك، مثلا في مكون «HTML مخصص» على ووردبريس.</p>
-<pre class="bg-light border p-3" dir="ltr" style="white-space:pre-wrap"><code id="widget-code">&lt;iframe src="{{ site.url }}/widget/ar.html" title="العطل الرسمية في المغرب" width="100%" height="340" style="border:0;max-width:380px" loading="lazy"&gt;&lt;/iframe&gt;
-&lt;p&gt;&lt;a href="{{ site.url }}/ar/"&gt;Feries.ma&lt;/a&gt;&lt;/p&gt;</code></pre>
-<p><button type="button" class="btn btn-outline-dark" data-tool="copy" data-target="widget-code">انسخ الرمز</button></p>
+{%- include widget_code.html question="ما اللغة التي تفضلها للأداة؟" preview="معاينة" code="الرمز الذي ستنسخه" copy="انسخ الرمز" help='ألصق هذا الرمز في صفحتك، مثلا في مكون «HTML مخصص» على ووردبريس.' -%}
 {%- include tools_data.html -%}
 <h2>معلومات مفيدة</h2>
-<ul><li>تتحدث الأداة تلقائيا، ولا تحتاج إلى تغيير أي شيء في السنة المقبلة.</li><li>لا تضع ملفات تعريف الارتباط ولا تعرض إعلانات.</li><li>الرابط إلى Feries.ma تحت الأداة اختياري، وهو يساعد على التعريف بالموقع.</li><li>لغات أخرى: عوض <code>ar.html</code> بـ<code>fr.html</code> أو <code>en.html</code>.</li></ul>
+<ul><li>تتحدث الأداة تلقائيا، ولا تحتاج إلى تغيير أي شيء في السنة المقبلة.</li><li>لا تضع ملفات تعريف الارتباط ولا تعرض إعلانات.</li><li>الرابط إلى Feries.ma تحت الأداة اختياري، وهو يساعد على التعريف بالموقع.</li></ul>

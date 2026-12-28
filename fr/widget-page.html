@@ -11,13 +11,7 @@ short: "Widget gratuit"
 ---
 <h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
 <p class="lead">Vous avez un site d'école, d'hôtel, d'entreprise ou un blog ? Affichez les prochains jours fériés du Maroc avec un seul bout de code. C'est gratuit.</p>
-<h2>Aperçu</h2>
-<iframe src="/widget/fr.html" title="Jours fériés au Maroc" width="100%" height="340" style="border:0;max-width:380px" loading="lazy"></iframe>
-<h2>Le code à copier</h2>
-<p>Collez ce code dans votre page, dans un bloc « HTML personnalisé » sur WordPress par exemple.</p>
-<pre class="bg-light border p-3" dir="ltr" style="white-space:pre-wrap"><code id="widget-code">&lt;iframe src="{{ site.url }}/widget/fr.html" title="Jours fériés au Maroc" width="100%" height="340" style="border:0;max-width:380px" loading="lazy"&gt;&lt;/iframe&gt;
-&lt;p&gt;&lt;a href="{{ site.url }}/"&gt;Feries.ma&lt;/a&gt;&lt;/p&gt;</code></pre>
-<p><button type="button" class="btn btn-outline-dark" data-tool="copy" data-target="widget-code">Copier le code</button></p>
+{%- include widget_code.html question="Quelle langue préférez-vous pour le widget ?" preview="Aperçu" code="Le code à copier" copy="Copier le code" help='Collez ce code dans votre page, dans un bloc « HTML personnalisé » sur WordPress par exemple.' -%}
 {%- include tools_data.html -%}
 <h2>Bon à savoir</h2>
-<ul><li>Le widget se met à jour seul : vous n'avez rien à changer l'année suivante.</li><li>Il ne dépose pas de cookies et n'affiche pas de publicité.</li><li>Le lien vers Feries.ma sous le widget est facultatif. Il nous aide à faire connaître le site.</li><li>Autres langues : remplacez <code>fr.html</code> par <code>ar.html</code> ou <code>en.html</code>.</li></ul>
+<ul><li>Le widget se met à jour seul : vous n'avez rien à changer l'année suivante.</li><li>Il ne dépose pas de cookies et n'affiche pas de publicité.</li><li>Le lien vers Feries.ma sous le widget est facultatif. Il nous aide à faire connaître le site.</li></ul>

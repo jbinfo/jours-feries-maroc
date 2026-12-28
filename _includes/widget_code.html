@@ -1,0 +1,26 @@
+{%- comment -%}Widget page: language choice, live preview and code to copy. js/tools.js changes the two together.{%- endcomment -%}
+{%- assign frames = site.pages | where: "layout", "widget" -%}
+{%- assign order = page.lang | append: ",fr,ar,en" | split: "," | uniq -%}
+{%- assign names = "fr:Français,ar:العربية,en:English" | split: "," -%}
+<fieldset class="mb-4" data-tool="widget-language" data-target="widget-code" data-preview="widget-preview">
+    <legend class="fs-5 fw-bold">{{ include.question }}</legend>
+    <div class="d-flex flex-wrap gap-2">
+        {%- for lang in order -%}
+            {%- assign frame = frames | where: "lang", lang | first -%}
+            {%- for item in names -%}{%- assign pair = item | split: ":" -%}{%- if pair[0] == lang -%}{%- assign name = pair[1] -%}{%- endif -%}{%- endfor -%}
+            {%- capture home -%}{{ site.url }}{% if lang == site.default_language %}/{% else %}/{{ lang }}/{% endif %}{%- endcapture -%}
+            <div>
+                <input class="btn-check" type="radio" name="widget-language" id="widget-{{ lang }}" value="{{ lang }}" autocomplete="off" data-src="{{ frame.url }}" data-title="{{ frame.title }}" data-height="{{ frame.height }}" data-home="{{ home }}"{% if lang == page.lang %} checked{% endif %}>
+                <label class="btn btn-outline-dark" for="widget-{{ lang }}" lang="{{ lang }}">{{ name }}</label>
+            </div>
+            {%- if lang == page.lang -%}{%- assign current = frame -%}{%- assign currentHome = home -%}{%- endif -%}
+        {%- endfor -%}
+    </div>
+</fieldset>
+<h2>{{ include.preview }}</h2>
+<iframe id="widget-preview" src="{{ current.url }}" title="{{ current.title }}" width="100%" height="{{ current.height }}" style="border:0;max-width:380px" loading="lazy"></iframe>
+<h2>{{ include.code }}</h2>
+<p>{{ include.help }}</p>
+<pre class="bg-light border p-3" dir="ltr" style="white-space:pre-wrap"><code id="widget-code">&lt;iframe src="{{ site.url }}{{ current.url }}" title="{{ current.title }}" width="100%" height="{{ current.height }}" style="border:0;max-width:380px" loading="lazy"&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href="{{ currentHome }}"&gt;Feries.ma&lt;/a&gt;&lt;/p&gt;</code></pre>
+<p><button type="button" class="btn btn-outline-dark" data-tool="copy" data-target="widget-code">{{ include.copy }}</button></p>

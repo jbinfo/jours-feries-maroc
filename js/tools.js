@@ -261,9 +261,33 @@
     });
 
     each('copy', function (button) {
+        const label = button.textContent;
         button.addEventListener('click', function () {
             const code = document.getElementById(button.dataset.target).textContent.trim();
-            navigator.clipboard.writeText(code).then(function () { button.textContent = text.copied; });
+            navigator.clipboard.writeText(code).then(function () {
+                button.textContent = text.copied;
+                setTimeout(function () { button.textContent = label; }, 2000);
+            });
+        });
+    });
+
+    // Widget page: the preview and the code follow the chosen language
+    each('widget-language', function (box) {
+        const code = document.getElementById(box.dataset.target);
+        let current = box.querySelector('input:checked').dataset;
+        box.addEventListener('change', function (event) {
+            const chosen = event.target.dataset;
+            const old = document.getElementById(box.dataset.preview);
+            const frame = old.cloneNode(); // a new frame: the "back" button still leaves the page
+            frame.src = chosen.src;
+            frame.title = chosen.title;
+            frame.height = chosen.height;
+            old.replaceWith(frame);
+            code.textContent = code.textContent.replace(current.src + '"', chosen.src + '"')
+                .replace('title="' + current.title + '"', 'title="' + chosen.title + '"')
+                .replace('height="' + current.height + '"', 'height="' + chosen.height + '"')
+                .replace('href="' + current.home + '"', 'href="' + chosen.home + '"');
+            current = chosen;
         });
     });
 })();
