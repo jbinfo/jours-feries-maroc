@@ -1,0 +1,10 @@
+{%- comment -%}On a holiday page: links to the family game (Amazigh New Year) and to its school activities, when it has some{%- endcomment -%}
+{%- assign activity = site.data.activities.list | where: "ref", page.ref | first -%}
+{%- if page.ref == 'amazigh-new-year' -%}
+    {%- assign game = site.pages | where: "translation_key", "amazigh-game" | where: "lang", page.lang | first -%}
+    <p><a href="{{ game.url }}"><i class="bi bi-dice-5"></i> {{ site.data.amazigh_game[page.lang].link }}</a></p>
+{%- endif -%}
+{%- if activity -%}
+    {%- assign activities = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
+    <p><a href="{{ activities.url }}#{{ page.ref }}"><i class="bi bi-pencil"></i> {{ site.data.activities.ui[page.lang].link }}</a></p>
+{%- endif -%}

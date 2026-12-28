@@ -1,5 +1,6 @@
 {%- comment -%}Breaks of every foreign school, with the link to its own calendar{%- endcomment -%}
 {%- assign labels = site.data.labels -%}
+{%- assign maker = site.pages | where: "translation_key", "custom-calendar" | where: "lang", page.lang | first -%}
 {%- if page.lang == 'fr' -%}{%- assign colon = ' :' -%}{%- else -%}{%- assign colon = ':' -%}{%- endif -%}
 {%- for group in site.data.international[page.lang] -%}
     <h2{% if group.schools.size == 1 %} id="{{ group.schools[0].id }}"{% endif %}>{{ group.name }}</h2>
@@ -18,6 +19,6 @@
                 </tbody>
             </table>
         </div>
-        <p class="small">{{ labels.first_day[page.lang] }}{{ colon }} {{ school.start }}. {{ labels.last_day[page.lang] }}{{ colon }} {{ school.end }}.<br>{{ labels.source[page.lang] }}{{ colon }} <a href="{{ school.url }}" target="_blank" rel="noopener">{{ school.source }}</a></p>
+        <p class="small">{{ labels.first_day[page.lang] }}{{ colon }} {{ school.start }}. {{ labels.last_day[page.lang] }}{{ colon }} {{ school.end }}.<br>{{ labels.source[page.lang] }}{{ colon }} <a href="{{ school.url }}" target="_blank" rel="noopener">{{ school.source }}</a><br><a href="{{ maker.url }}#school-{{ school.id }}" data-track="customize_school"><i class="bi bi-calendar3"></i> {{ site.data.calendar_maker.promo[page.lang].school_link }}</a></p>
     {%- endfor -%}
 {%- endfor -%}

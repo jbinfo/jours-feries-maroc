@@ -31,6 +31,6 @@ short: "Alerte Aïd et Ramadan"
 {%- endif -%}
 <h3 class="h5">Dans le calendrier de votre téléphone</h3>
 <p>Ajoutez les jours fériés à votre téléphone. Quand une date est confirmée, nous la corrigeons et votre calendrier se met à jour seul. La mise à jour peut prendre jusqu'à un jour : pour l'Aïd al-Fitr, annoncé très peu de temps avant, elle peut arriver trop tard. Le début du Ramadan n'est pas dans ce calendrier.</p>
-{%- include calendar_download.html -%}
+{%- include calendar_download.html phone=true -%}
 <h3 class="h5">Avec un lecteur de flux (RSS)</h3>
 <p>Notre flux publie un message pour chaque date confirmée, y compris le début du Ramadan : <a href="{{ site.data.alert_feeds[page.lang] }}">flux des dates confirmées</a>.</p>

@@ -1,0 +1,50 @@
+---
+lang: en
+layout: default
+title: "Custom {year} Morocco calendar with your logo and public holidays"
+description: "Make your company or school's {year} calendar with your logo, phone numbers and Morocco's public holidays: {count} designs, poster, desk pad or desk stand, free PDF."
+permalink: /en/custom-calendar-morocco.html
+translation_key: custom-calendar
+image: custom-calendar-morocco.jpg
+tools: true
+short: "Calendar with your logo"
+---
+{%- assign maker = site.data.calendar_maker -%}
+{%- assign hijri = site.pages | where: "translation_key", "hijri-date" | where: "lang", page.lang | first -%}
+{%- assign year = site.data.calendar_tool[page.lang].years.first -%}
+{%- assign term = site.data.calendar_tool[page.lang].term.label -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead">Put the name, logo and contact details of your company or school on a {{ year }} Morocco calendar. The public holidays are already marked. You can also show the Hijri calendar. Choose a design and a format, then download the PDF: it is free, with no sign-up.</p>
+{%- include calendar_maker.html -%}
+<h2>Which format should I choose?</h2>
+<div class="table-responsive"><table class="table">
+    <thead><tr><th scope="col">Format</th><th scope="col">Best for</th><th scope="col">Paper</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">Wall poster</th><td>The wall of an office, a shop or a workshop</td><td>A4, A3 or A2</td></tr>
+        <tr><th scope="row">Half-year</th><td>The classic cardboard calendar: one line per day, six months on each side</td><td>A4, A3 or A2</td></tr>
+        <tr><th scope="row">Monthly</th><td>Large boxes for the team's appointments</td><td>A4, A3 or A2</td></tr>
+        <tr><th scope="row">Desk pad</th><td>The desk of a lawyer, notary, doctor or public office, with room to write</td><td>A2 or A3</td></tr>
+        <tr><th scope="row">Monthly desk pad</th><td>A pad of 12 sheets: one per month, with a notes column</td><td>A2 or A3</td></tr>
+        <tr><th scope="row">Desk stand</th><td>A counter, a desk, or a gift for your customers</td><td>A5</td></tr>
+    </tbody>
+</table></div>
+<h2>{{ maker.designs.size }} designs, with one for your business</h2>
+<p>{%- picture holiday_article "/assets/img/custom-calendar-morocco.jpg" --alt Custom Morocco calendar designs with a company logo -%}</p>
+{%- assign colon = ":" -%}{%- assign comma = "," -%}
+<ul>{%- for group in maker.groups -%}
+    <li><strong>{{ group[1][page.lang] }}{{ colon }}</strong> {% assign first = true %}{% for design in maker.designs %}{% if design[1].group == group[0] %}{% unless first %}{{ comma }} {% endunless %}{{ design[1][page.lang] }}{% assign first = false %}{% endif %}{% endfor %}.</li>
+{%- endfor -%}
+</ul>
+<h2>Frequently asked questions</h2>
+<h3 class="h5">Can I give this calendar to my customers?</h3>
+<p>Yes. You can print as many copies as you like and give them to your customers.</p>
+<h3 class="h5">Can I make a calendar for a school?</h3>
+<p>Yes, for a public or private school. Choose a design under “Schools”: the school holidays, the first and last day of class and the exams are already ticked.{% if term %} In step 5, you can also choose the {{ term }} school year, from September to August, or the holidays of a French, American, British or Spanish school.{% endif %}</p>
+<h3 class="h5">Where can I print an A2 desk pad?</h3>
+<p>At a print shop or copy center that prints large sheets: bring the PDF on a USB stick or send it by email.</p>
+<h3 class="h5">Are the dates final?</h3>
+<p>National holidays are. Religious holidays depend on the moon and carry an asterisk: they can move by one day. Before a large print run, check the <a href="/en/feries/{{ year }}/">list of {{ year }} public holidays</a>.</p>
+<h3 class="h5">Can I have the Hijri and Gregorian calendars together?</h3>
+<p>Yes. In step 5, tick “Hijri calendar”: the Hijri day shows in small numbers next to each date, with the names of the months. These are the dates for Morocco, as on the <a href="{{ hijri.url }}">Hijri date</a> page. They may move by a day depending on the moon.</p>
+<h3 class="h5">No logo needed?</h3>
+<p>The <a href="/en/morocco-calendar-2027-pdf.html">printable 2027 calendar</a> is ready in one click.</p>

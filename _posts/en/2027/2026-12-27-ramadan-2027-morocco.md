@@ -10,7 +10,7 @@ description: >
 permalink: /en/feries/2027/:title:output_ext
 image: ramadan-2027.webp
 ---
-**Ramadan 2027 in Morocco is expected to begin on Monday, February 8 or Tuesday, February 9, 2027.** [Eid al-Fitr](/en/feries/eid-al-fitr.html), which ends the month, is expected around Wednesday, March 10. These dates are forecasts. The Ministry of Habous and Islamic Affairs confirms them only after the crescent moon is sighted, usually the evening before.
+**Ramadan 2027 in Morocco is expected to begin on Monday, February 8 or Tuesday, February 9, 2027.**&nbsp;[Eid al-Fitr](/en/feries/eid-al-fitr.html), which ends the month, is expected around Wednesday, March 10. These dates are forecasts. The Ministry of Habous and Islamic Affairs confirms them only after the crescent moon is sighted, usually the evening before.
 
 You can visit Morocco during Ramadan. Hotels, trains and the main sights keep working, but the day runs to a different rhythm.
 

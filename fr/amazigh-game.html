@@ -1,0 +1,43 @@
+---
+lang: fr
+layout: default
+title: "Jeu du Nouvel An amazigh : le couscous aux sept légumes"
+description: "Jeu gratuit pour fêter Yennayer en famille, de 1 à 6 joueurs dès 3 ans : lancez le dé, réussissez les défis et remplissez le plat avant la chèvre."
+permalink: /fr/jeu-nouvel-an-amazigh.html
+translation_key: amazigh-game
+image: amazigh-game-yennayer.jpg
+short: "Jeu amazigh en famille"
+---
+{%- assign day = site.feries | where: "ref", "amazigh-new-year" | where: "lang", page.lang | first -%}
+{%- assign activities = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead">Un jeu gratuit pour fêter Yennayer, seul ou en famille. Remplissez ensemble le plat avec sept légumes avant que la chèvre n'arrive, puis cherchez le noyau de datte caché dans la tagoula.</p>
+{%- include amazigh_game.html -%}
+<h2>Comment jouer ?</h2>
+<ol>
+    <li>Lancez le dé et choisissez votre case : à gauche ou à droite.</li>
+    <li>Réussissez le défi pour mettre un légume dans le plat.</li>
+    <li>Si vous ratez, ou si le dé montre la chèvre, elle avance d'un pas.</li>
+    <li>Avec sept légumes, toute la famille gagne. Chacun choisit alors une cuillerée de tagoula : celui qui trouve le noyau a la chance de l'année.</li>
+</ol>
+<h2>Que trouve-t-on sur le plateau ?</h2>
+<ul>
+    <li><strong>Sept légumes :</strong> un défi pour chacun. Questions, tapis à comparer, rythme de tambour, dattes à attraper ou lettres tifinagh.</li>
+    <li><strong>En famille :</strong> une action à faire tous ensemble, comme danser l'ahwach ou compter jusqu'à sept en amazighe.</li>
+    <li><strong>Le souk :</strong> on choisit le légume qui manque.</li>
+    <li><strong>Le thé :</strong> la chèvre s'endort et on rejoue.</li>
+    <li><strong>La maison :</strong> grand-mère offre un légume.</li>
+</ul>
+<h2>Questions fréquentes</h2>
+<h3 class="h5">À partir de quel âge ?</h3>
+<p>Dès 3 ans avec un adulte. Chaque joueur choisit son âge et reçoit des défis adaptés : les petits comptent des légumes, les grands répondent à des questions sur l'histoire amazighe. Tout le monde joue ainsi dans la même partie.</p>
+<h3 class="h5">Peut-on jouer seul ?</h3>
+<p>Oui. On joue seul contre la chèvre, ou jusqu'à six sur le même téléphone, la même tablette ou le même ordinateur.</p>
+<h3 class="h5">Combien de temps dure une partie ?</h3>
+<p>Environ quinze lancers de dé. Si vous quittez, la partie est gardée sur votre appareil.</p>
+<h3 class="h5">Faut-il s'inscrire ?</h3>
+<p>Non. Le jeu fonctionne dans le navigateur, sans compte ni installation. Les prénoms ne sont pas envoyés sur internet.</p>
+<h3 class="h5">D'où vient l'idée du noyau de datte ?</h3>
+<p>C'est une tradition du Nouvel An amazigh : certaines familles cachent un noyau dans la tagoula, et celui qui le trouve sera chanceux toute l'année. Lisez <a href="{{ day.url }}">notre page sur le Nouvel An amazigh</a>.</p>
+<h3 class="h5">Et sans écran ?</h3>
+<p>Imprimez <a href="{{ activities.url }}#amazigh-new-year">le coloriage et les exercices du Nouvel An amazigh</a> : ils sont gratuits.</p>

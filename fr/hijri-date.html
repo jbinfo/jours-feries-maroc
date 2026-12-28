@@ -32,4 +32,6 @@ short: "Date hégirienne"
 <p>Au coucher du soleil, la veille au soir. Cette page suit l'usage du calendrier courant : elle change de date à minuit.</p>
 <h2>Quelles fêtes suivent ce calendrier ?</h2>
 <p><a href="/fr/feries/1er-moharram.html">1er Moharram</a>, <a href="/fr/feries/aid-al-mawlid.html">Aïd al-Mawlid</a>, <a href="/fr/feries/aid-al-fitr.html">Aïd al-Fitr</a> et <a href="/fr/feries/aid-al-adha.html">Aïd al-Adha</a> sont fériés. Le Ramadan suit aussi ce calendrier : voir les <a href="/fr/heure-ftour-ramadan-maroc.html">heures du ftour</a>.</p>
+{%- assign makerPage = site.pages | where: "translation_key", "custom-calendar" | where: "lang", page.lang | first -%}{%- assign year = site.data.calendar_tool[page.lang].years.first -%}
+<p><a href="{{ makerPage.url }}#hijri">Imprimer un calendrier {{ year }} avec les dates hégiriennes et grégoriennes</a></p>
 {%- include calendar_download.html -%}

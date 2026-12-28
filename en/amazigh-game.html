@@ -1,0 +1,43 @@
+---
+lang: en
+layout: default
+title: "Amazigh New Year game: the seven-vegetable couscous"
+description: "Free family game to celebrate Yennayer, for 1 to 6 players from age 3: roll the die, pass the challenges and fill the dish before the goat gets there."
+permalink: /en/amazigh-new-year-game.html
+translation_key: amazigh-game
+image: amazigh-game-yennayer.jpg
+short: "Amazigh family game"
+---
+{%- assign day = site.feries | where: "ref", "amazigh-new-year" | where: "lang", page.lang | first -%}
+{%- assign activities = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead">A free game to celebrate Yennayer, the Amazigh (Berber) New Year, alone or with the whole family. Fill the dish together with seven vegetables before the goat gets there, then look for the date stone hidden in the tagoula.</p>
+{%- include amazigh_game.html -%}
+<h2>How to play</h2>
+<ol>
+    <li>Roll the die and choose your square: left or right.</li>
+    <li>Pass the challenge to put a vegetable in the dish.</li>
+    <li>If you miss, or if the die shows the goat, it takes one step forward.</li>
+    <li>With seven vegetables, the whole family wins. Each player then picks a spoonful of tagoula: whoever finds the date stone is the lucky one of the year.</li>
+</ol>
+<h2>What is on the board?</h2>
+<ul>
+    <li><strong>Seven vegetables:</strong> one challenge for each. Questions, rugs to compare, a drum rhythm, dates to catch or Tifinagh letters.</li>
+    <li><strong>All together:</strong> something to do as a family, such as dancing the ahwash or counting to seven in Amazigh.</li>
+    <li><strong>The souk:</strong> choose the vegetable you still need.</li>
+    <li><strong>Tea time:</strong> the goat falls asleep and you roll again.</li>
+    <li><strong>Home:</strong> Grandma gives you a vegetable.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<h3 class="h5">From what age can children play?</h3>
+<p>From age 3 with an adult. Each player chooses an age and gets challenges to match: little ones count vegetables, older ones answer questions about Amazigh history. Everyone can play in the same game.</p>
+<h3 class="h5">Can I play alone?</h3>
+<p>Yes. Play alone against the goat, or with up to six people on the same phone, tablet or computer.</p>
+<h3 class="h5">How long does a game last?</h3>
+<p>About fifteen rolls of the die. If you leave, the game is saved on your device.</p>
+<h3 class="h5">Do I need an account?</h3>
+<p>No. The game runs in your browser, with no account and nothing to install. The names are not sent over the internet.</p>
+<h3 class="h5">Where does the date stone idea come from?</h3>
+<p>It is an Amazigh New Year tradition: some families hide a date stone in the tagoula, and whoever finds it will be lucky all year. Read <a href="{{ day.url }}">our page about the Amazigh New Year</a>.</p>
+<h3 class="h5">Is there something to do without a screen?</h3>
+<p>Print <a href="{{ activities.url }}#amazigh-new-year">the Amazigh New Year coloring page and exercises</a>: they are free.</p>

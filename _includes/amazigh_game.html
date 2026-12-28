@@ -1,0 +1,10 @@
+{%- comment -%}Family game of the Amazigh New Year. Texts: _data/amazigh_game.yml, scripts: js/amazigh-game*.js, style: css/amazigh-game.css{%- endcomment -%}
+{%- assign texts = site.data.amazigh_game[page.lang] -%}
+{%- assign day = site.feries | where: "ref", "amazigh-new-year" | where: "lang", page.lang | first -%}
+{%- assign amazigh = day.startDate | date: "%Y" | plus: 950 -%}
+<link rel="stylesheet" href="/css/amazigh-game.css">
+<noscript><p class="alert alert-warning">{{ texts.ui.noscript }}</p></noscript>
+<div class="ag" id="amazigh-game" data-year="{{ amazigh }}" data-url="{{ site.url }}{{ page.url }}"></div>
+<script type="application/json" id="amazigh-game-data">{{ texts | jsonify }}</script>
+<script src="/js/amazigh-game-art.js" defer></script>
+<script src="/js/amazigh-game.js" defer></script>

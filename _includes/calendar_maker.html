@@ -1,0 +1,186 @@
+{%- comment -%}Form of the custom calendar. Texts: _data/calendar_maker.yml, data: _plugins/tools_calendar.rb, scripts: js/calendar-*.js{%- endcomment -%}
+{%- assign tool = site.data.calendar_tool[page.lang] -%}
+{%- assign ui = site.data.calendar_maker.ui[page.lang] -%}
+{%- assign schoolHelp = ui.show_school_help | replace: "{year}", tool.school_year -%}
+{%- assign schoolTip = ui.school_tip | replace: "{year}", tool.term.label -%}
+{%- assign schoolYear = ui.school_year | replace: "{year}", tool.term.label -%}
+{%- assign donateText = ui.donate_text | replace: "{amount}", tool.donation.amount -%}
+{%- assign donateLink = ui.donate_link | replace: "{amount}", tool.donation.amount -%}
+{%- if page.lang == "fr" -%}{%- assign colon = " :" -%}{%- else -%}{%- assign colon = ":" -%}{%- endif -%}
+{%- assign formats = "wall,half,months,desk,pad,stand" | split: "," -%}
+<link rel="stylesheet" href="/css/calendar-maker.css">
+<noscript><p class="alert alert-warning">{{ ui.noscript }}</p></noscript>
+<div class="maker" id="calendar-maker" data-qr="/js/qrcode.js">
+    <form class="maker-form" autocomplete="on">
+        <h2 class="h4">{{ ui.step_design }}</h2>
+        <div class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="{{ ui.category }}">
+            {%- for group in site.data.calendar_maker.groups -%}
+                <button type="button" class="btn btn-sm btn-outline-dark" data-group="{{ group[0] }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ group[1][page.lang] }}</button>
+            {%- endfor -%}
+        </div>
+        {%- for group in site.data.calendar_maker.groups -%}
+            <div class="maker-gallery" data-group-panel="{{ group[0] }}"{% unless forloop.first %} hidden{% endunless %}>
+                {%- assign firstGroup = forloop.first -%}{%- assign firstDesign = true -%}
+                {%- for design in site.data.calendar_maker.designs -%}
+                    {%- if design[1].group == group[0] -%}
+                        <label class="maker-choice"><input type="radio" name="design" value="{{ design[0] }}"{% if firstGroup and firstDesign %} checked{% endif %}><span class="maker-card"><canvas width="170" height="240" data-design="{{ design[0] }}" aria-hidden="true"></canvas><span>{{ design[1][page.lang] }}</span></span></label>
+                        {%- assign firstDesign = false -%}
+                    {%- endif -%}
+                {%- endfor -%}
+            </div>
+            {%- if group[0] == "school" and tool.term -%}<p class="small text-muted mt-2 mb-0" data-group-panel="school" hidden><i class="bi bi-info-circle"></i> {{ schoolTip }}</p>{%- endif -%}
+        {%- endfor -%}
+        <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
+            <label class="form-label mb-0" for="maker-color">{{ ui.color }}</label>
+            <input class="form-control form-control-color" type="color" id="maker-color" name="color" value="#1f4e9e">
+            <button type="button" class="btn btn-sm btn-link" data-color-reset hidden>{{ ui.color_reset }}</button>
+        </div>
+
+        <h2 class="h4">{{ ui.step_format }}</h2>
+        <div class="maker-formats">
+            {%- for format in formats -%}
+                {%- assign text = format | prepend: "format_" -%}{%- assign more = text | append: "_text" -%}
+                <label class="maker-choice"><input type="radio" name="format" value="{{ format }}"{% if forloop.first %} checked{% endif %}><span class="maker-card">
+                    <svg viewBox="0 0 48 36" aria-hidden="true" focusable="false">
+                        {%- case format -%}
+                            {%- when "wall" -%}<path class="page" d="M12 1h24v34H12z"/><path class="top" d="M12 1h24v8H12z"/><path class="line" d="M15 12h5v4h-5zM21.5 12h5v4h-5zM28 12h5v4h-5zM15 18h5v4h-5zM21.5 18h5v4h-5zM28 18h5v4h-5zM15 24h5v4h-5zM21.5 24h5v4h-5zM28 24h5v4h-5z"/>
+                            {%- when "half" -%}<path class="page" d="M2 3h21v30H2zM25 3h21v30H25z"/><path class="top" d="M2 3h21v6H2zM25 3h21v6H25z"/><path class="line" d="M4 11h2.5v19H4zM7.2 11h2.5v19H7.2zM10.4 11h2.5v19h-2.5zM13.6 11h2.5v19h-2.5zM16.8 11h2.5v19h-2.5zM27 11h2.5v19H27zM30.2 11h2.5v19h-2.5zM33.4 11h2.5v19h-2.5zM36.6 11h2.5v19h-2.5zM39.8 11h2.5v19h-2.5z"/>
+                            {%- when "months" -%}<path class="page" d="M16 1h22v30H16z"/><path class="page" d="M13 3h22v30H13z"/><path class="page" d="M10 5h22v30H10z"/><path class="top" d="M10 5h22v7H10z"/><path class="line" d="M12 14h18v3H12zM12 18.5h18v3H12zM12 23h18v3H12zM12 27.5h18v3H12z"/>
+                            {%- when "desk" -%}<path class="page" d="M1 2h46v32H1z"/><path class="top" d="M1 2h46v6H1z"/><path class="line" d="M3 10h42v4H3zM3 16h10v16H3zM14.5 16h10v16h-10zM26 16h10v16H26zM37.5 16H45v16h-7.5z"/>
+                            {%- when "pad" -%}<path class="page" d="M3 0h44v31H3z"/><path class="page" d="M1 3h44v32H1z"/><path class="top" d="M1 3h44v6H1z"/><path class="line" d="M3 11h29v4H3zM3 16.5h29v4H3zM3 22h29v4H3zM3 27.5h29v4H3zM34 11h9v20.5h-9z"/>
+                            {%- when "stand" -%}<path class="base" d="M5 30h38l4 5H1z"/><path class="page" d="M7 4h34v26H7z"/><path class="top" d="M7 4h34v6H7z"/><path class="line" d="M9 12h30v3H9zM9 16.5h30v3H9zM9 21h30v3H9zM9 25.5h30v3H9z"/><path class="ring" d="M13 1.5v5M19 1.5v5M24 1.5v5M29 1.5v5M35 1.5v5"/>
+                        {%- endcase -%}
+                    </svg><span><strong>{{ ui[text] }}</strong><small>{{ ui[more] }}</small></span></span></label>
+            {%- endfor -%}
+        </div>
+        <div class="row g-3 mt-1">
+            <div class="col-6"><label class="form-label" for="maker-size">{{ ui.paper }}</label><select class="form-select" id="maker-size" name="size"></select></div>
+            <div class="col-6" data-direction><label class="form-label" for="maker-direction">{{ ui.direction }}</label><select class="form-select" id="maker-direction" name="direction"><option value="portrait">{{ ui.portrait }}</option><option value="landscape">{{ ui.landscape }}</option></select></div>
+            <div class="col-12"><p class="small text-muted mb-0" data-format-help></p></div>
+        </div>
+        <fieldset class="mt-3" data-columns hidden>
+            <legend class="form-label fs-6">{{ ui.columns }}</legend>
+            <div class="row g-2">
+                {%- for number in (1..3) -%}<div class="col-4" data-column><input class="form-control" type="text" name="column{{ number }}" maxlength="24" aria-label="{{ ui.columns }} {{ number }}"></div>{%- endfor -%}
+            </div>
+        </fieldset>
+
+        <h2 class="h4" data-school-text="{{ ui.school_company }}">{{ ui.step_company }}</h2>
+        <div class="row g-3">
+            <div class="col-md-6"><label class="form-label" for="maker-name" data-school-text="{{ ui.school_name }}">{{ ui.name }}</label><input class="form-control" type="text" id="maker-name" name="name" maxlength="70" autocomplete="organization"></div>
+            <div class="col-md-6"><label class="form-label" for="maker-slogan" data-school-text="{{ ui.school_slogan }}">{{ ui.slogan }}</label><input class="form-control" type="text" id="maker-slogan" name="slogan" maxlength="90" placeholder="{{ ui.slogan_example }}" data-school-text="{{ ui.school_slogan_example }}"></div>
+            <div class="col-md-6"><label class="form-label" for="maker-logo">{{ ui.logo }}</label><input class="form-control" type="file" id="maker-logo" name="logo" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif" aria-describedby="maker-logo-help"><div class="form-text" id="maker-logo-help">{{ ui.logo_help }}</div><p class="small text-danger mb-0" data-logo-error role="alert" hidden>{{ ui.logo_error }}</p></div>
+            <div class="col-md-6" data-logo-tools hidden>
+                <label class="form-label" for="maker-logosize">{{ ui.logo_size }}</label>
+                <select class="form-select" id="maker-logosize" name="logosize"><option value="s">{{ ui.small }}</option><option value="m" selected>{{ ui.medium }}</option><option value="l">{{ ui.large }}</option></select>
+                <div class="form-check mt-2" data-plate><input class="form-check-input" type="checkbox" id="maker-plate" name="plate" checked><label class="form-check-label" for="maker-plate">{{ ui.logo_plate }}</label></div>
+                <div class="d-flex flex-wrap gap-2 mt-2">
+                    <button type="button" class="btn btn-sm btn-outline-dark" data-logo-color hidden><span class="maker-swatch" data-swatch></span> {{ ui.logo_color }}</button>
+                    <button type="button" class="btn btn-sm btn-outline-danger" data-logo-remove>{{ ui.logo_remove }}</button>
+                </div>
+            </div>
+            <div class="col-12"><label class="form-label" for="maker-note">{{ ui.note }}</label><textarea class="form-control" id="maker-note" name="note" rows="2" maxlength="260" placeholder="{{ ui.note_example }}"></textarea></div>
+        </div>
+
+        <h2 class="h4">{{ ui.step_contact }}</h2>
+        <div class="row g-3">
+            <div class="col-6"><label class="form-label" for="maker-phone1">{{ ui.phone1 }}</label><input class="form-control" type="tel" id="maker-phone1" name="phone1" maxlength="26" dir="ltr" autocomplete="tel" placeholder="05 22 00 00 00" data-check="phone" aria-describedby="maker-phone1-error"><p class="invalid-feedback mb-0" id="maker-phone1-error" data-error></p><p class="small mb-0 mt-1" data-suggest hidden></p></div>
+            <div class="col-6"><label class="form-label" for="maker-phone2">{{ ui.phone2 }}</label><input class="form-control" type="tel" id="maker-phone2" name="phone2" maxlength="26" dir="ltr" placeholder="06 61 00 00 00" data-check="phone" aria-describedby="maker-phone2-error"><p class="invalid-feedback mb-0" id="maker-phone2-error" data-error></p><p class="small mb-0 mt-1" data-suggest hidden></p></div>
+            <div class="col-12"><label class="form-label" for="maker-address">{{ ui.address }}</label><textarea class="form-control" id="maker-address" name="address" rows="2" maxlength="160" autocomplete="street-address"></textarea></div>
+            <div class="col-md-6"><label class="form-label" for="maker-website">{{ ui.website }}</label><input class="form-control" type="text" inputmode="url" id="maker-website" name="website" maxlength="80" dir="ltr" autocomplete="url" autocapitalize="none" placeholder="www.exemple.ma" data-check="website" aria-describedby="maker-website-error"><p class="invalid-feedback mb-0" id="maker-website-error" data-error></p><p class="small mb-0 mt-1" data-suggest hidden></p></div>
+            <div class="col-md-6"><label class="form-label" for="maker-email">{{ ui.email }}</label><input class="form-control" type="email" id="maker-email" name="email" maxlength="80" dir="ltr" autocomplete="email" placeholder="contact@exemple.ma" data-check="email" aria-describedby="maker-email-error"><p class="invalid-feedback mb-0" id="maker-email-error" data-error></p><p class="small mb-0 mt-1" data-suggest hidden></p></div>
+            <div class="col-12"><label class="form-label" for="maker-qr">{{ ui.qr }}</label><select class="form-select" id="maker-qr" name="qr"><option value="none">{{ ui.qr_none }}</option><option value="site">{{ ui.qr_site }}</option><option value="contact">{{ ui.qr_contact }}</option></select><p class="small text-danger mb-0 mt-1" data-qr-hint role="status" hidden></p></div>
+        </div>
+
+        <h2 class="h4">{{ ui.step_calendar }}</h2>
+        <div class="row g-3">
+            <div class="col-6"><label class="form-label" for="maker-lang">{{ ui.language }}</label><select class="form-select" id="maker-lang" name="lang"><option value="fr"{% if page.lang == 'fr' %} selected{% endif %}>Français</option><option value="ar"{% if page.lang == 'ar' %} selected{% endif %}>العربية</option><option value="fr+ar">{{ ui.both }}</option><option value="en"{% if page.lang == 'en' %} selected{% endif %}>English</option></select></div>
+            <div class="col-6"><label class="form-label" for="maker-year">{{ ui.year }}</label><select class="form-select" id="maker-year" name="year">{%- for year in tool.years -%}<option value="{{ year }}">{{ year }}</option>{%- endfor -%}{%- if tool.term -%}<option value="{{ tool.term.label }}">{{ schoolYear }}</option>{%- endif -%}</select></div>
+            <fieldset class="col-12">
+                <legend class="form-label fs-6">{{ ui.show }}</legend>
+                <div class="form-check" data-list><input class="form-check-input" type="checkbox" id="maker-list" name="list" checked><label class="form-check-label" for="maker-list">{{ ui.show_list }}</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="maker-school" name="school"><label class="form-check-label" for="maker-school">{{ ui.show_school }}</label><div class="form-text">{{ schoolHelp }}</div>
+                    <div class="mt-1 mb-2" data-school-options hidden>
+                        <label class="visually-hidden" for="maker-kind">{{ ui.show_school_kind }}</label><select class="form-select form-select-sm" id="maker-kind" name="kind"><option value="ministry">{{ ui.show_school_ministry }}</option>{%- for group in site.data.international_schools.groups -%}<optgroup label="{{ group[page.lang] }}">{%- for school in group.schools -%}<option value="{{ school.id }}">{{ school[page.lang] }}</option>{%- endfor -%}</optgroup>{%- endfor -%}</select>
+                        <p class="small text-muted mt-1 mb-0" data-unlisted hidden>{{ site.data.tools_school[page.lang].unlisted }}</p>
+                        <div class="form-check mt-2"><input class="form-check-input" type="checkbox" id="maker-exams" name="exams"><label class="form-check-label" for="maker-exams"><span data-kind="ministry">{{ ui.show_exams }}</span><span data-kind="other" hidden>{{ ui.show_exams_foreign }}</span></label></div>
+                    </div>
+                </div>
+                <div class="form-check" data-hijri><input class="form-check-input" type="checkbox" id="maker-hijri" name="hijri"><label class="form-check-label" for="maker-hijri">{{ ui.show_hijri }}</label><div class="form-text">{{ ui.show_hijri_help }}</div></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="maker-weeks" name="weeks"><label class="form-check-label" for="maker-weeks">{{ ui.show_weeks }}</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="maker-mawlid" name="mawlid"><label class="form-check-label" for="maker-mawlid">{{ ui.show_mawlid }}</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="maker-credit" name="credit" checked><label class="form-check-label" for="maker-credit">{{ ui.show_credit }}</label></div>
+            </fieldset>
+            <fieldset class="col-12">
+                <legend class="form-label fs-6 mb-0">{{ ui.own }}</legend>
+                <p class="form-text mt-0" data-school-text="{{ ui.school_own_help }}">{{ ui.own_help }}</p>
+                <div data-own-list></div>
+                <button type="button" class="btn btn-sm btn-outline-dark" data-own-add><i class="bi bi-plus-lg"></i> {{ ui.own_add }}</button>
+                <template data-own-template><div class="maker-own" data-own-row><label><span>{{ ui.own_date }}</span><input class="form-control form-control-sm" type="date" data-own="d"></label><label><span>{{ ui.own_end }}</span><input class="form-control form-control-sm" type="date" data-own="e"></label><label class="wide"><span>{{ ui.own_text }}</span><input class="form-control form-control-sm" type="text" maxlength="40" data-own="t"></label><button type="button" class="btn btn-sm btn-outline-danger" data-own-remove aria-label="{{ ui.own_remove }}"><i class="bi bi-x-lg"></i></button></div></template>
+            </fieldset>
+        </div>
+        <p class="small text-muted mt-4 mb-2"><i class="bi bi-shield-check"></i> {{ ui.private }}</p>
+        <button type="button" class="btn btn-sm btn-link text-danger p-0" data-clear>{{ ui.clear }}</button>
+    </form>
+
+    <aside class="maker-side" id="maker-preview" aria-label="{{ ui.preview }}">
+        <div class="maker-sticky">
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                <h2 class="h5 m-0">{{ ui.preview }}</h2>
+                <div class="d-flex align-items-center gap-1" data-pager hidden><button type="button" class="btn btn-sm btn-outline-dark" data-step="-1" aria-label="{{ ui.page_previous }}"><i class="bi bi-chevron-{% if page.lang == 'ar' %}right{% else %}left{% endif %}"></i></button><span class="small text-center" data-month aria-live="polite"></span><button type="button" class="btn btn-sm btn-outline-dark" data-step="1" aria-label="{{ ui.page_next }}"><i class="bi bi-chevron-{% if page.lang == 'ar' %}left{% else %}right{% endif %}"></i></button></div>
+                <button type="button" class="btn btn-sm btn-outline-dark" data-zoom aria-pressed="false"><i class="bi bi-zoom-in"></i> {{ ui.zoom }}</button>
+            </div>
+            <div class="maker-frame"><canvas data-preview role="img" aria-label="{{ ui.preview }}"></canvas></div>
+            <div class="d-grid gap-2 mt-3">
+                <button type="button" class="btn btn-success btn-lg" data-download="pdf"><i class="bi bi-file-earmark-pdf"></i> {{ ui.download_pdf }}</button>
+                <button type="button" class="btn btn-outline-dark" data-download="image"><i class="bi bi-image"></i> {{ ui.download_image }}</button>
+            </div>
+            <p class="small text-muted mt-2 mb-0">{{ ui.image_help }} <span data-image-month hidden>{{ ui.image_month }}</span></p>
+            <p class="mb-0 mt-2" data-status role="status"></p>
+            <p class="alert alert-success mt-2 mb-0" data-done role="status" hidden>{{ ui.done }} <a href="#" target="_blank" rel="noopener" data-open>{{ ui.done_open }}</a><br><a href="#" target="_blank" rel="noopener" data-share><i class="bi bi-whatsapp"></i> {{ ui.done_share }}</a>{%- if tool.donation -%}<br><button type="button" class="btn btn-link p-0 align-baseline" data-donate><i class="bi bi-heart-fill text-danger"></i> {{ ui.donate_again }}</button>{%- endif -%}</p>
+        </div>
+    </aside>
+    <a class="btn btn-dark maker-jump" href="#maker-preview"><i class="bi bi-eye"></i> {{ ui.see_preview }}</a>
+</div>
+{%- if tool.donation -%}
+<div class="modal fade" id="calendar-donation" tabindex="-1" aria-labelledby="donation-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+        <div class="modal-header"><h2 class="modal-title h5" id="donation-title">{{ ui.donate_title }}</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ ui.close }}"></button></div>
+        <div class="modal-body">
+            <p>{{ donateText }}</p>
+            {%- if tool.donation.link != "" -%}<p><a class="btn btn-warning w-100" href="{{ tool.donation.link }}" target="_blank" rel="noopener" data-donate-link><i class="bi bi-heart-fill"></i> {{ donateLink }}</a></p>{%- endif -%}
+            {%- if tool.donation.rib != "" -%}
+                <div class="maker-rib"><div><p class="mb-1">{{ ui.donate_rib }}</p><p class="d-flex flex-wrap align-items-center gap-2 mb-1"><code dir="ltr" data-rib>{{ tool.donation.rib }}</code><button type="button" class="btn btn-sm btn-outline-dark" data-copy>{{ ui.donate_copy }}</button></p>
+                {%- if tool.donation.name != "" -%}<p class="small mb-0">{{ ui.donate_holder }}{{ colon }} {{ tool.donation.name }}</p>{%- endif -%}
+                {%- if tool.donation.bank != "" -%}<p class="small mb-0">{{ ui.donate_bank }}{{ colon }} {{ tool.donation.bank }}</p>{%- endif -%}
+                {%- if tool.donation.swift != "" -%}<p class="small mb-0">{{ ui.donate_swift }}{{ colon }} <span dir="ltr">{{ tool.donation.swift }}</span></p>{%- endif -%}</div>
+                {%- if tool.donation.qr != "" -%}<div class="maker-rib-qr" data-donate-qr hidden><canvas width="1" height="1" role="img" aria-label="QR code RIB"></canvas><p class="small mb-0">{{ ui.donate_qr }}</p></div>{%- endif -%}</div>
+            {%- endif -%}
+            <p class="small text-muted mt-3 mb-0">{{ ui.donate_free }}</p>
+        </div>
+        <div class="modal-footer" data-continue-row><button type="button" class="btn btn-success w-100" data-continue><i class="bi bi-download"></i> {{ ui.donate_download }}</button></div>
+    </div></div>
+</div>
+<div class="maker-tea" id="calendar-tea" role="status" hidden>
+    <svg viewBox="0 0 64 84" aria-hidden="true" focusable="false">
+        <defs><clipPath id="tea-glass"><path d="M13 27h38l-3.4 17c-.7 3.4-.7 6.6 0 10l2.6 20c.3 2.6-1.3 4-3.7 4H17.5c-2.4 0-4-1.4-3.7-4l2.6-20c.7-3.4.7-6.6 0-10z"/></clipPath></defs>
+        <g class="steam" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M24 21c-4-4 4-7 0-12"/><path d="M33 18c-4-4 4-7 0-13"/><path d="M42 21c-4-4 4-7 0-12"/></g>
+        <g clip-path="url(#tea-glass)"><path fill="#fff" fill-opacity=".22" d="M10 24h44v58H10z"/><g class="tea"><path fill="#c8821e" d="M4 36h56v50H4z"/><path fill="#e9b04a" d="M4 35c5-2.4 9-2.4 14 0s9 2.4 14 0 9-2.4 14 0 9 2.4 14 0v5H4z"/><path fill="#3f9a57" d="M27 41c0-5 5-8 10-7 0 5-4 9-10 7zM24 44c-4 1-8-1-9-5 4-1 8 1 9 5z"/></g></g>
+        <path fill="none" stroke="#fff" stroke-width="2" d="M13 27h38l-3.4 17c-.7 3.4-.7 6.6 0 10l2.6 20c.3 2.6-1.3 4-3.7 4H17.5c-2.4 0-4-1.4-3.7-4l2.6-20c.7-3.4.7-6.6 0-10z"/>
+        <g fill="#ffc928"><path d="M13.5 28h37l-.7 3.5H14.2z"/><path d="M32 50l2 3.2 3.7-.6-.9 3.6 3.2 1.8-3.2 1.9.9 3.6-3.7-.6-2 3.1-2-3.1-3.7.6.9-3.6-3.2-1.9 3.2-1.8-.9-3.6 3.7.6z"/></g>
+    </svg>
+    <div>
+        <p class="maker-tea-title"><strong>{{ ui.tea_title }}</strong></p>
+        <p><span data-tea-count></span> {{ ui.tea_text }}</p>
+        <p class="d-flex flex-wrap gap-2 mb-0">
+            {%- if tool.donation.link != "" -%}<a class="btn btn-sm btn-warning" href="{{ tool.donation.link }}" target="_blank" rel="noopener" data-donate-link>{{ donateLink }}</a>{%- endif -%}
+            {%- if tool.donation.rib != "" -%}<button type="button" class="btn btn-sm btn-warning" data-copy>{{ ui.tea_copy }}</button>{%- endif -%}
+            {%- if tool.donation.qr != "" -%}<button type="button" class="btn btn-sm btn-outline-light" data-tea-qr>{{ ui.tea_qr }}</button>{%- endif -%}
+        </p>
+    </div>
+    <button type="button" class="btn-close btn-close-white" data-tea-close aria-label="{{ ui.close }}"></button>
+</div>
+{%- endif -%}
+<script type="application/json" id="calendar-maker-data">{{ tool.json }}</script>
+{%- assign scripts = "calendar-designs,calendar-amazigh,calendar-food,calendar-trades,calendar-school,calendar-page,calendar-maker" | split: "," -%}
+{%- for script in scripts -%}<script src="/js/{{ script }}.js" defer></script>{%- endfor -%}

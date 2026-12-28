@@ -3,6 +3,6 @@
 {%- assign todayPage = site.pages | where: "translation_key", "is-today" | where: "lang", page.lang | first -%}
 <div class="alert alert-warning alert-next-holiday" role="status">
     <p class="mb-1"><i class="bi bi-info-circle"></i> <span data-tool="today">{{ tool.today }}</span></p>
-    <p class="mb-0"><span data-tool="next">{{ tool.next }}</span> <a href="{{ todayPage.url }}" class="small">{% if page.lang == 'fr' %}Et demain ?{% elsif page.lang == 'en' %}And tomorrow?{% else %}وماذا عن الغد؟{% endif %}</a></p>
+    <p class="mb-0"><span data-tool="next">{{ tool.next }}</span>&nbsp;<a href="{{ todayPage.url }}" class="small">{% if page.lang == 'fr' %}Et demain ?{% elsif page.lang == 'en' %}And tomorrow?{% else %}وماذا عن الغد؟{% endif %}</a></p>
 </div>
 {%- include tools_data.html -%}

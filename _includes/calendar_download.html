@@ -1,19 +1,34 @@
-{%- comment -%}Free calendar: PDF to print and .ics subscription for phones{%- endcomment -%}
+{%- comment -%}Block that leads to the custom calendar, then the ready-made PDF and the .ics subscription for phones.
+Texts: "promo" in _data/calendar_maker.yml. With phone=true the phone button comes first, for pages about it.
+With school="ministry", or the id of a school of _data/international_schools.yml, it proposes the calendar of a school, with these school holidays.
+data-track: click counted in Google Analytics, see js/scripts.js{%- endcomment -%}
 {%- if page.lang == 'fr' -%}
     {%- assign pdf = '/calendrier/calendrier-2027-maroc-jours-feries.pdf' -%}{%- assign ics = '/calendrier/jours-feries-maroc.ics' -%}
-    {%- assign pdfLabel = 'Calendrier 2027 à imprimer (PDF)' -%}{%- assign icsLabel = 'Ajouter à mon téléphone' -%}
-    {%- assign guide = '/fr/calendrier-2027-maroc-pdf.html' -%}{%- assign guideLabel = "Mode d'emploi" -%}
 {%- elsif page.lang == 'en' -%}
     {%- assign pdf = '/calendrier/morocco-calendar-2027-public-holidays.pdf' -%}{%- assign ics = '/calendrier/morocco-public-holidays.ics' -%}
-    {%- assign pdfLabel = 'Printable 2027 calendar (PDF)' -%}{%- assign icsLabel = 'Add to my phone' -%}
-    {%- assign guide = '/en/morocco-calendar-2027-pdf.html' -%}{%- assign guideLabel = 'How it works' -%}
 {%- else -%}
     {%- assign pdf = '/calendrier/calendrier-2027-maroc-ar.pdf' -%}{%- assign ics = '/calendrier/jours-feries-maroc-ar.ics' -%}
-    {%- assign pdfLabel = 'يومية 2027 للطباعة (PDF)' -%}{%- assign icsLabel = 'أضف العطل إلى هاتفي' -%}
-    {%- assign guide = '/ar/calendrier-2027-maroc-pdf.html' -%}{%- assign guideLabel = 'طريقة الاستعمال' -%}
 {%- endif -%}
-<p class="d-flex flex-wrap gap-2 my-3">
-    <a class="btn btn-success" href="{{ pdf }}"><i class="bi bi-file-earmark-pdf"></i> {{ pdfLabel }}</a>
-    <a class="btn btn-outline-dark" href="{{ site.url | replace: 'https://', 'webcal://' }}{{ ics }}"><i class="bi bi-calendar-plus"></i> {{ icsLabel }}</a>
-    {%- if page.url != guide -%}<a class="btn btn-link" href="{{ guide }}">{{ guideLabel }}</a>{%- endif -%}
-</p>
+{%- assign promo = site.data.calendar_maker.promo[page.lang] -%}
+{%- assign maker = site.pages | where: "translation_key", "custom-calendar" | where: "lang", page.lang | first -%}
+{%- assign guide = site.pages | where: "translation_key", "calendar-2027" | where: "lang", page.lang | first -%}
+{%- assign webcal = site.url | replace: 'https://', 'webcal://' | append: ics -%}
+{%- assign target = maker.url -%}{%- assign title = promo.title -%}{%- assign text = promo.text -%}
+{%- if include.school -%}{%- assign target = maker.url | append: "#school-" | append: include.school -%}{%- assign title = promo.school_title -%}{%- assign text = promo.school_text -%}{%- endif -%}
+{%- if include.phone -%}<p class="my-3"><a class="btn btn-dark" href="{{ webcal }}" data-track="phone"><i class="bi bi-calendar-plus"></i> {{ promo.phone }}</a></p>{%- endif -%}
+<div class="calendar-promo">
+    <div class="calendar-promo-text">
+        <p class="calendar-promo-label"><strong>{{ promo.label }}</strong></p>
+        <p class="calendar-promo-title"><strong>{{ title }}</strong></p>
+        <p>{{ text }}</p>
+        <p class="calendar-promo-buttons">
+            <a class="calendar-promo-main" href="{{ target }}" data-track="customize{% if include.school %}_school{% endif %}"><i class="bi bi-palette-fill"></i> {{ promo.button }}</a>
+            <a class="btn btn-outline-light" href="{{ pdf }}" data-track="pdf"><i class="bi bi-file-earmark-pdf"></i> {{ promo.pdf }}</a>
+        </p>
+        <p class="calendar-promo-more">
+            {%- unless include.phone -%}<a href="{{ webcal }}" data-track="phone">{{ promo.phone }}</a>{%- endunless -%}
+            {%- if page.url != guide.url -%}<a href="{{ guide.url }}" data-track="guide">{{ promo.guide }}</a>{%- endif -%}
+        </p>
+    </div>
+    <a class="calendar-promo-image" href="{{ target }}" data-track="image" tabindex="-1" aria-hidden="true"><img src="/assets/img/custom-calendar-{{ page.lang }}.webp" width="640" height="460" alt="{{ promo.alt }}" loading="lazy"></a>
+</div>

@@ -1,0 +1,28 @@
+---
+lang: ar
+layout: default
+title: "أنشطة مدرسية عن أعياد المغرب: رسوم للتلوين وتمارين"
+description: "أنشطة للتعليم الأولي والابتدائي حول الأعياد الوطنية والدينية في المغرب: 10 رسوم للتلوين وتمارين وبطاقات تهنئة مجانية للطباعة بصيغة PDF."
+permalink: /ar/activites-ecole-fetes-maroc.html
+translation_key: activities
+image: activities-morocco-holidays.jpg
+short: "أنشطة مدرسية"
+---
+{%- assign school = site.pages | where: "translation_key", "school-holidays" | where: "lang", page.lang | first -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead">عشرة أعياد وطنية ودينية مغربية نحكيها للأطفال. ولكل عيد نشاط للتعليم الأولي، ونشاط للابتدائي، وورقة مجانية للطباعة فيها رسم للتلوين وتمارين.</p>
+{%- include activities.html -%}
+<h2>كيف تستعمل الأوراق؟</h2>
+<ul>
+    <li><strong>الطباعة:</strong> الأوراق بالأبيض والأسود وبحجم A4، ولا تحتاج إلى أي تسجيل.</li>
+    <li><strong>الصفحة 1:</strong> رسم للتلوين، للصغار والكبار.</li>
+    <li><strong>الصفحة 2:</strong> تمارين للتعليم الابتدائي، والأجوبة مكتوبة بالمقلوب في أسفل الصفحة.</li>
+    <li><strong>الصفحة 3:</strong> بطاقة تهنئة للتلوين والطي، خاصة بعيد الفطر وعيد الأضحى.</li>
+    <li><strong>اللغات:</strong> كل ورقة متوفرة بالعربية والفرنسية والإنجليزية.</li>
+    <li><strong>في القسم:</strong> يمكنكم نسخها لتلاميذكم. وهي لا تحمل السنة، لذلك تصلح كل عام.</li>
+</ul>
+<h2>متى نبرمج النشاط؟</h2>
+<p>تغلق المدارس يوم العيد، لذلك برمجوا النشاط في الأسبوع الذي يسبقه. وبالنسبة للأعياد الدينية، اتركوا يوما أو يومين احتياطا لأن التاريخ رهين برؤية الهلال. وتجدون أيام عطلة التلاميذ في صفحة <a href="{{ school.url }}">{{ site.data.labels.school_holidays[page.lang] }}</a>.</p>
+<h2>وماذا عن أعياد الصيف؟</h2>
+<p>تصادف أربعة أعياد وطنية العطلة الصيفية: <a href="/ar/feries/throne-day.html">عيد العرش</a> (30 يوليوز)، و<a href="/ar/feries/oued-eddahab.html">يوم وادي الذهب</a> (14 غشت)، و<a href="/ar/feries/revolution-day.html">ذكرى ثورة الملك والشعب</a> (20 غشت)، و<a href="/ar/feries/youth-day.html">عيد الشباب</a> (21 غشت). وفي سنة 2027، يصادف عيد المولد النبوي شهر غشت أيضا: احتفظوا بورقته للمخيم الصيفي أو للدخول المدرسي.</p>
+{%- include calendar_download.html school="ministry" -%}

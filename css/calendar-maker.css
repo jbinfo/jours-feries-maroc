@@ -1,0 +1,91 @@
+/* Custom calendar page. Fonts printed on the calendars: licence in css/fonts/OFL.txt */
+@font-face { font-family: "El Messiri"; font-weight: 700; font-display: swap; src: url(/css/fonts/el-messiri-arabic.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "El Messiri"; font-weight: 700; font-display: swap; src: url(/css/fonts/el-messiri-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: "Cairo"; font-weight: 200 1000; font-display: swap; src: url(/css/fonts/cairo-arabic.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "Cairo"; font-weight: 200 1000; font-display: swap; src: url(/css/fonts/cairo-latin-ext.woff2) format("woff2"); unicode-range: U+0100-0130, U+0132-0151, U+0154-024F, U+1E00-1EFF; }
+@font-face { font-family: "Cairo"; font-weight: 200 1000; font-display: swap; src: url(/css/fonts/cairo-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+
+.maker { margin-bottom: 3rem; }
+.maker [hidden] { display: none !important; }
+.maker-form > h2 { margin: 2rem 0 1rem; padding-top: 1.5rem; border-top: 1px solid #dee2e6; }
+.maker-form > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.maker-form ::placeholder { color: #8b929a; opacity: 1; }
+.maker [data-group][aria-pressed="true"] { color: #fff; background: #212529; }
+.maker-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: .75rem; }
+.maker-formats { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .75rem; }
+.maker-choice { position: relative; display: block; cursor: pointer; }
+.maker-choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.maker-card { display: block; height: 100%; padding: .4rem; border: 2px solid #dee2e6; border-radius: .5rem; background: #fff; }
+.maker-choice:hover .maker-card { border-color: #9aa3ab; }
+.maker-choice input:checked + .maker-card { border-color: #198754; box-shadow: 0 0 0 2px rgba(25, 135, 84, .25); }
+.maker-choice input:focus-visible + .maker-card { outline: 3px solid #0d6efd; outline-offset: 2px; }
+.maker-gallery canvas { display: block; width: 100%; height: auto; aspect-ratio: 210 / 297; background: #eef0f2; border-radius: .2rem; }
+.maker-gallery .maker-card > span { display: block; padding-top: .35rem; font-size: .8rem; line-height: 1.25; text-align: center; }
+.maker-formats .maker-card { display: flex; align-items: center; gap: .75rem; padding: .6rem .75rem; }
+.maker-formats svg { flex: 0 0 48px; width: 48px; height: 36px; }
+.maker-formats .page { fill: #fff; stroke: #495057; stroke-width: 1; }
+.maker-formats .top { fill: #198754; }
+.maker-formats .line { fill: #ced4da; }
+.maker-formats .base { fill: #b08d57; }
+.maker-formats .ring { fill: none; stroke: #495057; stroke-width: 1.2; }
+.maker-formats strong, .maker-formats small { display: block; line-height: 1.3; }
+.maker-formats small { color: #5c636a; }
+.maker-swatch { display: inline-block; width: 1em; height: 1em; border: 1px solid rgba(0, 0, 0, .3); border-radius: .2em; vertical-align: -.12em; }
+.maker-own { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem; margin-bottom: .75rem; }
+.maker-own label { flex: 1 1 130px; font-size: .8rem; }
+.maker-own label.wide { flex: 2 1 160px; }
+.maker-side { padding: 0; scroll-margin-top: 90px; }
+.maker-frame { overflow: auto; text-align: center; -webkit-overflow-scrolling: touch; }
+.maker-frame canvas { max-width: 100%; height: auto; box-shadow: 0 2px 14px rgba(0, 0, 0, .22); background: #fff; }
+.maker-frame.is-zoomed { max-height: 75vh; border: 1px solid #ced4da; text-align: start; }
+.maker-frame.is-zoomed canvas { width: 240%; max-width: none; max-height: none; box-shadow: none; }
+.maker-rib { padding: .75rem 1rem; border-radius: .5rem; background: #f1f3f5; }
+.maker-rib-qr { margin-top: .75rem; }
+.maker-rib-qr canvas { display: block; width: 190px; height: 190px; margin: 0 auto .5rem; image-rendering: pixelated; border-radius: .35rem; }
+#calendar-donation [hidden] { display: none !important; }
+[dir="rtl"] #calendar-donation .btn-close { margin: -.5rem auto -.5rem -.5rem; }
+.maker-rib code { font-size: 1rem; color: inherit; user-select: all; }
+.maker-jump { position: fixed; bottom: 1rem; left: 50%; z-index: 20; transform: translateX(-50%); box-shadow: 0 2px 10px rgba(0, 0, 0, .35); white-space: nowrap; }
+.maker-jump.is-hidden { display: none; }
+[data-month] { min-width: 7.5rem; }
+
+@media (max-width: 991.98px) {
+    .maker-side { margin-top: 2.5rem; }
+    .maker-gallery { grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+}
+@media (min-width: 576px) {
+    #calendar-donation .modal-dialog { max-width: 620px; }
+    .maker-rib { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 1rem; }
+    .maker-rib-qr { margin-top: 0; }
+}
+@media (max-width: 359.98px) {
+    .maker-gallery { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 992px) {
+    .maker { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 46%); gap: 2.5rem; align-items: start; }
+    .maker-side { position: sticky; top: 88px; height: auto; }
+    .maker-frame:not(.is-zoomed) canvas { max-height: calc(100vh - 330px); min-height: 0; width: auto; }
+    .maker-jump { display: none; }
+}
+
+/* After the second download: a glass of mint tea that fills up, in the corner of the screen */
+.maker-tea { position: fixed; bottom: 1.25rem; inset-inline-start: 1.25rem; z-index: 1040; display: flex; align-items: flex-start; gap: 1rem; width: min(27rem, calc(100vw - 2rem)); padding: 1.1rem 1.1rem 1.1rem 1rem; color: #fff; background: #0f5a3c linear-gradient(135deg, #0b4a31, #15734d); border: 1px solid rgba(255, 201, 40, .6); border-radius: 1rem; box-shadow: 0 .75rem 2.5rem rgba(0, 0, 0, .4); animation: tea-in .6s cubic-bezier(.2, 1.3, .5, 1); }
+.maker-tea[hidden] { display: none; }
+.maker-tea svg { flex: 0 0 64px; width: 64px; height: 84px; }
+.maker-tea p { margin: 0 0 .6rem; font-size: .95rem; line-height: 1.4; }
+.maker-tea .maker-tea-title { margin-bottom: .2rem; font-size: 1.15rem; }
+.maker-tea .btn-close { flex: none; margin-inline-start: auto; }
+.maker-tea .tea { animation: tea-pour 2.6s cubic-bezier(.3, 0, .3, 1) .5s both; }
+.maker-tea .steam path { opacity: 0; animation: tea-steam 2.4s ease-in-out 2.8s infinite; }
+.maker-tea .steam path:nth-child(2) { animation-delay: 3.3s; }
+.maker-tea .steam path:nth-child(3) { animation-delay: 3.8s; }
+@keyframes tea-in { from { transform: translateY(130%); } to { transform: none; } }
+@keyframes tea-pour { from { transform: translateY(48px); } to { transform: none; } }
+@keyframes tea-steam { 0% { opacity: 0; transform: translateY(4px); } 40% { opacity: .9; } 100% { opacity: 0; transform: translateY(-5px); } }
+@media (max-width: 575.98px) {
+    .maker-tea { bottom: .75rem; inset-inline-start: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .maker-tea, .maker-tea .tea, .maker-tea .steam path { animation: none; }
+    .maker-tea .steam path { opacity: .8; }
+}

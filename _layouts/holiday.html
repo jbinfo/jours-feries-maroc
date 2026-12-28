@@ -40,6 +40,7 @@ layout: default
     {%- endif -%}
 
     <div>{{ content }}</div>
+    {%- include activity_link.html -%}
 
     {%- if page.facts.by_year -%}
         <h2>{{ site.data.labels.other_years[page.lang] }}</h2>

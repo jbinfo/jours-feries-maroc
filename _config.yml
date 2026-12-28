@@ -69,6 +69,18 @@ collections:
 
 enable_ads: 0
 
+# Custom calendar: the donation question before the download. Fill in the link, the RIB, or both.
+# With nothing filled in, the site asks nothing. All of this is public: it shows on the site and in this file.
+# qr: the text inside the QR code of the bank app, for the same RIB.
+donation:
+  amount: 50
+  link: ""
+  rib: "007 795 0012665700300189 31"
+  name: "Lhassan BAAZZI"
+  bank: "Attijariwafa bank"
+  swift: "BCMAMAMC"
+  qr: "00020101021127560014D50401000010010103007030201042179500126657003001893153035045802MA5914LHASSAN BAAZZI63046F25"
+
 jekyll-minifier:
   remove_multi_spaces: true
   remove_comments: true

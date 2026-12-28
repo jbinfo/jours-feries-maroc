@@ -1,0 +1,47 @@
+{%- comment -%}School activities, one block per holiday: story for the children, one activity per age, sheets to print.
+Texts: _data/activities.yml. The PDF files and their previews are made by scripts/activity_sheets.rb{%- endcomment -%}
+{%- assign ui = site.data.activities.ui[page.lang] -%}
+{%- assign days = site.feries | where: "lang", page.lang -%}
+{%- assign holidays = site.data.holidays -%}
+<ul class="activity-list list-unstyled d-flex flex-wrap gap-2 p-0 my-4">
+    {%- for item in site.data.activities.list -%}
+        {%- assign texts = item[page.lang] -%}
+        <li><a class="btn btn-outline-dark btn-sm" href="#{{ item.ref }}">{{ texts.name | default: holidays[item.ref][page.lang].name }}</a></li>
+    {%- endfor -%}
+</ul>
+{%- for item in site.data.activities.list -%}
+    {%- assign texts = item[page.lang] -%}
+    {%- assign name = texts.name | default: holidays[item.ref][page.lang].name -%}
+    {%- assign day = days | where: "ref", item.ref | first -%}
+    {%- assign file = item.file[page.lang] -%}
+    {%- if page.lang == 'ar' -%}{%- assign file = item.file.en | append: '-ar' -%}{%- endif -%}
+    <section class="activity" id="{{ item.ref }}">
+        <h2>{{ name }}</h2>
+        <p class="activity-date"><i class="bi bi-calendar-event"></i> {{ day.facts.date }}{% if day.facts.provisional %} ({{ site.data.labels.provisional[page.lang] }}*){% endif %}</p>
+        <div class="activity-body">
+            <div class="activity-text">
+                <h3 class="h5">{{ ui.tell }}</h3>
+                <p>{{ texts.tell }}</p>
+                <h3 class="h5">{{ ui.little }}</h3>
+                <p><strong>{{ texts.little.title }}.</strong> {{ texts.little.text }}</p>
+                <h3 class="h5">{{ ui.big }}</h3>
+                <p><strong>{{ texts.big.title }}.</strong> {{ texts.big.text }}</p>
+                {%- if item.ref == 'amazigh-new-year' -%}
+                    {%- assign game = site.pages | where: "translation_key", "amazigh-game" | where: "lang", page.lang | first -%}
+                    <p><a href="{{ game.url }}"><i class="bi bi-dice-5"></i> {{ site.data.amazigh_game[page.lang].link }}</a></p>
+                {%- endif -%}
+            </div>
+            <div class="activity-sheet">
+                <a href="/activites/{{ file }}.pdf"><img src="/assets/img/activites/{{ file }}-pdf.webp" width="1030" height="727" alt="{{ ui.alt | replace: 'NAME', name }}" loading="lazy"></a>
+                <a class="btn btn-dark" href="/activites/{{ file }}.pdf"><i class="bi bi-printer"></i> {{ ui.button }}</a>
+                <p class="small">
+                    {%- if page.lang != 'ar' -%}<a href="/activites/{{ item.file.en }}-ar.pdf" lang="ar" hreflang="ar">العربية</a>{%- endif -%}
+                    {%- if page.lang != 'fr' -%}<a href="/activites/{{ item.file.fr }}.pdf" lang="fr" hreflang="fr">Français</a>{%- endif -%}
+                    {%- if page.lang != 'en' -%}<a href="/activites/{{ item.file.en }}.pdf" lang="en" hreflang="en">English</a>{%- endif -%}
+                </p>
+            </div>
+        </div>
+        <p><a href="{{ day.url }}">{{ ui.more }}</a></p>
+    </section>
+{%- endfor -%}
+<p class="small">{{ site.data.labels.provisional_note[page.lang] }}</p>

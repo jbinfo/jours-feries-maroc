@@ -131,3 +131,122 @@ h2[id], h3[id] {
 scroll-margin-top: 3.5rem;
 }
 }
+
+/* Block that leads to the custom calendar (_includes/calendar_download.html) */
+.calendar-promo {
+position: relative;
+display: flex;
+align-items: center;
+gap: 1.5rem;
+margin: 1.5rem 0;
+padding: 1.5rem 1.75rem;
+overflow: hidden;
+color: #fff;
+background: #17256f linear-gradient(110deg, #141f5c, #2937c8);
+border-radius: .75rem;
+}
+.calendar-promo p {
+margin: 0 0 .75rem;
+}
+.calendar-promo-text {
+position: relative;
+z-index: 1;
+flex: 1 1 60%;
+}
+.calendar-promo .calendar-promo-label {
+display: inline-block;
+padding: .15rem .7rem;
+font-size: .9rem;
+color: #17256f;
+background: #fff;
+border-radius: 2rem;
+}
+.calendar-promo .calendar-promo-title {
+margin-bottom: .35rem;
+font-size: calc(1.2rem + .7vw);
+line-height: 1.25;
+}
+.calendar-promo-buttons {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: .75rem;
+}
+.calendar-promo-main {
+display: inline-block;
+padding: .8rem 1.4rem;
+font-size: 1.15rem;
+font-weight: 700;
+text-decoration: none;
+color: #1d1a10;
+background: #ffc928;
+border-radius: .5rem;
+box-shadow: 0 .3rem 1rem rgba(0, 0, 0, .35);
+animation: calendar-promo 1.8s ease-out 1.5s 3;
+}
+.calendar-promo-main:hover, .calendar-promo-main:focus-visible {
+color: #1d1a10;
+background: #ffdb66;
+}
+.calendar-promo-main:focus-visible {
+outline: 3px solid #fff;
+outline-offset: 2px;
+}
+.calendar-promo .calendar-promo-more {
+display: flex;
+flex-wrap: wrap;
+gap: .25rem 1.25rem;
+margin: 0;
+font-size: .95rem;
+}
+.calendar-promo-more a {
+color: #fff;
+}
+.calendar-promo-image {
+flex: 0 1 340px;
+margin: -1.25rem 0 -2.5rem;
+}
+.calendar-promo-image img {
+display: block;
+width: 100%;
+height: auto;
+}
+@keyframes calendar-promo {
+from { box-shadow: 0 0 0 0 rgba(255, 201, 40, .75); }
+to { box-shadow: 0 0 0 1.1rem rgba(255, 201, 40, 0); }
+}
+@media (max-width: 767px) {
+.calendar-promo {
+display: block;
+padding: 1.25rem 1.25rem 0;
+}
+.calendar-promo-buttons > a {
+width: 100%;
+text-align: center;
+}
+.calendar-promo-main {
+padding: .85rem .6rem;
+font-size: 1.05rem;
+}
+.calendar-promo-image {
+display: block;
+max-width: 300px;
+margin: 1rem auto -4.5rem;
+}
+}
+@media (prefers-reduced-motion: reduce) {
+.calendar-promo-main {
+animation: none;
+}
+}
+
+/* School activities */
+.activity { padding: 1.5rem 0 .5rem; border-top: 1px solid #dee2e6; scroll-margin-top: 80px; }
+.activity-date { color: #5c636a; }
+.activity-body { display: flex; flex-wrap: wrap; gap: 1.5rem 2rem; margin-bottom: 1rem; }
+.activity-text { flex: 1 1 340px; }
+.activity-text p:last-child { margin-bottom: 0; }
+.activity-sheet { flex: 1 1 300px; max-width: 460px; text-align: center; }
+.activity-sheet img { display: block; width: 100%; height: auto; margin-bottom: .75rem; border-radius: .25rem; }
+.activity-sheet .small { margin: .5rem 0 0; }
+.activity-sheet .small a { display: inline-block; padding: .25rem .6rem; }

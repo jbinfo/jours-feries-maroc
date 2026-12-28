@@ -1,0 +1,444 @@
+# Texts of the Amazigh New Year family game (js/amazigh-game.js).
+# Questions: [question, right answer, wrong answer, wrong answer, what to learn]. The game shuffles the answers.
+# small: ages 3 to 6, kid: 7 to 11, big: 12 and up. NAME, COUNT, VEG and YEAR are replaced by the game.
+fr:
+  link: "Jouer en famille au jeu du Nouvel An amazigh (gratuit)"
+  ui:
+    name: "Le couscous de Yennayer"
+    who: "Qui joue ?"
+    who_text: "Seul, ou jusqu'à 6 sur le même écran."
+    player: "Joueur COUNT"
+    first_name: "Prénom"
+    age: "Âge"
+    ages: { small: "3-6 ans", kid: "7-11 ans", big: "12 ans et +" }
+    age_text: "Chacun reçoit des défis de son âge."
+    animal: "Changer d'animal"
+    add: "Ajouter un joueur"
+    remove: "Retirer NAME"
+    goat: "La chèvre"
+    goats: { calm: "Tranquille", hungry: "Gourmande", greedy: "Affamée" }
+    start: "Jouer"
+    resume: "Reprendre la partie"
+    private: "Les prénoms restent sur cet appareil."
+    close: "Quitter (la partie est gardée)"
+    sound: "Son"
+    turn: "NAME, à toi !"
+    throw: "Lancer le dé"
+    choose: "Choisis ta case"
+    goat_die: "La chèvre ! Elle avance, et tu relances le dé."
+    goat_near: "Attention, la chèvre est tout près du plat !"
+    goat_asleep: "La chèvre dort. Ouf !"
+    goat_says: ["Bêêê ! Ça sent bon !", "Miam, des légumes !", "J'arrive !", "Encore un petit pas…"]
+    goat_back_says: ["Oh non !", "Bêêê… je recule.", "Pas juste !"]
+    squares: { home: "La maison", souk: "Le souk", tea: "Le thé", family: "En famille", surprise: "Surprise" }
+    vegetables: [carotte, navet, courgette, citrouille, chou, tomate, aubergine]
+    to_win: "À gagner : VEG"
+    to_chase: "Ce légume est déjà dans le plat. Réussis le défi pour faire reculer la chèvre !"
+    souk: "Choisis un légume, puis réussis le défi."
+    home: "Grand-mère t'attendait. Elle t'offre un légume !"
+    tea: "La chèvre a bu du thé et s'est endormie : son prochain pas ne compte pas. Relance le dé !"
+    family: "Faites-le tous ensemble. La chèvre a peur du bruit : elle recule !"
+    family_one: "Fais-le ! La chèvre a peur du bruit : elle recule !"
+    question: "Question"
+    count: "Combien de légumes vois-tu ?"
+    find: "Touche ce légume : VEG"
+    rug: "Le tapis jumeau"
+    rug_text: "Quel tapis est le même ?"
+    rug_look: "Regarde bien ce tapis : il va disparaître !"
+    drum: "Le tambour"
+    drum_text: "Écoute et regarde, puis répète."
+    drum_go: "À toi : répète !"
+    dates: "Les dattes"
+    dates_text: "Attrape COUNT dattes avant la fin du temps !"
+    letters: "L'alphabet tifinagh"
+    letters_same: "Trouve la même lettre."
+    letters_read: "Lis ce mot avec l'aide des lettres."
+    letters_write: "Comment écrit-on : WORD ?"
+    how: "Comment jouer ?"
+    rules: ["Lancez le dé et choisissez une case.", "Réussissez les défis pour mettre sept légumes dans le plat.", "Attention à la chèvre : si elle arrive avant, elle mange tout !"]
+    ready: "C'est parti !"
+    listen: "Écouter"
+    right: "Bravo !"
+    wrong: "Pas cette fois !"
+    retry: "Presque ! Essaie encore."
+    won: "Dans le plat : VEG"
+    goat_step: "La chèvre avance d'un pas."
+    goat_back: "La chèvre recule d'un pas."
+    done: "C'est fait !"
+    next: "Continuer"
+    feast: "Le couscous est prêt !"
+    feast_text: "Les sept légumes sont dans le plat. Pour finir, voici la tagoula. Un noyau de datte est caché dedans : qui le trouve aura de la chance toute l'année."
+    feast_go: "Chercher le noyau"
+    spoon: "NAME, choisis une cuillerée."
+    empty: "Miam ! Mais pas de noyau."
+    found: "NAME a trouvé le noyau !"
+    lucky: "Chance de l'année YEAR"
+    wish: "Asseggas ameggaz ! Bonne année YEAR !"
+    lost: "La chèvre a mangé le couscous !"
+    lost_text: "Il était si bon… Maintenant elle n'a plus faim. On en prépare un autre ?"
+    again: "Rejouer"
+    change: "Changer les joueurs"
+    picture: "Garder l'image"
+    picture_title: "Notre couscous est prêt !"
+    picture_by: "Préparé par"
+    share: "Inviter la famille"
+    share_text: "On a joué au couscous de Yennayer en famille. À vous !"
+    noscript: "Le jeu a besoin de JavaScript. Activez-le dans votre navigateur."
+  meanings: { azul: "bonjour", aman: "eau", tafukt: "soleil", ayyur: "lune", adrar: "montagne", akal: "terre", itri: "étoile", aghrum: "pain", ayyis: "cheval" }
+  words: { azul: azoul, aman: aman, tafukt: tafoukt, ayyur: ayyour, adrar: adrar, akal: akal, itri: itri, aghrum: aghroum, ayyis: ayyis }
+  letters: { ⴰ: a, ⴷ: d, ⴼ: f, ⵉ: i, ⴽ: k, ⵍ: l, ⵎ: m, ⵏ: "n", ⵓ: ou, ⵔ: r, ⵖ: gh, ⵙ: s, ⵜ: t, ⵢ: "y", ⵣ: z }
+  quiz:
+    small:
+      - ["Quel animal fait « bêêê » ?", "La chèvre", "Le poisson", "Le chat", "La chèvre bêle, et elle est très gourmande !"]
+      - ["Combien de légumes met-on dans le couscous de Yennayer ?", "7", "1", "100", "Sept légumes : comptons-les ensemble !"]
+      - ["Qu'est-ce qu'on cache dans la tagoula ?", "Un noyau de datte", "Une chaussure", "Un ballon", "Celui qui le trouve a de la chance toute l'année."]
+      - ["Où poussent les dattes ?", "Sur le palmier", "Dans la mer", "Dans le frigo", "Le palmier dattier pousse dans les oasis."]
+      - ["Quel animal nous donne la laine des tapis ?", "Le mouton", "La poule", "La tortue", "On tond le mouton, on file la laine, puis on tisse le tapis."]
+      - ["Qui fabrique le miel ?", "Les abeilles", "Les vaches", "Les poissons", "Avec le miel, la tagoula est encore meilleure."]
+      - ["De quoi le blé a-t-il besoin pour pousser ?", "De pluie", "De bonbons", "De jouets", "La pluie, le soleil et la terre font pousser le blé."]
+      - ["Quelle boisson sent la menthe ?", "Le thé", "Le lait", "Le jus d'orange", "Au Maroc, on boit le thé à la menthe en famille."]
+      - ["En janvier, c'est quelle saison ?", "L'hiver", "L'été", "Le printemps", "Il fait froid, et parfois il neige sur l'Atlas."]
+      - ["Que dit-on le jour du Nouvel An amazigh ?", "Asseggas ameggaz", "Bonne nuit", "Au revoir", "Cela veut dire : bonne année."]
+    kid:
+      - ["Quel jour fête-t-on le Nouvel An amazigh au Maroc ?", "Le 14 janvier", "Le 1er janvier", "Le 21 mars", "C'est un jour férié pour tout le monde."]
+      - ["Comment trouver l'année amazighe ?", "On ajoute 950", "On enlève 950", "On ajoute 100", "2027 + 950 = 2977."]
+      - ["Comment s'appelle l'alphabet amazigh ?", "Le tifinagh", "Le braille", "Le morse", "On le voit sur les écoles et les bâtiments publics du Maroc."]
+      - ["Que veut dire « azoul » ?", "Bonjour", "Merci", "Bonne nuit", "Azoul ! On peut le dire toute la journée."]
+      - ["Qu'est-ce que la tagoula ?", "Une bouillie de céréales", "Une danse", "Un bijou", "On la mange avec du beurre, du miel ou de l'huile d'argan."]
+      - ["Dans quel arbre les chèvres du Souss grimpent-elles ?", "L'arganier", "Le sapin", "Le bananier", "Elles adorent ses fruits. L'arganier pousse surtout au Maroc."]
+      - ["Quelle est la plus haute montagne du Maroc ?", "Le Toubkal", "L'Everest", "Le mont Blanc", "Le Toubkal est dans le Haut Atlas : 4 167 mètres."]
+      - ["Qu'est-ce qu'un bendir ?", "Un tambour", "Une flûte", "Un chapeau", "On le frappe avec la main pour accompagner les danses."]
+      - ["Qu'est-ce que l'ahwach ?", "Une danse de groupe", "Une soupe", "Une montagne", "On la danse tous ensemble, en ligne ou en rond."]
+      - ["Que veut dire « aman » ?", "Eau", "Pain", "Feu", "Aman : un mot précieux quand il fait chaud !"]
+      - ["Le mot « Yennayer » ressemble au nom de quel mois ?", "Janvier", "Juin", "Septembre", "Yennayer est le premier mois du calendrier agricole."]
+      - ["À quel travail l'année amazighe est-elle liée ?", "Au travail de la terre", "À la pêche en mer", "Au travail du métal", "On fête le début de l'année des paysans."]
+      - ["Quel bijou attache la robe amazighe traditionnelle ?", "La fibule", "La bague", "La montre", "C'est une grande broche en argent, souvent en triangle."]
+      - ["Avec quoi construit-on une kasbah ?", "De la terre", "Du verre", "Du plastique", "La terre crue garde la maison fraîche en été."]
+    big:
+      - ["Quel pharaon marque le début du calendrier amazigh ?", "Sheshonq Ier", "Ramsès II", "Toutânkhamon", "Il monte sur le trône d'Égypte vers 950 avant notre ère."]
+      - ["En quelle année a-t-on annoncé que le Nouvel An amazigh devenait férié au Maroc ?", "2023", "2011", "1999", "L'annonce date du 3 mai 2023. Premier jour férié : le 14 janvier 2024."]
+      - ["Pourquoi le 14 janvier ?", "Le calendrier agricole suit l'ancien calendrier julien", "C'est la pleine lune", "C'est le jour le plus court", "Le calendrier julien a 13 jours de retard sur le nôtre."]
+      - ["Depuis quelle année l'amazighe est-elle langue officielle dans la Constitution du Maroc ?", "2011", "1962", "1996", "L'article 5 de la Constitution de 2011 le dit."]
+      - ["Quand le tifinagh a-t-il été choisi pour enseigner l'amazighe à l'école ?", "2003", "1975", "2019", "Le Maroc a retenu cet alphabet en février 2003."]
+      - ["Quelle danse vient du Moyen Atlas ?", "L'ahidous", "L'ahwach", "Le flamenco", "L'ahwach se danse plutôt dans le Souss et le Haut Atlas."]
+      - ["Avec quoi fait-on l'amlou ?", "Amandes, huile d'argan et miel", "Pois chiches et citron", "Dattes et lait", "On le mange avec du pain, au petit déjeuner."]
+      - ["Dans l'Anti-Atlas, à quoi sert un agadir ?", "À garder les récoltes du village", "À moudre le blé", "À laver la laine", "C'est un grenier collectif fortifié. La ville d'Agadir en tire son nom."]
+      - ["Quelle ville est connue pour ses bijoux en argent ?", "Tiznit", "Kénitra", "Mohammedia", "Sa place des bijoutiers est célèbre dans tout le Souss."]
+      - ["Pour quoi Taznakht est-elle connue ?", "Ses tapis", "Son port", "Ses oranges", "Les femmes de la région tissent des tapis aux couleurs chaudes."]
+      - ["Quel jour l'Algérie fête-t-elle Yennayer ?", "Le 12 janvier", "Le 14 janvier", "Le 1er janvier", "Le Maroc, lui, a choisi le 14 janvier."]
+      - ["Quand serons-nous en l'an amazigh 3000 ?", "En 2050", "En 2100", "En 2030", "3000 − 950 = 2050. Rendez-vous est pris !"]
+      - ["Quel village est connu pour son moussem des fiançailles ?", "Imilchil", "Chefchaouen", "Ifrane", "Il est dans le Haut Atlas, près des lacs Isli et Tislit."]
+      - ["Quels sont les trois grands parlers amazighs du Maroc ?", "Tachelhit, tamazight et tarifit", "Kabyle, chaoui et mozabite", "Darija, hassaniya et touareg", "Tachelhit au sud, tamazight au centre, tarifit au nord."]
+  family:
+    - ["Dites tous « Asseggas ameggaz ! » avec votre voix la plus drôle.", "Dis « Asseggas ameggaz ! » avec ta voix la plus drôle."]
+    - ["Mettez-vous en ligne, épaule contre épaule, et dansez l'ahwach en tapant des mains.", "Danse l'ahwach en tapant des mains, dix secondes."]
+    - ["Concours de chèvres : qui fait le meilleur « bêêê » ?", "Fais trois sauts de chèvre avec un grand « bêêê » !"]
+    - ["Comptez ensemble jusqu'à sept en amazighe : yan, sin, krad, kkouz, smmous, sdis, sa.", "Compte jusqu'à sept en amazighe : yan, sin, krad, kkouz, smmous, sdis, sa."]
+    - ["Tous debout sur une jambe, comme une cigogne, et comptez jusqu'à dix.", "Tiens-toi sur une jambe, comme une cigogne, et compte jusqu'à dix."]
+    - ["Chacun verse un thé imaginaire, de très haut, sans perdre une goutte.", "Verse un thé imaginaire, de très haut, sans perdre une goutte."]
+    - ["Le plus jeune invente un rythme sur ses genoux. Les autres le répètent.", "Invente un rythme sur tes genoux, puis joue-le deux fois."]
+    - ["Chacun dit un souhait pour la nouvelle année.", "Dis à voix haute un souhait pour la nouvelle année."]
+    - ["Dites merci tous ensemble à la personne qui cuisine à la maison.", "Va dire merci à la personne qui cuisine à la maison."]
+    - ["Chacun dit ce qu'il aime chez son voisin de gauche."]
+    - ["Le plus âgé raconte un souvenir de son enfance."]
+    - ["Chacun nomme un fruit, sans répéter celui d'un autre."]
+  surprise:
+    rain: "Il a plu sur les champs : un légume a poussé pour toi !"
+    argan: "La chèvre a vu un arganier. Elle fait demi-tour pour y grimper !"
+    smell: "Le vent porte l'odeur du couscous jusqu'à la chèvre…"
+    drums: "Les tambours de la fête font reculer la chèvre !"
+    donkey: "Un âne te propose un tour : relance le dé !"
+en:
+  link: "Play the free Amazigh New Year family game"
+  ui:
+    name: "The Yennayer Couscous"
+    who: "Who is playing?"
+    who_text: "Play alone, or up to 6 on the same screen."
+    player: "Player COUNT"
+    first_name: "First name"
+    age: "Age"
+    ages: { small: "Ages 3-6", kid: "Ages 7-11", big: "Ages 12+" }
+    age_text: "Each player gets challenges for their age."
+    animal: "Change animal"
+    add: "Add a player"
+    remove: "Remove NAME"
+    goat: "The goat"
+    goats: { calm: "Calm", hungry: "Hungry", greedy: "Starving" }
+    start: "Play"
+    resume: "Continue the game"
+    private: "The names stay on this device."
+    close: "Leave (the game is saved)"
+    sound: "Sound"
+    turn: "NAME, your turn!"
+    throw: "Roll the die"
+    choose: "Choose your square"
+    goat_die: "The goat! It moves forward, and you roll again."
+    goat_near: "Watch out, the goat is very close to the dish!"
+    goat_asleep: "The goat is asleep. Phew!"
+    goat_says: ["Meeeh! It smells good!", "Yum, vegetables!", "Here I come!", "Just one more little step…"]
+    goat_back_says: ["Oh no!", "Meeeh… I'm going back.", "That's not fair!"]
+    squares: { home: "Home", souk: "The souk", tea: "Tea time", family: "All together", surprise: "Surprise" }
+    vegetables: [carrot, turnip, zucchini, pumpkin, cabbage, tomato, eggplant]
+    to_win: "You can win: VEG"
+    to_chase: "This vegetable is already in the dish. Pass the challenge to push the goat back!"
+    souk: "Choose a vegetable, then pass the challenge."
+    home: "Grandma was waiting for you. She gives you a vegetable!"
+    tea: "The goat drank some tea and fell asleep: its next step does not count. Roll again!"
+    family: "Do it all together. The goat is afraid of noise: it goes back!"
+    family_one: "Do it! The goat is afraid of noise: it goes back!"
+    question: "Question"
+    count: "How many vegetables can you see?"
+    find: "Tap this vegetable: VEG"
+    rug: "The twin rug"
+    rug_text: "Which rug is the same?"
+    rug_look: "Look carefully at this rug: it will disappear!"
+    drum: "The drum"
+    drum_text: "Listen and watch, then repeat."
+    drum_go: "Your turn: repeat!"
+    dates: "The dates"
+    dates_text: "Catch COUNT dates before time runs out!"
+    letters: "The Tifinagh alphabet"
+    letters_same: "Find the same letter."
+    letters_read: "Read this word with the help of the letters."
+    letters_write: "How do you write: WORD?"
+    how: "How to play"
+    rules: ["Roll the die and choose a square.", "Pass the challenges to put seven vegetables in the dish.", "Watch out for the goat: if it gets there first, it eats everything!"]
+    ready: "Let's go!"
+    listen: "Listen"
+    right: "Well done!"
+    wrong: "Not this time!"
+    retry: "Almost! Try again."
+    won: "In the dish: VEG"
+    goat_step: "The goat takes one step forward."
+    goat_back: "The goat takes one step back."
+    done: "Done!"
+    next: "Continue"
+    feast: "The couscous is ready!"
+    feast_text: "The seven vegetables are in the dish. To finish, here is the tagoula. A date stone is hidden in it: whoever finds it will be lucky all year."
+    feast_go: "Look for the date stone"
+    spoon: "NAME, choose a spoonful."
+    empty: "Yum! But no date stone."
+    found: "NAME found the date stone!"
+    lucky: "Lucky one of the year YEAR"
+    wish: "Asseggas ameggaz! Happy New Year YEAR!"
+    lost: "The goat ate the couscous!"
+    lost_text: "It was so good… Now it is not hungry anymore. Shall we cook another one?"
+    again: "Play again"
+    change: "Change players"
+    picture: "Save the picture"
+    picture_title: "Our couscous is ready!"
+    picture_by: "Made by"
+    share: "Invite the family"
+    share_text: "We played the Yennayer couscous game together. Your turn!"
+    noscript: "The game needs JavaScript. Please turn it on in your browser."
+  meanings: { azul: "hello", aman: "water", tafukt: "sun", ayyur: "moon", adrar: "mountain", akal: "earth", itri: "star", aghrum: "bread", ayyis: "horse" }
+  words: { azul: azul, aman: aman, tafukt: tafukt, ayyur: ayyur, adrar: adrar, akal: akal, itri: itri, aghrum: aghrum, ayyis: ayyis }
+  letters: { ⴰ: a, ⴷ: d, ⴼ: f, ⵉ: i, ⴽ: k, ⵍ: l, ⵎ: m, ⵏ: "n", ⵓ: u, ⵔ: r, ⵖ: gh, ⵙ: s, ⵜ: t, ⵢ: "y", ⵣ: z }
+  quiz:
+    small:
+      - ["Which animal says \"meeeh\"?", "The goat", "The fish", "The cat", "The goat says meeeh, and it is always hungry!"]
+      - ["How many vegetables go into the Yennayer couscous?", "7", "1", "100", "Seven vegetables: let's count them together!"]
+      - ["What do we hide in the tagoula?", "A date stone", "A shoe", "A ball", "Whoever finds it is lucky all year."]
+      - ["Where do dates grow?", "On a palm tree", "In the sea", "In the fridge", "Date palms grow in the oases."]
+      - ["Which animal gives us the wool for rugs?", "The sheep", "The hen", "The turtle", "We shear the sheep, spin the wool, then weave the rug."]
+      - ["Who makes honey?", "Bees", "Cows", "Fish", "With honey, tagoula tastes even better."]
+      - ["What does wheat need to grow?", "Rain", "Candy", "Toys", "Rain, sun and soil make the wheat grow."]
+      - ["Which drink smells of mint?", "Tea", "Milk", "Orange juice", "In Morocco, families drink mint tea together."]
+      - ["What season is it in January?", "Winter", "Summer", "Spring", "It is cold, and sometimes it snows on the Atlas mountains."]
+      - ["What do we say on Amazigh New Year?", "Asseggas ameggaz", "Good night", "Goodbye", "It means: happy new year."]
+    kid:
+      - ["On which day does Morocco celebrate the Amazigh New Year?", "January 14", "January 1", "March 21", "It is a day off for everyone."]
+      - ["How do you find the Amazigh year?", "Add 950", "Subtract 950", "Add 100", "2027 + 950 = 2977."]
+      - ["What is the Amazigh alphabet called?", "Tifinagh", "Braille", "Morse code", "You can see it on schools and public buildings in Morocco."]
+      - ["What does \"azul\" mean?", "Hello", "Thank you", "Good night", "Azul! You can say it all day long."]
+      - ["What is tagoula?", "A cereal porridge", "A dance", "A jewel", "People eat it with butter, honey or argan oil."]
+      - ["Which tree do the goats of the Souss region climb?", "The argan tree", "The fir tree", "The banana tree", "They love its fruit. Argan trees grow mainly in Morocco."]
+      - ["What is the highest mountain in Morocco?", "Toubkal", "Everest", "Mont Blanc", "Toubkal is in the High Atlas: 4,167 meters (13,671 feet)."]
+      - ["What is a bendir?", "A drum", "A flute", "A hat", "You play it with your hand to go along with the dances."]
+      - ["What is the ahwash?", "A group dance", "A soup", "A mountain", "Everyone dances together, in a line or in a circle."]
+      - ["What does \"aman\" mean?", "Water", "Bread", "Fire", "Aman: a precious word when it is hot!"]
+      - ["The word \"Yennayer\" sounds like the name of which month?", "January", "June", "September", "Yennayer is the first month of the farming calendar."]
+      - ["What kind of work is the Amazigh year linked to?", "Working the land", "Fishing at sea", "Working with metal", "It is the start of the farmers' year."]
+      - ["Which jewel fastens the traditional Amazigh dress?", "The fibula", "The ring", "The watch", "It is a large silver brooch, often shaped like a triangle."]
+      - ["What is a kasbah built with?", "Earth", "Glass", "Plastic", "Mud walls keep the house cool in summer."]
+    big:
+      - ["Which pharaoh marks the start of the Amazigh calendar?", "Sheshonq I", "Ramses II", "Tutankhamun", "He took the throne of Egypt around 950 BC."]
+      - ["In which year was it announced that the Amazigh New Year would be a public holiday in Morocco?", "2023", "2011", "1999", "It was announced on May 3, 2023. The first day off was January 14, 2024."]
+      - ["Why January 14?", "The farming calendar follows the old Julian calendar", "It is a full moon", "It is the shortest day", "The Julian calendar is 13 days behind ours."]
+      - ["Since which year has Amazigh been an official language in Morocco's Constitution?", "2011", "1962", "1996", "Article 5 of the 2011 Constitution says so."]
+      - ["When was Tifinagh chosen to teach Amazigh at school?", "2003", "1975", "2019", "Morocco chose this alphabet in February 2003."]
+      - ["Which dance comes from the Middle Atlas?", "Ahidous", "Ahwash", "Flamenco", "The ahwash is danced mostly in the Souss and the High Atlas."]
+      - ["What is amlou made of?", "Almonds, argan oil and honey", "Chickpeas and lemon", "Dates and milk", "People eat it with bread at breakfast."]
+      - ["In the Anti-Atlas, what is an agadir for?", "Keeping the village's crops", "Grinding wheat", "Washing wool", "It is a fortified granary shared by the village. The city of Agadir takes its name from it."]
+      - ["Which town is known for its silver jewelry?", "Tiznit", "Kenitra", "Mohammedia", "Its jewelers' square is famous all over the Souss."]
+      - ["What is Taznakht known for?", "Its rugs", "Its harbor", "Its oranges", "The women of the area weave rugs in warm colors."]
+      - ["On which day does Algeria celebrate Yennayer?", "January 12", "January 14", "January 1", "Morocco chose January 14."]
+      - ["When will it be the Amazigh year 3000?", "In 2050", "In 2100", "In 2030", "3000 − 950 = 2050. Save the date!"]
+      - ["Which village is known for its engagement festival?", "Imilchil", "Chefchaouen", "Ifrane", "It is in the High Atlas, near the lakes Isli and Tislit."]
+      - ["What are the three main Amazigh languages of Morocco?", "Tashelhit, Tamazight and Tarifit", "Kabyle, Chaoui and Mozabite", "Darija, Hassaniya and Tuareg", "Tashelhit in the south, Tamazight in the center, Tarifit in the north."]
+  family:
+    - ["Everyone says \"Asseggas ameggaz!\" in their funniest voice.", "Say \"Asseggas ameggaz!\" in your funniest voice."]
+    - ["Stand in a line, shoulder to shoulder, and dance the ahwash while clapping your hands.", "Dance the ahwash and clap your hands for ten seconds."]
+    - ["Goat contest: who makes the best \"meeeh\"?", "Make three goat jumps with a big \"meeeh\"!"]
+    - ["Count together to seven in Amazigh: yan, sin, krad, kkuz, smmus, sdis, sa.", "Count to seven in Amazigh: yan, sin, krad, kkuz, smmus, sdis, sa."]
+    - ["Everyone stands on one leg, like a stork, and counts to ten.", "Stand on one leg, like a stork, and count to ten."]
+    - ["Everyone pours an imaginary tea from very high, without spilling a drop.", "Pour an imaginary tea from very high, without spilling a drop."]
+    - ["The youngest makes up a rhythm on their knees. The others repeat it.", "Make up a rhythm on your knees, then play it twice."]
+    - ["Everyone makes a wish for the new year.", "Say out loud a wish for the new year."]
+    - ["All together, say thank you to the person who cooks at home.", "Go and say thank you to the person who cooks at home."]
+    - ["Everyone says what they like about the person on their left."]
+    - ["The oldest player shares a childhood memory."]
+    - ["Everyone names a fruit. No repeating!"]
+  surprise:
+    rain: "It rained on the fields: a vegetable has grown for you!"
+    argan: "The goat saw an argan tree. It turns back to climb it!"
+    smell: "The wind carries the smell of the couscous to the goat…"
+    drums: "The drums of the party push the goat back!"
+    donkey: "A donkey gives you a ride: roll again!"
+ar:
+  link: "العبوا لعبة رأس السنة الأمازيغية مع العائلة (مجانا)"
+  ui:
+    name: "كسكس ينّاير"
+    who: "من سيلعب؟"
+    who_text: "العب وحدك، أو مع العائلة حتى 6 لاعبين على الشاشة نفسها."
+    player: "اللاعب COUNT"
+    first_name: "الاسم"
+    age: "العمر"
+    ages: { small: "3-6 سنوات", kid: "7-11 سنة", big: "12 سنة فما فوق" }
+    age_text: "لكل لاعب تحديات تناسب عمره."
+    animal: "تغيير الحيوان"
+    add: "إضافة لاعب"
+    remove: "حذف NAME"
+    goat: "المعزة"
+    goats: { calm: "هادئة", hungry: "جائعة", greedy: "جائعة جدا" }
+    start: "ابدأ اللعب"
+    resume: "متابعة اللعبة"
+    private: "تبقى الأسماء في هذا الجهاز فقط."
+    close: "خروج (تبقى اللعبة محفوظة)"
+    sound: "الصوت"
+    turn: "حان دورك يا NAME!"
+    throw: "ارم الزهر"
+    choose: "اختر خانتك"
+    goat_die: "ظهرت المعزة! تتقدم خطوة، وترمي الزهر من جديد."
+    goat_near: "انتبه، المعزة قريبة جدا من الطبق!"
+    goat_asleep: "المعزة نائمة. الحمد لله!"
+    goat_says: ["ماااع! ما أطيب هذه الرائحة!", "ممم، خضر!", "أنا قادمة!", "خطوة صغيرة أخرى…"]
+    goat_back_says: ["يا للأسف!", "ماااع… سأرجع.", "هذا ليس عدلا!"]
+    squares: { home: "البيت", souk: "السوق", tea: "وقت الشاي", family: "مع العائلة", surprise: "مفاجأة" }
+    vegetables: [الجزر, اللفت, الكورجيط, القرعة الحمراء, المكور, الطماطم, الباذنجان]
+    to_win: "يمكنك ربح: VEG"
+    to_chase: "هذه الخضرة موجودة في الطبق. انجح في التحدي لترجع المعزة إلى الوراء!"
+    souk: "اختر خضرة، ثم انجح في التحدي."
+    home: "كانت الجدة في انتظارك، وهذه خضرة هدية منها!"
+    tea: "شربت المعزة الشاي ونامت: خطوتها القادمة لا تحسب. ارم الزهر من جديد!"
+    family: "افعلوا هذا جميعا. المعزة تخاف من الضجيج، لذلك سترجع إلى الوراء!"
+    family_one: "هيا! المعزة تخاف من الضجيج، لذلك سترجع إلى الوراء!"
+    question: "سؤال"
+    count: "كم خضرة ترى؟"
+    find: "المس هذه الخضرة: VEG"
+    rug: "الزربية التوأم"
+    rug_text: "أي زربية تشبهها تماما؟"
+    rug_look: "انظر جيدا إلى هذه الزربية، فسوف تختفي!"
+    drum: "الطبل"
+    drum_text: "اسمع وانظر، ثم أعد الإيقاع."
+    drum_go: "دورك الآن: أعد الإيقاع!"
+    dates: "التمر"
+    dates_text: "اجمع COUNT تمرات قبل نهاية الوقت!"
+    letters: "حروف تيفيناغ"
+    letters_same: "ابحث عن الحرف نفسه."
+    letters_read: "اقرأ هذه الكلمة بمساعدة الحروف."
+    letters_write: "كيف نكتب: WORD؟"
+    how: "كيف نلعب؟"
+    rules: ["ارموا الزهر واختاروا خانة.", "انجحوا في التحديات لتضعوا سبع خضر في الطبق.", "انتبهوا من المعزة: إذا وصلت قبلكم أكلت كل شيء!"]
+    ready: "هيا بنا!"
+    listen: "استمع"
+    right: "أحسنت!"
+    wrong: "ليس هذه المرة!"
+    retry: "اقتربت! حاول مرة أخرى."
+    won: "في الطبق: VEG"
+    goat_step: "تتقدم المعزة خطوة."
+    goat_back: "ترجع المعزة خطوة إلى الوراء."
+    done: "انتهينا!"
+    next: "متابعة"
+    feast: "الكسكس جاهز!"
+    feast_text: "الخضر السبع في الطبق. وفي الختام، هذه تاكولا، وفيها عظم تمرة مخبأ: من يجده يكون محظوظا طوال السنة."
+    feast_go: "ابحثوا عن عظم التمر"
+    spoon: "دور NAME لأخذ ملعقة."
+    empty: "لذيذ! لكن لا يوجد عظم التمر هنا."
+    found: "عظم التمر عند NAME!"
+    lucky: "حظ سنة YEAR من نصيب"
+    wish: "أسكاس أمكاز! سنة أمازيغية سعيدة YEAR!"
+    lost: "أكلت المعزة الكسكس!"
+    lost_text: "كان لذيذا جدا… والآن لم تعد جائعة. هل نحضّر كسكسا آخر؟"
+    again: "العب من جديد"
+    change: "تغيير اللاعبين"
+    picture: "حفظ الصورة"
+    picture_title: "الكسكس جاهز!"
+    picture_by: "من تحضير"
+    share: "ادع العائلة"
+    share_text: "لعبنا لعبة كسكس ينّاير مع العائلة. حان دوركم!"
+    noscript: "تحتاج اللعبة إلى JavaScript. يرجى تفعيله في المتصفح."
+  meanings: { azul: "مرحبا", aman: "ماء", tafukt: "شمس", ayyur: "قمر", adrar: "جبل", akal: "أرض", itri: "نجمة", aghrum: "خبز", ayyis: "حصان" }
+  words: { azul: أزول, aman: أمان, tafukt: تافوكت, ayyur: أيّور, adrar: أدرار, akal: أكال, itri: إتري, aghrum: أغروم, ayyis: أيّيس }
+  letters: { ⴰ: ا, ⴷ: د, ⴼ: ف, ⵉ: ي, ⴽ: ك, ⵍ: ل, ⵎ: م, ⵏ: ن, ⵓ: و, ⵔ: ر, ⵖ: غ, ⵙ: س, ⵜ: ت, ⵢ: ي, ⵣ: ز }
+  quiz:
+    small:
+      - ["أي حيوان يقول «ماااع»؟", "المعزة", "السمكة", "القطة", "المعزة تقول ماااع، وهي جائعة دائما!"]
+      - ["كم خضرة نضع في كسكس ينّاير؟", "7", "1", "100", "سبع خضر: هيا نعدها معا!"]
+      - ["ماذا نخبئ في تاكولا؟", "عظم تمرة", "حذاء", "كرة", "من يجده يكون محظوظا طوال السنة."]
+      - ["أين ينمو التمر؟", "في النخلة", "في البحر", "في الثلاجة", "تنمو أشجار النخيل في الواحات."]
+      - ["أي حيوان يعطينا صوف الزرابي؟", "الخروف", "الدجاجة", "السلحفاة", "نجزّ صوف الخروف ونغزله، ثم ننسج الزربية."]
+      - ["من يصنع العسل؟", "النحل", "البقر", "السمك", "مع العسل، تصبح تاكولا ألذ."]
+      - ["ماذا يحتاج القمح لينمو؟", "المطر", "الحلوى", "اللعب", "المطر والشمس والتربة تجعل القمح ينمو."]
+      - ["أي مشروب تفوح منه رائحة النعناع؟", "الشاي", "الحليب", "عصير البرتقال", "في المغرب، تشرب العائلة الشاي بالنعناع معا."]
+      - ["في أي فصل يأتي شهر يناير؟", "الشتاء", "الصيف", "الربيع", "الجو بارد، وأحيانا ينزل الثلج على جبال الأطلس."]
+      - ["ماذا نقول في رأس السنة الأمازيغية؟", "أسكاس أمكاز", "تصبح على خير", "مع السلامة", "معناها: سنة سعيدة."]
+    kid:
+      - ["في أي يوم يحتفل المغرب برأس السنة الأمازيغية؟", "14 يناير", "1 يناير", "21 مارس", "إنه يوم عطلة للجميع."]
+      - ["كيف نعرف السنة الأمازيغية؟", "نضيف 950", "ننقص 950", "نضيف 100", "2027 + 950 = 2977."]
+      - ["ما اسم الحروف الأمازيغية؟", "تيفيناغ", "برايل", "مورس", "نراها على المدارس والمباني العمومية في المغرب."]
+      - ["ماذا تعني كلمة «أزول»؟", "مرحبا", "شكرا", "ليلة سعيدة", "أزول! يمكنك أن تقولها طوال اليوم."]
+      - ["ما هي تاكولا؟", "عصيدة من الحبوب", "رقصة", "حلية", "تؤكل بالزبدة أو العسل أو زيت الأركان."]
+      - ["أي شجرة يتسلقها ماعز سوس؟", "شجرة الأركان", "شجرة الصنوبر", "شجرة الموز", "يحب ثمارها كثيرا. تنمو شجرة الأركان في المغرب خصوصا."]
+      - ["ما أعلى جبل في المغرب؟", "توبقال", "إفرست", "الجبل الأبيض", "يوجد توبقال في الأطلس الكبير، وعلوه 4167 مترا."]
+      - ["ما هو البندير؟", "طبل", "ناي", "قبعة", "نضرب عليه باليد لمرافقة الرقصات."]
+      - ["ما هو أحواش؟", "رقصة جماعية", "حساء", "جبل", "يرقص الجميع معا في صف أو في دائرة."]
+      - ["ماذا تعني كلمة «أمان» بالأمازيغية؟", "الماء", "الخبز", "النار", "أمان: كلمة ثمينة في أيام الحر!"]
+      - ["ما الشهر الذي يشبه اسمه كلمة «ينّاير»؟", "يناير", "يونيو", "شتنبر", "ينّاير هو أول شهور التقويم الفلاحي."]
+      - ["بأي عمل ترتبط السنة الأمازيغية؟", "العمل في الأرض", "صيد السمك", "صناعة المعادن", "إنها بداية السنة عند الفلاحين."]
+      - ["ما الحلية التي تثبت اللباس الأمازيغي التقليدي؟", "الخلالة", "الخاتم", "الساعة", "هي مشبك كبير من الفضة، وغالبا على شكل مثلث."]
+      - ["بماذا تبنى القصبة؟", "بالتراب", "بالزجاج", "بالبلاستيك", "الجدران الطينية تحافظ على برودة البيت في الصيف."]
+    big:
+      - ["أي فرعون يبدأ منه التقويم الأمازيغي؟", "شيشنق الأول", "رمسيس الثاني", "توت عنخ آمون", "اعتلى عرش مصر حوالي سنة 950 قبل الميلاد."]
+      - ["في أي سنة أعلن أن رأس السنة الأمازيغية سيصبح عطلة رسمية في المغرب؟", "2023", "2011", "1999", "كان الإعلان يوم 3 ماي 2023، وأول عطلة يوم 14 يناير 2024."]
+      - ["لماذا يوم 14 يناير؟", "لأن التقويم الفلاحي يتبع التقويم اليولياني القديم", "لأن القمر يكون بدرا", "لأنه أقصر يوم في السنة", "التقويم اليولياني متأخر عن تقويمنا بـ13 يوما."]
+      - ["منذ أي سنة أصبحت الأمازيغية لغة رسمية في الدستور المغربي؟", "2011", "1962", "1996", "ينص على ذلك الفصل الخامس من دستور 2011."]
+      - ["متى اختيرت حروف تيفيناغ لتدريس الأمازيغية؟", "2003", "1975", "2019", "اعتمد المغرب هذه الحروف في فبراير 2003."]
+      - ["أي رقصة أصلها من الأطلس المتوسط؟", "أحيدوس", "أحواش", "الفلامنكو", "أما أحواش فيرقص خصوصا في سوس والأطلس الكبير."]
+      - ["مم يتكون أملو؟", "اللوز وزيت الأركان والعسل", "الحمص والليمون", "التمر والحليب", "يؤكل مع الخبز في الفطور."]
+      - ["ما وظيفة «أكادير» في الأطلس الصغير؟", "حفظ محاصيل القرية", "طحن القمح", "غسل الصوف", "هو مخزن جماعي محصن، ومنه أخذت مدينة أكادير اسمها."]
+      - ["أي مدينة تشتهر بالحلي الفضية؟", "تيزنيت", "القنيطرة", "المحمدية", "ساحة الصياغين فيها مشهورة في سوس كله."]
+      - ["بماذا تشتهر تازناخت؟", "بالزرابي", "بالميناء", "بالبرتقال", "تنسج نساء المنطقة زرابي بألوان دافئة."]
+      - ["في أي يوم تحتفل الجزائر بينّاير؟", "12 يناير", "14 يناير", "1 يناير", "أما المغرب فاختار 14 يناير."]
+      - ["متى تحل السنة الأمازيغية 3000؟", "سنة 2050", "سنة 2100", "سنة 2030", "3000 − 950 = 2050. موعدنا هناك!"]
+      - ["أي قرية تشتهر بموسم الخطوبة؟", "إملشيل", "شفشاون", "إفران", "توجد في الأطلس الكبير قرب بحيرتي إسلي وتيسليت."]
+      - ["ما التعبيرات الأمازيغية الثلاثة الكبرى في المغرب؟", "تاشلحيت وتامازيغت وتاريفيت", "القبايلية والشاوية والمزابية", "الدارجة والحسانية والتارقية", "تاشلحيت في الجنوب، وتامازيغت في الوسط، وتاريفيت في الشمال."]
+  family:
+    - ["قولوا جميعا «أسكاس أمكاز!» بأطرف صوت عندكم.", "قل «أسكاس أمكاز!» بأطرف صوت عندك."]
+    - ["قفوا في صف، كتفا إلى كتف، وارقصوا أحواش مع التصفيق.", "ارقص أحواش مع التصفيق لمدة عشر ثوان."]
+    - ["مسابقة الماعز: من يقول أحسن «ماااع»؟", "اقفز ثلاث قفزات مثل المعزة، وقل «ماااع»!"]
+    - ["عدوا معا إلى سبعة بالأمازيغية: يان، سين، كراض، كوز، سموس، سضيس، سا.", "عدّ إلى سبعة بالأمازيغية: يان، سين، كراض، كوز، سموس، سضيس، سا."]
+    - ["قفوا جميعا على رجل واحدة مثل اللقلاق، وعدوا إلى عشرة.", "قف على رجل واحدة مثل اللقلاق، وعدّ إلى عشرة."]
+    - ["يصب كل واحد شايا خياليا من مكان عال، دون أن تسقط قطرة.", "صب شايا خياليا من مكان عال، دون أن تسقط قطرة."]
+    - ["يخترع أصغر لاعب إيقاعا على ركبتيه، ويعيده الآخرون.", "اخترع إيقاعا على ركبتيك، ثم أعده مرتين."]
+    - ["يقول كل واحد أمنية للسنة الجديدة.", "قل بصوت عال أمنية للسنة الجديدة."]
+    - ["قولوا شكرا جميعا لمن يطبخ في البيت.", "اذهب وقل شكرا لمن يطبخ في البيت."]
+    - ["يقول كل واحد ما يعجبه في من يجلس على يساره."]
+    - ["يحكي أكبر لاعب ذكرى من طفولته."]
+    - ["يذكر كل واحد فاكهة، دون تكرار ما قاله الآخرون."]
+  surprise:
+    rain: "نزل المطر على الحقول، فنبتت خضرة من أجلك!"
+    argan: "رأت المعزة شجرة أركان، فرجعت لتتسلقها!"
+    smell: "حملت الريح رائحة الكسكس إلى المعزة…"
+    drums: "طبول الحفل تجعل المعزة ترجع إلى الوراء!"
+    donkey: "حمار لطيف يحملك على ظهره: ارم الزهر من جديد!"

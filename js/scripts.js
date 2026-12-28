@@ -1,3 +1,11 @@
+// Clicks on the links with data-track (block of the calendar), counted in Google Analytics
+document.addEventListener('click', function (event) {
+    const link = event.target.closest('[data-track]');
+    if (link && window.gtag) {
+        window.gtag('event', 'calendar_button', { button: link.dataset.track });
+    }
+});
+
 /*!
 * Start Bootstrap - New Age v6.0.7 (https://startbootstrap.com/theme/new-age)
 * Copyright 2013-2023 Start Bootstrap

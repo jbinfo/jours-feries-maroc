@@ -14,6 +14,8 @@ names:
   fitr:     { fr: "Aïd al-Fitr", en: "Eid al-Fitr", ar: "عيد الفطر" }
   spring:   { fr: "Printemps", en: "Spring break", ar: "عطلة الربيع" }
   adha:     { fr: "Aïd al-Adha", en: "Eid al-Adha", ar: "عيد الأضحى" }
+  april:    { fr: "Mi-trimestre d'avril", en: "April break", ar: "عطلة أبريل" }
+  moharram: { fr: "1er moharram", en: "Islamic New Year", ar: "رأس السنة الهجرية" }
   may:      { fr: "Mi-trimestre de mai", en: "May half term", ar: "عطلة ماي" }
 groups:
   - fr: "Écoles françaises (« mission française »)"
@@ -83,6 +85,29 @@ groups:
           - { name: fitr, first: 2027-03-08, last: 2027-03-14, moon: true }
           - { name: spring, first: 2027-04-19, last: 2027-04-25 }
           - { name: adha, first: 2027-05-17, last: 2027-05-18, moon: true }
+      # Copied from the picture of the school calendar received on 2026-12-28. Fall break: the picture says 12-17
+      - id: american-academy-casablanca
+        fr: "American Academy Casablanca"
+        en: "American Academy Casablanca"
+        ar: "American Academy Casablanca (الدار البيضاء)"
+        start: 2026-09-01
+        end: 2027-06-24
+        url: "https://www.aac.ac.ma/community-life/parents/school-calendar"
+        source_fr: "American Academy Casablanca, calendrier 2026-2027 (en anglais)"
+        source_en: "American Academy Casablanca, 2026-2027 calendar"
+        source_ar: "American Academy Casablanca، جدول 2026-2027 (بالإنجليزية)"
+        note_fr: "L'école prévoit le 1er moharram le lundi 7 juin ; nous l'attendons le dimanche 6. La lune décidera."
+        note_en: "The school plans the Islamic New Year on Monday, June 7; we expect it on Sunday, June 6. The moon sighting will decide."
+        note_ar: "تتوقع المدرسة رأس السنة الهجرية يوم الاثنين 7 يونيو، ونتوقعه نحن يوم الأحد 6 يونيو. وتحسم رؤية الهلال في ذلك."
+        breaks:
+          - { name: autumn, first: 2026-10-12, last: 2026-10-17 }
+          - { name: thanksgiving, first: 2026-11-26, last: 2026-11-27 }
+          - { name: newyear, first: 2026-12-21, last: 2027-01-03 }
+          - { name: winter, first: 2027-02-08, last: 2027-02-09 }
+          - { name: fitr, first: 2027-03-10, last: 2027-03-12, moon: true }
+          - { name: spring, first: 2027-04-12, last: 2027-04-16 }
+          - { name: adha, first: 2027-05-17, last: 2027-05-18, moon: true }
+          - { name: moharram, first: 2027-06-07, last: 2027-06-07, moon: true }
       - id: american-school-of-marrakesh
         fr: "American School of Marrakesh"
         en: "American School of Marrakesh"
@@ -104,6 +129,28 @@ groups:
           - { name: fitr, first: 2027-03-05, last: 2027-03-12, moon: true }
           - { name: spring, first: 2027-04-12, last: 2027-04-16 }
           - { name: adha, first: 2027-05-17, last: 2027-05-19, moon: true }
+      # Spring break: the text of the PDF only gives March 8, the coloured days go from March 8 to 12
+      - id: american-school-of-tangier
+        fr: "American School of Tangier"
+        en: "American School of Tangier"
+        ar: "American School of Tangier (طنجة)"
+        start: 2026-09-02
+        end: 2027-06-17
+        url: "https://resources.finalsite.net/images/v1769674817/astma/bugs3jjyrlkjroxtkmze/AST-Calendar-26-27.pdf"
+        source_fr: "American School of Tangier, calendrier 2026-2027 (PDF en anglais)"
+        source_en: "American School of Tangier, 2026-2027 calendar (PDF)"
+        source_ar: "American School of Tangier، جدول 2026-2027 (PDF بالإنجليزية)"
+        note_fr: "Les vacances de printemps comprennent l'Aïd al-Fitr, attendu les 10 et 11 mars. L'école prévoit le 1er moharram le lundi 7 juin ; nous l'attendons le dimanche 6. La lune décidera."
+        note_en: "The spring break includes Eid al-Fitr, expected on March 10 and 11. The school plans the Islamic New Year on Monday, June 7; we expect it on Sunday, June 6. The moon sighting will decide."
+        note_ar: "تشمل عطلة الربيع عيد الفطر، المتوقع يومي 10 و11 مارس. وتتوقع المدرسة رأس السنة الهجرية يوم الاثنين 7 يونيو، ونتوقعه نحن يوم الأحد 6 يونيو. وتحسم رؤية الهلال في ذلك."
+        breaks:
+          - { name: october, first: 2026-10-09, last: 2026-10-12 }
+          - { name: thanksgiving, first: 2026-11-26, last: 2026-11-27 }
+          - { name: newyear, first: 2026-12-17, last: 2027-01-03 }
+          - { name: spring, first: 2027-03-08, last: 2027-03-12 }
+          - { name: april, first: 2027-04-12, last: 2027-04-13 }
+          - { name: adha, first: 2027-05-17, last: 2027-05-18, moon: true }
+          - { name: moharram, first: 2027-06-07, last: 2027-06-07, moon: true }
   - fr: "Écoles britanniques"
     en: "British schools"
     ar: "المدارس البريطانية"
@@ -194,5 +241,3 @@ groups:
 # Schools whose 2026-2027 dates could not be checked: link to their own site only
 others:
   - { name: "Casablanca American School", url: "https://www.cas.ac.ma/quiklinks/calendar" }
-  - { name: "American Academy Casablanca", url: "https://www.aac.ac.ma/community-life/parents/school-calendar" }
-  - { name: "American School of Tangier", url: "https://www.ast.ma/" }

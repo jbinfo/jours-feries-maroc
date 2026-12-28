@@ -24,6 +24,7 @@ days_off:
   - { ref: labour-day, year: 2027 }
   - { ref: eid-al-adha, year: 2027, from: -1, to: 1 }
   - { ref: islamic-new-year, year: 2027 }
+# short: name on the printed calendars (js/calendar-page.js)
 exams:
   - first: 2027-06-01
     last: 2027-06-03
@@ -31,6 +32,7 @@ exams:
     second_first: 2027-07-01
     second_last: 2027-07-03
     second_results: 2027-07-10
+    short: { fr: "Bac, examen national", en: "Bac, national exam", ar: "الامتحان الوطني للبكالوريا" }
     fr: "Baccalauréat, examen national (2e année)"
     en: "Baccalaureate, national exam (2nd year)"
     ar: "الامتحان الوطني الموحد للبكالوريا (السنة الثانية)"
@@ -39,16 +41,19 @@ exams:
     second_first: 2027-06-28
     second_last: 2027-06-29
     second_results: 2027-07-08
+    short: { fr: "Bac, examen régional", en: "Bac, regional exam", ar: "الامتحان الجهوي للبكالوريا" }
     fr: "Baccalauréat, examen régional (1re année)"
     en: "Baccalaureate, regional exam (1st year)"
     ar: "الامتحان الجهوي الموحد للبكالوريا (السنة الأولى)"
   - first: 2027-06-23
     last: 2027-06-24
+    short: { fr: "Collège, examen régional", en: "Lower secondary exam", ar: "امتحان السلك الإعدادي" }
     fr: "Collège, examen régional"
     en: "Lower secondary certificate, regional exam"
     ar: "الامتحان الموحد الجهوي لنيل شهادة السلك الإعدادي"
   - first: 2027-06-25
     last: 2027-06-26
+    short: { fr: "Primaire, examen provincial", en: "Primary school exam", ar: "امتحان الدروس الابتدائية" }
     fr: "Primaire, examen provincial"
     en: "Primary school certificate, provincial exam"
     ar: "الامتحان الموحد الإقليمي لنيل شهادة الدروس الابتدائية"

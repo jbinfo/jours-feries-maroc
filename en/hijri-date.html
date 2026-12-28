@@ -32,4 +32,6 @@ short: "Hijri date"
 <p>At sunset, the evening before. This page follows the everyday calendar: the date changes at midnight.</p>
 <h2>Which holidays follow this calendar?</h2>
 <p><a href="/en/feries/islamic-new-year.html">1 Moharram</a>, <a href="/en/feries/eid-al-mawlid.html">Eid al-Mawlid</a>, <a href="/en/feries/eid-al-fitr.html">Eid al-Fitr</a> and <a href="/en/feries/eid-al-adha.html">Eid al-Adha</a> are public holidays. Ramadan follows it too: see the <a href="/en/iftar-times-ramadan-morocco.html">iftar times</a>.</p>
+{%- assign makerPage = site.pages | where: "translation_key", "custom-calendar" | where: "lang", page.lang | first -%}{%- assign year = site.data.calendar_tool[page.lang].years.first -%}
+<p><a href="{{ makerPage.url }}#hijri">Print a {{ year }} calendar with Hijri and Gregorian dates</a></p>
 {%- include calendar_download.html -%}

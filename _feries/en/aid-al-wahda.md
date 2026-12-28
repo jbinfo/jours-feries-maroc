@@ -22,7 +22,7 @@ The Royal Office announced it on **November 4, 2025**: October 31 becomes a nati
 
 - **The royal pardon:** the King can grant it on this occasion.
 - **Royal speeches:** they are set for [Throne Day](/en/feries/throne-day.html) and the opening of Parliament. The King keeps the right to address the people at any time.
-- **The Green March:** [November 6](/en/feries/green-march.html) is still a public holiday, celebrated as before but without a royal speech.
+- **The Green March:**&nbsp;[November 6](/en/feries/green-march.html) is still a public holiday, celebrated as before but without a royal speech.
 
 ## Is October 31 a day off in the private sector?
 

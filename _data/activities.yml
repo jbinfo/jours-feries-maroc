@@ -1,0 +1,412 @@
+# School activities about the public holidays: the page (activities.html in each language) and the printable sheets.
+# After a change in "sheet", "exercises", "ui" or "drawing", rebuild the PDF files: bundle exec ruby scripts/activity_sheets.rb
+# The sheets carry no year, so they can be used every year. Facts come from our own holiday pages.
+ui:
+  fr:
+    little: "Préscolaire (3 à 5 ans)"
+    big: "Primaire (6 à 11 ans)"
+    tell: "À raconter aux enfants"
+    button: "Fiche à imprimer (PDF)"
+    alt: "Coloriage et exercices à imprimer : NAME"
+    more: "Tout savoir sur cette fête"
+    link: "Activités pour l'école : coloriage et exercices à imprimer"
+    name: "Prénom"
+    class: "Classe"
+    colour: "Je colorie"
+    exercises: "Mes exercices"
+    words: "Mots à placer :"
+    answers: "Réponses :"
+    right: "Vrai"
+    wrong: "Faux"
+    footer: "www.feries.ma · fiche gratuite, photocopie autorisée pour la classe"
+    fold: "Plier ici. Écris ton message à l'intérieur."
+    cut: "Découper"
+  en:
+    little: "Preschool (ages 3 to 5)"
+    big: "Primary school (ages 6 to 11)"
+    tell: "What to tell the children"
+    button: "Printable sheet (PDF)"
+    alt: "Coloring page and exercises to print: NAME"
+    more: "All about this holiday"
+    link: "School activities: coloring page and exercises to print"
+    name: "First name"
+    class: "Class"
+    colour: "I color"
+    exercises: "My exercises"
+    words: "Words to use:"
+    answers: "Answers:"
+    right: "True"
+    wrong: "False"
+    footer: "www.feries.ma · free sheet, photocopies allowed for the class"
+    fold: "Fold here. Write your message inside."
+    cut: "Cut out"
+  ar:
+    little: "التعليم الأولي (من 3 إلى 5 سنوات)"
+    big: "التعليم الابتدائي (من 6 إلى 11 سنة)"
+    tell: "ماذا نحكي للأطفال؟"
+    button: "ورقة للطباعة (PDF)"
+    alt: "رسم للتلوين وتمارين للطباعة: NAME"
+    more: "كل شيء عن هذا العيد"
+    link: "أنشطة مدرسية: رسم للتلوين وتمارين للطباعة"
+    name: "الاسم"
+    class: "القسم"
+    colour: "ألوّن"
+    exercises: "تماريني"
+    words: "الكلمات:"
+    answers: "الأجوبة:"
+    right: "صحيح"
+    wrong: "خطأ"
+    footer: "www.feries.ma · ورقة مجانية، يسمح بنسخها للقسم"
+    fold: "اطو الورقة هنا، ثم اكتب رسالتك في الداخل."
+    cut: "قص هنا"
+
+list:
+  - ref: independence-manifesto
+    file: { fr: coloriage-manifeste-independance, en: independence-manifesto-coloring-page }
+    fr:
+      day: "11 janvier"
+      tell: "En 1944, le Maroc n'était pas libre : il était sous protectorat. Des Marocains ont écrit un texte pour demander l'indépendance. Plus de soixante personnes l'ont signé, dont une femme, Malika El Fassi."
+      little: { title: "Notre première signature", text: "Montrez aux enfants à quoi sert une signature. Chacun trempe un doigt dans la peinture et « signe » une grande feuille, que vous accrochez dans la classe." }
+      big: { title: "Le manifeste de la classe", text: "Les élèves choisissent ensemble trois demandes pour mieux vivre à l'école. Ils les écrivent sur la fiche, en discutent, puis signent." }
+      sheet: "Colorie le texte, la plume et le rameau d'olivier."
+      exercises:
+        - { type: fill, title: "Complète les phrases.", words: ["indépendance", "1944", "soixante", "Malika El Fassi"], text: "Le 11 janvier ___, des Marocains présentent un texte. Ils demandent l'___ du Maroc. Le texte porte plus de ___ signatures. ___ est la seule femme à signer." }
+        - { type: lines, title: "Le manifeste de ma classe. Pour mieux vivre à l'école, nous demandons :", count: 5, numbers: true }
+        - { type: signatures, title: "Nos signatures", count: 20 }
+      answers: "1944, indépendance, soixante, Malika El Fassi."
+    en:
+      day: "January 11"
+      tell: "In 1944, Morocco was not free: it was a protectorate. A group of Moroccans wrote a text to ask for independence. More than sixty people signed it, including one woman, Malika El Fassi."
+      little: { title: "Our first signature", text: "Show the children what a signature is for. Each child dips a finger in paint and \"signs\" a large sheet of paper, which you hang in the classroom." }
+      big: { title: "The class manifesto", text: "The pupils choose three requests together to make school life better. They write them on the sheet, talk about them, then sign." }
+      sheet: "Color the text, the feather and the olive branch."
+      exercises:
+        - { type: fill, title: "Complete the sentences.", words: ["independence", "1944", "sixty", "Malika El Fassi"], text: "On January 11, ___, a group of Moroccans present a text. They ask for the ___ of Morocco. The text has more than ___ signatures. ___ is the only woman to sign it." }
+        - { type: lines, title: "My class manifesto. To make school life better, we ask for:", count: 5, numbers: true }
+        - { type: signatures, title: "Our signatures", count: 20 }
+      answers: "1944, independence, sixty, Malika El Fassi."
+    ar:
+      day: "11 يناير"
+      tell: "في سنة 1944 لم يكن المغرب مستقلا، بل كان تحت الحماية. فكتب مغاربة وثيقة يطالبون فيها بالاستقلال. ووقعها أكثر من ستين شخصا، بينهم امرأة واحدة هي مليكة الفاسي."
+      little: { title: "توقيعنا الأول", text: "اشرحوا للأطفال ما فائدة التوقيع. يغمس كل طفل أصبعه في الصباغة و«يوقع» على ورقة كبيرة نعلقها في القسم." }
+      big: { title: "وثيقة القسم", text: "يختار التلاميذ معا ثلاثة مطالب لتحسين الحياة في المدرسة. يكتبونها في الورقة ويناقشونها ثم يوقعون." }
+      sheet: "لوّن الوثيقة والريشة وغصن الزيتون."
+      exercises:
+        - { type: fill, title: "أكمل الجمل.", words: ["استقلال", "1944", "ستين", "مليكة الفاسي"], text: "يوم 11 يناير ___، قدم مغاربة وثيقة. طالبوا فيها ب___ المغرب. تحمل الوثيقة أكثر من ___ توقيعا. والمرأة الوحيدة التي وقعتها هي ___." }
+        - { type: lines, title: "وثيقة قسمي. لتحسين الحياة في المدرسة، نطالب بما يلي:", count: 5, numbers: true }
+        - { type: signatures, title: "توقيعاتنا", count: 20 }
+      answers: "1944، استقلال، ستين، مليكة الفاسي."
+
+  - ref: amazigh-new-year
+    file: { fr: coloriage-nouvel-an-amazigh-yennayer, en: amazigh-new-year-coloring-page }
+    fr:
+      day: "14 janvier"
+      tell: "Le 14 janvier commence l'année amazighe, liée au travail de la terre. On l'appelle aussi Yennayer. En famille, on mange un couscous aux sept légumes ou de la tagoula, une bouillie de céréales."
+      little: { title: "Le couscous aux sept légumes", text: "Apportez de vrais légumes : les enfants les touchent, les nomment et les comptent jusqu'à sept. Ils collent ensuite des légumes en papier sur une assiette en carton." }
+      big: { title: "Mon prénom en tifinagh", text: "Avec l'alphabet de la fiche, les élèves décodent trois mots amazighs, puis écrivent leur prénom. Réunissez les prénoms sur un tapis en papier décoré de losanges." }
+      sheet: "Colorie le bijou et compte les sept légumes du couscous."
+      exercises:
+        - { type: tifinagh, title: "Décode ces mots avec l'alphabet tifinagh.", letters: [a, b, d, f, i, k, l, m, n, r, s, t, ou, z], words: [["ⴰⵣⵓⵍ", "bonjour"], ["ⴰⵎⴰⵏ", "eau"], ["ⵜⴰⴼⵓⴽⵜ", "soleil"]] }
+        - { type: lines, title: "Écris ton prénom avec ces lettres.", count: 1 }
+        - { type: table, title: "Pour trouver l'année amazighe, ajoute 950.", rows: [["Notre calendrier", "2027", "2030", "2050", "Mon année de naissance :"], ["Année amazighe", "2977", "", "", ""]] }
+        - { type: draw, title: "Dessine un tapis avec des losanges et des triangles." }
+      answers: "azoul, aman, tafoukt ; 2980, 3000."
+    en:
+      day: "January 14"
+      tell: "January 14 is the first day of the Amazigh (Berber) year, which follows the work of the land. It is also called Yennayer. Families share a couscous with seven vegetables or tagoula, a thick cereal porridge."
+      little: { title: "Couscous with seven vegetables", text: "Bring real vegetables: the children touch them, name them and count to seven. They then glue paper vegetables on a paper plate." }
+      big: { title: "My name in Tifinagh", text: "With the alphabet on the sheet, the pupils decode three Amazigh words, then write their first name. Put all the names together on a paper rug decorated with diamonds." }
+      sheet: "Color the jewel and count the seven vegetables of the couscous."
+      exercises:
+        - { type: tifinagh, title: "Decode these words with the Tifinagh alphabet.", letters: [a, b, d, f, i, k, l, m, n, r, s, t, u, z], words: [["ⴰⵣⵓⵍ", "hello"], ["ⴰⵎⴰⵏ", "water"], ["ⵜⴰⴼⵓⴽⵜ", "sun"]] }
+        - { type: lines, title: "Write your first name with these letters.", count: 1 }
+        - { type: table, title: "To find the Amazigh year, add 950.", rows: [["Our calendar", "2027", "2030", "2050", "The year I was born:"], ["Amazigh year", "2977", "", "", ""]] }
+        - { type: draw, title: "Draw a rug with diamonds and triangles." }
+      answers: "azul, aman, tafukt; 2980, 3000."
+    ar:
+      day: "14 يناير"
+      tell: "يوم 14 يناير هو أول أيام السنة الأمازيغية المرتبطة بالعمل في الأرض، ويسمى أيضا ينّاير. تجتمع الأسر حول الكسكس بسبع خضر أو تاكولا، وهي عصيدة من الحبوب."
+      little: { title: "الكسكس بسبع خضر", text: "أحضروا خضرا حقيقية: يلمسها الأطفال ويسمونها ويعدونها إلى سبعة. ثم يلصقون خضرا من الورق على صحن من الورق المقوى." }
+      big: { title: "اسمي بحروف تيفيناغ", text: "بمساعدة حروف الورقة، يقرأ التلاميذ ثلاث كلمات أمازيغية ثم يكتبون أسماءهم. اجمعوا الأسماء في زربية من الورق مزينة بالمعينات." }
+      sheet: "لوّن الحلية وعدّ الخضر السبع في الكسكس."
+      exercises:
+        - { type: tifinagh, title: "اقرأ هذه الكلمات بمساعدة حروف تيفيناغ.", letters: [ا, ب, د, ف, ي, ك, ل, م, ن, ر, س, ت, و, ز], words: [["ⴰⵣⵓⵍ", "مرحبا"], ["ⴰⵎⴰⵏ", "ماء"], ["ⵜⴰⴼⵓⴽⵜ", "شمس"]] }
+        - { type: lines, title: "اكتب اسمك بهذه الحروف.", count: 1 }
+        - { type: table, title: "لمعرفة السنة الأمازيغية، أضف 950.", rows: [["السنة الميلادية", "2027", "2030", "2050", "سنة ميلادي:"], ["السنة الأمازيغية", "2977", "", "", ""]] }
+        - { type: draw, title: "ارسم زربية بالمعينات والمثلثات." }
+      answers: "أزول، أمان، تافوكت؛ 2980، 3000."
+
+  - ref: eid-al-fitr
+    file: { fr: coloriage-ramadan-aid-al-fitr, en: ramadan-eid-al-fitr-coloring-page }
+    card: true
+    fr:
+      name: "Ramadan et Aïd al-Fitr"
+      tell: "Pendant le Ramadan, les adultes ne mangent pas et ne boivent pas de l'aube au coucher du soleil. Quand le mois est fini, c'est l'Aïd al-Fitr. On donne aux plus pauvres, on va à la prière du matin et on partage des gâteaux."
+      little: { title: "La lanterne du Ramadan", text: "Pliez une feuille de couleur en deux et faites des fentes le long du pli, avec un adulte. Ouvrez la feuille, roulez-la et collez une bande de papier comme poignée." }
+      big: { title: "Trente jours, trente bonnes actions", text: "Chaque jour du Ramadan, l'élève colorie une étoile de la fiche quand il a fait une bonne action. À la fin du mois, la classe compte ses étoiles." }
+      sheet: "Colorie la lune, les lanternes et les gâteaux de l'Aïd."
+      exercises:
+        - { type: thirty, title: "Mon Ramadan : une bonne action par jour, une étoile à colorier." }
+        - { type: ideas, title: "Quelques idées", items: ["Aider à mettre la table", "Appeler mes grands-parents", "Prêter mes jouets", "Ranger ma chambre", "Arroser les plantes", "Donner un vêtement", "Dire merci", "Aider un camarade"] }
+        - { type: lines, title: "Mes autres idées :", count: 2 }
+      card: "Aïd moubarak saïd"
+    en:
+      name: "Ramadan and Eid al-Fitr"
+      tell: "During Ramadan, adults do not eat or drink from dawn to sunset. When the month is over, it is Eid al-Fitr. People give to the poor, go to the morning prayer and share cakes."
+      little: { title: "The Ramadan lantern", text: "Fold a sheet of colored paper in half and cut slits along the fold, with an adult. Open the sheet, roll it up and glue a strip of paper as a handle." }
+      big: { title: "Thirty days, thirty good deeds", text: "Every day of Ramadan, the pupils color a star on the sheet when they have done a good deed. At the end of the month, the class counts its stars." }
+      sheet: "Color the moon, the lanterns and the Eid cakes."
+      exercises:
+        - { type: thirty, title: "My Ramadan: one good deed a day, one star to color." }
+        - { type: ideas, title: "Some ideas", items: ["Help set the table", "Call my grandparents", "Share my toys", "Tidy my room", "Water the plants", "Give away some clothes", "Say thank you", "Help a classmate"] }
+        - { type: lines, title: "My other ideas:", count: 2 }
+      card: "Eid Mubarak"
+    ar:
+      name: "رمضان وعيد الفطر"
+      tell: "في رمضان، يصوم الكبار عن الأكل والشرب من الفجر إلى غروب الشمس. وعندما ينتهي الشهر، يأتي عيد الفطر. نخرج الزكاة للفقراء ونذهب إلى صلاة العيد ونتقاسم الحلويات."
+      little: { title: "فانوس رمضان", text: "اطووا ورقة ملونة على اثنين، ثم قصوا شقوقا على طول الطية بمساعدة شخص كبير. افتحوا الورقة ولفوها، وألصقوا شريطا من الورق ليكون مقبضا." }
+      big: { title: "ثلاثون يوما، ثلاثون عملا طيبا", text: "في كل يوم من رمضان، يلون التلميذ نجمة في الورقة إذا قام بعمل طيب. وفي نهاية الشهر، يعد القسم نجومه." }
+      sheet: "لوّن الهلال والفوانيس وحلويات العيد."
+      exercises:
+        - { type: thirty, title: "رمضاني: عمل طيب كل يوم، ونجمة ألونها." }
+        - { type: ideas, title: "بعض الأفكار", items: ["أساعد في إعداد المائدة", "أتصل بجدي وجدتي", "أعير ألعابي", "أرتب غرفتي", "أسقي النباتات", "أتبرع بملابس", "أقول شكرا", "أساعد زميلا"] }
+        - { type: lines, title: "أفكاري الأخرى:", count: 2 }
+      card: "عيد مبارك سعيد"
+
+  - ref: labour-day
+    file: { fr: coloriage-fete-du-travail-metiers, en: labor-day-jobs-coloring-page }
+    fr:
+      day: "1er mai"
+      tell: "Le 1er mai, on pense à toutes les personnes qui travaillent. Il y a longtemps, des ouvriers ont demandé de travailler huit heures par jour, pour avoir aussi le temps de se reposer."
+      little: { title: "La boîte des métiers", text: "Mettez dans une boîte des objets comme une cuillère en bois, un pinceau ou un livre. L'enfant en tire un et mime le métier. Les autres devinent." }
+      big: { title: "J'interroge un adulte", text: "Chaque élève pose trois questions à un adulte qui travaille : que faites-vous, quel outil utilisez-vous, qu'aimez-vous dans votre métier ? Il raconte ensuite à la classe." }
+      sheet: "Colorie les objets. Qui s'en sert pour travailler ?"
+      exercises:
+        - { type: match, title: "Relie chaque métier à son objet.", left: ["Le médecin", "La menuisière", "Le maître", "La jardinière", "Le boulanger", "La couturière"], right: ["le livre", "les ciseaux", "le stéthoscope", "le pain", "le marteau", "l'arrosoir"] }
+        - { type: lines, title: "J'interroge un adulte. Son métier, son outil, ce qu'il aime :", count: 3 }
+        - { type: draw, title: "Quand je serai grand ou grande, je voudrais être :" }
+      answers: "médecin : stéthoscope ; menuisière : marteau ; maître : livre ; jardinière : arrosoir ; boulanger : pain ; couturière : ciseaux."
+    en:
+      day: "May 1"
+      tell: "On May 1, we think about everyone who works. A long time ago, workers asked to work eight hours a day, so that they would also have time to rest."
+      little: { title: "The box of jobs", text: "Put objects in a box, such as a wooden spoon, a brush or a book. A child takes one out and mimes the job. The others guess." }
+      big: { title: "I interview a grown-up", text: "Each pupil asks a working adult three questions: what do you do, which tool do you use, what do you like about your job? The pupil then tells the class." }
+      sheet: "Color the objects. Who uses them at work?"
+      exercises:
+        - { type: match, title: "Match each job with its object.", left: ["The doctor", "The carpenter", "The teacher", "The gardener", "The baker", "The dressmaker"], right: ["the book", "the scissors", "the stethoscope", "the bread", "the hammer", "the watering can"] }
+        - { type: lines, title: "I interview a grown-up. The job, the tool, the best part:", count: 3 }
+        - { type: draw, title: "When I grow up, I would like to be:" }
+      answers: "doctor: stethoscope; carpenter: hammer; teacher: book; gardener: watering can; baker: bread; dressmaker: scissors."
+    ar:
+      day: "فاتح ماي"
+      tell: "في فاتح ماي، نفكر في كل من يعمل. قبل زمن طويل، طالب عمال بالعمل ثماني ساعات في اليوم، حتى يجدوا وقتا للراحة أيضا."
+      little: { title: "صندوق المهن", text: "ضعوا في صندوق أشياء مثل ملعقة خشبية أو فرشاة أو كتاب. يأخذ طفل شيئا ويمثل المهنة، والآخرون يخمنون." }
+      big: { title: "أحاور شخصا كبيرا", text: "يطرح كل تلميذ ثلاثة أسئلة على شخص يعمل: ما مهنتك؟ ما الأداة التي تستعملها؟ ماذا تحب في عملك؟ ثم يحكي ذلك للقسم." }
+      sheet: "لوّن الأشياء. من يستعملها في عمله؟"
+      exercises:
+        - { type: match, title: "صل كل مهنة بالشيء المناسب.", left: ["الطبيب", "النجارة", "المعلم", "البستانية", "الخباز", "الخياطة"], right: ["الكتاب", "المقص", "سماعة الطبيب", "الخبز", "المطرقة", "المرشة"] }
+        - { type: lines, title: "أحاور شخصا كبيرا: مهنته، وأداته، وما يحبه في عمله.", count: 3 }
+        - { type: draw, title: "عندما أكبر، أريد أن أصبح:" }
+      answers: "الطبيب: السماعة؛ النجارة: المطرقة؛ المعلم: الكتاب؛ البستانية: المرشة؛ الخباز: الخبز؛ الخياطة: المقص."
+
+  - ref: eid-al-adha
+    file: { fr: coloriage-mouton-aid-al-adha, en: eid-al-adha-sheep-coloring-page }
+    card: true
+    fr:
+      tell: "Cette fête rappelle l'histoire d'Ibrahim, qui voulait obéir à Dieu. Un bélier a pris la place de son fils, qui a été sauvé. Les familles partagent la viande avec les voisins et les plus pauvres. Avec les petits, parlez surtout du partage."
+      little: { title: "Le mouton tout doux", text: "L'enfant colorie la tête et les pattes du mouton de la fiche, puis colle du coton sur sa laine. Demandez-lui de compter les fleurs et les étoiles." }
+      big: { title: "Je partage", text: "Les élèves résolvent les petits problèmes de partage de la fiche. Ils préparent ensuite la carte de vœux pour un voisin ou un grand-parent." }
+      sheet: "Colorie le mouton, ou colle du coton sur sa laine."
+      exercises:
+        - { type: fill, title: "Complète les phrases.", words: ["bélier", "Ibrahim", "voisins", "grande"], text: "L'Aïd al-Adha rappelle l'histoire d'___. Un ___ a pris la place de son fils. On l'appelle aussi la ___ fête. Les familles partagent la viande avec les ___ et les plus pauvres." }
+        - { type: table, title: "Partage en trois parts égales : la maison, les voisins et les plus pauvres.", rows: [["Viande", "12 kg", "18 kg", "24 kg", "30 kg"], ["Une part", "", "", "", ""]] }
+        - { type: draw, title: "Dessine le repas de l'Aïd dans ta famille." }
+      answers: "Ibrahim, bélier, grande, voisins ; 4, 6, 8 et 10 kg."
+      card: "Aïd moubarak saïd"
+    en:
+      tell: "This holiday recalls the story of Ibrahim, who wanted to obey God. A ram took the place of his son, who was saved. Families share the meat with their neighbors and with the poor. With young children, talk mostly about sharing."
+      little: { title: "The soft sheep", text: "The child colors the head and legs of the sheep on the sheet, then glues cotton wool on its fleece. Ask the child to count the flowers and the stars." }
+      big: { title: "I share", text: "The pupils solve the small sharing problems on the sheet. They then make the greeting card for a neighbor or a grandparent." }
+      sheet: "Color the sheep, or glue cotton wool on its fleece."
+      exercises:
+        - { type: fill, title: "Complete the sentences.", words: ["ram", "Ibrahim", "neighbors", "big"], text: "Eid al-Adha recalls the story of ___. A ___ took the place of his son. In Morocco it is also called the ___ feast. Families share the meat with their ___ and with the poor." }
+        - { type: table, title: "Share in three equal parts: the home, the neighbors and the poor.", rows: [["Meat", "12 kg", "18 kg", "24 kg", "30 kg"], ["One part", "", "", "", ""]] }
+        - { type: draw, title: "Draw the Eid meal in your family." }
+      answers: "Ibrahim, ram, big, neighbors; 4, 6, 8 and 10 kg."
+      card: "Eid Mubarak"
+    ar:
+      tell: "يذكرنا هذا العيد بقصة سيدنا إبراهيم الذي أراد طاعة الله، ففدى الله ابنه بكبش. وتتقاسم الأسر اللحم مع الجيران والفقراء. مع الصغار، تحدثوا أكثر عن المشاركة."
+      little: { title: "الخروف الناعم", text: "يلون الطفل رأس الخروف وأرجله، ثم يلصق القطن على صوفه. اطلبوا منه أن يعد الأزهار والنجوم." }
+      big: { title: "أتقاسم", text: "يحل التلاميذ مسائل القسمة الصغيرة في الورقة، ثم يعدون بطاقة التهنئة لجار أو لأحد الأجداد." }
+      sheet: "لوّن الخروف، أو ألصق القطن على صوفه."
+      exercises:
+        - { type: fill, title: "أكمل الجمل.", words: ["كبش", "إبراهيم", "الجيران", "الكبير"], text: "يذكرنا عيد الأضحى بقصة سيدنا ___. فدى الله ابنه ب___. ويسميه المغاربة أيضا العيد ___. وتتقاسم الأسر اللحم مع ___ والفقراء." }
+        - { type: table, title: "اقسم على ثلاثة أجزاء متساوية: للبيت، وللجيران، وللفقراء.", rows: [["اللحم", "12 كلغ", "18 كلغ", "24 كلغ", "30 كلغ"], ["الجزء الواحد", "", "", "", ""]] }
+        - { type: draw, title: "ارسم مائدة العيد مع أسرتك." }
+      answers: "إبراهيم، كبش، الكبير، الجيران؛ 4 و6 و8 و10 كلغ."
+      card: "عيد مبارك سعيد"
+
+  - ref: islamic-new-year
+    file: { fr: coloriage-1er-moharram-nouvel-an-hegire, en: islamic-new-year-coloring-page }
+    fr:
+      tell: "Le 1er Moharram est le premier jour de l'année de l'hégire. Ce calendrier suit la lune. Il commence l'année où le Prophète Mohammed a quitté La Mecque pour Médine."
+      little: { title: "La lune change", text: "Découpez dans du papier jaune un croissant, une demi-lune et une pleine lune. Les enfants les rangent de la plus fine à la plus ronde." }
+      big: { title: "Les douze mois de l'hégire", text: "Les élèves complètent la liste des mois sur la fiche. Pendant une semaine, ils regardent aussi la lune le soir et la dessinent." }
+      sheet: "Colorie la lune, les étoiles et le chameau."
+      exercises:
+        - { type: months, title: "Écris les mois qui manquent.", hidden: [1, 3, 9, 10, 12] }
+        - { type: table, title: "Une année de la lune a 354 jours, notre année en a 365.", rows: [["Différence pour 1 an", "Différence pour 2 ans", "Différence pour 3 ans"], ["", "", ""]] }
+        - { type: moons, title: "Regarde la lune quatre soirs et dessine-la.", labels: ["Soir 1", "Soir 2", "Soir 3", "Soir 4"] }
+        - { type: lines, title: "Écris trois souhaits pour la nouvelle année.", count: 3, numbers: true }
+      answers: "Moharram, Rabi' al-awwal, Ramadan, Chawwal, Dhou al-hijja ; 11, 22 et 33 jours."
+    en:
+      tell: "1 Muharram is the first day of the Hijri year. This calendar follows the moon. It starts in the year when the Prophet Muhammad left Mecca for Medina."
+      little: { title: "The moon changes", text: "Cut a crescent, a half moon and a full moon out of yellow paper. The children put them in order, from the thinnest to the roundest." }
+      big: { title: "The twelve Hijri months", text: "The pupils complete the list of months on the sheet. For a week, they also look at the moon in the evening and draw it." }
+      sheet: "Color the moon, the stars and the camel."
+      exercises:
+        - { type: months, title: "Write the missing months.", hidden: [1, 3, 9, 10, 12] }
+        - { type: table, title: "A year of the moon has 354 days, our year has 365.", rows: [["Difference after 1 year", "Difference after 2 years", "Difference after 3 years"], ["", "", ""]] }
+        - { type: moons, title: "Look at the moon on four evenings and draw it.", labels: ["Evening 1", "Evening 2", "Evening 3", "Evening 4"] }
+        - { type: lines, title: "Write three wishes for the new year.", count: 3, numbers: true }
+      answers: "Moharram, Rabi' al-Awwal, Ramadan, Shawwal, Dhu al-Hijja; 11, 22 and 33 days."
+    ar:
+      tell: "فاتح محرم هو أول أيام السنة الهجرية. يتبع هذا التقويم القمر، ويبدأ من السنة التي هاجر فيها النبي محمد صلى الله عليه وسلم من مكة إلى المدينة."
+      little: { title: "القمر يتغير", text: "قصوا من ورق أصفر هلالا ونصف قمر وبدرا. يرتبها الأطفال من الأرق إلى الأكثر استدارة." }
+      big: { title: "الشهور الهجرية الاثنا عشر", text: "يكمل التلاميذ قائمة الشهور في الورقة. وطوال أسبوع، ينظرون إلى القمر في المساء ويرسمونه." }
+      sheet: "لوّن القمر والنجوم والجمل."
+      exercises:
+        - { type: months, title: "اكتب الشهور الناقصة.", hidden: [1, 3, 9, 10, 12] }
+        - { type: table, title: "في السنة القمرية 354 يوما، وفي السنة الميلادية 365 يوما.", rows: [["الفرق في سنة واحدة", "الفرق في سنتين", "الفرق في ثلاث سنوات"], ["", "", ""]] }
+        - { type: moons, title: "انظر إلى القمر في أربع أمسيات وارسمه.", labels: ["المساء 1", "المساء 2", "المساء 3", "المساء 4"] }
+        - { type: lines, title: "اكتب ثلاث أمنيات للسنة الجديدة.", count: 3, numbers: true }
+      answers: "محرم، ربيع الأول، رمضان، شوال، ذو الحجة؛ 11 و22 و33 يوما."
+
+  - ref: mawlid
+    file: { fr: coloriage-aid-al-mawlid, en: mawlid-coloring-page }
+    fr:
+      tell: "Le Mawlid rappelle la naissance du Prophète Mohammed. Le matin, beaucoup de familles préparent l'assida, avec du beurre et du miel. À Salé, on porte de grandes lanternes de cire colorée dans les rues."
+      little: { title: "Ma lanterne de Salé", text: "L'enfant colle des gommettes et du papier de couleur sur un gobelet en carton. Posez dedans une petite lampe à pile, jamais une vraie bougie." }
+      big: { title: "La recette de l'assida", text: "Les élèves remettent les étapes de la recette dans l'ordre. Un adulte peut ensuite la préparer avec eux, en classe ou à la maison." }
+      sheet: "Colorie la lanterne de cire de Salé et le bol d'assida."
+      exercises:
+        - { type: order, title: "L'assida : numérote les étapes de 1 à 5.", items: ["Verser la semoule dans l'eau, petit à petit.", "Faire un creux au milieu, avec du beurre et du miel.", "Faire bouillir de l'eau avec un peu de sel.", "Mettre l'assida dans un grand plat.", "Remuer longtemps, avec un adulte."] }
+        - { type: draw, title: "Dessine la lanterne que tu aimerais porter à Salé." }
+      answers: "2, 5, 1, 4, 3."
+    en:
+      tell: "Mawlid recalls the birth of the Prophet Muhammad. In the morning, many families make assida, with butter and honey. In Salé, people carry great lanterns of colored wax through the streets."
+      little: { title: "My Salé lantern", text: "The child sticks stickers and colored paper on a paper cup. Put a small battery light inside, never a real candle." }
+      big: { title: "The assida recipe", text: "The pupils put the steps of the recipe in order. An adult can then make it with them, in class or at home." }
+      sheet: "Color the wax lantern of Salé and the bowl of assida."
+      exercises:
+        - { type: order, title: "Assida: number the steps from 1 to 5.", items: ["Pour the semolina into the water, little by little.", "Make a hollow in the middle, with butter and honey.", "Boil some water with a little salt.", "Put the assida in a large dish.", "Stir for a long time, with an adult."] }
+        - { type: draw, title: "Draw the lantern you would like to carry in Salé." }
+      answers: "2, 5, 1, 4, 3."
+    ar:
+      tell: "يذكرنا عيد المولد النبوي بميلاد النبي محمد صلى الله عليه وسلم. في الصباح، تحضر أسر كثيرة العصيدة بالزبدة والعسل. وفي سلا، يحمل الناس هياكل كبيرة من الشمع الملون في الأزقة."
+      little: { title: "فانوسي السلاوي", text: "يلصق الطفل ملصقات وورقا ملونا على كأس من الورق المقوى. ضعوا داخله مصباحا صغيرا بالبطارية، لا شمعة حقيقية." }
+      big: { title: "وصفة العصيدة", text: "يرتب التلاميذ مراحل الوصفة. ثم يمكن لشخص كبير أن يحضرها معهم في القسم أو في البيت." }
+      sheet: "لوّن شموع سلا وصحن العصيدة."
+      exercises:
+        - { type: order, title: "العصيدة: رقّم المراحل من 1 إلى 5.", items: ["نصب السميد في الماء شيئا فشيئا.", "نصنع حفرة في الوسط ونضع فيها الزبدة والعسل.", "نغلي الماء مع قليل من الملح.", "نضع العصيدة في صحن كبير.", "نحرك طويلا بمساعدة شخص كبير."] }
+        - { type: draw, title: "ارسم هيكل الشموع الذي تحب أن تحمله في سلا." }
+      answers: "2، 5، 1، 4، 3."
+
+  - ref: unity-day
+    file: { fr: coloriage-aid-al-wahda-fete-unite, en: unity-day-coloring-page }
+    fr:
+      day: "31 octobre"
+      tell: "L'Aïd Al Wahda est la plus jeune fête nationale du Maroc : elle existe depuis 2025. Elle parle d'unité : du nord au sud, nous faisons tous partie du même pays."
+      little: { title: "Le cœur des mains", text: "Chaque enfant pose sa main dans la peinture, puis sur un grand cœur en papier. Toutes les mains forment un seul dessin." }
+      big: { title: "Le puzzle de la classe", text: "Chaque élève remplit et décore sa pièce de puzzle, puis la découpe. Toutes les pièces s'emboîtent sur le mur de la classe." }
+      sheet: "Colorie le cœur et les enfants qui se donnent la main."
+      exercises:
+        - { type: puzzle, title: "Remplis ta pièce, décore-la et découpe-la. Elle s'emboîte avec celles de tes camarades.", labels: ["Je m'appelle", "J'aime", "Je peux aider les autres à", "Mon dessin"] }
+    en:
+      day: "October 31"
+      tell: "Aid Al Wahda (Unity Day) is Morocco's youngest national holiday: it was created in 2025. It is about unity: from north to south, we all belong to the same country."
+      little: { title: "The heart of hands", text: "Each child puts a hand in paint, then on a large paper heart. All the hands make one single picture." }
+      big: { title: "The class puzzle", text: "Each pupil fills in and decorates a puzzle piece, then cuts it out. All the pieces fit together on the classroom wall." }
+      sheet: "Color the heart and the children holding hands."
+      exercises:
+        - { type: puzzle, title: "Fill in your piece, decorate it and cut it out. It fits with your classmates' pieces.", labels: ["My name is", "I like", "I can help others to", "My drawing"] }
+    ar:
+      day: "31 أكتوبر"
+      tell: "عيد الوحدة هو أحدث عيد وطني في المغرب، فقد أحدث سنة 2025. وهو عيد يتحدث عن الوحدة: من الشمال إلى الجنوب، كلنا ننتمي إلى البلد نفسه."
+      little: { title: "قلب الأيادي", text: "يضع كل طفل يده في الصباغة ثم على قلب كبير من الورق. كل الأيادي تصنع رسما واحدا." }
+      big: { title: "لعبة التركيب الخاصة بالقسم", text: "يملأ كل تلميذ قطعته ويزينها ثم يقصها. وتتركب كل القطع على جدار القسم." }
+      sheet: "لوّن القلب والأطفال الذين يمسكون بأيدي بعضهم."
+      exercises:
+        - { type: puzzle, title: "املأ قطعتك وزينها ثم قصها. ستتركب مع قطع زملائك.", labels: ["اسمي", "أحب", "أستطيع أن أساعد الآخرين على", "رسمي"] }
+
+  - ref: green-march
+    file: { fr: coloriage-marche-verte, en: green-march-coloring-page }
+    fr:
+      day: "6 novembre"
+      tell: "Le 6 novembre 1975, environ 350 000 personnes ont marché ensemble vers le Sahara. Elles portaient des drapeaux et des exemplaires du Coran. Le vert, qui a donné son nom à la marche, est la couleur de l'islam."
+      little: { title: "Notre petite marche", text: "Les enfants fabriquent un drapeau avec du papier vert et une paille en papier. Ils marchent ensuite ensemble dans la cour, en rythme, en chantant." }
+      big: { title: "Vrai ou faux ?", text: "Après votre récit, les élèves répondent au quiz de la fiche. Ils calculent aussi combien de femmes ont participé : 10 % des marcheurs." }
+      sheet: "Colorie les marcheurs et leurs drapeaux."
+      exercises:
+        - { type: truefalse, title: "Vrai ou faux ? Coche la bonne case.", items: ["La Marche Verte a eu lieu le 6 novembre 1975.", "Il y avait 350 personnes.", "Les marcheurs portaient des drapeaux.", "Le roi Hassan II a annoncé la marche.", "On dit « verte » à cause des arbres."] }
+        - { type: lines, title: "Il y avait 350 000 marcheurs. 10 % étaient des femmes. Combien de femmes ?", count: 2 }
+        - { type: draw, title: "Dessine ce que tu mettrais dans ton sac pour une longue marche." }
+      answers: "vrai, faux (350 000), vrai, vrai, faux (couleur de l'islam) ; 35 000 femmes."
+    en:
+      day: "November 6"
+      tell: "On November 6, 1975, about 350,000 people walked together towards the Sahara. They carried flags and copies of the Quran. Green, which gave the march its name, is the color of Islam."
+      little: { title: "Our little march", text: "The children make a flag with green paper and a paper straw. They then walk together in the playground, in rhythm, while singing." }
+      big: { title: "True or false?", text: "After your story, the pupils answer the quiz on the sheet. They also work out how many women took part: 10% of the marchers." }
+      sheet: "Color the marchers and their flags."
+      exercises:
+        - { type: truefalse, title: "True or false? Tick the right box.", items: ["The Green March took place on November 6, 1975.", "There were 350 people.", "The marchers carried flags.", "King Hassan II announced the march.", "It is called \"green\" because of the trees."] }
+        - { type: lines, title: "There were 350,000 marchers. 10% were women. How many women is that?", count: 2 }
+        - { type: draw, title: "Draw what you would put in your bag for a long walk." }
+      answers: "true, false (350,000), true, true, false (the color of Islam); 35,000 women."
+    ar:
+      day: "6 نونبر"
+      tell: "يوم 6 نونبر 1975، سار نحو 350 ألف شخص معا نحو الصحراء. كانوا يحملون الأعلام والمصاحف. وجاء اسم المسيرة من اللون الأخضر، رمز الإسلام."
+      little: { title: "مسيرتنا الصغيرة", text: "يصنع الأطفال علما من ورق أخضر وعود من الورق. ثم يسيرون معا في الساحة بإيقاع واحد وهم ينشدون." }
+      big: { title: "صحيح أم خطأ؟", text: "بعد حكايتكم، يجيب التلاميذ عن أسئلة الورقة. ويحسبون أيضا عدد النساء المشاركات: 10% من المشاركين." }
+      sheet: "لوّن المشاركين في المسيرة وأعلامهم."
+      exercises:
+        - { type: truefalse, title: "صحيح أم خطأ؟ ضع علامة في الخانة المناسبة.", items: ["كانت المسيرة الخضراء يوم 6 نونبر 1975.", "كان عدد المشاركين 350 شخصا.", "كان المشاركون يحملون الأعلام.", "أعلن الملك الحسن الثاني عن المسيرة.", "سميت «خضراء» بسبب الأشجار."] }
+        - { type: lines, title: "كان عدد المشاركين 350000، منهم 10% من النساء. كم كان عدد النساء؟", count: 2 }
+        - { type: draw, title: "ارسم ما ستضعه في حقيبتك لمسيرة طويلة." }
+      answers: "صحيح، خطأ (350 ألفا)، صحيح، صحيح، خطأ (رمز الإسلام)؛ 35000 امرأة."
+
+  - ref: independence-day
+    file: { fr: coloriage-fete-independance-maroc, en: morocco-independence-day-coloring-page }
+    fr:
+      day: "18 novembre"
+      tell: "En 1955, le sultan Mohammed Ben Youssef, le futur roi Mohammed V, rentre d'exil le 16 novembre. Deux jours plus tard, il annonce la fin du protectorat, établi en 1912. Le Maroc redevient un pays indépendant."
+      little: { title: "L'avion du retour", text: "Pliez un avion en papier avec chaque enfant. Il doit atterrir sur un grand dessin de la tour Hassan, posé au sol." }
+      big: { title: "La ligne du temps", text: "Les élèves relient les dates aux événements sur la fiche. Ils demandent ensuite à un grand-parent comment on fêtait ce jour quand il était petit." }
+      sheet: "Colorie l'avion du retour et la tour Hassan, à Rabat."
+      exercises:
+        - { type: match, title: "Relie chaque date à l'événement.", left: ["1912", "11 janvier 1944", "20 août 1953", "16 novembre 1955", "18 novembre 1955"], right: ["Le sultan rentre au Maroc.", "Le protectorat commence.", "Le sultan annonce l'indépendance.", "Le Manifeste demande l'indépendance.", "Le sultan est envoyé en exil."] }
+        - { type: lines, title: "J'interroge un grand-parent : comment fêtait-on ce jour avant ?", count: 5 }
+        - { type: draw, title: "Dessine comment on décore ta rue pour une fête nationale." }
+      answers: "1912 : début du protectorat ; 1944 : Manifeste ; 1953 : exil ; 16 novembre 1955 : retour ; 18 novembre 1955 : annonce."
+    en:
+      day: "November 18"
+      tell: "In 1955, Sultan Mohammed Ben Youssef, the future King Mohammed V, comes back from exile on November 16. Two days later, he announces the end of the protectorate, which began in 1912. Morocco becomes an independent country again."
+      little: { title: "The plane home", text: "Fold a paper plane with each child. It must land on a large drawing of the Hassan Tower, placed on the floor." }
+      big: { title: "The timeline", text: "The pupils match the dates with the events on the sheet. They then ask a grandparent how this day was celebrated when they were young." }
+      sheet: "Color the plane and the Hassan Tower in Rabat."
+      exercises:
+        - { type: match, title: "Match each date with the event.", left: ["1912", "January 11, 1944", "August 20, 1953", "November 16, 1955", "November 18, 1955"], right: ["The Sultan comes back to Morocco.", "The protectorate begins.", "The Sultan announces independence.", "The Manifesto asks for independence.", "The Sultan is sent into exile."] }
+        - { type: lines, title: "I interview a grandparent: how was this day celebrated before?", count: 5 }
+        - { type: draw, title: "Draw how your street is decorated for a national holiday." }
+      answers: "1912: protectorate; 1944: Manifesto; 1953: exile; November 16, 1955: return; November 18, 1955: announcement."
+    ar:
+      day: "18 نونبر"
+      tell: "في 16 نونبر 1955، عاد السلطان محمد بن يوسف، الملك محمد الخامس فيما بعد، من المنفى. وبعد يومين، أعلن نهاية الحماية التي بدأت سنة 1912، فأصبح المغرب بلدا مستقلا من جديد."
+      little: { title: "طائرة العودة", text: "اصنعوا مع كل طفل طائرة من الورق. عليها أن تهبط فوق رسم كبير لصومعة حسان موضوع على الأرض." }
+      big: { title: "خط الزمن", text: "يصل التلاميذ التواريخ بالأحداث في الورقة. ثم يسألون أحد الأجداد كيف كان الناس يحتفلون بهذا اليوم في صغره." }
+      sheet: "لوّن طائرة العودة وصومعة حسان بالرباط."
+      exercises:
+        - { type: match, title: "صل كل تاريخ بالحدث المناسب.", left: ["1912", "11 يناير 1944", "20 غشت 1953", "16 نونبر 1955", "18 نونبر 1955"], right: ["عاد السلطان إلى المغرب.", "بدأت الحماية.", "أعلن السلطان الاستقلال.", "طالبت الوثيقة بالاستقلال.", "نفي السلطان خارج البلاد."] }
+        - { type: lines, title: "أسأل أحد أجدادي: كيف كنتم تحتفلون بهذا اليوم؟", count: 5 }
+        - { type: draw, title: "ارسم كيف تزين شوارع مدينتك في عيد وطني." }
+      answers: "1912: بداية الحماية؛ 1944: الوثيقة؛ 1953: النفي؛ 16 نونبر 1955: العودة؛ 18 نونبر 1955: الإعلان."

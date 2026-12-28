@@ -1,0 +1,50 @@
+---
+lang: ar
+layout: default
+title: "يومية {year} بشعار مقاولتك مع العطل الرسمية بالمغرب"
+description: "صمم يومية {year} لمقاولتك أو مدرستك مجانا بشعارك وأرقام هاتفك مع العطل الرسمية بالمغرب: {count} تصميما، ملصق حائطي أو يومية مكتبية كبيرة أو يومية قائمة، بصيغة PDF."
+permalink: /ar/calendrier-personnalise-maroc.html
+translation_key: custom-calendar
+image: custom-calendar-morocco.jpg
+tools: true
+short: "يومية بشعارك"
+---
+{%- assign maker = site.data.calendar_maker -%}
+{%- assign hijri = site.pages | where: "translation_key", "hijri-date" | where: "lang", page.lang | first -%}
+{%- assign year = site.data.calendar_tool[page.lang].years.first -%}
+{%- assign term = site.data.calendar_tool[page.lang].term.label -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead">ضع اسم مقاولتك أو مدرستك وشعارها ومعلومات الاتصال بها على يومية المغرب لسنة {{ year }}. العطل الرسمية مدرجة فيها مسبقا. ويمكنك أيضا إظهار التاريخ الهجري. اختر التصميم ونوع اليومية ثم حمل ملف PDF مجانا ودون تسجيل.</p>
+{%- include calendar_maker.html -%}
+<h2>أي نوع تختار؟</h2>
+<div class="table-responsive"><table class="table">
+    <thead><tr><th scope="col">النوع</th><th scope="col">الاستعمال المناسب</th><th scope="col">الورق</th></tr></thead>
+    <tbody>
+        <tr><th scope="row">ملصق حائطي</th><td>يعلق في مكتب أو متجر أو ورشة</td><td>A4 أو A3 أو A2</td></tr>
+        <tr><th scope="row">نصف سنوية</th><td>اليومية الكرتونية المعروفة: سطر لكل يوم، وستة أشهر في كل وجه</td><td>A4 أو A3 أو A2</td></tr>
+        <tr><th scope="row">شهرية</th><td>خانات كبيرة لتدوين مواعيد الفريق</td><td>A4 أو A3 أو A2</td></tr>
+        <tr><th scope="row">يومية مكتبية كبيرة</th><td>توضع فوق مكاتب المحامين والموثقين والأطباء والإدارات، وفيها مساحة للكتابة</td><td>A2 أو A3</td></tr>
+        <tr><th scope="row">يومية مكتبية شهرية</th><td>دفتر من 12 ورقة، ورقة لكل شهر، مع عمود للملاحظات</td><td>A2 أو A3</td></tr>
+        <tr><th scope="row">يومية قائمة</th><td>للمكتب أو واجهة المحل، أو هدية لزبنائك</td><td>A5</td></tr>
+    </tbody>
+</table></div>
+<h2>{{ maker.designs.size }} تصميما، ومنها ما يناسب مجال عملك</h2>
+<p>{%- picture holiday_article "/assets/img/custom-calendar-morocco.jpg" --alt تصاميم يومية المغرب بشعار المقاولة -%}</p>
+{%- assign colon = ":" -%}{%- assign comma = "،" -%}
+<ul>{%- for group in maker.groups -%}
+    <li><strong>{{ group[1][page.lang] }}{{ colon }}</strong> {% assign first = true %}{% for design in maker.designs %}{% if design[1].group == group[0] %}{% unless first %}{{ comma }} {% endunless %}{{ design[1][page.lang] }}{% assign first = false %}{% endif %}{% endfor %}.</li>
+{%- endfor -%}
+</ul>
+<h2>أسئلة متكررة</h2>
+<h3 class="h5">هل يمكنني إهداء هذه اليومية لزبنائي؟</h3>
+<p>نعم. يمكنك طباعة العدد الذي تريده من النسخ وإهداؤها لزبنائك.</p>
+<h3 class="h5">هل يمكنني إعداد يومية لمدرسة؟</h3>
+<p>نعم، لمدرسة عمومية أو خصوصية. اختر تصميما من فئة «المدارس والحضانات»: العطل المدرسية وبداية الدراسة ونهايتها والامتحانات مفعلة مسبقا.{% if term %} وفي الخطوة 5 يمكنك أيضا اختيار السنة الدراسية {{ term }}، من شتنبر إلى غشت، أو عطل مدرسة فرنسية أو أمريكية أو بريطانية أو إسبانية.{% endif %}</p>
+<h3 class="h5">أين أطبع يومية مكتبية بحجم A2؟</h3>
+<p>في مطبعة أو مركز نسخ يطبع الأحجام الكبيرة: خذ ملف PDF في مفتاح USB أو أرسله بالبريد الإلكتروني.</p>
+<h3 class="h5">هل التواريخ نهائية؟</h3>
+<p>الأعياد الوطنية نعم. أما الأعياد الدينية فتتبع رؤية الهلال وعليها علامة النجمة، وقد تتقدم أو تتأخر بيوم واحد. قبل طباعة عدد كبير، راجع <a href="/ar/feries/{{ year }}/">لائحة العطل الرسمية لسنة {{ year }}</a>.</p>
+<h3 class="h5">هل يمكن الجمع بين التاريخ الهجري والتاريخ الميلادي؟</h3>
+<p>نعم. في الخطوة 5، فعل خيار «التاريخ الهجري»: يظهر اليوم الهجري بأرقام صغيرة بجانب كل تاريخ، مع أسماء الشهور. وهي تواريخ المغرب نفسها المنشورة في صفحة <a href="{{ hijri.url }}">التاريخ الهجري</a>، وقد تتغير بيوم واحد حسب رؤية الهلال.</p>
+<h3 class="h5">لا تحتاج إلى شعار؟</h3>
+<p><a href="/ar/calendrier-2027-maroc-pdf.html">يومية 2027 للطباعة</a> جاهزة بنقرة واحدة.</p>
