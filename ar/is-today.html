@@ -1,0 +1,38 @@
+---
+lang: ar
+layout: default
+title: "هل اليوم عطلة في المغرب؟ وهل غدا عطلة؟"
+description: "هل اليوم أو غدا عطلة رسمية في المغرب؟ جواب اليوم، والعطلة القادمة والمدة المتبقية، في القطاعين العام والخاص."
+permalink: /ar/aujourdhui-ferie-maroc.html
+translation_key: is-today
+image: public-holidays-morocco.jpeg
+tools: true
+short: "هل اليوم عطلة؟"
+---
+{%- assign tool = site.data.tool[page.lang] -%}
+{%- assign labels = site.data.labels -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead"><strong data-tool="today">{{ tool.today }}</strong></p>
+<p class="lead" data-tool="tomorrow">{{ tool.tomorrow }}</p>
+<p data-tool="next">{{ tool.next }}</p>
+{%- include tools_data.html -%}
+<h2>أيام العطل الخمسة القادمة</h2>
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead><tr><th scope="col">{{ labels.date[page.lang] }}</th><th scope="col">{{ labels.holiday[page.lang] }}</th><th scope="col">{{ labels.time_left[page.lang] }}</th></tr></thead>
+        <tbody data-tool="upcoming" data-count="5">
+            {%- for item in tool.upcoming -%}
+                <tr><td>{{ item.date }}</td><td>{{ item.holiday }}</td><td>{{ item.in }}</td></tr>
+            {%- endfor -%}
+        </tbody>
+    </table>
+</div>
+<p class="small">{{ labels.provisional_note[page.lang] }}</p>
+<h2>ما الذي يغلق في أيام العطل الرسمية؟</h2>
+<p>تغلق الإدارات والأبناك والمدارس، بينما تعمل الفنادق ووسائل النقل ومتاجر كثيرة. وفي <a href="/ar/feries/eid-al-fitr.html">عيد الفطر</a> و<a href="/ar/feries/eid-al-adha.html">عيد الأضحى</a> تغلق متاجر صغيرة كثيرة أيضا.</p>
+<h2>هل يستفيد القطاع الخاص من العطلة؟</h2>
+<p>نعم، باستثناء اليوم الثاني من <a href="/ar/feries/aid-al-mawlid.html">عيد المولد النبوي</a>: فهو عطلة في القطاع العام، وفي بعض المقاولات الخاصة فقط.</p>
+{%- include month_links.html -%}
+{%- assign sourceKeys = "maroc,mmsp,bdj" | split: "," -%}
+{%- include official_sources.html keys=sourceKeys -%}
+{%- include calendar_download.html -%}

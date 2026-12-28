@@ -4,12 +4,13 @@ lang: en
 include_calendar: true
 include_holidays_accordion: true
 image: public-holidays-morocco.jpeg
+description: "All 18 public holidays in Morocco in 2027: dates for the public and private sectors, long weekends, Ramadan and Eid. Free PDF calendar and official sources."
 celebrate_effects: true
 holidays_years: 
     - 2027
 ---
 <h1 class="titre my-4 mt-4 mt-lg-5">
-    Morocco Public Holidays <a href="/en/feries/2027/" title="Calendar of public holidays in Morocco for the year 2027" class="link-dark">2027</a>
+    Morocco Public Holidays 2027
 </h1>
 
 {%- include next_holiday.html -%}
@@ -17,4 +18,14 @@ holidays_years:
 {%- include calendar_download.html -%}
 
 <div data-provide="calendar" class="calendar d-none"></div>
+{%- assign year = page.holidays_years.first -%}
+<h2 class="mt-4">{{ site.data.labels.all_dates[page.lang] }} {{ year }}</h2>
+{%- include holiday_table.html year=year -%}
+<p><a href="/en/eid-ramadan-date-alerts-morocco.html">Get an alert when a date is confirmed</a></p>
+{%- include month_links.html -%}
+{%- assign sourceKeys = "maroc,mmsp,bdj" | split: "," -%}
+{%- include official_sources.html keys=sourceKeys -%}
+{%- include long_weekends.html year=year -%}
+<p><a href="/en/morocco-working-days-calculator.html">Count your working days and find the best leave dates</a></p>
+{%- include year_questions.html year=year -%}
 {%- include holidays_cardgroup.html include_holidays_accordion=page.include_holidays_accordion years=page.holidays_years -%}

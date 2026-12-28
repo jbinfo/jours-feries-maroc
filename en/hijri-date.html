@@ -1,0 +1,35 @@
+---
+lang: en
+layout: default
+title: "Hijri date today in Morocco"
+description: "Today's Hijri date in Morocco and the first day of each Islamic month in 1448 and 1449, with confirmed and provisional dates."
+permalink: /en/hijri-date-today-morocco.html
+translation_key: hijri-date
+image: public-holidays-morocco.jpeg
+tools: true
+short: "Hijri date"
+---
+{%- assign tool = site.data.tool[page.lang] -%}
+{%- assign labels = site.data.labels -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead" data-tool="hijri">{{ tool.hijri }}</p>
+{%- include tools_data.html -%}
+<h2>Start of the Hijri months in Morocco</h2>
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead><tr><th scope="col">Month</th><th scope="col">{{ labels.first_day_of[page.lang] }}</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+            {%- for row in tool.hijri_rows -%}
+                {%- unless row.over -%}<tr><td>{{ row.name }}</td><td>{{ row.date }}</td><td>{% if row.confirmed %}<strong>Confirmed</strong>{% else %}Provisional{% endif %}</td></tr>{%- endunless -%}
+            {%- endfor -%}
+        </tbody>
+    </table>
+</div>
+<p class="small">Provisional dates come from our own calculation of when the first crescent can be seen. They may move by a day. We correct them after the announcement of the Ministry of Habous and Islamic Affairs.</p>
+<h2>Why does the date differ from one country to another?</h2>
+<p>A Hijri month starts when the first crescent moon is seen, on the evening of the 29th day. Morocco looks for the moon from its own territory. So the month can start a day apart from Saudi Arabia or Europe.</p>
+<h2>When does a Hijri day start?</h2>
+<p>At sunset, the evening before. This page follows the everyday calendar: the date changes at midnight.</p>
+<h2>Which holidays follow this calendar?</h2>
+<p><a href="/en/feries/islamic-new-year.html">1 Moharram</a>, <a href="/en/feries/eid-al-mawlid.html">Eid al-Mawlid</a>, <a href="/en/feries/eid-al-fitr.html">Eid al-Fitr</a> and <a href="/en/feries/eid-al-adha.html">Eid al-Adha</a> are public holidays. Ramadan follows it too: see the <a href="/en/iftar-times-ramadan-morocco.html">iftar times</a>.</p>
+{%- include calendar_download.html -%}

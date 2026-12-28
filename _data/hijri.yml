@@ -1,0 +1,15 @@
+# First day of each Hijri month in Morocco. Months with a holiday are not here: their date comes from
+# the holiday pages (Moharram, Rabi I, Chawwal, Dhu al-Hijja) and from ramadan.yml (Ramadan).
+# Dates without `confirmed` are calculated (visibility of the first crescent) and shown as provisional.
+# When the Ministry of Habous announces a month: fix the date if needed and add confirmed: true.
+1448:
+  7:  { first: 2026-12-11, confirmed: true }
+  8:  { first: 2027-01-10 }
+  11: { first: 2027-04-09 }
+1449:
+  2:  { first: 2027-07-06 }
+  4:  { first: 2027-09-03 }
+  5:  { first: 2027-10-02 }
+  6:  { first: 2027-11-01 }
+  7:  { first: 2027-11-30 }
+  8:  { first: 2027-12-30 }

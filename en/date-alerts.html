@@ -1,0 +1,36 @@
+---
+lang: en
+layout: default
+title: "Eid and Ramadan dates in Morocco: get an alert"
+description: "Are the 2027 Ramadan and Eid dates confirmed in Morocco? Confirmed and provisional dates, evening of the announcement and ways to get an alert."
+permalink: /en/eid-ramadan-date-alerts-morocco.html
+translation_key: date-alerts
+image: public-holidays-morocco.jpeg
+tools: true
+short: "Eid and Ramadan alerts"
+---
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead">In Morocco, religious dates are confirmed at the last moment, after the moon sighting. Here is the status of each date, and how to be told.</p>
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead><tr><th scope="col">Event</th><th scope="col">{{ site.data.labels.date[page.lang] }}</th><th scope="col">Status</th><th scope="col">Expected announcement</th></tr></thead>
+        <tbody>
+            {%- for row in site.data.alerts[page.lang] -%}
+                <tr><td><a href="{{ row.url }}">{{ row.name }}</a></td><td>{{ row.date }}</td><td>{% if row.confirmed %}<strong>Confirmed</strong>{% else %}Provisional{% endif %}</td><td>{% if row.confirmed %}–{% else %}{{ row.evening }}{% endif %}</td></tr>
+            {%- endfor -%}
+        </tbody>
+    </table>
+</div>
+<p class="small">The Ministry of Habous and Islamic Affairs makes the announcement on the evening shown. That evening can move by a day if the month before starts earlier or later.</p>
+<h2>How can I get an alert?</h2>
+{%- if site.alerts.whatsapp or site.alerts.email -%}
+    <p class="d-flex flex-wrap gap-2">
+        {%- if site.alerts.whatsapp -%}<a class="btn btn-success" href="{{ site.alerts.whatsapp }}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Follow our WhatsApp channel</a>{%- endif -%}
+        {%- if site.alerts.email -%}<a class="btn btn-outline-dark" href="{{ site.alerts.email }}" target="_blank" rel="noopener"><i class="bi bi-envelope"></i> Get an email</a>{%- endif -%}
+    </p>
+{%- endif -%}
+<h3 class="h5">In your phone calendar</h3>
+<p>Add the public holidays to your phone. When a date is confirmed, we correct it and your calendar updates by itself. The update can take up to a day: for Eid al-Fitr, announced very shortly before, it can come too late. The start of Ramadan is not in this calendar.</p>
+{%- include calendar_download.html -%}
+<h3 class="h5">With a feed reader (RSS)</h3>
+<p>Our feed publishes a message for each confirmed date, including the start of Ramadan: <a href="{{ site.data.alert_feeds[page.lang] }}">feed of confirmed dates</a>.</p>

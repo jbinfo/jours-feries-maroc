@@ -1,0 +1,6 @@
+{%- comment -%}Links to the pages of the months that have public holidays{%- endcomment -%}
+<nav aria-label="{{ site.data.labels.by_month[page.lang] }}">
+    <p>{{ site.data.labels.by_month[page.lang] }}{% if page.lang == 'fr' %}&nbsp;{% endif %}:
+        {%- for item in site.data.months[page.lang] %} {% if page.url == item.url %}<strong aria-current="page">{{ item.name }}</strong>{% else %}<a href="{{ item.url }}">{{ item.name }}</a>{% endif %}{% unless forloop.last %} ·{% endunless %}{%- endfor -%}
+    </p>
+</nav>

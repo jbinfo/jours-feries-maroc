@@ -4,6 +4,7 @@ layout: default
 <article>
     <h1 class="bd-title mt-4 mt-lg-5" id="content">{{ page.facts.heading }}</h1>
     {%- include holiday_facts.html -%}
+    {%- include byline.html -%}
     {%- include social.html -%}
     {%- capture imgAlt -%}
         {{ page.title }} - {{ site.countries['ma'][page.lang] }} - {{ page.startDate | date: '%Y' }}

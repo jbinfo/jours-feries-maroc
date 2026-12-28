@@ -4,12 +4,13 @@ lang: ar
 include_calendar: true
 include_holidays_accordion: true
 image: public-holidays-morocco.jpeg
+description: "العطل الرسمية في المغرب سنة 2027: تواريخ 18 يوم عطلة في القطاعين العام والخاص، ونهايات الأسبوع الطويلة ورمضان والأعياد، مع يومية PDF مجانية."
 celebrate_effects: true
 holidays_years: 
     - 2027
 ---
 <h1 class="titre my-4 mt-4 mt-lg-5">
-    العطل الرسمية في المغرب لعام <a href="/ar/feries/2027/" title="مواعيد العطل الوطنية والدينية لعام 2027 بالمغرب" class="link-dark">2027</a>
+    العطل الرسمية في المغرب لعام 2027
 </h1>
 
 {%- include next_holiday.html -%}
@@ -17,4 +18,14 @@ holidays_years:
 {%- include calendar_download.html -%}
 
 <div data-provide="calendar" class="calendar d-none"></div>
+{%- assign year = page.holidays_years.first -%}
+<h2 class="mt-4">{{ site.data.labels.all_dates[page.lang] }} {{ year }}</h2>
+{%- include holiday_table.html year=year -%}
+<p><a href="/ar/alerte-dates-aid-ramadan-maroc.html">توصل بتنبيه عند تأكيد التواريخ</a></p>
+{%- include month_links.html -%}
+{%- assign sourceKeys = "maroc,mmsp,bdj" | split: "," -%}
+{%- include official_sources.html keys=sourceKeys -%}
+{%- include long_weekends.html year=year -%}
+<p><a href="/ar/calcul-jours-ouvrables-maroc.html">احسب أيام عملك واعرف أفضل تواريخ الإجازة</a></p>
+{%- include year_questions.html year=year -%}
 {%- include holidays_cardgroup.html include_holidays_accordion=page.include_holidays_accordion years=page.holidays_years -%}

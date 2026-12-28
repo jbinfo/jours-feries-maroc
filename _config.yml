@@ -26,6 +26,13 @@ title:
   fr: > 
     Jours fériés Maroc {YEAR}: le calendrier complet
 email: your-email@example.com
+author:
+  name: Lhassan Baazzi
+# Links shown on the alert pages (Eid and Ramadan dates). A button appears only when its link is filled in.
+#   whatsapp: address of the WhatsApp channel;  email: address of the sign-up page of the email service
+alerts:
+  whatsapp:
+  email:
 description: 
   ar: اكتشف جدول العطل الرسمية في المغرب لعام {YEAR} على موقع Feries.ma، وخطط لعطلتك وفقًا لأيام العطل الرسمية في المغرب
   en: Check the full calendar of public holidays in Morocco for {YEAR} on Feries.ma to plan your time off around official holidays in Morocco.

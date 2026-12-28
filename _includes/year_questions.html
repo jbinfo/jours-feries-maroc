@@ -1,0 +1,49 @@
+{%- comment -%}Short answers to the most common questions about a year. include.year: number{%- endcomment -%}
+{%- assign year = include.year -%}
+{%- assign totals = site.data.holiday_totals[year] -%}
+{%- assign rows = site.data.holiday_years[year][page.lang] -%}
+{%- assign fitr = rows | where: "ref", "eid-al-fitr" | first -%}
+{%- assign adha = rows | where: "ref", "eid-al-adha" | first -%}
+{%- assign religious = 0 -%}
+{%- for row in rows -%}{%- if row.facts.religious -%}{%- assign religious = religious | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- assign national = rows.size | minus: religious -%}
+{%- assign workdays = totals.public | minus: totals.public_weekend -%}
+{%- assign ramadan = site.data.ramadan[year] -%}
+{%- if ramadan -%}{%- capture article -%}/{{ page.lang }}/feries/{{ year }}/{{ ramadan.article }}.html{%- endcapture -%}{%- endif -%}
+{%- if page.lang == 'fr' -%}
+    <h2 class="mt-4">Questions fréquentes</h2>
+    <h3 class="h5 mt-3">Combien de jours fériés y a-t-il au Maroc en {{ year }} ?</h3>
+    <p>Il y en a <strong>{{ totals.public }} dans le secteur public et {{ totals.private }} dans le secteur privé</strong>, pour {{ rows.size }} fêtes : {{ national }} à date fixe et {{ religious }} religieuses, qui suivent la lune. Dans le public, {{ workdays }} de ces jours tombent du lundi au vendredi.</p>
+    <h3 class="h5 mt-3">Les jours fériés sont-ils les mêmes dans le public et le privé ?</h3>
+    <p>Oui, sauf pour l'Aïd al-Mawlid : deux jours dans le public, un seul dans beaucoup d'entreprises privées. Certaines entreprises donnent aussi le deuxième jour.</p>
+    {%- if ramadan -%}
+        <h3 class="h5 mt-3">Quand commence le Ramadan {{ year }} au Maroc ?</h3>
+        <p>{% if ramadan.confirmed %}Le {{ ramadan.date.fr }}.{% else %}Il devrait commencer le <strong>{{ ramadan.date.fr }}</strong>. Le ministère des Habous l'annonce la veille au soir, après l'observation de la lune.{% endif %} Le Ramadan n'est pas férié. <a href="{{ article }}">Dates et horaires du Ramadan {{ year }}</a> et <a href="/fr/heure-ftour-ramadan-maroc.html">heures du ftour par ville</a>.</p>
+    {%- endif -%}
+    <h3 class="h5 mt-3">Quand tombent l'Aïd al-Fitr et l'Aïd al-Adha en {{ year }} ?</h3>
+    <p>L'<a href="{{ fitr.url }}">Aïd al-Fitr</a> {% if fitr.facts.provisional %}est attendu les{% else %}tombe les{% endif %} <strong>{{ fitr.date }}</strong> et l'<a href="{{ adha.url }}">Aïd al-Adha</a> les <strong>{{ adha.date }}</strong>.{% if fitr.facts.provisional or adha.facts.provisional %} Ces dates peuvent changer d'un jour, selon la lune.{% endif %}</p>
+{%- elsif page.lang == 'en' -%}
+    <h2 class="mt-4">Common questions</h2>
+    <h3 class="h5 mt-3">How many public holidays does Morocco have in {{ year }}?</h3>
+    <p>There are <strong>{{ totals.public }} days off in the public sector and {{ totals.private }} in the private sector</strong>, for {{ rows.size }} holidays: {{ national }} with a fixed date and {{ religious }} religious ones that follow the moon. In the public sector, {{ workdays }} of these days fall between Monday and Friday.</p>
+    <h3 class="h5 mt-3">Are public holidays the same in the public and private sectors?</h3>
+    <p>Yes, except for Eid al-Mawlid: two days in the public sector, only one in many private companies. Some companies also give the second day.</p>
+    {%- if ramadan -%}
+        <h3 class="h5 mt-3">When does Ramadan {{ year }} start in Morocco?</h3>
+        <p>{% if ramadan.confirmed %}On {{ ramadan.date.en }}.{% else %}It should start on <strong>{{ ramadan.date.en }}</strong>. The Ministry of Habous announces it the evening before, after the moon sighting.{% endif %} Ramadan is not a public holiday. <a href="{{ article }}">Ramadan {{ year }} dates and opening hours</a> and <a href="/en/iftar-times-ramadan-morocco.html">iftar times by city</a>.</p>
+    {%- endif -%}
+    <h3 class="h5 mt-3">When are Eid al-Fitr and Eid al-Adha in {{ year }}?</h3>
+    <p><a href="{{ fitr.url }}">Eid al-Fitr</a> is {% if fitr.facts.provisional %}expected on{% else %}on{% endif %} <strong>{{ fitr.date }}</strong> and <a href="{{ adha.url }}">Eid al-Adha</a> on <strong>{{ adha.date }}</strong>.{% if fitr.facts.provisional or adha.facts.provisional %} These dates may move by a day, depending on the moon.{% endif %}</p>
+{%- else -%}
+    <h2 class="mt-4">أسئلة شائعة</h2>
+    <h3 class="h5 mt-3">كم عدد أيام العطل الرسمية في المغرب سنة {{ year }}؟</h3>
+    <p>عددها <strong>{{ totals.public }} يوما في القطاع العام و{{ totals.private }} يوما في القطاع الخاص</strong>، موزعة على {{ rows.size }} عيدا: {{ national }} بتاريخ ثابت و{{ religious }} دينية تتبع الهلال. وفي القطاع العام، يقع {{ workdays }} يوما منها بين الاثنين والجمعة.</p>
+    <h3 class="h5 mt-3">هل العطل نفسها في القطاعين العام والخاص؟</h3>
+    <p>نعم، باستثناء عيد المولد النبوي: يومان في القطاع العام، ويوم واحد في كثير من المقاولات الخاصة. وتمنح بعض المقاولات اليوم الثاني أيضا.</p>
+    {%- if ramadan -%}
+        <h3 class="h5 mt-3">متى يبدأ رمضان {{ year }} في المغرب؟</h3>
+        <p>{% if ramadan.confirmed %}يوم {{ ramadan.date.ar }}.{% else %}من المتوقع أن يبدأ يوم <strong>{{ ramadan.date.ar }}</strong>. وتعلنه وزارة الأوقاف والشؤون الإسلامية مساء اليوم السابق بعد مراقبة الهلال.{% endif %} ورمضان ليس عطلة رسمية. <a href="{{ article }}">تواريخ ومواقيت رمضان {{ year }}</a> و<a href="/ar/heure-ftour-ramadan-maroc.html">أوقات الإفطار حسب المدن</a>.</p>
+    {%- endif -%}
+    <h3 class="h5 mt-3">متى عيد الفطر وعيد الأضحى سنة {{ year }}؟</h3>
+    <p>{% if fitr.facts.provisional %}من المتوقع أن يكون{% else %}يكون{% endif %} <a href="{{ fitr.url }}">عيد الفطر</a> يومي <strong>{{ fitr.date }}</strong> و<a href="{{ adha.url }}">عيد الأضحى</a> يومي <strong>{{ adha.date }}</strong>.{% if fitr.facts.provisional or adha.facts.provisional %} وقد تتغير هذه التواريخ بيوم واحد حسب رؤية الهلال.{% endif %}</p>
+{%- endif -%}

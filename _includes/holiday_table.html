@@ -1,6 +1,6 @@
-{%- comment -%}All the holidays of a year. include.year: number{%- endcomment -%}
+{%- comment -%}All the holidays of a year. include.year: number; include.rows: only these ones{%- endcomment -%}
 {%- assign labels = site.data.labels -%}
-{%- assign rows = site.data.holiday_years[include.year][page.lang] -%}
+{%- assign rows = include.rows | default: site.data.holiday_years[include.year][page.lang] -%}
 {%- assign detailed = rows.first.facts -%}
 {%- assign provisional = false -%}
 <div class="table-responsive">

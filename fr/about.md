@@ -11,6 +11,11 @@ permalink: /fr/about.html
 
 Bienvenue sur **Feries.ma**, votre guide ultime des jours fériés et des célébrations au Maroc! Nous sommes dédiés à fournir des informations précises et à jour sur le riche calendrier des jours fériés, des festivals et des événements importants du Maroc.
 
+### Qui est derrière Feries.ma ?
+**Lhassan Baazzi** est l'auteur de Feries.ma. Le site est fait à Casablanca. Il est indépendant : ce n'est pas un site de l'administration marocaine.
+
+Une erreur ou une date à corriger ? Écrivez à [contact@feries.ma](mailto:contact@feries.ma).
+
 ### Notre mission
 Chez Feries.ma, notre mission est de faciliter la planification de votre année en vous proposant une ressource complète sur tous les jours fériés au Maroc. Que vous organisiez des projets personnels, des activités familiales ou des agendas professionnels, notre plateforme vous garantit de disposer de toutes les informations nécessaires à portée de main.
 

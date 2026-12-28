@@ -51,6 +51,44 @@ window.onload = function () {
             });
         });
 
+        // Tooltip of a day of the calendar. It stays open while the mouse is on the day or on the
+        // tooltip itself, so that the name of the holiday can be clicked.
+        const dayTooltip = {
+            day: null,
+            timer: null,
+            open: function (day, events) {
+                clearTimeout(this.timer);
+                if (this.day === day) {
+                    return;
+                }
+                this.close();
+                this.day = day;
+                const content = $('<div>').append(events.map(function (event) {
+                    return $('<div class="event-tooltip-content">').append(
+                        $('<div class="event-name">').append($('<a class="fw-bold">').attr('href', event.url).text(event.name)),
+                        $('<div class="event-description small">').text(event.description)
+                    )[0];
+                }))[0];
+                const popover = new bootstrap.Popover(day, { trigger: 'manual', container: 'body', html: true, content: content });
+                popover.show();
+                $('#' + day.getAttribute('aria-describedby'))
+                    .on('mouseenter', () => clearTimeout(this.timer))
+                    .on('mouseleave', () => this.closeSoon());
+            },
+            // The short wait lets the mouse cross the space between the day and the tooltip
+            closeSoon: function () {
+                clearTimeout(this.timer);
+                this.timer = setTimeout(() => this.close(), 200);
+            },
+            close: function () {
+                const popover = this.day && bootstrap.Popover.getInstance(this.day);
+                if (popover) {
+                    popover.dispose();
+                }
+                this.day = null;
+            }
+        };
+
         if (holidays.length > 0) {
             Calendar.colors = ['#83CDFB', '#9CB703', '#F5BB00', '#FF8A7A', '#B56CE2', '#45A597'];
             let currentYear = new Date().getFullYear();
@@ -66,30 +104,12 @@ window.onload = function () {
                     $('#holidays_' + e.currentYear).removeClass('d-none');
                 },
                 mouseOnDay: function(e) {
-                    if(e.events.length > 0) {
-                        var content = '';
-                        
-                        for(var i in e.events) {
-                            content += '<div class="event-tooltip-content">'
-                                            + '<div class="event-name" style="font-weight: bold;color:' + e.events[i].color + '"><strong>' + e.events[i].name + '</strong></div>'
-                                            + '<div class="event-description"><small>' + e.events[i].description + '</small></div>'
-                                        + '</div>';
-                        }
-                    
-                        $(e.element).popover({ 
-                            trigger: 'manual',
-                            container: 'body',
-                            html:true,
-                            content: content
-                        });
-                        
-                        $(e.element).popover('show');
+                    if (e.events.length > 0) {
+                        dayTooltip.open(e.element, e.events);
                     }
                 },
                 mouseOutDay: function(e) {
-                    if(e.events.length > 0) {
-                        $(e.element).popover('hide');
-                    }
+                    dayTooltip.closeSoon();
                 },
                 renderEnd: function(e) {
                     if (e.currentYear == currentYear) {

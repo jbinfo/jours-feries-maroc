@@ -1,0 +1,38 @@
+---
+lang: fr
+layout: default
+title: "Est-ce férié aujourd'hui au Maroc ? Et demain ?"
+description: "Aujourd'hui et demain sont-ils fériés au Maroc ? La réponse du jour, le prochain jour férié et le temps qu'il reste, pour le public et le privé."
+permalink: /fr/aujourdhui-ferie-maroc.html
+translation_key: is-today
+image: public-holidays-morocco.jpeg
+tools: true
+short: "Férié aujourd'hui ?"
+---
+{%- assign tool = site.data.tool[page.lang] -%}
+{%- assign labels = site.data.labels -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead"><strong data-tool="today">{{ tool.today }}</strong></p>
+<p class="lead" data-tool="tomorrow">{{ tool.tomorrow }}</p>
+<p data-tool="next">{{ tool.next }}</p>
+{%- include tools_data.html -%}
+<h2>Les cinq prochains jours fériés</h2>
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead><tr><th scope="col">{{ labels.date[page.lang] }}</th><th scope="col">{{ labels.holiday[page.lang] }}</th><th scope="col">{{ labels.time_left[page.lang] }}</th></tr></thead>
+        <tbody data-tool="upcoming" data-count="5">
+            {%- for item in tool.upcoming -%}
+                <tr><td>{{ item.date }}</td><td>{{ item.holiday }}</td><td>{{ item.in }}</td></tr>
+            {%- endfor -%}
+        </tbody>
+    </table>
+</div>
+<p class="small">{{ labels.provisional_note[page.lang] }}</p>
+<h2>Qu'est-ce qui est fermé un jour férié ?</h2>
+<p>Les administrations, les banques et les écoles sont fermées. Les hôtels, les transports et beaucoup de commerces fonctionnent. Pour l'<a href="/fr/feries/aid-al-fitr.html">Aïd al-Fitr</a> et l'<a href="/fr/feries/aid-al-adha.html">Aïd al-Adha</a>, beaucoup de petits commerces ferment aussi.</p>
+<h2>Le jour est-il férié dans le privé ?</h2>
+<p>Oui, sauf pour le deuxième jour de l'<a href="/fr/feries/aid-al-mawlid.html">Aïd al-Mawlid</a> : il est férié dans le public, et seulement dans certaines entreprises privées.</p>
+{%- include month_links.html -%}
+{%- assign sourceKeys = "maroc,mmsp,bdj" | split: "," -%}
+{%- include official_sources.html keys=sourceKeys -%}
+{%- include calendar_download.html -%}

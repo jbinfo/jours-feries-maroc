@@ -1,0 +1,40 @@
+{%- comment -%}Long weekends of a year. include.year: number{%- endcomment -%}
+{%- assign labels = site.data.labels -%}
+{%- assign data = site.data.long_weekends[include.year][page.lang] -%}
+{%- assign provisional = false -%}
+{%- if page.lang == 'fr' -%}
+    <h2 class="mt-4" id="longs-week-ends">Longs week-ends et ponts {{ include.year }} au Maroc</h2>
+    <p>Si vous travaillez du lundi au vendredi, {{ include.year }} offre <strong>{{ data.free }} longs week-ends sans poser de congé</strong>{% if data.private_free != data.free %} dans le public ({{ data.private_free }} dans beaucoup d'entreprises privées){% endif %} et <strong>{{ data.bridges }} ponts</strong> avec un seul jour posé.</p>
+{%- elsif page.lang == 'en' -%}
+    <h2 class="mt-4" id="long-weekends">Long weekends in Morocco in {{ include.year }}</h2>
+    <p>If you work Monday to Friday, {{ include.year }} has <strong>{{ data.free }} long weekends without taking leave</strong>{% if data.private_free != data.free %} in the public sector ({{ data.private_free }} in many private companies){% endif %}, and <strong>{{ data.bridges }} more</strong> if you take one day off.</p>
+{%- else -%}
+    <h2 class="mt-4" id="long-weekends">نهايات الأسبوع الطويلة في المغرب سنة {{ include.year }}</h2>
+    <p>في سنة {{ include.year }}، إذا كنت تعمل من الاثنين إلى الجمعة، تحصل على <strong>{{ data.free_text }} دون أخذ إجازة</strong>{% if data.private_free != data.free %} في القطاع العام ({{ data.private_free }} في كثير من المقاولات الخاصة){% endif %}، و<strong>{{ data.bridges }} أخرى</strong> إذا أخذت يوم إجازة واحدا.</p>
+{%- endif -%}
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr><th scope="col">{{ labels.date[page.lang] }}</th><th scope="col">{{ labels.holiday[page.lang] }}</th><th scope="col">{{ labels.days_off[page.lang] }}</th><th scope="col">{{ labels.leave[page.lang] }}</th></tr>
+        </thead>
+        <tbody>
+            {%- for row in data.rows -%}
+                <tr>
+                    <td>{{ row.date }}{% if row.provisional %}{% assign provisional = true %}*{% endif %}</td>
+                    <td>{% for item in row.holidays %}<a href="{{ item.url }}">{{ item.name }}</a>{% unless forloop.last %}{% if page.lang == 'ar' %}، {% else %}, {% endif %}{% endunless %}{% endfor %}{% if row.public_only %} ({{ labels.public_only[page.lang] }}){% endif %}</td>
+                    <td>{{ row.days }}</td>
+                    <td>{{ row.leave_date | default: "–" }}</td>
+                </tr>
+            {%- endfor -%}
+        </tbody>
+    </table>
+</div>
+{%- if data.weeks.size > 0 -%}
+    <p>{% if page.lang == 'fr' %}<strong>9 jours de repos d'affilée avec 3 jours de congé :</strong>{% elsif page.lang == 'en' %}<strong>9 days off in a row with 3 days of leave:</strong>{% else %}<strong>9 أيام راحة متتالية مقابل 3 أيام إجازة:</strong>{% endif %}</p>
+    <ul>
+        {%- for week in data.weeks -%}
+            <li>{{ week.date }}{% if week.provisional %}*{% endif %}{% if week.public_only %} ({{ labels.public_only[page.lang] }}){% endif %}</li>
+        {%- endfor -%}
+    </ul>
+{%- endif -%}
+{%- if provisional -%}<p class="small">{{ labels.provisional_short[page.lang] }}</p>{%- endif -%}

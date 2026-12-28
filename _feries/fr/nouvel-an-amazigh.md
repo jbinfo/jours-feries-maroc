@@ -9,37 +9,29 @@ startDate: 2027-01-14
 endDate: 2027-01-14
 celebrate_effects: true
 ---
-### Le Nouvel An Amazigh 2977 : Une Fête Culturelle au Maroc
+{%- assign year = page.startDate | date: "%Y" | plus: 0 -%}
+{%- assign amazigh = year | plus: 950 -%}
 
-Le Nouvel An Amazigh, marquant l’an 2977 selon le calendrier traditionnel amazigh, est une célébration culturelle importante au Maroc. Chaque année, cette fête se déroule à la mi-janvier et reflète l'histoire profonde et les traditions du peuple amazigh, qui a habité l'Afrique du Nord depuis des millénaires. En 2024, cette journée devient particulièrement symbolique car elle est reconnue pour la première fois comme **jour férié officiel** au Maroc, soulignant ainsi l'importance du patrimoine amazigh dans l'identité nationale.
+## En quelle année amazighe sommes-nous ?
 
-### Quand est célébré le Nouvel An Amazigh ?
+Le 14 janvier {{ year }} ouvre **l'année amazighe {{ amazigh }}**. Jusqu'au 13 janvier, nous sommes encore en {{ amazigh | minus: 1 }}. Pour trouver l'année amazighe, ajoutez 950 à l'année en cours.
 
-Le Nouvel An Amazigh est célébré chaque année le **14 janvier**, selon les régions. Ce jour correspond au début de l'année agricole amazighe, et marque l’espoir d’une année prospère et fertile. Enracinée dans un calendrier agricole, cette date symbolise la relation forte que le peuple amazigh entretient avec la terre et les saisons.
+Ce compte part de l'arrivée sur le trône d'Égypte du pharaon Chechonq Ier, d'origine libyenne, vers 950 avant J.-C. Il a été proposé vers 1980 par des militants de la culture amazighe. [Tout savoir sur l'année amazighe](/fr/feries/2025/quelle-est-lannee-amazigh-actuelle.html).
 
-### Traditions et Événements
+## Depuis quand ce jour est-il férié au Maroc ?
 
-Les festivités liées au Nouvel An Amazigh sont riches en traditions, qui varient parfois d'une région à l'autre, mais partagent un même esprit de célébration de la nature, de la famille et de la communauté.
+Le Cabinet royal a annoncé le 3 mai 2023 la décision du roi Mohammed VI d'en faire un jour férié officiel et payé. Il a été chômé pour la première fois le 14 janvier 2024.
 
-1. **Rituels agricoles** : Dans les régions rurales, notamment dans les montagnes de l'Atlas, cette journée est l'occasion de remercier la nature pour les récoltes passées et de prier pour une année agricole prospère. 
+## Pourquoi le 14 janvier et pas le 12 ?
 
-2. **Vêtements traditionnels** : Durant cette fête, les familles s'habillent avec leurs plus beaux habits traditionnels. Les femmes portent des robes colorées ornées de bijoux en argent, souvent symboliques, tandis que les hommes revêtent des djellabas ou d'autres vêtements traditionnels.
+Yennayer est le premier mois du calendrier agricole, qui suit l'ancien calendrier julien. Ce calendrier a aujourd'hui 13 jours de retard sur le nôtre : son 1er janvier tombe donc le 14 janvier. L'Algérie, elle, fête Yennayer le 12 janvier.
 
-3. **Musique et danse** : La musique amazighe et la danse occupent une place centrale dans les festivités. Des danses folkloriques comme l’**Ahidous** et l’**Ahwach** sont exécutées en cercle, avec des battements de mains et des chants, accompagnés de tambours et d'instruments traditionnels.
+## Comment fête-t-on Yennayer ?
 
-4. **Réunions familiales** : Comme dans de nombreuses autres fêtes culturelles, la famille est au cœur du Nouvel An Amazigh. Les proches se réunissent pour partager des repas copieux, échanger des vœux de bonheur et célébrer l’arrivée de la nouvelle année ensemble.
+La fête se passe surtout en famille, autour d'un repas :
 
-### Plats Traditionnels du Nouvel An Amazigh
+- **la tagoula**, une bouillie épaisse de céréales servie avec du beurre, du miel ou de l'huile d'argan. Dans certaines familles, on y cache un noyau de datte : celui qui le trouve aura de la chance toute l'année ;
+- **le couscous aux sept légumes** ;
+- des crêpes, des fruits secs et du thé à la menthe.
 
-Les mets préparés pour le Nouvel An Amazigh sont un élément essentiel de cette fête. Les repas varient selon les régions, mais plusieurs plats emblématiques sont souvent présents :
-
-- **Tagoula (ou Takla)** : Une sorte de bouillie à base de blé ou d'orge, souvent enrichie de beurre, de miel ou d'huile d'olive. Ce plat symbolise l’abondance et la fertilité.
-- **Couscous** : Le couscous est un plat incontournable pour l’occasion, souvent préparé avec sept légumes, un chiffre porte-bonheur. Parfois, il est servi avec de la viande séchée ou du poulet, symbolisant un repas copieux et festif.
-- **Desserts** : Les douceurs comme les **Baghrir** (crêpes marocaines) ou les **Msemen** sont couramment servies, accompagnées de thé à la menthe pour clôturer le repas familial dans une ambiance chaleureuse.
-
-### Reconnaissance Officielle du Nouvel An Amazigh
-
-Le 3 mai 2023, le Cabinet royal a annoncé la décision du roi Mohammed VI de faire du Nouvel An amazigh un jour férié national officiel et payé. Il a été chômé pour la première fois le 14 janvier 2024. Cet événement marque une avancée majeure pour la reconnaissance de l’identité et de la culture amazighe au sein du pays. Ce geste symbolise l’intégration des traditions amazighes dans le cadre plus large de la diversité culturelle marocaine, renforçant ainsi l'importance du patrimoine amazigh dans l’histoire et l’avenir du pays.
-
-Le Nouvel An Amazigh 2977 est une fête qui réunit traditions, musique, gastronomie et célébration communautaire. Avec la reconnaissance officielle de cette journée comme fête nationale, le Maroc souligne la richesse de son héritage multiculturel. Cette célébration offre non seulement l'occasion de préserver les coutumes ancestrales, mais aussi de partager un moment de réflexion sur l'identité et l’unité des peuples amazighs au sein de la nation marocaine.
-
+On danse l'ahwach dans le Souss et l'ahidous dans le Moyen Atlas. Pour souhaiter une bonne année, dites **« Asseggas ameggaz »**.

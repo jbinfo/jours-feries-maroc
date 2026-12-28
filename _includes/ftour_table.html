@@ -1,0 +1,16 @@
+{%- comment -%}Ftour in the main cities, on three days of Ramadan. Same times as the ftour page{%- endcomment -%}
+{%- assign ftour = site.data.ftour -%}
+{%- assign shown = "0,14" | split: "," -%}
+{%- assign last = ftour.days.size | minus: 1 -%}
+{%- assign dates = ftour.labels[page.lang] -%}
+{%- assign ftourPage = site.pages | where: "translation_key", "ftour-times" | where: "lang", page.lang | first -%}
+<table class="table table-striped">
+    <thead><tr><th scope="col">{% if page.lang == 'fr' %}Ville{% elsif page.lang == 'en' %}City{% else %}المدينة{% endif %}</th>{%- for item in shown -%}{%- assign index = item | plus: 0 -%}<th scope="col">{{ dates[index] }}</th>{%- endfor -%}<th scope="col">{{ dates[last] }}</th></tr></thead>
+    <tbody>
+        {%- for city in ftour.cities -%}{%- if city.main -%}
+            {%- assign times = city.times -%}{%- if page.lang == 'en' -%}{%- assign times = city.times_en -%}{%- endif -%}
+            <tr><td>{{ city[page.lang] }}</td>{%- for item in shown -%}{%- assign index = item | plus: 0 -%}<td>{{ times[index] }}</td>{%- endfor -%}<td>{{ times[last] }}</td></tr>
+        {%- endif -%}{%- endfor -%}
+    </tbody>
+</table>
+<p><a href="{{ ftourPage.url }}">{% if page.lang == 'fr' %}Heure du ftour chaque jour, dans {{ ftour.cities.size }} villes{% elsif page.lang == 'en' %}Iftar time for each day, in {{ ftour.cities.size }} cities{% else %}وقت الإفطار في كل يوم حسب المدن{% endif %}</a></p>

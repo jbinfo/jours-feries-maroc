@@ -9,30 +9,22 @@ permalink: /en/feries/eid-al-mawlid.html
 startDate: 2027-08-15
 endDate: 2027-08-16
 ---
-### Eid Al Mawlid in Morocco 2027: A Time of Spiritual Reflection and Joyous Festivities
+## What does Eid al-Mawlid celebrate?
 
-**Eid Al Mawlid** or **Mawlid An-Nabawi**, celebrated on the 12th of Rabi' al-Awwal in the Islamic calendar, marks the birth of the Prophet Muhammad (PBUH). In 2027, the celebration is expected to fall around **Sunday, August 15**, depending on the sighting of the moon, as Islamic holidays follow a lunar calendar. This day holds great spiritual significance for Muslims worldwide, and in Morocco, the occasion is marked with reverence, devotion, and joyful festivities.
+Eid al-Mawlid, or Mawlid an-Nabawi, marks the **birth of the Prophet Muhammad**. It falls on the 12th of Rabi' al-Awwal, the third month of the Muslim calendar. The Ministry of Habous announces the start of the month after the moon sighting, so the date is known about ten days before.
 
-#### Festivities and Events on Eid Al Mawlid in Morocco
+## One day off or two?
 
-In Morocco, Eid Al Mawlid is celebrated with a blend of religious devotion and cultural traditions. The day typically begins with **special prayers** at mosques across the country, where imams give sermons on the life and teachings of Prophet Muhammad. These gatherings provide a spiritual space for Muslims to reflect on his virtues of compassion, humility, and justice.
+- **Public sector:** two days, 12 and 13 Rabi' al-Awwal, set by [decree no. 2-77-169](https://bdj.mmsp.gov.ma/Fr/Document/9417-D%C3%A9cret-n-2-77-169-du-9-rebia-I-1397-28-f%C3%A9vrier-1.aspx?KeyPath=594%2F596%2F597%2F9417) (in French).
+- **Private sector:** one day. Some companies also give the second one. Your employer or your collective agreement can tell you.
 
-Moroccan streets and homes are adorned with lights and decorations, creating a festive atmosphere. In cities like **Fez, Marrakech, and Casablanca**, the mosques and public spaces glow with vibrant illuminations, and people come together to share in the spirit of community. 
+It is the only holiday where the public and private sectors do not have the same number of days.
 
-**Sufi rituals** are also an integral part of Mawlid celebrations in Morocco. Special **dhikr (remembrance of God)** sessions are held in Sufi zawiyas (spiritual lodges), where devotees chant prayers and sing **qasidas** (spiritual songs) in praise of the Prophet. This form of devotion connects Moroccans with their rich spiritual heritage, especially in places like Fez, where the influence of Sufism runs deep.
+## How do people celebrate Mawlid in Morocco?
 
-Moroccan families often prepare special meals and sweets, such as **Seffa** (a dish made from steamed semolina or couscous with cinnamon and sugar) and **Chebakia** (fried dough soaked in honey and sesame). This is a time when families gather to share food, stories, and prayers.
+Mosques and zawiyas (religious lodges) hold Quran readings and songs in praise of the Prophet. In the morning, many families make **assida**, semolina served with butter and honey.
 
-In some regions, especially rural areas, **processions and public recitations** of religious poetry or passages from the Quran are organized. People march through the streets, reciting the Prophet’s praises, and spreading blessings throughout their neighborhoods.
+Two cities have celebrations known all over the country:
 
-#### The Official Holiday and Its Significance
-
-Eid Al Mawlid is recognized as an **official public holiday** in Morocco, and it holds a special place in the national calendar. Schools, government offices, and many businesses close for the day, allowing the public to fully engage in the celebrations and reflect on the Prophet’s message.
-
-The public holiday underscores the Moroccan government’s recognition of the deep cultural and religious significance of Mawlid. During this day, Moroccans are encouraged to spend time with family and partake in religious activities. The day off provides an opportunity for many to attend mosque services, visit family members, or engage in acts of charity. 
-
-Acts of **giving and charity** are particularly emphasized during Eid Al Mawlid, as many see it as a way to emulate the Prophet's generosity. In many towns and cities, donations are made to the poor, and some even organize communal meals for those in need.
-
-#### Conclusion
-
-Eid Al Mawlid in Morocco is more than just a religious holiday—it’s a day that brings together the spiritual, cultural, and communal life of the country. From illuminated streets and devotional gatherings to family feasts and acts of charity, this special occasion is a time for Moroccans to come together in celebration of the life and teachings of Prophet Muhammad (PBUH). The 2027 Mawlid will once again serve as a reminder of the lasting legacy of the Prophet and the values he embodied, as well as an opportunity to strengthen community bonds across the nation.
+- **Salé**, with the wax lantern procession: large lanterns of colored wax are carried through the streets of the medina;
+- **Meknes**, with the festival of Sheikh al-Kamel and the Aissawa brotherhood.

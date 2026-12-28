@@ -49,15 +49,7 @@ Moroccan law does penalise Muslims who break the fast in public without a valid 
 
 The fast is broken at sunset with a meal called *ftour* (iftar). These times are approximate:
 
-| City | February 8 | February 22 | March 9 |
-|---|---|---|---|
-| Marrakech | 6:12 pm | 6:24 pm | 6:36 pm |
-| Casablanca | 6:07 pm | 6:21 pm | 6:33 pm |
-| Rabat | 6:04 pm | 6:17 pm | 6:30 pm |
-| Fez | 5:56 pm | 6:10 pm | 6:23 pm |
-| Tangier | 5:57 pm | 6:11 pm | 6:25 pm |
-| Agadir | 6:20 pm | 6:32 pm | 6:43 pm |
-{:.table .table-striped}
+{% include ftour_table.html %}
 
 If you are fasting, follow the official prayer times for your city.
 

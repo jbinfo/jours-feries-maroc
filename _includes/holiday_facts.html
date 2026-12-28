@@ -15,6 +15,10 @@
             <th scope="row">{{ labels.private[page.lang] }}</th>
             <td>{{ page.facts.private }}</td>
         </tr>
+        <tr>
+            <th scope="row">{{ labels.long_weekend[page.lang] }}</th>
+            <td>{{ page.facts.weekend }}</td>
+        </tr>
     </tbody>
 </table>
 {%- if page.facts.provisional -%}<p class="small">{{ labels.provisional_note[page.lang] }}</p>{%- endif -%}

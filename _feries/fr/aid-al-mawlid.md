@@ -9,30 +9,22 @@ permalink: /fr/feries/aid-al-mawlid.html
 startDate: 2027-08-15
 endDate: 2027-08-16
 ---
-### L’Eid Al Mawlid au Maroc en 2027 : Un Temps de Recueillement et de Festivités
+## Que célèbre l'Aïd al-Mawlid ?
 
-L’**Eid Al Mawlid** ou **Mawlid An-Nabawi**, célébré le 12 Rabi' al-Awwal selon le calendrier islamique, marque la naissance du Prophète Muhammad (PSL). En 2027, cette célébration devrait avoir lieu aux alentours du **dimanche 15 août**, sous réserve de l’observation lunaire. Ce jour sacré revêt une grande importance spirituelle pour les musulmans à travers le monde, et au Maroc, il est marqué par un mélange de piété et de festivités joyeuses.
+L'Aïd al-Mawlid, ou Mawlid Annabaoui, marque la **naissance du Prophète Mohammed**. La fête tombe le 12 du mois de Rabi' al-awwal, le troisième mois du calendrier musulman. Le ministère des Habous annonce le début du mois après l'observation de la lune, donc la date est connue une dizaine de jours avant.
 
-#### Festivités et Événements lors de l’Eid Al Mawlid au Maroc
+## Un jour férié ou deux ?
 
-Au Maroc, l’Eid Al Mawlid est célébré avec une profonde dévotion religieuse et des traditions culturelles bien ancrées. La journée commence généralement par des **prières spéciales** dans les mosquées, où les imams prononcent des sermons sur la vie et les enseignements du Prophète Muhammad. Ces rassemblements permettent aux croyants de méditer sur ses qualités de compassion, d'humilité et de justice.
+- **Dans le public** : deux jours, le 12 et le 13 Rabi' al-awwal, prévus par le [décret n° 2-77-169](https://bdj.mmsp.gov.ma/Fr/Document/9417-D%C3%A9cret-n-2-77-169-du-9-rebia-I-1397-28-f%C3%A9vrier-1.aspx?KeyPath=594%2F596%2F597%2F9417).
+- **Dans le privé** : un jour. Certaines entreprises donnent aussi le deuxième. Votre employeur ou votre convention collective peut vous le dire.
 
-Les rues et les maisons marocaines se parent de lumières et de décorations, créant une atmosphère festive et chaleureuse. Dans des villes comme **Fès, Marrakech** et **Casablanca**, les mosquées et les espaces publics sont illuminés, attirant les fidèles et les familles qui viennent participer à cette ambiance conviviale.
+C'est la seule fête où le public et le privé n'ont pas le même nombre de jours.
 
-Les rituels soufis jouent un rôle important dans les célébrations du Mawlid au Maroc. Des séances de **dhikr** (invocations et louanges à Dieu) sont organisées dans les **zawiyas** soufies, où les adeptes chantent des **qasidas** (chants spirituels) en l’honneur du Prophète. Ce type de dévotion est particulièrement présent dans les villes spirituelles comme Fès, où la tradition soufie est vivante et profondément enracinée.
+## Comment fête-t-on le Mawlid au Maroc ?
 
-Les familles marocaines préparent des plats traditionnels et des sucreries comme la **seffa** (à base de semoule ou de couscous, accompagnée de sucre et de cannelle) et les **chebakias** (pâtisseries frites et trempées dans du miel). C’est l’occasion pour les familles de se réunir autour de repas, de prier ensemble et de partager des moments de convivialité.
+Les mosquées et les zaouïas accueillent des lectures du Coran et des chants à la gloire du Prophète. Le matin, beaucoup de familles préparent l'**assida**, une semoule servie avec du beurre et du miel.
 
-Dans certaines régions, surtout rurales, des **processions et des récitations publiques** de poèmes religieux ou de versets du Coran sont organisées. Les habitants défilent dans les rues, en psalmodiant des louanges au Prophète, apportant des bénédictions à leur communauté.
+Deux villes ont des fêtes connues dans tout le pays :
 
-#### Le Jour Férié Officiel et son Importance
-
-L’Eid Al Mawlid est reconnu comme un **jour férié officiel** au Maroc, reflétant son importance dans la culture et la religion du pays. Les écoles, administrations et de nombreuses entreprises ferment pour l’occasion, permettant à la population de se consacrer pleinement aux célébrations.
-
-Ce jour férié souligne la reconnaissance officielle de l’État marocain quant à l’importance spirituelle et culturelle du Mawlid. Les Marocains sont encouragés à passer cette journée avec leurs familles et à participer à des activités religieuses. La fermeture des bureaux permet à beaucoup de se rendre à la mosquée, de rendre visite à leurs proches, ou encore de participer à des actions de charité.
-
-Les actes de **générosité et de solidarité** sont particulièrement mis en avant lors de cette fête, en hommage à la bienveillance du Prophète. Dans plusieurs villes, des dons sont faits aux plus démunis et certains organisent des repas communautaires pour les personnes dans le besoin.
-
-#### Conclusion
-
-L’Eid Al Mawlid au Maroc est bien plus qu’une simple fête religieuse. C’est un moment qui rassemble la spiritualité, la culture et la solidarité de la société marocaine. Des rues illuminées aux rassemblements spirituels, des repas de famille aux actes de charité, cette journée est une occasion pour les Marocains de célébrer la vie et l’héritage du Prophète Muhammad (PSL) tout en renforçant les liens de communauté. En 2027, comme chaque année, cette célébration sera un rappel des valeurs universelles qu’il incarnait et une opportunité de renouveler la fraternité nationale.
+- **Salé**, avec la procession des Cires : de grandes lanternes de cire colorée sont portées dans les rues de la médina ;
+- **Meknès**, avec le moussem de Cheikh al-Kamel et la confrérie des Aïssaoua.

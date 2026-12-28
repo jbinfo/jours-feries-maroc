@@ -62,15 +62,7 @@ La loi marocaine sanctionne en revanche les musulmans qui rompent le jeûne en p
 
 Le jeûne est rompu au coucher du soleil, avec le repas du *ftour*. Ces heures sont approximatives :
 
-| Ville | 8 février | 22 février | 9 mars |
-|---|---|---|---|
-| Marrakech | 18 h 12 | 18 h 24 | 18 h 36 |
-| Casablanca | 18 h 07 | 18 h 21 | 18 h 33 |
-| Rabat | 18 h 04 | 18 h 17 | 18 h 30 |
-| Fès | 17 h 56 | 18 h 10 | 18 h 23 |
-| Tanger | 17 h 57 | 18 h 11 | 18 h 25 |
-| Agadir | 18 h 20 | 18 h 32 | 18 h 43 |
-{:.table .table-striped}
+{% include ftour_table.html %}
 
 Si vous jeûnez, suivez les horaires de prière officiels de votre ville.
 

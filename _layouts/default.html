@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="author" content="" />
+        <meta name="author" content="{{ site.author.name }}" />
         <meta name="yandex-verification" content="1eac0ebc70806899" />
         <meta name="msvalidate.01" content="4876D36F6E86FE867DB0CBA7AD0C9295" />
         <meta name="p:domain_verify" content="c6b2f0aa8571c7d50472367b9af3038e"/>
@@ -99,7 +99,8 @@
         {%- endif -%}
 
         <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png" media="(prefers-color-scheme: light)"/>
-        <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+        {%- comment -%}canonical: set by _plugins/year_pages.rb when another page is the main one{%- endcomment -%}
+        <link rel="canonical" href="{{ site.url }}{{ page.canonical | default: page.url }}">
         <meta property="og:locale" content="{{ site.locales[page.lang] }}">
         <meta property="og:type" content="website" />
         <meta property="og:title" content="{{ titleTagContent }}">
@@ -121,7 +122,7 @@
             {%- endif -%}
         {%- endfor -%}
         
-        <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+        <meta property="og:url" content="{{ site.url }}{{ page.canonical | default: page.url }}">
         <meta property="og:site_name" content="{{ site.name }}">
         <meta property="article:publisher" content="https://www.facebook.com/joursferiesmaroc" />
         {%- comment -%}Real dates from Git, set by _plugins/git_dates.rb{%- endcomment -%}
@@ -133,7 +134,7 @@
         <!-- Google fonts-->
         <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,600;1,600&amp;display=swap" rel="stylesheet" />
         
-        {%- include hreflang.html -%}
+        {%- unless page.canonical -%}{%- include hreflang.html -%}{%- endunless -%}
         {%- include schema.org.html title=titleTagContent description=descriptionTagContent imgUrl=imgUrl -%}
 
         {%- if page.include_calendar -%}
@@ -232,6 +233,10 @@
             {%- if page.lang != 'en' -%}
                 <script src="/js/js-year-calendar.{{ page.lang }}.js" defer></script>
             {%- endif -%}
+        {%- endif -%}
+
+        {%- if page.tools or page.include_calendar -%}
+            <script src="/js/tools.js" defer></script>
         {%- endif -%}
 
         <!-- Core theme JS-->

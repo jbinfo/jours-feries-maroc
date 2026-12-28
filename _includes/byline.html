@@ -1,0 +1,5 @@
+{%- comment -%}Author and last update, under the title of articles and holiday pages{%- endcomment -%}
+{%- assign updated = page.last_modified_at | default: page.date -%}
+<p class="small mb-2">{{ site.data.labels.by[page.lang] }} <a href="/{{ page.lang }}/about.html" rel="author">{{ site.author.name }}</a>
+    {%- if updated %} · {{ site.data.labels.updated[page.lang] }} <time datetime="{{ updated | date: '%Y-%m-%d' }}">{% if page.lang == 'en' %}{{ updated | date: "%B %-d, %Y" }}{% else %}{{ updated | date: "%d / %m / %Y" }}{% endif %}</time>{%- endif -%}
+</p>

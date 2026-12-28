@@ -3,22 +3,7 @@ layout: default
 ---
 <article>
     <h1 class="bd-title mt-4 mt-lg-5" id="content">{{ page.title }}</h1>
-    <p class="small mb-2">
-        {%- if page.lang == 'en' -%}
-            <time datetime="{{ page.date }}">{{ page.date | date: "%B %d, %Y" }}</time>
-        {%- endif -%}
-
-        {%- if page.lang == 'fr' -%}
-            <time datetime="{{ page.date }}">{{ page.date | date: "%d / %m / %Y" }}</time>
-        {%- endif -%}
-
-        {%- if page.lang == 'ar' -%}
-            <time datetime="{{ page.date }}">{{ page.date | date: "%d / %m / %Y" }}</time>
-        {%- endif -%}
-        {%- assign publishedDay = page.date | date: "%Y-%m-%d" -%}
-        {%- assign updatedDay = page.last_modified_at | date: "%Y-%m-%d" -%}
-        {%- if updatedDay > publishedDay %} · {{ site.data.labels.updated[page.lang] }} <time datetime="{{ updatedDay }}">{% if page.lang == 'en' %}{{ page.last_modified_at | date: "%B %d, %Y" }}{% else %}{{ page.last_modified_at | date: "%d / %m / %Y" }}{% endif %}</time>{%- endif -%}
-    </p>
+    {%- include byline.html -%}
 
     {%- include social.html -%}
 

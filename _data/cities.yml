@@ -1,0 +1,20 @@
+# Cities of the ftour times. `main: true`: every day is in the first table of the page.
+- { id: casablanca, lat: 33.573, lon: -7.590, main: true, fr: "Casablanca", en: "Casablanca", ar: "الدار البيضاء" }
+- { id: rabat, lat: 34.021, lon: -6.842, main: true, fr: "Rabat", en: "Rabat", ar: "الرباط" }
+- { id: marrakech, lat: 31.630, lon: -7.990, main: true, fr: "Marrakech", en: "Marrakech", ar: "مراكش" }
+- { id: fes, lat: 34.033, lon: -5.000, main: true, fr: "Fès", en: "Fez", ar: "فاس" }
+- { id: tanger, lat: 35.760, lon: -5.834, main: true, fr: "Tanger", en: "Tangier", ar: "طنجة" }
+- { id: agadir, lat: 30.428, lon: -9.598, main: true, fr: "Agadir", en: "Agadir", ar: "أكادير" }
+- { id: meknes, lat: 33.893, lon: -5.547, fr: "Meknès", en: "Meknes", ar: "مكناس" }
+- { id: oujda, lat: 34.681, lon: -1.908, fr: "Oujda", en: "Oujda", ar: "وجدة" }
+- { id: kenitra, lat: 34.261, lon: -6.580, fr: "Kénitra", en: "Kenitra", ar: "القنيطرة" }
+- { id: tetouan, lat: 35.578, lon: -5.368, fr: "Tétouan", en: "Tetouan", ar: "تطوان" }
+- { id: safi, lat: 32.299, lon: -9.237, fr: "Safi", en: "Safi", ar: "آسفي" }
+- { id: el-jadida, lat: 33.256, lon: -8.509, fr: "El Jadida", en: "El Jadida", ar: "الجديدة" }
+- { id: beni-mellal, lat: 32.337, lon: -6.350, fr: "Béni Mellal", en: "Beni Mellal", ar: "بني ملال" }
+- { id: nador, lat: 35.169, lon: -2.934, fr: "Nador", en: "Nador", ar: "الناظور" }
+- { id: ouarzazate, lat: 30.919, lon: -6.893, fr: "Ouarzazate", en: "Ouarzazate", ar: "ورزازات" }
+- { id: errachidia, lat: 31.931, lon: -4.424, fr: "Errachidia", en: "Errachidia", ar: "الرشيدية" }
+- { id: essaouira, lat: 31.509, lon: -9.760, fr: "Essaouira", en: "Essaouira", ar: "الصويرة" }
+- { id: laayoune, lat: 27.154, lon: -13.203, fr: "Laâyoune", en: "Laayoune", ar: "العيون" }
+- { id: dakhla, lat: 23.685, lon: -15.958, fr: "Dakhla", en: "Dakhla", ar: "الداخلة" }

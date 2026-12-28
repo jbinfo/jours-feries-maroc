@@ -1,0 +1,36 @@
+---
+lang: ar
+layout: default
+title: "تنبيه: مواعيد العيد ورمضان في المغرب"
+description: "هل تأكدت مواعيد رمضان والعيد سنة 2027 في المغرب؟ التواريخ المؤكدة والمؤقتة، ومساء الإعلان، وطرق التوصل بتنبيه."
+permalink: /ar/alerte-dates-aid-ramadan-maroc.html
+translation_key: date-alerts
+image: public-holidays-morocco.jpeg
+tools: true
+short: "تنبيه العيد ورمضان"
+---
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead">في المغرب، لا تتأكد التواريخ الدينية إلا في آخر لحظة بعد مراقبة الهلال. إليك حالة كل تاريخ وكيف تتوصل بالخبر.</p>
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead><tr><th scope="col">المناسبة</th><th scope="col">{{ site.data.labels.date[page.lang] }}</th><th scope="col">الحالة</th><th scope="col">الإعلان المتوقع</th></tr></thead>
+        <tbody>
+            {%- for row in site.data.alerts[page.lang] -%}
+                <tr><td><a href="{{ row.url }}">{{ row.name }}</a></td><td>{{ row.date }}</td><td>{% if row.confirmed %}<strong>مؤكد</strong>{% else %}مؤقت{% endif %}</td><td>{% if row.confirmed %}–{% else %}{{ row.evening }}{% endif %}</td></tr>
+            {%- endfor -%}
+        </tbody>
+    </table>
+</div>
+<p class="small">تعلن وزارة الأوقاف والشؤون الإسلامية التاريخ في المساء المذكور. وقد يتغير هذا المساء بيوم واحد إذا بدأ الشهر السابق قبل موعده المتوقع أو بعده.</p>
+<h2>كيف أتوصل بتنبيه؟</h2>
+{%- if site.alerts.whatsapp or site.alerts.email -%}
+    <p class="d-flex flex-wrap gap-2">
+        {%- if site.alerts.whatsapp -%}<a class="btn btn-success" href="{{ site.alerts.whatsapp }}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> تابع قناتنا على واتساب</a>{%- endif -%}
+        {%- if site.alerts.email -%}<a class="btn btn-outline-dark" href="{{ site.alerts.email }}" target="_blank" rel="noopener"><i class="bi bi-envelope"></i> توصل برسالة إلكترونية</a>{%- endif -%}
+    </p>
+{%- endif -%}
+<h3 class="h5">في تقويم هاتفك</h3>
+<p>أضف العطل الرسمية إلى هاتفك. حين يتأكد تاريخ ما، نصححه ويتحدث تقويمك تلقائيا. وقد يستغرق التحديث يوما كاملا، لذلك قد يصل متأخرا بالنسبة لعيد الفطر الذي يعلن قبل موعده بوقت قصير. ولا يتضمن هذا التقويم بداية رمضان.</p>
+{%- include calendar_download.html -%}
+<h3 class="h5">عبر قارئ الخلاصات (RSS)</h3>
+<p>تنشر خلاصتنا رسالة عند تأكيد كل تاريخ، بما في ذلك بداية رمضان: <a href="{{ site.data.alert_feeds[page.lang] }}">خلاصة التواريخ المؤكدة</a>.</p>

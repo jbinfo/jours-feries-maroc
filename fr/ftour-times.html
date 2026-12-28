@@ -1,0 +1,54 @@
+---
+lang: fr
+layout: default
+title: "Heure du ftour au Maroc : Ramadan 2027 ville par ville"
+description: "Heure du ftour (coucher du soleil) pour chaque jour du Ramadan 2027 au Maroc : Casablanca, Rabat, Marrakech, Fès, Tanger, Agadir et 13 autres villes."
+permalink: /fr/heure-ftour-ramadan-maroc.html
+translation_key: ftour-times
+image: public-holidays-morocco.jpeg
+tools: true
+short: "Heure du ftour"
+---
+{%- assign ftour = site.data.ftour -%}
+{%- assign dates = ftour.labels[page.lang] -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead">Le ftour se prend au coucher du soleil. Choisissez votre ville pour voir l'heure de chaque jour.</p>
+<p><strong>Heures calculées, pas officielles.</strong> Elles donnent le coucher du soleil, arrondi à la minute suivante. L'appel à la prière peut venir quelques minutes plus tard : attendez-le avant de rompre le jeûne. Pour les horaires officiels de votre ville, consultez le <a href="https://www.habous.gov.ma/" target="_blank" rel="noopener">ministère des Habous</a>.</p>
+{%- include tools_data.html -%}
+<script type="application/json" id="ftour-data">{{ ftour.json }}</script>
+<div class="d-none" data-tool="ftour">
+    <label class="form-label" for="city">Ville</label>
+    <select class="form-select mb-3" id="city">
+        {%- for city in ftour.cities -%}<option value="{{ city.id }}">{{ city[page.lang] }}</option>{%- endfor -%}
+    </select>
+    <table class="table table-sm table-striped">
+        <thead><tr><th scope="col">Ramadan</th><th scope="col">{{ site.data.labels.date[page.lang] }}</th><th scope="col">Ftour</th></tr></thead>
+        <tbody></tbody>
+    </table>
+</div>
+<h2>Tous les jours, dans les grandes villes</h2>
+<div class="table-responsive">
+    <table class="table table-sm table-striped">
+        <thead><tr><th scope="col">Jour</th>{%- for city in ftour.cities -%}{%- if city.main -%}<th scope="col">{{ city[page.lang] }}</th>{%- endif -%}{%- endfor -%}</tr></thead>
+        <tbody>
+            {%- for date in dates -%}
+                {%- assign index = forloop.index0 -%}
+                <tr><td>{{ date }}</td>{%- for city in ftour.cities -%}{%- if city.main -%}<td>{{ city.times[index] }}</td>{%- endif -%}{%- endfor -%}</tr>
+            {%- endfor -%}
+        </tbody>
+    </table>
+</div>
+<p class="small">Le premier jour du Ramadan est provisoire. S'il change d'un jour, les heures de chaque date restent valables.</p>
+<h2>Les autres villes</h2>
+{%- assign shown = "0,7,14,21" | split: "," -%}
+<div class="table-responsive">
+    <table class="table table-sm table-striped">
+        <thead><tr><th scope="col">Ville</th>{%- for item in shown -%}{%- assign index = item | plus: 0 -%}<th scope="col">{{ dates[index] }}</th>{%- endfor -%}<th scope="col">{{ dates.last }}</th></tr></thead>
+        <tbody>
+            {%- for city in ftour.cities -%}
+                {%- unless city.main -%}<tr><td>{{ city[page.lang] }}</td>{%- for item in shown -%}{%- assign index = item | plus: 0 -%}<td>{{ city.times[index] }}</td>{%- endfor -%}<td>{{ city.times.last }}</td></tr>{%- endunless -%}
+            {%- endfor -%}
+        </tbody>
+    </table>
+</div>
+<p>Horaires des administrations, voyages et conseils : <a href="/{{ page.lang }}/feries/{{ ftour.year }}/{{ site.data.ramadan[ftour.year].article }}.html">notre article sur le Ramadan {{ ftour.year }}</a>.</p>

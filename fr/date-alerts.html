@@ -1,0 +1,36 @@
+---
+lang: fr
+layout: default
+title: "Alerte : dates de l'Aïd et du Ramadan au Maroc"
+description: "Où en sont les dates du Ramadan et de l'Aïd en 2027 au Maroc ? Dates confirmées ou provisoires, soir de l'annonce et façons d'être prévenu."
+permalink: /fr/alerte-dates-aid-ramadan-maroc.html
+translation_key: date-alerts
+image: public-holidays-morocco.jpeg
+tools: true
+short: "Alerte Aïd et Ramadan"
+---
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead">Au Maroc, les dates religieuses sont confirmées au dernier moment, après l'observation de la lune. Voici où en est chaque date, et comment être prévenu.</p>
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead><tr><th scope="col">Événement</th><th scope="col">{{ site.data.labels.date[page.lang] }}</th><th scope="col">Statut</th><th scope="col">Annonce attendue</th></tr></thead>
+        <tbody>
+            {%- for row in site.data.alerts[page.lang] -%}
+                <tr><td><a href="{{ row.url }}">{{ row.name }}</a></td><td>{{ row.date }}</td><td>{% if row.confirmed %}<strong>Confirmée</strong>{% else %}Provisoire{% endif %}</td><td>{% if row.confirmed %}–{% else %}{{ row.evening }}{% endif %}</td></tr>
+            {%- endfor -%}
+        </tbody>
+    </table>
+</div>
+<p class="small">L'annonce vient du ministère des Habous et des Affaires islamiques, le soir indiqué. Ce soir peut bouger d'un jour si le mois précédent commence plus tôt ou plus tard.</p>
+<h2>Comment être prévenu ?</h2>
+{%- if site.alerts.whatsapp or site.alerts.email -%}
+    <p class="d-flex flex-wrap gap-2">
+        {%- if site.alerts.whatsapp -%}<a class="btn btn-success" href="{{ site.alerts.whatsapp }}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Suivre notre chaîne WhatsApp</a>{%- endif -%}
+        {%- if site.alerts.email -%}<a class="btn btn-outline-dark" href="{{ site.alerts.email }}" target="_blank" rel="noopener"><i class="bi bi-envelope"></i> Recevoir un email</a>{%- endif -%}
+    </p>
+{%- endif -%}
+<h3 class="h5">Dans le calendrier de votre téléphone</h3>
+<p>Ajoutez les jours fériés à votre téléphone. Quand une date est confirmée, nous la corrigeons et votre calendrier se met à jour seul. La mise à jour peut prendre jusqu'à un jour : pour l'Aïd al-Fitr, annoncé très peu de temps avant, elle peut arriver trop tard. Le début du Ramadan n'est pas dans ce calendrier.</p>
+{%- include calendar_download.html -%}
+<h3 class="h5">Avec un lecteur de flux (RSS)</h3>
+<p>Notre flux publie un message pour chaque date confirmée, y compris le début du Ramadan : <a href="{{ site.data.alert_feeds[page.lang] }}">flux des dates confirmées</a>.</p>

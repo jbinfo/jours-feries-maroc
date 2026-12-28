@@ -1,4 +1,5 @@
-{%- assign pageUrl = site.url | append: page.url -%}
+{%- assign pagePath = page.canonical | default: page.url -%}
+{%- assign pageUrl = site.url | append: pagePath -%}
 {%- assign language = site.locales[page.lang] | replace: '_', '-' -%}
 {%- assign headline = include.title | strip | replace: '&#39;', "'" | replace: '&apos;', "'" | replace: '&quot;', '"' | replace: '&amp;', '&' -%}
 {%- assign summary = include.description | strip | replace: '&#39;', "'" | replace: '&apos;', "'" | replace: '&quot;', '"' | replace: '&amp;', '&' -%}
@@ -13,13 +14,14 @@
 <script type="application/ld+json">
     {"@context":"https://schema.org","@graph":[
     {%- if page.layout == 'post' or page.layout == 'holiday' -%}
-        {"@type":"Article","@id":"{{ pageUrl }}#article","isPartOf":{"@id":"{{ pageUrl }}"},"mainEntityOfPage":{"@id":"{{ pageUrl }}"},"headline":{{ headline | jsonify }},"description":{{ summary | jsonify }},"author":{"@id":"{{ site.url }}/#organization"},"publisher":{"@id":"{{ site.url }}/#organization"}{%- if include.imgUrl -%},"image":{"@id":"{{ pageUrl }}#primaryimage"}{%- endif -%},"inLanguage":"{{ language }}"{{ dates }}},
+        {"@type":"Article","@id":"{{ pageUrl }}#article","isPartOf":{"@id":"{{ pageUrl }}"},"mainEntityOfPage":{"@id":"{{ pageUrl }}"},"headline":{{ headline | jsonify }},"description":{{ summary | jsonify }},"author":{"@id":"{{ site.url }}/#author"},"publisher":{"@id":"{{ site.url }}/#organization"}{%- if include.imgUrl -%},"image":{"@id":"{{ pageUrl }}#primaryimage"}{%- endif -%},"inLanguage":"{{ language }}"{{ dates }}},
     {%- endif -%}
     {"@type":"{{ pageType }}","@id":"{{ pageUrl }}","url":"{{ pageUrl }}","name":{{ headline | jsonify }},"description":{{ summary | jsonify }},"isPartOf":{"@id":"{{ site.url }}/#website"}{%- if include.imgUrl -%},"primaryImageOfPage":{"@id":"{{ pageUrl }}#primaryimage"}{%- endif -%},"inLanguage":"{{ language }}"{{ dates }}},
     {%- if include.imgUrl -%}
         {"@type":"ImageObject","@id":"{{ pageUrl }}#primaryimage","url":"{{ include.imgUrl }}","contentUrl":"{{ include.imgUrl }}","caption":{{ headline | jsonify }},"inLanguage":"{{ language }}"},
     {%- endif -%}
     {"@type":"WebSite","@id":"{{ site.url }}/#website","url":"{{ site.url }}/","name":"{{ site.name }}","publisher":{"@id":"{{ site.url }}/#organization"},"inLanguage":["fr-FR","ar-MA","en-US"]},
+    {"@type":"Person","@id":"{{ site.url }}/#author","name":"{{ site.author.name }}","url":"{{ site.url }}/{{ page.lang }}/about.html"},
     {"@type":"Organization","@id":"{{ site.url }}/#organization","name":"{{ site.name }}","url":"{{ site.url }}/","logo":{"@type":"ImageObject","url":"{{ site.url }}/assets/favicon.png","width":512,"height":512},"sameAs":["https://www.facebook.com/joursferiesmaroc","https://www.linkedin.com/company/jours-feries-maroc","https://www.pinterest.com/joursferiesmaroc","https://x.com/FeriesMa"]}
     ]}
 </script>

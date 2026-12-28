@@ -1,0 +1,56 @@
+---
+lang: fr
+layout: default
+title: "Calcul des jours ouvrables au Maroc et des meilleurs congés"
+description: "Calculez les jours de travail entre deux dates au Maroc, sans les week-ends ni les jours fériés, et trouvez les meilleures dates pour poser vos congés en 2027."
+permalink: /fr/calcul-jours-ouvrables-maroc.html
+translation_key: working-days
+image: public-holidays-morocco.jpeg
+tools: true
+short: "Jours ouvrables et congés"
+---
+{%- assign tool = site.data.tool[page.lang] -%}
+{%- assign labels = site.data.labels -%}
+{%- assign year = site.data.ftour.year -%}
+{%- assign workdays = site.data.working_days[year] -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead">Choisissez deux dates : le résultat enlève les jours de repos et les jours fériés du Maroc.</p>
+<h2>Jours de travail entre deux dates</h2>
+<form class="row g-3 mb-4" data-tool="working-days">
+    <div class="col-6 col-md-3"><label class="form-label" for="first">Du</label><input class="form-control" type="date" id="first" name="first" value="{{ year }}-01-01" min="{{ tool.first_day }}" max="{{ tool.last_day }}"></div>
+    <div class="col-6 col-md-3"><label class="form-label" for="last">Au</label><input class="form-control" type="date" id="last" name="last" value="{{ year }}-12-31" min="{{ tool.first_day }}" max="{{ tool.last_day }}"></div>
+    <div class="col-6 col-md-3"><label class="form-label" for="sector1">Secteur</label><select class="form-select" id="sector1" name="sector"><option value="public">Public</option><option value="private">Privé</option></select></div>
+    <div class="col-6 col-md-3"><label class="form-label" for="week1">Semaine de travail</label><select class="form-select" id="week1" name="week"><option value="5">Lundi à vendredi</option><option value="6">Lundi à samedi</option></select></div>
+    <div class="col-12"><div class="alert alert-warning mb-0" data-result aria-live="polite"></div></div>
+</form>
+<h2>Quand poser mes congés en {{ year }} ?</h2>
+<p>Indiquez vos jours de congé : vous obtenez les cinq plus longues périodes de repos qui utilisent un jour férié. Chaque période compte séparément.</p>
+<form class="row g-3 mb-4" data-tool="leave" data-first="{{ year }}-01-01" data-last="{{ year }}-12-31">
+    <div class="col-12 col-md-3"><label class="form-label" for="leave">Jours de congé</label><input class="form-control" type="number" id="leave" name="leave" value="3" min="1" max="15"></div>
+    <div class="col-6 col-md-3"><label class="form-label" for="sector2">Secteur</label><select class="form-select" id="sector2" name="sector"><option value="public">Public</option><option value="private">Privé</option></select></div>
+    <div class="col-6 col-md-3"><label class="form-label" for="week2">Semaine de travail</label><select class="form-select" id="week2" name="week"><option value="5">Lundi à vendredi</option><option value="6">Lundi à samedi</option></select></div>
+    <div class="col-12" data-result aria-live="polite"></div>
+</form>
+{%- include tools_data.html all=true -%}
+<p class="small">{{ labels.provisional_note[page.lang] }}</p>
+<p class="small">Dans le privé, le calcul compte un seul jour pour l'Aïd al-Mawlid. Certaines entreprises donnent le deuxième. Votre contrat ou votre convention collective peut prévoir d'autres jours. Ce calcul est une aide : pour un délai légal ou une paie, vérifiez avec votre employeur.</p>
+<h2>Jours de travail par mois en {{ year }}</h2>
+<p>Pour une semaine du lundi au vendredi.</p>
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead><tr><th scope="col">Mois</th><th scope="col">{{ labels.public[page.lang] }}</th><th scope="col">{{ labels.private[page.lang] }}</th></tr></thead>
+        <tbody>
+            {%- for row in workdays.months -%}
+                {%- assign index = row.number | minus: 1 -%}
+                {%- assign monthPage = site.data.months[page.lang] | where: "number", row.number | first -%}
+                {%- assign monthName = site.data.month_names[page.lang][index] | capitalize -%}
+                <tr><td>{% if monthPage %}<a href="{{ monthPage.url }}">{{ monthName }}</a>{% else %}{{ monthName }}{% endif %}</td><td>{{ row.public }}</td><td>{{ row.private }}</td></tr>
+            {%- endfor -%}
+            <tr><th scope="row">Total</th><th>{{ workdays.public }}</th><th>{{ workdays.private }}</th></tr>
+        </tbody>
+    </table>
+</div>
+<h2>Jours ouvrables ou jours ouvrés ?</h2>
+<p>On appelle souvent <strong>jours ouvrés</strong> les jours réellement travaillés, du lundi au vendredi, et <strong>jours ouvrables</strong> tous les jours sauf le repos hebdomadaire et les jours fériés, donc souvent du lundi au samedi. Le calculateur fait les deux : changez la semaine de travail.</p>
+{%- assign sourceKeys = "maroc,mmsp,bdj" | split: "," -%}
+{%- include official_sources.html keys=sourceKeys -%}

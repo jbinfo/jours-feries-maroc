@@ -9,36 +9,29 @@ startDate: 2027-01-14
 endDate: 2027-01-14
 celebrate_effects: true
 ---
-### Amazigh New Year 2977: A Cultural Celebration in Morocco
+{%- assign year = page.startDate | date: "%Y" | plus: 0 -%}
+{%- assign amazigh = year | plus: 950 -%}
 
-The Amazigh New Year, marking the year 2977 in the traditional Amazigh calendar, is a significant cultural event in Morocco. Celebrated each year in mid-January, it highlights the deep-rooted history, traditions, and identity of the Amazigh people, who have inhabited North Africa for thousands of years. This celebration, also known as **Yennayer**, has grown in importance, and since 2024 it has been an official public holiday in Morocco, a reflection of the country’s appreciation for its rich Amazigh heritage.
+## What year is it in the Amazigh calendar?
 
-### When is the Celebration?
+January 14, {{ year }} starts **the Amazigh year {{ amazigh }}**. Until January 13, it is still {{ amazigh | minus: 1 }}. To find the Amazigh year, add 950 to the current year.
 
-The Amazigh New Year is officially celebrated on **January 14** every year in Morocco. This date corresponds to the beginning of the agricultural year, rooted in a traditional farming calendar. The celebration is symbolic of a new season of growth and abundance, a wish for good harvests, prosperity, and well-being in the year to come.
+The count starts when the pharaoh Sheshonq I, who was of Libyan origin, took the throne of Egypt around 950 BC. It was proposed around 1980 by supporters of Amazigh (Berber) culture. [More about the Amazigh year](/en/feries/2025/what-year-is-it-in-the-amazigh-calendar.html).
 
-### Traditions and Events
+## Since when is it a public holiday in Morocco?
 
-The Amazigh New Year is rich in cultural customs and rituals that are passed down through generations. Although these traditions can vary from region to region, they all share a common theme of celebrating nature, family, and community.
+On May 3, 2023, the Royal Office announced King Mohammed VI's decision to make it an official paid holiday. The first day off was January 14, 2024.
 
-1. **Agricultural Rituals**: In rural areas, particularly in the Atlas Mountains and Berber villages, this day is a time for giving thanks to the earth and praying for a successful farming season. 
+## Why January 14 and not January 12?
 
-2. **Traditional Attire**: People dress in their finest Amazigh clothing during the celebrations. Women wear vibrant, colorful garments adorned with silver jewelry, which often holds symbolic meaning, while men typically wear traditional robes or djellabas.
+Yennayer is the first month of the farming calendar, which follows the old Julian calendar. That calendar is now 13 days behind ours, so its January 1 falls on January 14. Algeria celebrates Yennayer on January 12.
 
-3. **Music and Dance**: Music and dance play a central role in the celebrations. The lively rhythms of Amazigh music accompany traditional dances such as **Ahidous** and **Ahwash**, where groups of men and women perform in circles, clapping and chanting to the beat of drums and tambourines.
+## How do people celebrate Yennayer?
 
-4. **Family Gatherings**: Much like other cultural holidays, family is at the heart of the Amazigh New Year. Relatives come together to share meals, exchange stories, and celebrate the arrival of the new year. The warmth of these gatherings strengthens community ties and reinforces cultural identity.
+It is mostly a family day, built around a meal:
 
-### Dishes Served on Yennayer
+- **tagoula**, a thick cereal porridge served with butter, honey or argan oil. Some families hide a date stone in it: whoever finds it will be lucky all year;
+- **couscous with seven vegetables**;
+- pancakes, dried fruit and mint tea.
 
-Food is an integral part of the Amazigh New Year, with special dishes prepared to mark the occasion. Traditional meals vary by region, but the following dishes are commonly served:
-
-- **Tagoula** (or **Takla**) is a type of porridge made from barley or wheat. This dish is often mixed with butter and sometimes topped with olive oil or honey. It is a symbolic meal representing prosperity and fertility.
-- **Couscous**: The quintessential Moroccan dish is a staple of the celebration, often prepared with seven different vegetables to signify good fortune. In some households, couscous is made with dried meat or chicken, served as a hearty meal for the family.
-- **Desserts**: Sweet treats such as **Rfissa** or **Baghrir** (Moroccan pancakes) may be served with honey or butter. These dishes are enjoyed during family gatherings and add a festive touch to the meal.
-
-### Official Recognition of Yennayer
-
-On May 3, 2023, the Royal Office announced King Mohammed VI’s decision to make the Amazigh New Year an official paid holiday. It was first observed as a day off on January 14, 2024. This is a significant milestone in recognizing the cultural importance of the Amazigh community, which makes up a large portion of Morocco's population. The decision to make this day a national holiday has been celebrated as a step toward greater inclusion of Amazigh traditions and values in the broader Moroccan cultural landscape.
-
-The Amazigh New Year, 2977 in the Amazigh calendar, is a celebration that honors the ancient traditions of the Amazigh people, blending agricultural rites, community, and cultural pride. With its recognition as an official public holiday in Morocco, this day serves as a reminder of the country's rich multicultural identity and its commitment to preserving and celebrating its diverse heritage.
+People dance the ahwash in the Souss region and the ahidous in the Middle Atlas. To wish someone a happy new year, say **"Asseggas ameggaz"**.

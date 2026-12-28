@@ -8,18 +8,18 @@ permalink: /fr/feries/fete-de-la-jeunesse.html
 startDate: 2027-08-21
 endDate: 2027-08-21
 ---
-### La Journée de la Jeunesse au Maroc 2027 : Célébration de l'Avenir
+{%- assign year = page.startDate | date: "%Y" | plus: 0 -%}
 
-**Date de la Célébration**  
-En 2027, la Journée de la Jeunesse au Maroc sera célébrée le 21 août. Cette journée revêt une importance particulière, mettant en avant le rôle essentiel des jeunes dans le développement du pays, tout en soulignant leurs contributions et leurs aspirations.
+## Pourquoi le 21 août ?
 
-**Festivités et Événements**  
-La Journée de la Jeunesse est marquée par une multitude d'activités organisées à travers le Maroc. Les autorités locales et les organisations non gouvernementales collaborent pour engager les jeunes dans des événements significatifs. Des villes comme Rabat, Casablanca et Marrakech se transforment en centres vibrants de célébration, avec des festivals culturels, des compétitions sportives et des ateliers éducatifs visant à renforcer les compétences et encourager l'engagement civique. Des concerts mettant en avant des artistes locaux populaires sont également des moments forts, créant une atmosphère d'excitation et d'unité. En outre, des initiatives de service communautaire sont mises en place, permettant aux jeunes de contribuer à des causes sociales, ce qui renforce leur sentiment de responsabilité et d'appartenance à la communauté.
+Le 21 août est **l'anniversaire du roi Mohammed VI**, né en 1963. La date suit le roi qui règne : sous Hassan II, la Fête de la Jeunesse avait lieu le 9 juillet, jour de son anniversaire. En {{ year }}, le Roi fête ses {{ year | minus: 1963 }} ans.
 
-**Jour férié Officiel**  
-Le 21 août est reconnu comme un jour férié officiel au Maroc, permettant la fermeture des écoles, des universités et de nombreuses entreprises. Cette reconnaissance officielle souligne l'importance des jeunes dans le tissu social et économique du pays. La journée sert non seulement de célébration, mais aussi d'opportunité pour réfléchir aux défis auxquels fait face la jeunesse, tels que le chômage et les inégalités en matière d'éducation. Les responsables gouvernementaux abordent souvent ces problématiques lors d'événements publics, s'engageant à soutenir des initiatives qui responsabilisent les jeunes et favorisent leur développement.
+## Comment se passe cette journée ?
 
-**Perspective de la Génération du Millénaire**  
-Pour la génération du millénaire au Maroc, la Journée de la Jeunesse représente à la fois un espoir et un défi. Ayant grandi à une époque de progrès technologique rapide et de mondialisation, ces jeunes sont plus connectés que jamais. Ils ont accès à l'information, aux ressources et aux plateformes qui leur permettent d'exprimer leurs opinions et de susciter le changement. Cependant, ils doivent également faire face à des obstacles considérables, tels que des taux de chômage élevés et des attentes sociétales. De nombreux jeunes millénaires au Maroc plaident pour une plus grande inclusion, des réformes éducatives et des opportunités économiques. Ils sont de plus en plus vocales sur des questions pressantes comme le changement climatique et la justice sociale, poussant à des politiques qui reflètent leurs valeurs et leurs aspirations. À l'occasion de la Journée de la Jeunesse, cette génération ne célèbre pas seulement ses réalisations, mais réaffirme également son engagement à façonner un avenir qui correspond à sa vision d'un Maroc meilleur.
+La fête met les jeunes à l'honneur, avec des activités sportives et culturelles dans les villes et les colonies de vacances. La grâce royale est aussi accordée traditionnellement autour de cette date.
 
-En résumé, la Journée de la Jeunesse au Maroc est bien plus qu'une simple célébration ; elle incarne le dialogue continu entre le passé de la nation et son avenir, porté par les aspirations et l'énergie de sa jeunesse.
+Les écoles sont déjà en vacances d'été. Pour la rentrée, voyez les [vacances scolaires au Maroc](/fr/vacances-scolaires-maroc.html).
+
+## Deux jours fériés à la suite
+
+La veille, le 20 août, est aussi férié : c'est l'anniversaire de la [Révolution du Roi et du Peuple](/fr/feries/revolution-du-roi-et-du-peuple.html). Avec le [14 août](/fr/feries/allegeance-oued-eddahab.html), le mois d'août compte toujours au moins trois jours fériés.

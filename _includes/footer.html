@@ -75,6 +75,17 @@
                             </li>
                         </ol>
                     </nav>
+                    {%- assign toolKeys = "is-today,working-days,hijri-date,ftour-times,date-alerts,widget-page" | split: "," -%}
+                    <nav aria-label="{{ site.data.labels.tools[page.lang] }}">
+                        <ol class="breadcrumb small mb-0 mt-3">
+                            {%- for key in toolKeys -%}
+                                {%- assign toolPage = site.pages | where: "translation_key", key | where: "lang", page.lang | first -%}
+                                <li class="breadcrumb-item {% if page.lang == 'ar' %}breadcrumb-item-rtl{% endif %} small">
+                                    <a href="{{ toolPage.url }}"{% if page.url == toolPage.url %} aria-current="page"{% endif %}>{{ toolPage.short }}</a>
+                                </li>
+                            {%- endfor -%}
+                        </ol>
+                    </nav>
                 </div>
               </div>
         </div>

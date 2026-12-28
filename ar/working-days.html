@@ -1,0 +1,54 @@
+---
+lang: ar
+layout: default
+title: "حساب أيام العمل في المغرب وأفضل أوقات الإجازة"
+description: "احسب أيام العمل بين تاريخين في المغرب دون نهاية الأسبوع والعطل الرسمية، واعرف أفضل التواريخ لأخذ إجازتك سنة 2027."
+permalink: /ar/calcul-jours-ouvrables-maroc.html
+translation_key: working-days
+image: public-holidays-morocco.jpeg
+tools: true
+short: "أيام العمل والإجازة"
+---
+{%- assign tool = site.data.tool[page.lang] -%}
+{%- assign labels = site.data.labels -%}
+{%- assign year = site.data.ftour.year -%}
+{%- assign workdays = site.data.working_days[year] -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead">اختر تاريخين، وستحصل على عدد أيام العمل دون أيام الراحة والعطل الرسمية في المغرب.</p>
+<h2>أيام العمل بين تاريخين</h2>
+<form class="row g-3 mb-4" data-tool="working-days">
+    <div class="col-6 col-md-3"><label class="form-label" for="first">من</label><input class="form-control" type="date" id="first" name="first" value="{{ year }}-01-01" min="{{ tool.first_day }}" max="{{ tool.last_day }}"></div>
+    <div class="col-6 col-md-3"><label class="form-label" for="last">إلى</label><input class="form-control" type="date" id="last" name="last" value="{{ year }}-12-31" min="{{ tool.first_day }}" max="{{ tool.last_day }}"></div>
+    <div class="col-6 col-md-3"><label class="form-label" for="sector1">القطاع</label><select class="form-select" id="sector1" name="sector"><option value="public">العام</option><option value="private">الخاص</option></select></div>
+    <div class="col-6 col-md-3"><label class="form-label" for="week1">أسبوع العمل</label><select class="form-select" id="week1" name="week"><option value="5">من الاثنين إلى الجمعة</option><option value="6">من الاثنين إلى السبت</option></select></div>
+    <div class="col-12"><div class="alert alert-warning mb-0" data-result aria-live="polite"></div></div>
+</form>
+<h2>متى آخذ إجازتي سنة {{ year }}؟</h2>
+<p>أدخل عدد أيام إجازتك، وستظهر أطول خمس فترات راحة تستفيد من عطلة رسمية. وتحسب كل فترة على حدة.</p>
+<form class="row g-3 mb-4" data-tool="leave" data-first="{{ year }}-01-01" data-last="{{ year }}-12-31">
+    <div class="col-12 col-md-3"><label class="form-label" for="leave">عدد أيام الإجازة</label><input class="form-control" type="number" id="leave" name="leave" value="3" min="1" max="15"></div>
+    <div class="col-6 col-md-3"><label class="form-label" for="sector2">القطاع</label><select class="form-select" id="sector2" name="sector"><option value="public">العام</option><option value="private">الخاص</option></select></div>
+    <div class="col-6 col-md-3"><label class="form-label" for="week2">أسبوع العمل</label><select class="form-select" id="week2" name="week"><option value="5">من الاثنين إلى الجمعة</option><option value="6">من الاثنين إلى السبت</option></select></div>
+    <div class="col-12" data-result aria-live="polite"></div>
+</form>
+{%- include tools_data.html all=true -%}
+<p class="small">{{ labels.provisional_note[page.lang] }}</p>
+<p class="small">في القطاع الخاص، يحسب يوم واحد لعيد المولد النبوي، وتمنح بعض المقاولات اليوم الثاني. وقد ينص عقد الشغل أو الاتفاقية الجماعية على أيام أخرى. هذه الأداة للمساعدة فقط: في الآجال القانونية أو الأجور، تأكد من مشغلك.</p>
+<h2>أيام العمل في كل شهر سنة {{ year }}</h2>
+<p>لأسبوع عمل من الاثنين إلى الجمعة.</p>
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead><tr><th scope="col">الشهر</th><th scope="col">{{ labels.public[page.lang] }}</th><th scope="col">{{ labels.private[page.lang] }}</th></tr></thead>
+        <tbody>
+            {%- for row in workdays.months -%}
+                {%- assign index = row.number | minus: 1 -%}
+                {%- assign monthPage = site.data.months[page.lang] | where: "number", row.number | first -%}
+                {%- assign monthName = site.data.month_names[page.lang][index] | capitalize -%}
+                <tr><td>{% if monthPage %}<a href="{{ monthPage.url }}">{{ monthName }}</a>{% else %}{{ monthName }}{% endif %}</td><td>{{ row.public }}</td><td>{{ row.private }}</td></tr>
+            {%- endfor -%}
+            <tr><th scope="row">المجموع</th><th>{{ workdays.public }}</th><th>{{ workdays.private }}</th></tr>
+        </tbody>
+    </table>
+</div>
+{%- assign sourceKeys = "maroc,mmsp,bdj" | split: "," -%}
+{%- include official_sources.html keys=sourceKeys -%}

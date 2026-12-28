@@ -8,42 +8,26 @@ permalink: /en/feries/aid-al-wahda.html
 startDate: 2027-10-31
 endDate: 2027-10-31
 ---
+## What does Aid Al Wahda celebrate?
 
-## Aid Al Wahda: Morocco's New National Holiday of Unity and Territorial Integrity
+Aid Al Wahda, or **Unity Day**, is Morocco's newest national holiday. It celebrates national unity and the territorial integrity of the Kingdom.
 
-In view of the historic turning point in the national Cause process and mindful of the decisive developments brought about by Resolution 2797/2025 of the Security Council, which was the subject of the recent Speech addressed by His Majesty King Mohammed VI, may God assist and glorify Him, to His faithful people, it has been decided to proclaim October 31 of each year as a national holiday and an occasion on which His Majesty the King grants His pardon.
+The date recalls **October 31, 2025**, when the United Nations Security Council adopted Resolution 2797 on the Sahara.
 
-### A New Era for the Kingdom
+## Since when is it a public holiday?
 
-His Majesty the King, may God preserve Him, has graciously named this national holiday **"Aid Al Wahda"** (Unity Day), with all that it entails in terms of meanings and references to the national unity and the unshakable territorial integrity of the Kingdom. This holiday shall be a uniting national occasion for expressing attachment to the Kingdom's national sacred values and its legitimate rights.
+The Royal Office announced it on **November 4, 2025**: October 31 becomes a national holiday every year, and King Mohammed VI gives it the name Aid Al Wahda ([read the statement](https://maroc.ma/en/news/his-majesty-king-proclaims-october-31-unity-day-statement-royal-office)). So the first October 31 off work was in 2026.
 
-### Meaning and Symbolism
+## What does this holiday change?
 
-Aid Al Wahda marks a decisive moment in the history of modern Morocco. This day celebrates:
+- **The royal pardon:** the King can grant it on this occasion.
+- **Royal speeches:** they are set for [Throne Day](/en/feries/throne-day.html) and the opening of Parliament. The King keeps the right to address the people at any time.
+- **The Green March:** [November 6](/en/feries/green-march.html) is still a public holiday, celebrated as before but without a royal speech.
 
-- **National Unity**: A powerful symbol of cohesion among all Moroccans, from North to South, East to West
-- **Territorial Integrity**: International recognition of Moroccan sovereignty over its entire territory
-- **Royal Vision**: His Majesty's continued commitment to the Kingdom's progress and dignity
-- **Royal Pardon**: A tradition of forgiveness and reconciliation that strengthens social bonds
+## Is October 31 a day off in the private sector?
 
-### Reorganization of Official Occasions
+Yes, it is a public holiday in the public and private sectors. Six days later, November 6 is a public holiday too.
 
-It has also been decided that the Royal Speech will henceforth be delivered on two official occasions:
-- The first through the Speech on the glorious Throne Day
-- The second at the opening of Parliament
+## What does "Aid Al Wahda" mean?
 
-In doing so, His Majesty the King, as Commander of the Faithful and Head of State, reserves the right to address His faithful people at any time and on any occasion that His Majesty the King, may God preserve Him, deems appropriate.
-
-### Impact on Green March Celebrations
-
-Since the creation of this holiday, the Green March anniversary festivities proceed as usual, but without the Sovereign addressing a Speech to the Nation on that occasion, a practice that began with the fiftieth anniversary in 2025. This reflects the new structure of the Kingdom's official communications while preserving the historical importance of the Green March.
-
-### A Day of National Celebration
-
-Aid Al Wahda 2027 will be celebrated throughout the Kingdom with:
-- Official ceremonies in all cities
-- Cultural and patriotic activities
-- Moments of reflection on national achievements
-- Celebrations of unity in Moroccan diversity
-
-This national holiday continues the values that unite the Moroccan people around their King and nation, strengthening the bonds of solidarity and belonging to the homeland.
+In Arabic, *aid* (or *eid*) means "holiday" and *wahda* means "unity": عيد الوحدة. The name is also written Eid Al Wahda, Aid el Wahda or 3id al wahda.

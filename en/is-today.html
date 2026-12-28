@@ -1,0 +1,38 @@
+---
+lang: en
+layout: default
+title: "Is today a public holiday in Morocco? And tomorrow?"
+description: "Is today or tomorrow a public holiday in Morocco? Today's answer, the next public holiday and how long to wait, for the public and private sectors."
+permalink: /en/is-today-a-public-holiday-morocco.html
+translation_key: is-today
+image: public-holidays-morocco.jpeg
+tools: true
+short: "Holiday today?"
+---
+{%- assign tool = site.data.tool[page.lang] -%}
+{%- assign labels = site.data.labels -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead"><strong data-tool="today">{{ tool.today }}</strong></p>
+<p class="lead" data-tool="tomorrow">{{ tool.tomorrow }}</p>
+<p data-tool="next">{{ tool.next }}</p>
+{%- include tools_data.html -%}
+<h2>The next five days off</h2>
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead><tr><th scope="col">{{ labels.date[page.lang] }}</th><th scope="col">{{ labels.holiday[page.lang] }}</th><th scope="col">{{ labels.time_left[page.lang] }}</th></tr></thead>
+        <tbody data-tool="upcoming" data-count="5">
+            {%- for item in tool.upcoming -%}
+                <tr><td>{{ item.date }}</td><td>{{ item.holiday }}</td><td>{{ item.in }}</td></tr>
+            {%- endfor -%}
+        </tbody>
+    </table>
+</div>
+<p class="small">{{ labels.provisional_note[page.lang] }}</p>
+<h2>What is closed on a public holiday?</h2>
+<p>Government offices, banks and schools are closed. Hotels, transport and many shops operate. For <a href="/en/feries/eid-al-fitr.html">Eid al-Fitr</a> and <a href="/en/feries/eid-al-adha.html">Eid al-Adha</a>, many small shops close too.</p>
+<h2>Is it a day off in the private sector?</h2>
+<p>Yes, except for the second day of <a href="/en/feries/eid-al-mawlid.html">Eid al-Mawlid</a>: it is a day off in the public sector, and only in some private companies.</p>
+{%- include month_links.html -%}
+{%- assign sourceKeys = "maroc,mmsp,bdj" | split: "," -%}
+{%- include official_sources.html keys=sourceKeys -%}
+{%- include calendar_download.html -%}

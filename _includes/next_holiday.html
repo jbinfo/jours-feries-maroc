@@ -1,28 +1,8 @@
-{%- assign todayDate = 'now' | date: '%s' -%}
-{%- assign feries = site.feries | where:"lang",page.lang | sort: "startDate" -%}
-{%- assign nextHolidayFound = false -%}
-{%- for it in feries -%}
-    {%- assign startDate = it.startDate | date: '%s' -%}
-    {%- if startDate > todayDate and nextHolidayFound == false -%}
-        {%- assign nextHolidayFound = true -%}
-        <div class="alert alert-warning d-flex align-items-center alert-next-holiday" role="alert">
-            <div>
-                {%- if page.lang == 'fr' -%}
-                    <i class="bi bi-info-circle"></i> Le prochain jour férié au Maroc est:
-                    <a href="{{ it.url }}" title="{{ it.title }}" class="link-primary"><strong>{{ it.title }} {{ it.startDate | date: '%Y' }}</strong></a> - 
-                    <strong><time datetime="{{ it.startDate }}">{{ it.startDate | date: "%d / %m / %Y" }}</time></strong>
-                {%- endif -%}
-                {%- if page.lang == 'en' -%}
-                    <i class="bi bi-info-circle"></i> The next public holiday in Morocco is:
-                    <a href="{{ it.url }}" title="{{ it.title }}" class="link-primary"><strong>{{ it.title }} {{ it.startDate | date: '%Y' }}</strong></a> - 
-                    <strong><time datetime="{{ it.startDate }}">{{ it.startDate | date: "%b %d, %Y" }}</time></strong>
-                {%- endif -%}
-                {%- if page.lang == 'ar' -%}
-                    <i class="bi bi-info-circle"></i> العطلة الرسمية القادمة في المغرب هي:
-                    <a href="{{ it.url }}" title="{{ it.title }}" class="link-primary"><strong>{{ it.title }} {{ it.startDate | date: '%Y' }}</strong></a> - 
-                    <strong><time datetime="{{ it.startDate }}">{{ it.startDate | date: "%d / %m / %Y" }}</time></strong>
-                {%- endif -%}
-            </div>
-        </div>
-    {%- endif -%}
-{%- endfor -%}
+{%- comment -%}Is today a holiday, and the next one. Written by _plugins/tools.rb, then again by js/tools.js in the browser{%- endcomment -%}
+{%- assign tool = site.data.tool[page.lang] -%}
+{%- assign todayPage = site.pages | where: "translation_key", "is-today" | where: "lang", page.lang | first -%}
+<div class="alert alert-warning alert-next-holiday" role="status">
+    <p class="mb-1"><i class="bi bi-info-circle"></i> <span data-tool="today">{{ tool.today }}</span></p>
+    <p class="mb-0"><span data-tool="next">{{ tool.next }}</span> <a href="{{ todayPage.url }}" class="small">{% if page.lang == 'fr' %}Et demain ?{% elsif page.lang == 'en' %}And tomorrow?{% else %}وماذا عن الغد؟{% endif %}</a></p>
+</div>
+{%- include tools_data.html -%}

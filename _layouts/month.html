@@ -1,0 +1,85 @@
+---
+layout: default
+---
+{%- assign month = page.month -%}
+{%- assign labels = site.data.labels -%}
+{%- assign workdays = site.data.working_days[month.year].months | where: "number", month.number | first -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+{%- if month.rows.size == 0 -%}
+    <p class="lead">{% if page.lang == 'fr' %}Il n'y a pas de jour férié en {{ month.name }} {{ month.year }} au Maroc.{% elsif page.lang == 'en' %}There is no public holiday in Morocco in {{ month.name }} {{ month.year }}.{% else %}لا توجد عطلة رسمية في المغرب في شهر {{ month.name }} {{ month.year }}.{% endif %}</p>
+{%- elsif page.lang == 'fr' -%}
+    <p class="lead">En {{ month.name }} {{ month.year }}, le Maroc compte <strong>{{ month.public }} jour{% if month.public > 1 %}s{% endif %} férié{% if month.public > 1 %}s{% endif %}</strong> dans le public{% if month.private == month.public %} et dans le privé{% else %} et {{ month.private }} dans le privé{% endif %}.</p>
+{%- elsif page.lang == 'en' -%}
+    <p class="lead">In {{ month.name }} {{ month.year }}, Morocco has <strong>{{ month.public }} public holiday{% if month.public > 1 %}s{% endif %}</strong> in the public {% if month.private == month.public %}and private sectors{% else %}sector and {{ month.private }} in the private sector{% endif %}.</p>
+{%- else -%}
+    <p class="lead">عدد أيام العطل الرسمية في {{ month.name }} {{ month.year }}: <strong>{{ month.public }}</strong> في {% if month.private == month.public %}القطاعين العام والخاص{% else %}القطاع العام و<strong>{{ month.private }}</strong> في القطاع الخاص{% endif %}.</p>
+{%- endif -%}
+
+{%- if month.rows.size > 0 -%}
+    {%- include holiday_table.html year=month.year rows=month.rows -%}
+{%- endif -%}
+
+<div class="row">
+    <div class="col-md-7 col-lg-5">
+        <table class="table table-bordered text-center month-grid">
+            <caption class="caption-top text-center text-dark fw-bold">{{ month.name | capitalize }} {{ month.year }}</caption>
+            <thead>
+                <tr>{%- for name in month.day_names -%}<th scope="col"><abbr title="{{ name[0] }}" class="text-decoration-none">{{ name[1] }}</abbr></th>{%- endfor -%}</tr>
+            </thead>
+            <tbody>
+                {%- for week in month.grid -%}
+                    <tr>{%- for cell in week -%}<td{% if cell.holiday %} class="table-warning"{% elsif cell.rest %} class="table-light"{% endif %}>{% if cell.holiday %}<a href="{{ cell.url }}" title="{{ cell.holiday }}" class="fw-bold">{{ cell.day }}</a>{% else %}{{ cell.day }}{% endif %}</td>{%- endfor -%}</tr>
+                {%- endfor -%}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{%- if month.weekends.size > 0 -%}
+    <h2>{% if page.lang == 'fr' %}Y a-t-il un long week-end en {{ month.name }} {{ month.year }} ?{% elsif page.lang == 'en' %}Is there a long weekend in {{ month.name }} {{ month.year }}?{% else %}هل توجد نهاية أسبوع طويلة في {{ month.name }} {{ month.year }}؟{% endif %}</h2>
+    <p>{% if page.lang == 'fr' %}Oui, si vous travaillez du lundi au vendredi :{% elsif page.lang == 'en' %}Yes, if you work Monday to Friday:{% else %}نعم، إذا كنت تعمل من الاثنين إلى الجمعة:{% endif %}</p>
+    <ul>
+        {%- for item in month.weekends -%}
+            <li><strong>{{ item.date }}{% if item.provisional %}*{% endif %}</strong>{% if page.lang == 'fr' %} : {{ item.days }} jours de repos{% if item.leave_date %} en posant le {{ item.leave_date }}{% endif %}{% elsif page.lang == 'en' %}: {{ item.days }} days off{% if item.leave_date %} if you take {{ item.leave_date }} off{% endif %}{% else %}: {{ item.days }} أيام راحة{% if item.leave_date %} إذا أخذت إجازة يوم {{ item.leave_date }}{% endif %}{% endif %}{% if item.public_only %} ({{ labels.public_only[page.lang] }}){% endif %}</li>
+        {%- endfor -%}
+    </ul>
+{%- endif -%}
+
+{%- assign tool = site.pages | where: "translation_key", "working-days" | where: "lang", page.lang | first -%}
+<h2>{% if page.lang == 'fr' %}Combien de jours de travail en {{ month.name }} {{ month.year }} ?{% elsif page.lang == 'en' %}How many working days are there in {{ month.name }} {{ month.year }}?{% else %}كم عدد أيام العمل في {{ month.name }} {{ month.year }}؟{% endif %}</h2>
+<p>
+    {%- if page.lang == 'fr' -%}Pour une semaine du lundi au vendredi : <strong>{{ workdays.public }} jours</strong> dans le public{% if workdays.private == workdays.public %} et dans le privé{% else %} et {{ workdays.private }} dans le privé{% endif %}. <a href="{{ tool.url }}">Calculer entre deux dates</a>.
+    {%- elsif page.lang == 'en' -%}For a Monday to Friday week: <strong>{{ workdays.public }} days</strong> in the public {% if workdays.private == workdays.public %}and private sectors{% else %}sector and {{ workdays.private }} in the private sector{% endif %}. <a href="{{ tool.url }}">Count between two dates</a>.
+    {%- else -%}لأسبوع عمل من الاثنين إلى الجمعة: <strong>{{ workdays.public }} يوما</strong> في {% if workdays.private == workdays.public %}القطاعين العام والخاص{% else %}القطاع العام و{{ workdays.private }} يوما في القطاع الخاص{% endif %}. <a href="{{ tool.url }}">احسب أيام العمل بين تاريخين</a>.{%- endif -%}
+</p>
+
+{%- assign school = site.data.school[page.lang] -%}
+{%- assign schoolRows = "" -%}
+{%- capture schoolRows -%}
+    {%- for item in school.breaks -%}
+        {%- assign firstKey = item.first | date: "%Y-%-m" -%}{%- assign lastKey = item.last | date: "%Y-%-m" -%}{%- assign monthKey = month.year | append: "-" | append: month.number -%}
+        {%- if firstKey == monthKey or lastKey == monthKey -%}<li><strong>{{ item.short_date }}</strong> ({{ item.name | downcase }})</li>{%- endif -%}
+    {%- endfor -%}
+{%- endcapture -%}
+{%- if schoolRows != "" -%}
+    {%- assign schoolPage = site.pages | where: "translation_key", "school-holidays" | where: "lang", page.lang | first -%}
+    <h2>{% if page.lang == 'fr' %}Y a-t-il des vacances scolaires en {{ month.name }} {{ month.year }} ?{% elsif page.lang == 'en' %}Are there school holidays in {{ month.name }} {{ month.year }}?{% else %}هل توجد عطلة مدرسية في {{ month.name }} {{ month.year }}؟{% endif %}</h2>
+    <ul>{{ schoolRows }}</ul>
+    <p><a href="{{ schoolPage.url }}">{{ labels.school_holidays[page.lang] }} {{ school.year }}</a></p>
+{%- endif -%}
+
+<h2>{% if page.lang == 'fr' %}Jours fériés en {{ month.name }} les années passées{% elsif page.lang == 'en' %}Public holidays in {{ month.name }} in past years{% else %}عطل شهر {{ month.name }} في السنوات الماضية{% endif %}</h2>
+<div class="table-responsive">
+    <table class="table">
+        <thead><tr><th scope="col">{{ labels.year[page.lang] }}</th><th scope="col">{{ labels.holiday[page.lang] }}</th></tr></thead>
+        <tbody>
+            {%- for item in month.past -%}
+                <tr><th scope="row">{{ item.year }}</th><td>{% for row in item.rows %}{{ row.name }} ({{ row.date }}){% unless forloop.last %}{% if page.lang == 'ar' %}، {% else %}, {% endif %}{% endunless %}{% endfor %}{% if item.rows.size == 0 %}–{% endif %}</td></tr>
+            {%- endfor -%}
+        </tbody>
+    </table>
+</div>
+{%- include month_links.html -%}
+{%- assign sourceKeys = "maroc,mmsp,bdj" | split: "," -%}
+{%- include official_sources.html keys=sourceKeys -%}
+{%- include calendar_download.html -%}

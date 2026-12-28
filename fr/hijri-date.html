@@ -1,0 +1,35 @@
+---
+lang: fr
+layout: default
+title: "Date hégirienne aujourd'hui au Maroc"
+description: "La date hégirienne du jour au Maroc et le début de chaque mois musulman en 1448 et 1449, avec les dates confirmées et les dates provisoires."
+permalink: /fr/date-hegirienne-aujourdhui-maroc.html
+translation_key: hijri-date
+image: public-holidays-morocco.jpeg
+tools: true
+short: "Date hégirienne"
+---
+{%- assign tool = site.data.tool[page.lang] -%}
+{%- assign labels = site.data.labels -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead" data-tool="hijri">{{ tool.hijri }}</p>
+{%- include tools_data.html -%}
+<h2>Début des mois de l'hégire au Maroc</h2>
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead><tr><th scope="col">Mois</th><th scope="col">{{ labels.first_day_of[page.lang] }}</th><th scope="col">Statut</th></tr></thead>
+        <tbody>
+            {%- for row in tool.hijri_rows -%}
+                {%- unless row.over -%}<tr><td>{{ row.name }}</td><td>{{ row.date }}</td><td>{% if row.confirmed %}<strong>Confirmé</strong>{% else %}Provisoire{% endif %}</td></tr>{%- endunless -%}
+            {%- endfor -%}
+        </tbody>
+    </table>
+</div>
+<p class="small">Les dates provisoires viennent de nos calculs sur la visibilité du premier croissant. Elles peuvent changer d'un jour. Nous les corrigeons après l'annonce du ministère des Habous et des Affaires islamiques.</p>
+<h2>Pourquoi la date change-t-elle d'un pays à l'autre ?</h2>
+<p>Un mois de l'hégire commence quand le premier croissant de lune est vu, le soir du 29e jour. Le Maroc observe la lune sur son propre territoire. Le début du mois peut donc être décalé d'un jour par rapport à l'Arabie saoudite ou à la France.</p>
+<h2>Quand commence une journée de l'hégire ?</h2>
+<p>Au coucher du soleil, la veille au soir. Cette page suit l'usage du calendrier courant : elle change de date à minuit.</p>
+<h2>Quelles fêtes suivent ce calendrier ?</h2>
+<p><a href="/fr/feries/1er-moharram.html">1er Moharram</a>, <a href="/fr/feries/aid-al-mawlid.html">Aïd al-Mawlid</a>, <a href="/fr/feries/aid-al-fitr.html">Aïd al-Fitr</a> et <a href="/fr/feries/aid-al-adha.html">Aïd al-Adha</a> sont fériés. Le Ramadan suit aussi ce calendrier : voir les <a href="/fr/heure-ftour-ramadan-maroc.html">heures du ftour</a>.</p>
+{%- include calendar_download.html -%}

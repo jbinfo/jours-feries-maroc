@@ -11,6 +11,11 @@ permalink: /en/about.html
 
 Welcome to **Feries.ma**, your ultimate guide to public holidays and celebrations in Morocco! We are dedicated to providing accurate, up-to-date information about Morocco’s rich calendar of holidays, festivals, and significant events.
 
+### Who Is Behind Feries.ma?
+**Lhassan Baazzi** is the author of Feries.ma. The site is made in Casablanca. It is independent: it is not a website of the Moroccan government.
+
+Found a mistake or a wrong date? Write to [contact@feries.ma](mailto:contact@feries.ma).
+
 ### Our Mission
 At Feries.ma, our mission is to make planning your year easier by giving you a comprehensive resource for all public holidays in Morocco. Whether you're organizing personal plans, family activities, or business schedules, our platform ensures you have all the information you need at your fingertips.
 

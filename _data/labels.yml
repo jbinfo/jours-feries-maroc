@@ -1,3 +1,13 @@
+days_off:   { fr: "Jours de repos", en: "Days off", ar: "أيام الراحة" }
+leave:      { fr: "Congé à poser", en: "Leave to take", ar: "الإجازة اللازمة" }
+long_weekend: { fr: "Long week-end", en: "Long weekend", ar: "نهاية أسبوع طويلة" }
+public_only: { fr: "public et certaines entreprises", en: "public sector and some companies", ar: "القطاع العام وبعض المقاولات" }
+provisional_short: { fr: "* Date provisoire, selon la lune.", en: "* Provisional date, depending on the moon.", ar: "* تاريخ مؤقت حسب رؤية الهلال." }
+by_month:   { fr: "Jours fériés par mois", en: "Public holidays by month", ar: "العطل حسب الشهور" }
+tools:      { fr: "Outils", en: "Tools", ar: "أدوات" }
+time_left:  { fr: "Dans combien de temps", en: "Time left", ar: "المدة المتبقية" }
+by:         { fr: "Par", en: "By", ar: "بقلم" }
+all_dates:  { fr: "Toutes les dates", en: "All the dates of", ar: "جميع العطل الرسمية سنة" }
 date:       { fr: "Date", en: "Date", ar: "التاريخ" }
 holiday:    { fr: "Fête", en: "Holiday", ar: "العيد" }
 public:     { fr: "Secteur public", en: "Public sector", ar: "القطاع العام" }
@@ -33,3 +43,4 @@ source:     { fr: "Source", en: "Source", ar: "المصدر" }
 moroccan_schools: { fr: "Écoles marocaines", en: "Moroccan schools", ar: "المدارس المغربية" }
 all_international: { fr: "Toutes les écoles internationales", en: "All international schools", ar: "كل المدارس الدولية" }
 international_schools: { fr: "Mission française et écoles internationales", en: "French, American and British schools", ar: "البعثة الفرنسية والمدارس الدولية" }
+first_day_of: { fr: "Premier jour", en: "First day", ar: "اليوم الأول" }

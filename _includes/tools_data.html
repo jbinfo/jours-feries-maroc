@@ -1,0 +1,3 @@
+{%- comment -%}Data of js/tools.js. include.all: every known year, for the calculator{%- endcomment -%}
+{%- assign tool = site.data.tool[page.lang] -%}
+<script type="application/json" id="tools-data">{% if include.all %}{{ tool.json_all }}{% else %}{{ tool.json }}{% endif %}</script>

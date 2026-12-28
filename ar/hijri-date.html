@@ -1,0 +1,35 @@
+---
+lang: ar
+layout: default
+title: "التاريخ الهجري اليوم في المغرب"
+description: "التاريخ الهجري اليوم في المغرب وبداية كل شهر هجري سنتي 1448 و1449، مع التواريخ المؤكدة والمؤقتة."
+permalink: /ar/date-hegirienne-aujourdhui-maroc.html
+translation_key: hijri-date
+image: public-holidays-morocco.jpeg
+tools: true
+short: "التاريخ الهجري"
+---
+{%- assign tool = site.data.tool[page.lang] -%}
+{%- assign labels = site.data.labels -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead" data-tool="hijri">{{ tool.hijri }}</p>
+{%- include tools_data.html -%}
+<h2>بداية الشهور الهجرية في المغرب</h2>
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead><tr><th scope="col">الشهر</th><th scope="col">{{ labels.first_day_of[page.lang] }}</th><th scope="col">الحالة</th></tr></thead>
+        <tbody>
+            {%- for row in tool.hijri_rows -%}
+                {%- unless row.over -%}<tr><td>{{ row.name }}</td><td>{{ row.date }}</td><td>{% if row.confirmed %}<strong>مؤكد</strong>{% else %}مؤقت{% endif %}</td></tr>{%- endunless -%}
+            {%- endfor -%}
+        </tbody>
+    </table>
+</div>
+<p class="small">حسبنا التواريخ المؤقتة اعتمادا على إمكانية رؤية الهلال، وقد تتغير بيوم واحد. ونصححها بعد إعلان وزارة الأوقاف والشؤون الإسلامية.</p>
+<h2>لماذا يختلف التاريخ الهجري من بلد إلى آخر؟</h2>
+<p>يبدأ الشهر الهجري حين تثبت رؤية الهلال مساء اليوم التاسع والعشرين. ويراقب المغرب الهلال من ترابه الوطني، لذلك قد تختلف بداية الشهر بيوم واحد عن السعودية أو أوروبا.</p>
+<h2>متى يبدأ اليوم الهجري؟</h2>
+<p>عند غروب شمس اليوم السابق. أما هذه الصفحة فتغير التاريخ عند منتصف الليل، كما في التقويم العادي.</p>
+<h2>ما هي الأعياد التي تتبع هذا التقويم؟</h2>
+<p><a href="/ar/feries/islamic-new-year.html">فاتح محرم</a> و<a href="/ar/feries/aid-al-mawlid.html">عيد المولد النبوي</a> و<a href="/ar/feries/eid-al-fitr.html">عيد الفطر</a> و<a href="/ar/feries/eid-al-adha.html">عيد الأضحى</a> كلها أيام عطلة. ويتبعه رمضان أيضا: اطلع على <a href="/ar/heure-ftour-ramadan-maroc.html">أوقات الإفطار</a>.</p>
+{%- include calendar_download.html -%}
