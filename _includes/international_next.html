@@ -1,0 +1,23 @@
+{%- comment -%}Current or next break of every foreign school{%- endcomment -%}
+{%- assign labels = site.data.labels -%}
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr><th scope="col">{{ labels.school[page.lang] }}</th><th scope="col">{{ labels.next_break[page.lang] }}</th><th scope="col">{{ labels.back_to_class[page.lang] }}</th></tr>
+        </thead>
+        <tbody>
+            {%- for group in site.data.international[page.lang] -%}
+                {%- for school in group.schools -%}
+                    <tr>
+                        <th scope="row"><a href="#{{ school.id }}">{{ school.name }}</a></th>
+                        {%- if school.next -%}
+                            <td>{{ school.next.name }}{% if page.lang == 'fr' %} :{% else %}:{% endif %} {{ school.next.date }}{% if school.next.provisional %}*{% endif %}</td><td>{{ school.next.back }}{% if school.next.provisional %}*{% endif %}</td>
+                        {%- else -%}
+                            <td>{{ labels.last_day[page.lang] }}{% if page.lang == 'fr' %} :{% else %}:{% endif %} {{ school.end }}</td><td>–</td>
+                        {%- endif -%}
+                    </tr>
+                {%- endfor -%}
+            {%- endfor -%}
+        </tbody>
+    </table>
+</div>

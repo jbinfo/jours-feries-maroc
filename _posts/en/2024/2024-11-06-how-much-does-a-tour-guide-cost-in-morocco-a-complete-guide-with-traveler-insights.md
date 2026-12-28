@@ -20,7 +20,7 @@ translation_key: tour-guide-cost
 - **Length:** half a day, a full day or a trip of several days.
 - **Language:** French and English are common. A guide who speaks German, Italian or Japanese is harder to find and costs more.
 - **Season:** in spring, in autumn and around New Year, good guides are booked in advance.
-- **Public holidays:** during [Eid al-Fitr](/en/feries/2027/aid-al-fitr.html) and [Eid al-Adha](/en/feries/2027/aid-al-adha.html), many guides stay with their families and some shops are closed.
+- **Public holidays:** during [Eid al-Fitr](/en/feries/eid-al-fitr.html) and [Eid al-Adha](/en/feries/eid-al-adha.html), many guides stay with their families and some shops are closed.
 
 ## City guide or day trip: two different prices
 

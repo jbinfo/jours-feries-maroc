@@ -9,7 +9,7 @@ description: "Ce qui est ouvert et fermé au Maroc le 18 novembre, fête de l'In
 permalink: /fr/feries/2024/:title:output_ext
 image: peaceful-morocco-urban-city.jpeg
 ---
-Le Maroc célèbre la [fête de l'Indépendance](/fr/feries/2027/fete-de-lindependance.html) chaque année le **18 novembre**. Voici ce qui ferme, ce qui reste ouvert, et un itinéraire d'une semaine dans six villes si vous êtes sur place à cette période.
+Le Maroc célèbre la [fête de l'Indépendance](/fr/feries/fete-de-lindependance.html) chaque année le **18 novembre**. Voici ce qui ferme, ce qui reste ouvert, et un itinéraire d'une semaine dans six villes si vous êtes sur place à cette période.
 
 ## Ce qui est ouvert le 18 novembre
 

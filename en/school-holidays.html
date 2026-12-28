@@ -1,0 +1,40 @@
+---
+lang: en
+layout: default
+title: "Morocco School Holidays 2026-2027: Official Dates"
+description: "Dates of the 2026-2027 school holidays in Morocco: January, March and May 2027 breaks, days without school, end of classes and exams, from the ministry."
+permalink: /en/morocco-school-holidays.html
+translation_key: school-holidays
+image: public-holidays-morocco.jpeg
+---
+{%- assign school = site.data.school.en -%}
+{%- assign mayBreak = school.breaks.last -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+{%- if school.next -%}
+<p class="lead">{% if school.next.now %}Schools are on holiday now{% else %}Next school holiday{% endif %}: <strong>{{ school.next.date }}</strong> ({{ school.next.name | downcase }}). Classes start again on {{ school.next.back }}.</p>
+{%- else -%}
+<p class="lead">The {{ school.year }} breaks are over. Classes end on <strong>{{ school.classes_end }}</strong>.</p>
+{%- endif -%}
+<h2>The five school breaks</h2>
+<p>Each break lasts eight days, first and last day included.</p>
+{%- include school_breaks.html -%}
+<h2>Public holidays without school</h2>
+{%- include school_days_off.html -%}
+<p class="small">* Provisional date. The ministry sets these days in the Islamic calendar: 29 Ramadan to 2 Shawwal for Eid al-Fitr (3 or 4 days), 9 to 11 Dhu al-Hijja for Eid al-Adha, and 1 Moharram. We converted them using the expected dates, which can move by a day.</p>
+<h2>In May, the break runs into Eid al-Adha</h2>
+<p>The May break starts on May {{ mayBreak.first | date: '%-d' }}. If Eid falls on the expected date, pupils are off until May {{ school.adha.last | date: '%-d' }} and go back on {{ school.adha.back }}. Families travel at that time, so book trains, buses and hotels early.</p>
+<h2>First and last day of classes</h2>
+<ul>
+    <li><strong>Classes started:</strong> {{ school.classes_start }}.</li>
+    <li><strong>Last day for the 2nd year of the baccalaureate:</strong> {{ school.classes_end_bac }}.</li>
+    <li><strong>Last day for all other levels:</strong> {{ school.classes_end }}. The summer holidays follow.</li>
+</ul>
+<h2>Exam dates in 2027</h2>
+{%- include school_exams.html -%}
+<h2>Which schools follow these dates?</h2>
+<p>These are the dates of the Ministry of National Education for preschool, primary and secondary schools. Moroccan private schools generally follow the same calendar. Foreign schools have their own: see the <a href="/en/international-school-holidays-morocco.html">holidays of the French, American, British and Spanish schools</a>.</p>
+<p>The start of the next school year, in September 2027, is not in this text yet. We will add it here once it is published.</p>
+{%- assign sourceKeys = "men" | split: "," -%}
+{%- include official_sources.html keys=sourceKeys -%}
+<p>For days off at work, see the <a href="/en/feries/2027/">2027 public holidays in the public and private sectors</a>.</p>
+{%- include calendar_download.html -%}

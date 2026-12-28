@@ -3,8 +3,8 @@ lang: fr
 layout: post
 year: 2025
 holiday_link: anniversaire-de-la-marche-verte
-title: "Quelle est l'année amazighe actuelle ?"
-description: "L'année amazighe change le 14 janvier au Maroc : ajoutez 950 à l'année grégorienne. L'an 2977 commence le jeudi 14 janvier 2027."
+title: "Année amazighe 2027 : l'an 2977 commence le 14 janvier"
+description: "Yennayer 2977 tombe le jeudi 14 janvier 2027 au Maroc. Pour trouver l'année amazighe, ajoutez 950 à l'année grégorienne."
 permalink: /fr/feries/2025/:title:output_ext
 image: nouvel-an-amazigh-2027.webp
 translation_key: amazigh-calendar-year
@@ -41,4 +41,4 @@ Pour souhaiter une bonne année : **Asggas ameggaz !**
 
 ## Un jour férié payé
 
-Le Cabinet royal a annoncé le 3 mai 2023 que le Nouvel An amazigh devenait un jour férié national officiel et payé. Il a été chômé pour la première fois le 14 janvier 2024. Il concerne le secteur public et le secteur privé. Le détail et les textes officiels sont sur la page [Nouvel An amazigh 2027](/fr/feries/2027/nouvel-an-amazigh.html).
+Le Cabinet royal a annoncé le 3 mai 2023 que le Nouvel An amazigh devenait un jour férié national officiel et payé. Il a été chômé pour la première fois le 14 janvier 2024. Il concerne le secteur public et le secteur privé. Le détail et les textes officiels sont sur la page [Nouvel An amazigh 2027](/fr/feries/nouvel-an-amazigh.html).

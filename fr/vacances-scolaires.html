@@ -1,0 +1,40 @@
+---
+lang: fr
+layout: default
+title: "Vacances scolaires 2026-2027 au Maroc : dates officielles"
+description: "Dates des vacances scolaires 2026-2027 au Maroc : janvier, mars et mai 2027, jours sans école, fin des cours et examens du bac, selon le ministère."
+permalink: /fr/vacances-scolaires-maroc.html
+translation_key: school-holidays
+image: public-holidays-morocco.jpeg
+---
+{%- assign school = site.data.school.fr -%}
+{%- assign mayBreak = school.breaks.last -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+{%- if school.next -%}
+<p class="lead">{% if school.next.now %}Vacances en cours{% else %}Prochaines vacances{% endif %} : <strong>{{ school.next.date }}</strong> ({{ school.next.name | downcase }}). Retour en classe le {{ school.next.back }}.</p>
+{%- else -%}
+<p class="lead">Les vacances de l'année {{ school.year }} sont passées. Les cours se terminent le <strong>{{ school.classes_end }}</strong>.</p>
+{%- endif -%}
+<h2>Les cinq périodes de vacances</h2>
+<p>Chaque période dure huit jours, premier et dernier jour compris.</p>
+{%- include school_breaks.html -%}
+<h2>Les jours fériés sans école</h2>
+{%- include school_days_off.html -%}
+<p class="small">* Date provisoire. Le ministère fixe ces congés selon le calendrier de l'hégire : du 29 ramadan au 2 chaoual pour l'Aïd al-Fitr (3 ou 4 jours), du 9 au 11 dhou al-hijja pour l'Aïd al-Adha et le 1er moharram. Nous les avons convertis avec les dates attendues ; elles peuvent bouger d'un jour.</p>
+<h2>En mai, les vacances et l'Aïd al-Adha se suivent</h2>
+<p>Les vacances de mai commencent le {{ mayBreak.first | date: '%-d' }} mai. Si l'Aïd tombe à la date attendue, les élèves n'ont pas classe jusqu'au {{ school.adha.last | date: '%-d' }} mai et reviennent le {{ school.adha.back }}.</p>
+<h2>Début et fin des cours</h2>
+<ul>
+    <li><strong>Début des cours :</strong> {{ school.classes_start }}.</li>
+    <li><strong>Fin des cours en 2e année du bac :</strong> {{ school.classes_end_bac }}.</li>
+    <li><strong>Fin des cours pour les autres niveaux :</strong> {{ school.classes_end }}. Les vacances d'été commencent ensuite.</li>
+</ul>
+<h2>Dates des examens 2027</h2>
+{%- include school_exams.html -%}
+<h2>Quelles écoles sont concernées ?</h2>
+<p>Ces dates sont celles du ministère de l'Éducation nationale pour le préscolaire, le primaire, le collège et le lycée. Les écoles privées marocaines suivent en général le même calendrier. Les écoles étrangères ont le leur : voyez les <a href="/fr/vacances-mission-francaise-ecoles-internationales-maroc.html">vacances de la mission française et des écoles américaines, britanniques et espagnoles</a>.</p>
+<p>La rentrée 2027 n'est pas encore fixée dans ce texte ; nous l'ajouterons ici dès sa publication.</p>
+{%- assign sourceKeys = "men" | split: "," -%}
+{%- include official_sources.html keys=sourceKeys -%}
+<p>Pour les congés des adultes, voyez les <a href="/fr/feries/2027/">jours fériés 2027 dans le public et le privé</a>.</p>
+{%- include calendar_download.html -%}

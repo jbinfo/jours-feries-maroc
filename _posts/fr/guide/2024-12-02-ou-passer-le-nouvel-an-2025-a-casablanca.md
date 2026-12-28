@@ -15,7 +15,7 @@ Casablanca fête le 31 décembre au restaurant, dans les bars avec vue et sur la
 - **Réservez à l'avance**, surtout pour une table avec vue sur la mer.
 - **Prévoyez le retour** avec votre hôtel ou une application de transport : les petits taxis sont rares après minuit.
 
-Le lendemain, 1er janvier, est un jour férié dans le public comme dans le privé : voir la page [Nouvel An 2027](/fr/feries/2027/nouvel-an.html).
+Le lendemain, 1er janvier, est un jour férié dans le public comme dans le privé : voir la page [Nouvel An 2027](/fr/feries/nouvel-an.html).
 
 ## 12 adresses à Casablanca
 

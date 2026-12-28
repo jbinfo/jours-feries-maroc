@@ -1,0 +1,54 @@
+# School year 2026-2027, copied from the decision of the Ministry of Education no. 047.26 of July 3, 2026
+# (annex 1: holidays, article 6 and 8: classes, annex 2: exams). First and last day included.
+year: 2026-2027
+classes_start: 2026-09-07
+classes_end: 2027-06-26
+classes_end_bac: 2027-05-29 # second year of the baccalaureate
+breaks:
+  - { first: 2026-10-18, last: 2026-10-25, fr: "Premières vacances intermédiaires", en: "First mid-term break", ar: "الفترة البينية الأولى" }
+  - { first: 2026-12-06, last: 2026-12-13, fr: "Deuxièmes vacances intermédiaires", en: "Second mid-term break", ar: "الفترة البينية الثانية" }
+  - { first: 2027-01-24, last: 2027-01-31, fr: "Vacances de mi-année", en: "Mid-year break", ar: "عطلة منتصف السنة الدراسية" }
+  - { first: 2027-03-21, last: 2027-03-28, fr: "Troisièmes vacances intermédiaires", en: "Third mid-term break", ar: "الفترة البينية الثالثة" }
+  - { first: 2027-05-09, last: 2027-05-16, fr: "Quatrièmes vacances intermédiaires", en: "Fourth mid-term break", ar: "الفترة البينية الرابعة" }
+# Public holidays without school. The dates come from the holiday pages and past_holidays.yml.
+#   from, to: days before and after the first day of the holiday, when schools close longer
+#   Eid al-Fitr: 29 Ramadan to 2 Shawwal (3 or 4 days). Eid al-Adha: 9 to 11 Dhu al-Hijja.
+days_off:
+  - { ref: unity-day, year: 2026 }
+  - { ref: green-march, year: 2026 }
+  - { ref: independence-day, year: 2026 }
+  - { ref: new-year, year: 2027 }
+  - { ref: independence-manifesto, year: 2027 }
+  - { ref: amazigh-new-year, year: 2027 }
+  - { ref: eid-al-fitr, year: 2027, from: -2, to: 1 }
+  - { ref: labour-day, year: 2027 }
+  - { ref: eid-al-adha, year: 2027, from: -1, to: 1 }
+  - { ref: islamic-new-year, year: 2027 }
+exams:
+  - first: 2027-06-01
+    last: 2027-06-03
+    results: 2027-06-19
+    second_first: 2027-07-01
+    second_last: 2027-07-03
+    second_results: 2027-07-10
+    fr: "Baccalauréat, examen national (2e année)"
+    en: "Baccalaureate, national exam (2nd year)"
+    ar: "الامتحان الوطني الموحد للبكالوريا (السنة الثانية)"
+  - first: 2027-05-28
+    last: 2027-05-29
+    second_first: 2027-06-28
+    second_last: 2027-06-29
+    second_results: 2027-07-08
+    fr: "Baccalauréat, examen régional (1re année)"
+    en: "Baccalaureate, regional exam (1st year)"
+    ar: "الامتحان الجهوي الموحد للبكالوريا (السنة الأولى)"
+  - first: 2027-06-23
+    last: 2027-06-24
+    fr: "Collège, examen régional"
+    en: "Lower secondary certificate, regional exam"
+    ar: "الامتحان الموحد الجهوي لنيل شهادة السلك الإعدادي"
+  - first: 2027-06-25
+    last: 2027-06-26
+    fr: "Primaire, examen provincial"
+    en: "Primary school certificate, provincial exam"
+    ar: "الامتحان الموحد الإقليمي لنيل شهادة الدروس الابتدائية"

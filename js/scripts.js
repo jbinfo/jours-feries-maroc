@@ -31,7 +31,7 @@ window.onload = function () {
         // Collapse responsive navbar when toggler is visible
         const navbarToggler = document.body.querySelector('.navbar-toggler');
         const responsiveNavItems = [].slice.call(
-            document.querySelectorAll('#navbarResponsive .nav-link')
+            document.querySelectorAll('#navbarResponsive .nav-link:not(.dropdown-toggle)')
         );
         responsiveNavItems.map(function (responsiveNavItem) {
             responsiveNavItem.addEventListener('click', () => {
@@ -41,6 +41,16 @@ window.onload = function () {
             });
         });
     
+        // School links can point to the current page: close the mobile panel so that the school is visible
+        document.querySelectorAll('.school-menu .dropdown-item').forEach(function (item) {
+            item.addEventListener('click', () => {
+                const panel = bootstrap.Offcanvas.getInstance(document.querySelector('#navbarResponsive'));
+                if (panel) {
+                    panel.hide();
+                }
+            });
+        });
+
         if (holidays.length > 0) {
             Calendar.colors = ['#83CDFB', '#9CB703', '#F5BB00', '#FF8A7A', '#B56CE2', '#45A597'];
             let currentYear = new Date().getFullYear();

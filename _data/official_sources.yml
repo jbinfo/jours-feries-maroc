@@ -1,5 +1,6 @@
 # The only sources quoted for the public holidays, chosen by the site owner. Checked on 2026-12-27.
 # maroc: full national list. mmsp: days off per holiday in public offices (without October 31 so far).
+# men: school holidays page only (decision no. 047.26 of the Ministry of Education).
 # bdj: text of the public-sector decree (without January 14 and October 31 so far).
 maroc:
   url: "https://maroc.ma/fr/le-maroc/fetes-nationales-et-religieuses"
@@ -19,3 +20,8 @@ bdj:
   fr: "Décret n° 2-77-169 fixant la liste des jours fériés chômés dans les administrations"
   en: "Decree no. 2-77-169, list of public holidays in government offices (in French)"
   ar: "المرسوم رقم 2.77.169 بتحديد لائحة أيام الأعياد في الإدارات العمومية (بالفرنسية)"
+men:
+  url: "https://www.men.gov.ma/sites/default/files/2026-09/%D9%85%D9%82%D8%B1%D8%B1%20047.26.pdf"
+  fr: "Ministère de l'Éducation nationale : décision n° 047.26 du 3 juillet 2026 sur l'organisation de l'année scolaire 2026-2027 (PDF en arabe, 37 Mo)"
+  en: "Ministry of National Education: decision no. 047.26 of July 3, 2026 on the 2026-2027 school year (PDF in Arabic, 37 MB)"
+  ar: "وزارة التربية الوطنية: مقرر رقم 047.26 بتاريخ 3 يوليوز 2026 بشأن تنظيم السنة الدراسية 2026-2027 (PDF، 37 ميغا)"

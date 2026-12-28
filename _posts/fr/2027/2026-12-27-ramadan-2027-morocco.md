@@ -10,7 +10,7 @@ description: >
 permalink: /fr/feries/2027/:title:output_ext
 image: ramadan-2027.webp
 ---
-**Au Maroc, le Ramadan 2027 devrait commencer le lundi 8 ou le mardi 9 février 2027.** [L'Aïd al-Fitr](/fr/feries/2027/aid-al-fitr.html), qui marque la fin du mois, est attendu vers le mercredi 10 mars. Ces dates sont des prévisions : le ministère des Habous et des Affaires islamiques les confirme seulement après l'observation du croissant lunaire, en général la veille au soir.
+**Au Maroc, le Ramadan 2027 devrait commencer le lundi 8 ou le mardi 9 février 2027.** [L'Aïd al-Fitr](/fr/feries/aid-al-fitr.html), qui marque la fin du mois, est attendu vers le mercredi 10 mars. Ces dates sont des prévisions : le ministère des Habous et des Affaires islamiques les confirme seulement après l'observation du croissant lunaire, en général la veille au soir.
 
 Il est tout à fait possible de visiter le Maroc pendant le Ramadan. Les hôtels, les trains et les principaux sites continuent de fonctionner, mais les journées suivent un autre rythme.
 

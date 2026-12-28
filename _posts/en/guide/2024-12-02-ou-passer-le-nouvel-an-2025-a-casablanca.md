@@ -15,7 +15,7 @@ Casablanca celebrates December 31 in restaurants, in bars with a view and along 
 - **Book ahead**, especially for a table with a sea view.
 - **Plan your ride back** with your hotel or a ride app: petits taxis are hard to find after midnight.
 
-The next day, January 1, is a day off in both the public and private sectors: see [New Year's Day 2027](/en/feries/2027/nouvel-an.html).
+The next day, January 1, is a day off in both the public and private sectors: see [New Year's Day 2027](/en/feries/new-year.html).
 
 ## 12 places in Casablanca
 

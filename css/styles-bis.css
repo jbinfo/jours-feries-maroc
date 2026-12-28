@@ -94,3 +94,40 @@ content: var(--bs-breadcrumb-divider, "/");
 padding-left: var(--bs-breadcrumb-item-padding-x);
 padding-right: var(--bs-breadcrumb-item-padding-x);
 }
+#mainNav .school-menu .nav-item .nav-link, #mainNav .school-menu .nav-item .nav-link.active,
+.school-menu .dropdown-item:hover:not(.active, :active) {
+color: #c1272d;
+}
+#mainNav .school-menu .nav-item .nav-link:hover, #mainNav .school-menu .nav-item .nav-link.show {
+color: #9a1f24;
+}
+.school-menu .dropdown-menu {
+--bs-dropdown-link-active-bg: #c1272d;
+}
+.school-menu .nav-link.btn {
+border: 0;
+text-align: inherit;
+}
+.school-menu .dropdown-item {
+white-space: normal;
+}
+[dir="rtl"] .school-menu .dropdown-toggle::after {
+margin-left: 0;
+margin-right: .255em;
+}
+@media (min-width: 992px) {
+.school-menu .dropdown-item {
+white-space: nowrap;
+}
+}
+.school-menu .dropdown-item[aria-current] {
+font-weight: 700;
+}
+h2[id], h3[id] {
+scroll-margin-top: 1rem;
+}
+@media (max-width: 575px) {
+h2[id], h3[id] {
+scroll-margin-top: 3.5rem;
+}
+}

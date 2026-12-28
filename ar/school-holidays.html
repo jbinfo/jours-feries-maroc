@@ -1,0 +1,40 @@
+---
+lang: ar
+layout: default
+title: "العطل المدرسية 2026-2027 في المغرب: التواريخ الرسمية"
+description: "تواريخ العطل المدرسية 2026-2027 في المغرب: عطلة يناير ومارس وماي 2027، وأيام العطل الرسمية، ونهاية الدراسة ومواعيد امتحانات البكالوريا حسب الوزارة."
+permalink: /ar/vacances-scolaires-maroc.html
+translation_key: school-holidays
+image: public-holidays-morocco.jpeg
+---
+{%- assign school = site.data.school.ar -%}
+{%- assign mayBreak = school.breaks.last -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+{%- if school.next -%}
+<p class="lead">{% if school.next.now %}التلاميذ الآن في عطلة{% else %}العطلة المدرسية المقبلة{% endif %}: <strong>{{ school.next.date }}</strong> ({{ school.next.name }}). تستأنف الدراسة يوم {{ school.next.back }}.</p>
+{%- else -%}
+<p class="lead">انتهت عطل السنة الدراسية {{ school.year }}. تنتهي الدراسة يوم <strong>{{ school.classes_end }}</strong>.</p>
+{%- endif -%}
+<h2>الفترات البينية وعطلة منتصف السنة</h2>
+<p>تدوم كل عطلة ثمانية أيام، مع احتساب اليوم الأول واليوم الأخير.</p>
+{%- include school_breaks.html -%}
+<h2>العطل الرسمية بالمدارس</h2>
+{%- include school_days_off.html -%}
+<p class="small">* تاريخ مؤقت. تحدد الوزارة هذه العطل بالتقويم الهجري: من 29 رمضان إلى 2 شوال بالنسبة لعيد الفطر (3 أو 4 أيام)، ومن 9 إلى 11 ذي الحجة بالنسبة لعيد الأضحى، وفاتح محرم. وقد حولناها حسب التواريخ المتوقعة، وقد تتغير بيوم واحد.</p>
+<h2>في ماي، تتصل العطلة بعيد الأضحى</h2>
+<p>تبدأ عطلة ماي يوم {{ mayBreak.first | date: '%-d' }} ماي. وإذا صادف العيد التاريخ المتوقع، تستمر عطلة التلاميذ إلى غاية {{ school.adha.last | date: '%-d' }} ماي، ويعودون إلى الدراسة يوم {{ school.adha.back }}.</p>
+<h2>بداية الدراسة ونهايتها</h2>
+<ul>
+    <li><strong>بداية الدراسة:</strong> {{ school.classes_start }}.</li>
+    <li><strong>نهاية الدراسة في السنة الثانية بكالوريا:</strong> {{ school.classes_end_bac }}.</li>
+    <li><strong>نهاية الدراسة في باقي المستويات:</strong> {{ school.classes_end }}. وبعدها تبدأ العطلة الصيفية.</li>
+</ul>
+<h2>مواعيد الامتحانات 2027</h2>
+{%- include school_exams.html -%}
+<h2>ما هي المدارس المعنية؟</h2>
+<p>هذه تواريخ وزارة التربية الوطنية للتعليم الأولي والابتدائي والثانوي الإعدادي والثانوي التأهيلي. وتتبع المدارس الخصوصية المغربية عموما الجدول نفسه. أما المدارس الأجنبية فلها جدولها: اطلع على <a href="/ar/vacances-mission-francaise-ecoles-internationales-maroc.html">عطل البعثة الفرنسية والمدارس الأمريكية والبريطانية والإسبانية</a>.</p>
+<p>ولم يحدد هذا المقرر موعد الدخول المدرسي 2027-2028، وسنضيفه هنا فور نشره.</p>
+{%- assign sourceKeys = "men" | split: "," -%}
+{%- include official_sources.html keys=sourceKeys -%}
+<p>لمعرفة أيام العطل في العمل، اطلع على <a href="/ar/feries/2027/">العطل الرسمية لسنة 2027 في القطاعين العام والخاص</a>.</p>
+{%- include calendar_download.html -%}

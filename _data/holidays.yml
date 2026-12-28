@@ -2,8 +2,9 @@
 #   private_days: days off in the private sector, when it is not the same as in the public sector
 #   practice: true -> the private-sector days come from common practice, not from the wording of the decree
 #   lunar: true -> provisional until the front matter of the page says confirmed: true
+#   era: added to the year to get the number of the traditional year, shown in the title
 #   sources: keys of official_sources.yml, when the holiday is not in all of them
-#   name:    used in titles and tables; the: used inside a sentence
+#   name:    used in titles and tables; the: used inside a sentence; title: longer name for the page title
 new-year:
   practice: true
   fr: { name: "Nouvel An", the: "le Nouvel An" }
@@ -14,6 +15,7 @@ independence-manifesto:
   en: { name: "Independence Manifesto Day", the: "Independence Manifesto Day" }
   ar: { name: "ذكرى تقديم وثيقة الاستقلال", the: "ذكرى تقديم وثيقة الاستقلال" }
 amazigh-new-year:
+  era: 950
   sources: [maroc, mmsp]
   fr: { name: "Nouvel An amazigh", the: "le Nouvel An amazigh" }
   en: { name: "Amazigh New Year", the: "the Amazigh New Year" }
@@ -63,8 +65,8 @@ youth-day:
   ar: { name: "عيد الشباب", the: "عيد الشباب" }
 unity-day:
   sources: [maroc]
-  fr: { name: "Aïd Al Wahda", the: "l'Aïd Al Wahda (Fête de l'Unité)" }
-  en: { name: "Aid Al Wahda", the: "Aid Al Wahda (Unity Day)" }
+  fr: { name: "Aïd Al Wahda", title: "Aïd Al Wahda (Fête de l'Unité)", the: "l'Aïd Al Wahda (Fête de l'Unité)" }
+  en: { name: "Aid Al Wahda", title: "Aid Al Wahda (Unity Day)", the: "Aid Al Wahda (Unity Day)" }
   ar: { name: "عيد الوحدة", the: "عيد الوحدة" }
 green-march:
   fr: { name: "Marche Verte", the: "l'anniversaire de la Marche Verte" }

@@ -24,6 +24,7 @@
                 </div>
                 <div class="offcanvas-body p-4 pt-0 p-lg-0 justify-content-end">
                     <hr class="d-lg-none my-2 text-dark-50">
+                    {%- include school_menu.html -%}
                     <ul class="navbar-nav flex-row flex-wrap bd-navbar-nav {% if page.lang == 'ar' %}px-0{% endif %}">
                         {%- for lang in site.languages -%}
                             {%- if lang != page.lang -%}

@@ -2,48 +2,9 @@
 layout: default
 ---
 <article>
-    {%- if page.facts -%}
     <h1 class="bd-title mt-4 mt-lg-5" id="content">{{ page.facts.heading }}</h1>
     {%- include holiday_facts.html -%}
     {%- include social.html -%}
-    {%- else -%}
-    <h1 class="bd-title mt-4 mt-lg-5" id="content">{{ site.countries['ma'][page.lang] }}: {{ page.title }} {{ page.startDate | date: '%Y' }}</h1>
-    <p class="lead mb-2">
-        {%- if page.lang == 'fr' -%}
-            <span>
-                {%- if page.startDate != page.endDate -%}Début: {% endif -%}<time datetime="{{ page.startDate }}">{{ page.startDate | date: "%d / %m / %Y" }}</time>
-            </span>
-        {%- endif -%}
-        {%- if page.lang == 'en' -%}
-            <span>
-                {%- if page.startDate != page.endDate -%}From: {% endif -%}<time datetime="{{ page.startDate }}">{{ page.startDate | date: "%B %d, %Y" }}</time>
-            </span>
-        {%- endif -%}
-        {%- if page.lang == 'ar' -%}
-            <span>
-                {%- if page.startDate != page.endDate -%}من: {% endif -%}<time datetime="{{ page.startDate }}">{{ page.startDate | date: "%d / %m / %Y" }}</time>
-            </span>
-        {%- endif -%}
-        
-        {%- if page.startDate != page.endDate -%}
-            {%- if page.lang == 'fr' -%}
-                <span style="margin-left: 15px;">Fin: <time datetime="{{ page.endDate }}">{{ page.endDate | date: "%d / %m / %Y" }}</time></span>
-            {%- endif -%}
-            {%- if page.lang == 'en' and page.startDate != page.endDate -%}
-                <span style="margin-left: 15px;">To: <time datetime="{{ page.endDate }}">{{ page.endDate | date: "%B %d, %Y" }}</time></span>
-            {%- endif -%}
-            {%- if page.lang == 'ar' -%}
-                <span style="margin-right: 15px;">إلى: <time datetime="{{ page.endDate }}">{{ page.endDate | date: "%d / %m / %Y" }}</time></span>
-            {%- endif -%}
-        {%- endif -%}
-    </p>
-
-    {%- include social.html -%}
-
-    <p class="fw-lighter">
-        {{ page.description }}
-    </p>
-    {%- endif -%}
     {%- capture imgAlt -%}
         {{ page.title }} - {{ site.countries['ma'][page.lang] }} - {{ page.startDate | date: '%Y' }}
     {%- endcapture -%}

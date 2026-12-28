@@ -20,11 +20,7 @@
                 {%- elsif page.layout == 'post' or page.path contains '/search' -%}
                     {{- page.title | xml_escape -}}
                 {%- else -%}
-                    {%- if page.url contains 'feries' and page.url contains '.html'  -%}
-                        {{ site.countries['ma'][page.lang] }}: {{ page.title | xml_escape }}{%- if page.startDate %} {{ page.startDate | date: '%Y' }}{%- endif %}
-                    {%- else -%}
-                        {{ page.title | xml_escape }}{%- if page.startDate %} {{ page.startDate | date: '%Y' }}{%- endif %}
-                    {%- endif -%}
+                    {{- page.title | xml_escape -}}
                 {%- endif -%}
             {%- endif -%}
         {%- endcapture -%}
@@ -162,24 +158,9 @@
 
         <script>
             const holidays = [
-                {%- assign feries = site.feries | where:"lang",page.lang -%}
                 {%- for year in page.holidays_years -%}
-                    {%- for item in feries -%}
-                        {%- if item.path contains year -%}
-                            {%- assign publicEndDate = '""' -%}
-                            {%- assign privateEndDate = '""' -%}
-                
-                            {%- if item.publicEndDate -%}
-                                {%- assign publicEndDate = "new Date('" | append: item.publicEndDate | append: "')" -%}
-                            {%- endif -%}
-                
-                            {%- if item.privateEndDate -%}
-                                {%- assign privateEndDate = "new Date('" | append: item.privateEndDate | append: "')" -%}
-                            {%- endif -%}
-                
-                            {"startDate": new Date('{{ item.startDate }}'), "endDate": new Date('{{ item.endDate }}'), "privateEndDate": {{ privateEndDate }}, "publicEndDate": {{ publicEndDate }}, "name": {{ item.title | remove: '-' | strip | jsonify }}, "description": {{ item.description | jsonify }}, "url": {{ item.url | jsonify }}}
-                            {%- unless forloop.last -%},{%- endunless -%}
-                        {%- endif -%}
+                    {%- for row in site.data.holiday_years[year][page.lang] -%}
+                        {"startDate": new Date('{{ row.first | date: "%Y-%m-%d" }}'), "endDate": new Date('{{ row.last | date: "%Y-%m-%d" }}'), "name": {{ row.name | jsonify }}, "description": {{ row.description | default: row.date | jsonify }}, "url": {{ row.url | jsonify }}},
                     {%- endfor -%}
                 {%- endfor -%}
             ];

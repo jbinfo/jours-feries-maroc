@@ -9,7 +9,7 @@ description: "What is open and closed in Morocco on Independence Day, November 1
 permalink: /en/feries/2024/:title:output_ext
 image: peaceful-morocco-urban-city.jpeg
 ---
-Morocco celebrates [Independence Day](/en/feries/2027/fete-de-lindependance.html) every year on **November 18**. Here is what closes, what stays open, and a one-week route through six cities if you are visiting at that time.
+Morocco celebrates [Independence Day](/en/feries/independence-day.html) every year on **November 18**. Here is what closes, what stays open, and a one-week route through six cities if you are visiting at that time.
 
 ## What Is Open on November 18
 

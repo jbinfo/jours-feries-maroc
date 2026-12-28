@@ -69,6 +69,10 @@
                                     <a href="{{ yearUrl }}"{% if page.url == yearUrl %} aria-current="page"{% endif %}>{{ site.data.labels.holidays[page.lang] }} {{ year }}</a>
                                 </li>
                             {%- endfor -%}
+                            {%- assign schoolPage = site.pages | where: "translation_key", "school-holidays" | where: "lang", page.lang | first -%}
+                            <li class="breadcrumb-item {% if page.lang == 'ar' %}breadcrumb-item-rtl{% endif %} small">
+                                <a href="{{ schoolPage.url }}"{% if page.url == schoolPage.url %} aria-current="page"{% endif %}>{{ site.data.labels.school_holidays[page.lang] }}</a>
+                            </li>
                         </ol>
                     </nav>
                 </div>

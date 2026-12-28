@@ -1,0 +1,14 @@
+{%- comment -%}Public holidays without school{%- endcomment -%}
+{%- assign labels = site.data.labels -%}
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr><th scope="col">{{ labels.holiday[page.lang] }}</th><th scope="col">{{ labels.date[page.lang] }}</th></tr>
+        </thead>
+        <tbody>
+            {%- for row in site.data.school[page.lang].days_off -%}
+                <tr{% if row.over %} class="text-body-secondary"{% endif %}><td><a href="{{ row.url }}">{{ row.name }}</a></td><td><time datetime="{{ row.first | date: '%Y-%m-%d' }}">{{ row.date }}</time>{% if row.provisional %}*{% endif %}</td></tr>
+            {%- endfor -%}
+        </tbody>
+    </table>
+</div>

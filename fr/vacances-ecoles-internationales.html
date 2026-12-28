@@ -1,0 +1,29 @@
+---
+lang: fr
+layout: default
+title: "Mission française et écoles internationales au Maroc : vacances 2026-2027"
+description: "Vacances scolaires 2026-2027 de la mission française au Maroc et des écoles américaines, britanniques et espagnoles, d'après leurs calendriers officiels."
+permalink: /fr/vacances-mission-francaise-ecoles-internationales-maroc.html
+translation_key: international-school-holidays
+image: public-holidays-morocco.jpeg
+---
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead">Les écoles étrangères ne suivent pas le calendrier du ministère marocain. Voici leurs dates, relevées sur le calendrier publié par chaque école ou par son ambassade.</p>
+{%- include international_next.html -%}
+{%- include international_schools.html -%}
+<p class="small">* Date provisoire, fixée par l'observation de la lune. L'école peut la décaler d'un jour ou deux.</p>
+<h2>Jours fériés marocains</h2>
+<p>La mission française, les écoles espagnoles, les trois écoles américaines et la British Academy School Marrakech ferment aussi les 6 et 18 novembre, le 11 janvier et le 14 janvier.</p>
+<h2>Un enfant dans le public, un autre à la mission</h2>
+<p>De janvier à mai 2027, les deux calendriers ne se croisent presque pas. Le public est en vacances fin janvier, fin mars et du 9 au 16 mai ; la mission française l'est du 20 février au 7 mars et du 24 avril au 9 mai. Le dimanche 9 mai est leur seul jour de vacances commun, en dehors des jours fériés. Voyez les <a href="/fr/vacances-scolaires-maroc.html">vacances scolaires du public</a>.</p>
+<h2>Autres écoles</h2>
+<p>Nous n'avons pas pu vérifier les dates 2026-2027 de ces écoles. Consultez directement leur site :</p>
+<ul>
+    {%- for school in site.data.international_schools.others -%}
+        <li><a href="{{ school.url }}" target="_blank" rel="noopener">{{ school.name }}</a></li>
+    {%- endfor -%}
+</ul>
+<p>La liste des écoles britanniques accréditées au Maroc est sur <a href="https://www.gov.uk/government/publications/accredited-british-schools-in-morocco/list-of-accredited-british-schools-in-morocco" target="_blank" rel="noopener">le site du gouvernement britannique</a>.</p>
+<h2>Et l'Institut français ?</h2>
+<p>L'Institut français du Maroc donne des cours de langue et organise des activités culturelles. Ce n'est pas une école de la mission française. Ses sessions ont des dates propres à chaque ville, publiées sur <a href="https://if-maroc.org/" target="_blank" rel="noopener">if-maroc.org</a>.</p>
+{%- include calendar_download.html -%}

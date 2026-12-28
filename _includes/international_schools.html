@@ -1,0 +1,23 @@
+{%- comment -%}Breaks of every foreign school, with the link to its own calendar{%- endcomment -%}
+{%- assign labels = site.data.labels -%}
+{%- if page.lang == 'fr' -%}{%- assign colon = ' :' -%}{%- else -%}{%- assign colon = ':' -%}{%- endif -%}
+{%- for group in site.data.international[page.lang] -%}
+    <h2{% if group.schools.size == 1 %} id="{{ group.schools[0].id }}"{% endif %}>{{ group.name }}</h2>
+    {%- for school in group.schools -%}
+        {%- if group.schools.size > 1 -%}<h3 id="{{ school.id }}">{{ school.name }}</h3>{%- endif -%}
+        {%- if school.note -%}<p>{{ school.note }}</p>{%- endif -%}
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr><th scope="col">{{ labels.school_break[page.lang] }}</th><th scope="col">{{ labels.date[page.lang] }}</th><th scope="col">{{ labels.back_to_class[page.lang] }}</th></tr>
+                </thead>
+                <tbody>
+                    {%- for row in school.breaks -%}
+                        <tr{% if row.over %} class="text-body-secondary"{% endif %}><th scope="row">{{ row.name }}</th><td><time datetime="{{ row.first | date: '%Y-%m-%d' }}">{{ row.date }}</time>{% if row.provisional %}*{% endif %}</td><td>{{ row.back }}{% if row.provisional %}*{% endif %}</td></tr>
+                    {%- endfor -%}
+                </tbody>
+            </table>
+        </div>
+        <p class="small">{{ labels.first_day[page.lang] }}{{ colon }} {{ school.start }}. {{ labels.last_day[page.lang] }}{{ colon }} {{ school.end }}.<br>{{ labels.source[page.lang] }}{{ colon }} <a href="{{ school.url }}" target="_blank" rel="noopener">{{ school.source }}</a></p>
+    {%- endfor -%}
+{%- endfor -%}

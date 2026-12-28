@@ -7,11 +7,12 @@ require "fileutils"
 # ready-to-print answers: date with weekday, days off per sector, title and description.
 # Also builds the tables used on the year pages and the phone calendars (.ics).
 #
+# Each holiday has one page per language, with a permanent address. For a new year: change the
+# dates (and the years in the text) of the page, and move the old dates to past_holidays.yml.
+#
 # When the Ministry of Habous confirms a religious date: fix startDate/endDate if needed and
 # add `confirmed: true` to the three pages of that holiday.
 module HolidayFacts
-  FIRST_YEAR = 2027 # older pages keep their own title and description
-
   MONTHS = {
     "fr" => %w[janvier février mars avril mai juin juillet août septembre octobre novembre décembre],
     "en" => %w[January February March April May June July August September October November December],
@@ -76,13 +77,19 @@ module HolidayFacts
       "provisional" => provisional,
       "religious" => holiday["lunar"] == true,
       "sources" => holiday["sources"] || %w[maroc mmsp bdj],
-      "heading" => heading(names["name"], first.year, lang),
-      "lead" => lead(names["the"], first, provisional, lang),
+      "heading" => heading(names["title"] || names["name"], first.year, lang, holiday["era"]),
+      "lead" => lead([names["the"], era_year(holiday["era"], first.year)].compact.join(" "), first, provisional, lang),
       "summary" => summary(days, private_days, lang),
     }
   end
 
-  def heading(name, year, lang)
+  # 2977 for the Amazigh year that starts in 2027
+  def era_year(era, year)
+    year + era if era
+  end
+
+  def heading(name, year, lang, era = nil)
+    year = "#{era_year(era, year)} (#{year})" if era
     { "fr" => "#{name} #{year} au Maroc", "en" => "#{name} #{year} in Morocco", "ar" => "#{name} #{year} في المغرب" }[lang]
   end
 
@@ -147,12 +154,12 @@ module HolidayFacts
       year = doc.data["startDate"].year
       doc.data["translation_key"] = "#{ref}-#{year}"
       dates[ref][year] = [doc.data["startDate"], doc.data["endDate"]]
-      next if year < FIRST_YEAR
+      raise "#{doc.relative_path}: '#{ref}' already has a page in this language" if pages[ref][doc.data["lang"]]
 
       facts = facts(doc, holiday)
       doc.data["facts"] = facts
       doc.data["description"] ||= "#{facts["lead"]} #{facts["summary"]}"
-      pages[ref][doc.data["lang"]] = doc if pages[ref][doc.data["lang"]].nil? || pages[ref][doc.data["lang"]].data["startDate"].year < year
+      pages[ref][doc.data["lang"]] = doc
     end
 
     site.data["holiday_years"] = tables(dates, pages, holidays)
@@ -170,10 +177,11 @@ module HolidayFacts
         pages[ref].each do |lang, doc|
           same_year = doc.data["startDate"].year == year
           (((result[year] ||= {})[lang] ||= [])) << {
-            "first" => first, "last" => last,
+            "ref" => ref, "first" => first, "last" => last,
             "name" => holidays[ref][lang]["name"],
             "date" => period(first, last, lang, :year => false),
             "url" => doc.url,
+            "description" => (doc.data["description"] if same_year),
             "facts" => (doc.data["facts"] if same_year),
           }
         end

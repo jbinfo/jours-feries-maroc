@@ -34,6 +34,8 @@ jobs:
   # Build job
   build:
     runs-on: ubuntu-24.04
+    outputs:
+      indexnow: ${{ steps.changes.outputs.indexnow }}
     steps:
       - name: Install Brotli
         run: sudo apt-get install brotli
@@ -61,6 +63,12 @@ jobs:
           JEKYLL_ENV: production
       - name: Brotli html / css / js 
         run: find ./_site \( -name '*.html' -o -name '*.css' -o -name '*.js' \) -print0 | xargs -0 brotli -9kf
+      - name: List the pages changed since the last publication
+        id: changes
+        continue-on-error: true # never blocks the publication
+        run: |
+          curl -fsSL --retry 2 --max-time 30 https://www.feries.ma/sitemap.xml -o "$RUNNER_TEMP/old-sitemap.xml"
+          echo "indexnow=$(ruby scripts/indexnow.rb "$RUNNER_TEMP/old-sitemap.xml" _site/sitemap.xml)" >> "$GITHUB_OUTPUT"
       - name: Upload artifact
         # Automatically uploads an artifact from the './_site' directory by default
         uses: actions/upload-pages-artifact@v3
@@ -76,6 +84,23 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # Tells Bing and the other IndexNow search engines which pages changed, once they are online
+  indexnow:
+    if: needs.build.outputs.indexnow != ''
+    needs: [build, deploy]
+    runs-on: ubuntu-24.04
+    permissions: {}
+    steps:
+      - name: Send the changed pages to IndexNow
+        run: |
+          printf '%s' "$PAYLOAD" | jq -r '.urlList[]'
+          printf '%s' "$PAYLOAD" | curl -sS --fail-with-body --retry 3 --max-time 60 \
+            -H "Content-Type: application/json; charset=utf-8" --data-binary @- \
+            -w "\nIndexNow answer: %{http_code}\n" "$ENDPOINT"
+        env:
+          PAYLOAD: ${{ needs.build.outputs.indexnow }}
+          ENDPOINT: https://api.indexnow.org/indexnow
 
   # GitHub turns off scheduled workflows after 60 days without a commit in a public
   # repository. Enabling this workflow again on each nightly run is meant to prevent that.

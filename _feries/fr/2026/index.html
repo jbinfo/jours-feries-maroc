@@ -6,7 +6,6 @@ description: Liste complète des jours fériés au Maroc pour l'année 2026 - Ca
 permalink: /fr/feries/2026/
 include_calendar: true
 visible_in_holidays_accordion: false
-include_holidays_accordion: true
 image: public-holidays-morocco.jpeg
 holidays_years: 
     - 2026
@@ -15,4 +14,6 @@ holidays_years:
 <p class="lead mb-4">{{ page.description }}</p>
 {%- include next_holiday.html -%}
 <div data-provide="calendar" class="calendar d-none"></div>
-{%- include holidays_cardgroup.html include_holidays_accordion=page.include_holidays_accordion years=page.holidays_years -%}
+<h2 class="my-3">Toutes les dates 2026</h2>
+{%- include holiday_table.html year=2026 -%}
+<p>Voir les <a href="/fr/feries/2027/">jours fériés 2027</a>.</p>

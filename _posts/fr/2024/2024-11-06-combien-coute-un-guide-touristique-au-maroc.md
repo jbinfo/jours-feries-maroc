@@ -21,7 +21,7 @@ translation_key: tour-guide-cost
 - **La durée :** demi-journée, journée ou voyage de plusieurs jours.
 - **La langue :** le français est courant. Un guide qui parle allemand, italien ou japonais est plus rare, donc plus cher.
 - **La saison :** au printemps, en automne et pendant les fêtes de fin d'année, les bons guides sont réservés à l'avance.
-- **Les jours fériés :** pendant l'[Aïd al-Fitr](/fr/feries/2027/aid-al-fitr.html) et l'[Aïd al-Adha](/fr/feries/2027/aid-al-adha.html), beaucoup de guides restent en famille et une partie des boutiques est fermée.
+- **Les jours fériés :** pendant l'[Aïd al-Fitr](/fr/feries/aid-al-fitr.html) et l'[Aïd al-Adha](/fr/feries/aid-al-adha.html), beaucoup de guides restent en famille et une partie des boutiques est fermée.
 
 ## Guide de ville ou excursion : deux prix différents
 

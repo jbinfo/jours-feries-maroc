@@ -17,7 +17,7 @@ Here are 12 well-known restaurants in Marrakech for the evening of December 31. 
 - **Plan your ride back.** Taxis are hard to find just after midnight, so ask the restaurant or your hotel to book one.
 - **Dress warmly on rooftops.** Nights are cold: see [how to dress in Marrakech in December](/en/morocco-travel-guide/2024/how-to-dress-to-go-to-marrakech-in-december.html).
 
-The next day is a public holiday. Government offices and banks are closed, but most restaurants and medina shops stay open. See [New Year's Day 2027](/en/feries/2027/nouvel-an.html).
+The next day is a public holiday. Government offices and banks are closed, but most restaurants and medina shops stay open. See [New Year's Day 2027](/en/feries/new-year.html).
 
 ## 12 restaurants in Marrakech
 

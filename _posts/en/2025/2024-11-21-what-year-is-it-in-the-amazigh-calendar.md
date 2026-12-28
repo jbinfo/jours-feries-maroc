@@ -3,8 +3,8 @@ lang: en
 layout: post
 year: 2025
 holiday_link: anniversaire-de-la-marche-verte
-title: "What Year Is It in the Amazigh Calendar?"
-description: "The Amazigh year changes on January 14 in Morocco: add 950 to the calendar year. 2977 begins on Thursday, January 14, 2027."
+title: "Amazigh Year 2027: 2977 Begins on January 14"
+description: "Yennayer 2977 falls on Thursday, January 14, 2027 in Morocco. To find the Amazigh year, add 950 to the calendar year."
 permalink: /en/feries/2025/:title:output_ext
 image: nouvel-an-amazigh-2027.webp
 translation_key: amazigh-calendar-year
@@ -41,4 +41,4 @@ To wish someone a happy new year, say **Asggas ameggaz!**
 
 ## A paid public holiday
 
-On May 3, 2023, the Royal Office announced that the Amazigh New Year would become an official paid national holiday. It was a day off for the first time on January 14, 2024. It applies to both the public and private sectors. The details and official texts are on the [Amazigh New Year 2027](/en/feries/2027/nouvel-an-amazigh.html) page.
+On May 3, 2023, the Royal Office announced that the Amazigh New Year would become an official paid national holiday. It was a day off for the first time on January 14, 2024. It applies to both the public and private sectors. The details and official texts are on the [Amazigh New Year 2027](/en/feries/amazigh-new-year.html) page.

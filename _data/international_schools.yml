@@ -1,0 +1,192 @@
+# School year 2026-2027 of the foreign schools in Morocco. Each calendar comes from the school itself or from the
+# embassy in charge (see url). Checked on 2026-12-27. No news sites: some still copy the French calendar of May 11,
+# replaced on June 1.
+#   first, last: first and last day without class. moon: true -> depends on the moon sighting
+names:
+  autumn:   { fr: "Automne", en: "Autumn break", ar: "عطلة الخريف" }
+  october:  { fr: "Mi-trimestre d'octobre", en: "October break", ar: "عطلة أكتوبر" }
+  thanksgiving: { fr: "Thanksgiving", en: "Thanksgiving", ar: "عيد الشكر" }
+  newyear:  { fr: "Noël et Nouvel An", en: "Christmas and New Year", ar: "عطلة نهاية السنة" }
+  winter:   { fr: "Hiver", en: "Winter break", ar: "عطلة الشتاء" }
+  february: { fr: "Mi-trimestre de février", en: "February half term", ar: "عطلة فبراير" }
+  february_break: { fr: "Pause de février", en: "February break", ar: "عطلة فبراير" }
+  fitr:     { fr: "Aïd al-Fitr", en: "Eid al-Fitr", ar: "عيد الفطر" }
+  spring:   { fr: "Printemps", en: "Spring break", ar: "عطلة الربيع" }
+  adha:     { fr: "Aïd al-Adha", en: "Eid al-Adha", ar: "عيد الأضحى" }
+  may:      { fr: "Mi-trimestre de mai", en: "May half term", ar: "عطلة ماي" }
+groups:
+  - fr: "Écoles françaises (« mission française »)"
+    en: "French schools"
+    ar: "المدارس الفرنسية (البعثة الفرنسية)"
+    schools:
+      - id: mission-francaise
+        fr: "Mission française"
+        en: "French schools network"
+        ar: "البعثة الفرنسية"
+        start: 2026-09-02
+        end: 2027-07-02
+        url: "https://www.efmaroc.org/efm/wp-content/uploads/2023/02/Calendrier-2026-2027-signe-v3.pdf"
+        source_fr: "Ambassade de France au Maroc, calendrier signé du 1er juin 2026 (PDF)"
+        source_en: "Embassy of France in Morocco, calendar signed on June 1, 2026 (PDF in French)"
+        source_ar: "سفارة فرنسا في المغرب، جدول موقع بتاريخ 1 يونيو 2026 (PDF بالفرنسية)"
+        note_fr: "Ce calendrier est celui de l'enseignement français au Maroc, dont font partie le lycée Lyautey à Casablanca et le lycée Descartes à Rabat. Les vacances commencent le samedi après les cours. Le lundi de Pâques est reporté au 17 ou au 19 mai, selon la date de l'Aïd."
+        note_en: "This is the calendar of the French schools in Morocco, such as Lycée Lyautey in Casablanca and Lycée Descartes in Rabat. Breaks start on Saturday after class. The Easter Monday holiday moves to May 17 or 19, depending on the date of Eid."
+        note_ar: "هذا جدول التعليم الفرنسي في المغرب، ومنه ثانوية ليوطي بالدار البيضاء وثانوية ديكارت بالرباط. تبدأ العطل يوم السبت بعد انتهاء الدروس. ونقلت عطلة اثنين الفصح إلى 17 أو 19 ماي حسب تاريخ العيد."
+        breaks:
+          - { name: autumn, first: 2026-10-17, last: 2026-11-01 }
+          - { name: newyear, first: 2026-12-19, last: 2027-01-03 }
+          - { name: winter, first: 2027-02-20, last: 2027-03-07 }
+          - { name: fitr, first: 2027-03-10, last: 2027-03-11, moon: true }
+          - { name: spring, first: 2027-04-24, last: 2027-05-09 }
+          - { name: adha, first: 2027-05-17, last: 2027-05-19, moon: true }
+  - fr: "Écoles américaines"
+    en: "American schools"
+    ar: "المدارس الأمريكية"
+    schools:
+      - id: rabat-american-school
+        fr: "Rabat American School"
+        en: "Rabat American School"
+        ar: "Rabat American School (الرباط)"
+        start: 2026-08-24
+        end: 2027-06-18
+        url: "https://drive.google.com/file/d/1crZ6794LsXi-uym4d_pu6fzFssaiN2Y1/view"
+        source_fr: "Rabat American School, calendrier 2026-2027 (en anglais)"
+        source_en: "Rabat American School, 2026-2027 calendar"
+        source_ar: "Rabat American School، جدول 2026-2027 (بالإنجليزية)"
+        note_fr: "Pas de classe non plus les 16 octobre, 12 février et 15 février."
+        note_en: "No class on October 16, February 12 and February 15 either."
+        note_ar: "لا دراسة أيضا أيام 16 أكتوبر و12 و15 فبراير."
+        breaks:
+          - { name: october, first: 2026-10-19, last: 2026-10-23 }
+          - { name: thanksgiving, first: 2026-11-26, last: 2026-11-27 }
+          - { name: newyear, first: 2026-12-21, last: 2027-01-03 }
+          - { name: fitr, first: 2027-03-10, last: 2027-03-11, moon: true }
+          - { name: spring, first: 2027-03-29, last: 2027-04-02 }
+          - { name: adha, first: 2027-05-17, last: 2027-05-18, moon: true }
+      - id: george-washington-academy
+        fr: "George Washington Academy, Casablanca"
+        en: "George Washington Academy, Casablanca"
+        ar: "George Washington Academy (الدار البيضاء)"
+        start: 2026-09-01
+        end: 2027-06-24
+        url: "https://resources.finalsite.net/images/v1772704327/gwaacma/a9ygqn0oof8s7pv5ymzo/Calendar2026-2027FinalModifications.pdf"
+        source_fr: "George Washington Academy, calendrier 2026-2027 (PDF en anglais)"
+        source_en: "George Washington Academy, 2026-2027 calendar (PDF)"
+        source_ar: "George Washington Academy، جدول 2026-2027 (PDF بالإنجليزية)"
+        breaks:
+          - { name: autumn, first: 2026-10-12, last: 2026-10-18 }
+          - { name: thanksgiving, first: 2026-11-26, last: 2026-11-27 }
+          - { name: newyear, first: 2026-12-18, last: 2027-01-04 }
+          - { name: february_break, first: 2027-02-08, last: 2027-02-10 }
+          - { name: fitr, first: 2027-03-08, last: 2027-03-14, moon: true }
+          - { name: spring, first: 2027-04-19, last: 2027-04-25 }
+          - { name: adha, first: 2027-05-17, last: 2027-05-18, moon: true }
+      - id: american-school-of-marrakesh
+        fr: "American School of Marrakesh"
+        en: "American School of Marrakesh"
+        ar: "American School of Marrakesh (مراكش)"
+        start: 2026-09-01
+        end: 2027-06-18
+        url: "https://asm.ac.ma/wp-content/uploads/2026/05/2026-2027-Academic-Calendar_Published-20-04.pdf"
+        source_fr: "American School of Marrakesh, calendrier 2026-2027 (PDF en anglais)"
+        source_en: "American School of Marrakesh, 2026-2027 calendar (PDF)"
+        source_ar: "American School of Marrakesh، جدول 2026-2027 (PDF بالإنجليزية)"
+        note_fr: "Pas de classe non plus les 28 octobre, 20 janvier et 8 février."
+        note_en: "No class on October 28, January 20 and February 8 either."
+        note_ar: "لا دراسة أيضا أيام 28 أكتوبر و20 يناير و8 فبراير."
+        breaks:
+          - { name: october, first: 2026-10-19, last: 2026-10-23 }
+          - { name: thanksgiving, first: 2026-11-26, last: 2026-11-27 }
+          - { name: newyear, first: 2026-12-21, last: 2027-01-04 }
+          - { name: fitr, first: 2027-03-05, last: 2027-03-12, moon: true }
+          - { name: spring, first: 2027-04-12, last: 2027-04-16 }
+          - { name: adha, first: 2027-05-17, last: 2027-05-19, moon: true }
+  - fr: "Écoles britanniques"
+    en: "British schools"
+    ar: "المدارس البريطانية"
+    schools:
+      - id: british-international-school-casablanca
+        fr: "British International School of Casablanca"
+        en: "British International School of Casablanca"
+        ar: "British International School of Casablanca (الدار البيضاء)"
+        start: 2026-09-02
+        end: 2027-06-30
+        url: "https://bisc.ma/term-dates/"
+        source_fr: "British International School of Casablanca, dates des trimestres (en anglais)"
+        source_en: "British International School of Casablanca, term dates"
+        source_ar: "British International School of Casablanca، تواريخ الفصول (بالإنجليزية)"
+        note_fr: "L'école présente ce calendrier comme provisoire. Il ne donne pas les jours de congé des deux Aïds ni des fêtes nationales. Il fixe la reprise d'octobre au 25, un dimanche."
+        note_en: "The school calls this calendar provisional. It does not list the days off for the two Eids or the national holidays. It sets the October return on the 25th, a Sunday."
+        note_ar: "تصف المدرسة هذا الجدول بأنه مؤقت. ولا يذكر أيام عطلة العيدين ولا الأعياد الوطنية. ويحدد الاستئناف في 25 أكتوبر، وهو يوم أحد."
+        breaks:
+          - { name: october, first: 2026-10-16, last: 2026-10-24 }
+          - { name: newyear, first: 2026-12-17, last: 2027-01-04 }
+          - { name: february, first: 2027-02-12, last: 2027-02-21 }
+          - { name: spring, first: 2027-04-03, last: 2027-04-18 }
+          - { name: may, first: 2027-05-21, last: 2027-05-30 }
+      - id: british-academy-school-marrakech
+        fr: "British Academy School Marrakech"
+        en: "British Academy School Marrakech"
+        ar: "British Academy School Marrakech (مراكش)"
+        start: 2026-09-01
+        end: 2027-07-07
+        url: "https://basm.uk/term-dates"
+        source_fr: "British Academy School Marrakech, calendrier 2026-2027 (en anglais)"
+        source_en: "British Academy School Marrakech, 2026-2027 calendar"
+        source_ar: "British Academy School Marrakech، جدول 2026-2027 (بالإنجليزية)"
+        breaks:
+          - { name: october, first: 2026-10-19, last: 2026-10-23 }
+          - { name: newyear, first: 2026-12-17, last: 2027-01-04 }
+          - { name: february, first: 2027-02-15, last: 2027-02-19 }
+          - { name: fitr, first: 2027-03-08, last: 2027-03-12, moon: true }
+          - { name: spring, first: 2027-03-27, last: 2027-04-12 }
+          - { name: adha, first: 2027-05-17, last: 2027-05-21, moon: true }
+      - id: london-academy
+        fr: "London Academy, Casablanca et Rabat"
+        en: "London Academy, Casablanca and Rabat"
+        ar: "London Academy (الدار البيضاء والرباط)"
+        start: 2026-08-31
+        end: 2027-07-01
+        url: "https://londonacademy.ma/policies-documents/"
+        source_fr: "London Academy, calendriers 2026-2027, rubrique « School Calendars » (PDF en anglais)"
+        source_en: "London Academy, 2026-2027 calendars, under “School Calendars” (PDF)"
+        source_ar: "London Academy، جدول 2026-2027، قسم School Calendars (PDF بالإنجليزية)"
+        note_fr: "L'école publie le même calendrier pour Casablanca (Bouskoura) et Rabat. Pas de classe non plus les 18 septembre, 18 décembre, 25 mars et 26 mars, réservés aux réunions avec les parents. L'école ferme aussi les 6 et 18 novembre et le 14 janvier ; son calendrier ne mentionne pas le 11 janvier."
+        note_en: "The school publishes the same calendar for Casablanca (Bouskoura) and Rabat. No class either on September 18, December 18, March 25 and March 26, kept for parent-teacher meetings. The school also closes on November 6 and 18 and January 14; its calendar does not mention January 11."
+        note_ar: "تنشر المدرسة الجدول نفسه للدار البيضاء (بوسكورة) والرباط. لا دراسة أيضا أيام 18 شتنبر و18 دجنبر و25 و26 مارس، المخصصة للقاءات مع الآباء. وتغلق المدرسة أيضا يومي 6 و18 نونبر ويوم 14 يناير، ولا يذكر جدولها يوم 11 يناير."
+        breaks:
+          - { name: october, first: 2026-10-26, last: 2026-11-01 }
+          - { name: newyear, first: 2026-12-21, last: 2027-01-03 }
+          - { name: february, first: 2027-02-15, last: 2027-02-21 }
+          - { name: fitr, first: 2027-03-10, last: 2027-03-11, moon: true }
+          - { name: spring, first: 2027-03-29, last: 2027-04-11 }
+          - { name: adha, first: 2027-05-17, last: 2027-05-18, moon: true }
+  - fr: "Écoles espagnoles"
+    en: "Spanish schools"
+    ar: "المدارس الإسبانية"
+    schools:
+      - id: ecoles-espagnoles
+        fr: "Écoles de l'ambassade d'Espagne"
+        en: "Spanish embassy schools"
+        ar: "مدارس السفارة الإسبانية"
+        start: 2026-09-07
+        end: 2027-06-23
+        url: "https://www.educacionfpydeportes.gob.es/marruecos/dam/jcr:1be81c39-06ea-4f62-a768-c6cd0f1b2519/calendario-escolar-2026-2027.pdf"
+        source_fr: "Ambassade d'Espagne au Maroc, calendrier 2026-2027 (PDF en espagnol)"
+        source_en: "Embassy of Spain in Morocco, 2026-2027 calendar (PDF in Spanish)"
+        source_ar: "سفارة إسبانيا في المغرب، جدول 2026-2027 (PDF بالإسبانية)"
+        note_fr: "Ce calendrier vaut pour toutes les écoles qui dépendent de l'ambassade d'Espagne au Maroc. La fin des cours est fixée à part pour la 2e année de bachillerato."
+        note_en: "This calendar covers all the schools run by the Spanish embassy in Morocco. The last day is set separately for the second year of Bachillerato."
+        note_ar: "يشمل هذا الجدول جميع المدارس التابعة للسفارة الإسبانية في المغرب. ويحدد آخر يوم دراسة للسنة الثانية من البكالوريا الإسبانية على حدة."
+        breaks:
+          - { name: autumn, first: 2026-10-26, last: 2026-11-01 }
+          - { name: newyear, first: 2026-12-21, last: 2027-01-03 }
+          - { name: winter, first: 2027-02-22, last: 2027-02-28 }
+          - { name: fitr, first: 2027-03-10, last: 2027-03-11, moon: true }
+          - { name: spring, first: 2027-04-26, last: 2027-05-02 }
+          - { name: adha, first: 2027-05-17, last: 2027-05-18, moon: true }
+# Schools whose 2026-2027 dates could not be checked: link to their own site only
+others:
+  - { name: "Casablanca American School", url: "https://www.cas.ac.ma/quiklinks/calendar" }
+  - { name: "American Academy Casablanca", url: "https://www.aac.ac.ma/community-life/parents/school-calendar" }
+  - { name: "American School of Tangier", url: "https://www.ast.ma/" }

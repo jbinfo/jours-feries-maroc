@@ -1,0 +1,18 @@
+{%- comment -%}Exam dates of the school year{%- endcomment -%}
+{%- assign labels = site.data.labels -%}
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr><th scope="col">{{ labels.exam[page.lang] }}</th><th scope="col">{{ labels.first_session[page.lang] }}</th><th scope="col">{{ labels.second_session[page.lang] }}</th></tr>
+        </thead>
+        <tbody>
+            {%- for row in site.data.school[page.lang].exams -%}
+                <tr>
+                    <th scope="row">{{ row.name }}</th>
+                    <td>{{ row.date }}{% if row.results %}<br><small>{{ labels.results[page.lang] }}{% if page.lang == 'fr' %} :{% else %}:{% endif %} {{ row.results }}</small>{% endif %}</td>
+                    <td>{% if row.second %}{{ row.second }}{% if row.second_results %}<br><small>{{ labels.results[page.lang] }}{% if page.lang == 'fr' %} :{% else %}:{% endif %} {{ row.second_results }}</small>{% endif %}{% else %}–{% endif %}</td>
+                </tr>
+            {%- endfor -%}
+        </tbody>
+    </table>
+</div>

@@ -1,4 +1,4 @@
-{%- comment -%}How many public holidays in a year, for each sector. include.year: number{%- endcomment -%}
+{%- comment -%}How many public holidays in a year, for each sector. include.year: number. include.schools: true to add the links to the school holidays{%- endcomment -%}
 {%- assign totals = site.data.holiday_totals[include.year] -%}
 {%- assign workdays = totals.public | minus: totals.public_weekend -%}
 {%- if page.lang == 'fr' -%}
@@ -7,4 +7,9 @@
     <p>In {{ include.year }}, Morocco has <strong>{{ totals.public }} public holidays in the public sector</strong> and <strong>{{ totals.private }} in the private sector</strong>. The only difference is the second day of Eid al-Mawlid, which some private companies also give. Of the {{ totals.public }} days, {{ totals.public_weekend }} fall on a Saturday or Sunday and {{ workdays }} on a weekday.</p>
 {%- else -%}
     <p>تضم سنة {{ include.year }} في المغرب <strong>{{ totals.public }} يوم عطلة في القطاع العام</strong> و<strong>{{ totals.private }} يوما في القطاع الخاص</strong>. والفرق الوحيد هو اليوم الثاني من عيد المولد النبوي، الذي تمنحه بعض المقاولات الخاصة أيضا. ومن بين {{ totals.public }} يوما، تصادف {{ totals.public_weekend }} أيام السبت أو الأحد و{{ workdays }} يوما باقي أيام الأسبوع.</p>
+{%- endif -%}
+{%- if include.schools -%}
+{%- assign schoolPage = site.pages | where: "translation_key", "school-holidays" | where: "lang", page.lang | first -%}
+{%- assign internationalPage = site.pages | where: "translation_key", "international-school-holidays" | where: "lang", page.lang | first -%}
+<p><i class="bi bi-calendar-week"></i> <a href="{{ schoolPage.url }}">{{ site.data.labels.school_holidays[page.lang] }} {{ site.data.school_holidays.year }}</a> · <a href="{{ internationalPage.url }}">{{ site.data.labels.international_schools[page.lang] }}</a></p>
 {%- endif -%}

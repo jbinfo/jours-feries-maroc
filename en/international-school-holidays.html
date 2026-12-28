@@ -1,0 +1,29 @@
+---
+lang: en
+layout: default
+title: "Morocco International School Holidays 2026-2027: French, American, British"
+description: "2026-2027 school holidays of the French, American, British and Spanish schools in Morocco, taken from the official calendar of each school or embassy."
+permalink: /en/international-school-holidays-morocco.html
+translation_key: international-school-holidays
+image: public-holidays-morocco.jpeg
+---
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead">Foreign schools in Morocco do not follow the calendar of the Moroccan ministry. These are their dates, taken from the calendar published by each school or its embassy.</p>
+{%- include international_next.html -%}
+{%- include international_schools.html -%}
+<p class="small">* Provisional date, set by the moon sighting. The school may move it by a day or two.</p>
+<h2>Moroccan public holidays</h2>
+<p>The French and Spanish schools, the three American schools and the British Academy School Marrakech also close on November 6 and 18, January 11 and January 14.</p>
+<h2>One child in a Moroccan school, one in a French school</h2>
+<p>From January to May 2027, the two calendars hardly meet. Moroccan public schools are off in late January, in late March and from May 9 to 16. French schools are off from February 20 to March 7 and from April 24 to May 9. Sunday, May 9 is the only day the breaks share, apart from public holidays. See the <a href="/en/morocco-school-holidays.html">Moroccan school holidays</a>.</p>
+<h2>Other schools</h2>
+<p>We could not check the 2026-2027 dates of these schools. Please look at their own sites:</p>
+<ul>
+    {%- for school in site.data.international_schools.others -%}
+        <li><a href="{{ school.url }}" target="_blank" rel="noopener">{{ school.name }}</a></li>
+    {%- endfor -%}
+</ul>
+<p>The list of accredited British schools in Morocco is on <a href="https://www.gov.uk/government/publications/accredited-british-schools-in-morocco/list-of-accredited-british-schools-in-morocco" target="_blank" rel="noopener">GOV.UK</a>.</p>
+<h2>What about the Institut français?</h2>
+<p>The Institut français du Maroc gives language courses and runs cultural events. It is not one of the French schools. Each city sets the dates of its own sessions, published on <a href="https://if-maroc.org/" target="_blank" rel="noopener">if-maroc.org</a>.</p>
+{%- include calendar_download.html -%}

@@ -17,7 +17,7 @@ Voici 12 restaurants connus de Marrakech où passer le soir du 31 décembre. Leu
 - **Prévoyez votre retour.** Les taxis sont rares juste après minuit : demandez au restaurant ou à votre hôtel d'en réserver un.
 - **Couvrez-vous sur les terrasses.** Il fait froid la nuit, voyez [comment s'habiller à Marrakech en décembre](/fr/morocco-travel-guide/2024/comment-shabiller-pour-aller-a-marrakech-en-decembre.html).
 
-Le lendemain est un jour férié. Les administrations et les banques sont fermées, mais la plupart des restaurants et des boutiques de la médina restent ouverts. Voir la page [Nouvel An 2027](/fr/feries/2027/nouvel-an.html).
+Le lendemain est un jour férié. Les administrations et les banques sont fermées, mais la plupart des restaurants et des boutiques de la médina restent ouverts. Voir la page [Nouvel An 2027](/fr/feries/nouvel-an.html).
 
 ## 12 restaurants à Marrakech
 

@@ -15,7 +15,8 @@
         </h2>
         <div class="row row-cols-1 row-cols-md-3 g-4">
             {%- for item in feries -%}
-                {%- if item.path contains year -%}
+                {%- assign itemYear = item.startDate | date: '%Y' | plus: 0 -%}
+                {%- if itemYear == year -%}
                     {%- if item.visible_in_holidays_accordion == false -%}
                     {%- else -%}
                         <div class="col">

@@ -9,7 +9,7 @@ description: "What changes in Morocco during Ramadan, Eid and the national holid
 permalink: /en/feries/2024/:title:output_ext
 image: nombre-de-jours-feries-maroc.webp
 ---
-[Morocco’s public holidays](/en/), such as [Eid al-Fitr](/en/feries/2027/aid-al-fitr.html), [Eid al-Adha](/en/feries/2027/aid-al-adha.html), and [Throne Day](/en/feries/2027/fete-du-trone.html), create unique opportunities to experience the country’s vibrant culture. However, these holidays also bring changes to business hours, transportation, and local customs, which can impact a visitor’s experience.
+[Morocco’s public holidays](/en/), such as [Eid al-Fitr](/en/feries/eid-al-fitr.html), [Eid al-Adha](/en/feries/eid-al-adha.html), and [Throne Day](/en/feries/throne-day.html), create unique opportunities to experience the country’s vibrant culture. However, these holidays also bring changes to business hours, transportation, and local customs, which can impact a visitor’s experience.
 
 ## The 2027 Dates to Know
 
@@ -24,7 +24,7 @@ Religious dates depend on the moon and can move by a day. The [full 2027 list](/
 
 Some Moroccan holidays are widely celebrated and cause nationwide changes, while others might have a lighter impact. Major Islamic holidays like **Eid al-Fitr** (celebrating the end of Ramadan) and **Eid al-Adha** (the Feast of Sacrifice) are among the most important. During these times, many locals focus on religious observances, family gatherings, and charitable acts, and shops, banks, and public offices often close for one to two days. Likewise, **Ramadan** is a significant time in Morocco, where people fast from dawn to sunset, and most cafes and restaurants close during the day.
 
-Secular holidays, such as **Throne Day** (celebrating the king's accession) on July 30 and **[Independence Day](/en/feries/2027/fete-de-lindependance.html)** on November 18, tend to involve more public celebrations and festivals, with flags, concerts and official ceremonies. While these holidays don’t close as many services, certain businesses might close or have reduced hours.
+Secular holidays, such as **Throne Day** (celebrating the king's accession) on July 30 and **[Independence Day](/en/feries/independence-day.html)** on November 18, tend to involve more public celebrations and festivals, with flags, concerts and official ceremonies. While these holidays don’t close as many services, certain businesses might close or have reduced hours.
 
 ### Adjust Your Travel Schedule for Ramadan
 

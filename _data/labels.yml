@@ -18,3 +18,18 @@ updated:    { fr: "Mis à jour le", en: "Updated", ar: "آخر تحديث" }
 related:    { fr: "À lire aussi", en: "Read also", ar: "اقرأ أيضا" }
 holidays:   { fr: "Jours fériés", en: "Public holidays", ar: "العطل الرسمية" }
 holidays_by_year: { fr: "Jours fériés par année", en: "Public holidays by year", ar: "العطل الرسمية حسب السنوات" }
+school_holidays: { fr: "Vacances scolaires", en: "School holidays", ar: "العطل المدرسية" }
+school_break: { fr: "Vacances", en: "Break", ar: "العطلة" }
+back_to_class: { fr: "Retour en classe", en: "Back to class", ar: "استئناف الدراسة" }
+exam:       { fr: "Examen", en: "Exam", ar: "الامتحان" }
+first_session: { fr: "Session normale", en: "Main session", ar: "الدورة العادية" }
+second_session: { fr: "Rattrapage", en: "Second session", ar: "الدورة الاستدراكية" }
+results:    { fr: "Résultats", en: "Results", ar: "النتائج" }
+school:     { fr: "École", en: "School", ar: "المدرسة" }
+next_break: { fr: "Vacances en cours ou prochaines", en: "Current or next break", ar: "العطلة الحالية أو المقبلة" }
+first_day:  { fr: "Rentrée", en: "First day", ar: "بداية الدراسة" }
+last_day:   { fr: "Fin des cours", en: "Last day", ar: "نهاية الدراسة" }
+source:     { fr: "Source", en: "Source", ar: "المصدر" }
+moroccan_schools: { fr: "Écoles marocaines", en: "Moroccan schools", ar: "المدارس المغربية" }
+all_international: { fr: "Toutes les écoles internationales", en: "All international schools", ar: "كل المدارس الدولية" }
+international_schools: { fr: "Mission française et écoles internationales", en: "French, American and British schools", ar: "البعثة الفرنسية والمدارس الدولية" }

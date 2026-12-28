@@ -1,0 +1,14 @@
+{%- comment -%}School breaks of the year{%- endcomment -%}
+{%- assign labels = site.data.labels -%}
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr><th scope="col">{{ labels.school_break[page.lang] }}</th><th scope="col">{{ labels.date[page.lang] }}</th><th scope="col">{{ labels.back_to_class[page.lang] }}</th></tr>
+        </thead>
+        <tbody>
+            {%- for row in site.data.school[page.lang].breaks -%}
+                <tr{% if row.over %} class="text-body-secondary"{% endif %}><th scope="row">{{ row.name }}</th><td><time datetime="{{ row.first | date: '%Y-%m-%d' }}">{{ row.date }}</time></td><td>{{ row.back }}{% if row.back_provisional %}*{% endif %}</td></tr>
+            {%- endfor -%}
+        </tbody>
+    </table>
+</div>
