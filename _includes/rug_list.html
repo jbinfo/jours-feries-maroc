@@ -1,0 +1,8 @@
+{%- comment -%}The 20 rugs of the puzzle and their style, under the game{%- endcomment -%}
+<ul>
+{%- for rug in site.data.rug_game[page.lang].rugs -%}
+    {%- unless rug[0] == 'maroc' %}
+    <li><strong>{{ rug[1][0] }}</strong> ({{ rug[1][1] }}){% if page.lang == 'fr' %} : {% else %}: {% endif %}{{ rug[1][2] }}</li>
+    {%- endunless -%}
+{%- endfor %}
+</ul>

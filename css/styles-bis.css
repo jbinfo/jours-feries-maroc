@@ -115,6 +115,35 @@ text-align: inherit;
 .school-menu .dropdown-item {
 white-space: normal;
 }
+/* Sub menu inside a menu of the header: opens under its title */
+.sub-menu summary {
+display: flex;
+align-items: center;
+gap: .3rem;
+cursor: pointer;
+list-style: none;
+}
+.sub-menu summary::-webkit-details-marker {
+display: none;
+}
+.sub-menu summary::after {
+content: "\f282";
+margin-inline-start: auto;
+padding-inline-start: 1rem;
+font: .8em/1 bootstrap-icons;
+transition: transform .15s;
+}
+.sub-menu[open] summary::after {
+transform: rotate(180deg);
+}
+.sub-menu summary:active {
+background-color: var(--bs-dropdown-link-hover-bg);
+color: inherit;
+}
+.sub-menu ul {
+margin-inline-start: 1.4rem;
+border-inline-start: 2px solid #dee2e6;
+}
 [dir="rtl"] .school-menu .dropdown-toggle::after {
 margin-left: 0;
 margin-right: .255em;

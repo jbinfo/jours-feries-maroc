@@ -1,0 +1,363 @@
+# Texts of the rug puzzle (js/rug-game.js). NAME, COUNT and TOTAL are replaced by the game.
+# rugs: name, place, one line about the style. The drawings are our own, inspired by each region (js/rug-game-rugs.js).
+# Order of the list: the trip. "maroc" is the surprise rug at the end.
+fr:
+  link: "Jouer au Puzzle des tapis marocains (gratuit)"
+  ui:
+    name: "Puzzle des tapis marocains"
+    how: "On joue comment ?"
+    modes: { trip: "Les 20 tapis", family: "En famille", own: "Mon tapis" }
+    mode_text:
+      trip: "Chaque tapis se répare à sa façon. Quand il est fini, il s'envole au-dessus de sa région."
+      family: "De 2 à 6 joueurs sur le même écran : le même tapis pour tous, des morceaux adaptés à chaque âge."
+      own: "Crée ton tapis, joue avec, puis envoie-le en puzzle à un proche."
+    level: "Âge du joueur"
+    levels: { small: "3 à 6 ans", kid: "7 à 11 ans", big: "12 ans et +" }
+    choose: "Choisis un tapis"
+    finished: "Tapis finis : COUNT sur TOTAL"
+    final: "Tapis surprise : finis d'abord les 20 autres"
+    style: "Dessins originaux de feries.ma, inspirés du style de chaque région."
+    start: "Jouer"
+    player: "Joueur COUNT"
+    first_name: "Prénom"
+    add: "Ajouter un joueur"
+    remove: "Retirer NAME"
+    private: "Les prénoms et les tapis finis restent sur cet appareil."
+    close: "Quitter (les tapis finis sont gardés)"
+    sound: "Tous les sons"
+    music: "Musique"
+    full: "Plein écran"
+    full_leave: "Quitter le plein écran"
+    noscript: "Ce jeu a besoin de JavaScript."
+    help: "Aide de Jedda"
+    model: "Voir le modèle en grand"
+    progress: "COUNT sur TOTAL"
+    stars: "COUNT étoiles sur 3"
+    tasks:
+      swap: "Les morceaux sont mélangés. Glisse chacun à sa place."
+      turn: "Les morceaux ont tourné. Touche-les pour les remettre droit."
+      turn_big: "Touche un morceau pour le tourner, glisse-le pour le déplacer."
+      bands: "Les bandes sont dans le désordre. Glisse-les vers le haut ou le bas."
+      slide: "Les rangées ont glissé. Pousse-les vers la gauche ou la droite."
+      holes: "Les mites ont mangé le tapis ! Glisse chaque morceau dans son trou."
+      weave: "Choisis une pelote et tisse le côté droit, comme dans un miroir."
+      weave_free: "Regarde le modèle, choisis une couleur et remplis les trous."
+      differences: "La tisseuse a fait des erreurs en copiant. Touche-les !"
+      sand: "Le vent a couvert le tapis de sable. Balaie avec le doigt !"
+      cat: "Le chat dort sur ton travail ! Touche-le pour qu'il parte."
+      own: "Répare ce tapis pour voir ce qui est écrit dessus."
+    words:
+      piece: "Morceau COUNT"
+      band: "Bande COUNT"
+      row: "Rangée COUNT"
+      hole: "Trou COUNT"
+      loose: "Morceau du panier COUNT"
+      loom: "Métier à tisser : flèches pour se déplacer, espace pour nouer, chiffres pour la couleur"
+      color: "Pelote COUNT"
+      model: "Modèle"
+      copy: "Copie"
+      placed: "bien placé"
+      sand: "Balayer le sable"
+      cat: "Le chat : touche-le pour qu'il parte"
+    fly: "Monte et descends pour attraper les pelotes !"
+    skip: "Passer le vol"
+    won: "Il est fini !"
+    wool: "Pelotes attrapées : COUNT sur TOTAL"
+    colors_won: "Tu gagnes ses couleurs pour « Mon tapis »"
+    next: "Tapis suivant"
+    again: "Rejouer"
+    quit: "Tous les tapis"
+    leave: "Quitter"
+    all_done: "Les 20 tapis sont finis ! Un tapis surprise t'attend."
+    your_turn: "À toi, NAME !"
+    turn_text: "Le même tapis pour tout le monde. Va vite, mais regarde bien."
+    go: "C'est parti !"
+    ranking: "Classement"
+    winner: "NAME a les doigts d'or !"
+    points: "COUNT points"
+    new_rug: "Un autre tapis"
+    own_colors: "Couleurs"
+    own_locked: "NAME : finis ce tapis pour gagner ses couleurs"
+    own_field: "Dessin"
+    own_fields: { diamonds: "Losanges", medallion: "Médaillon", waves: "Vagues", stripes: "Bandes", garden: "Jardin", steps: "Escaliers" }
+    own_border: "Bordure"
+    own_borders: { teeth: "Triangles", flowers: "Fleurs", check: "Damier", lines: "Lignes", none: "Sans" }
+    own_sign: "Signe du milieu"
+    own_signs: { yaz: "Yaz", hand: "Main", camel: "Dromadaire", bird: "Oiseau", teapot: "Théière", palm: "Palmier", kasbah: "Kasbah", eye: "Œil", goat: "Chèvre", spider: "Araignée", none: "Aucun" }
+    own_name: "Prénom ou petit mot (12 lettres)"
+    own_random: "Au hasard"
+    own_play: "Jouer avec mon tapis"
+    own_send: "L'envoyer en puzzle"
+    own_done: "Voici ton tapis !"
+    own_private: "Le petit mot voyage seulement dans le lien que tu envoies."
+    send_text: "J'ai tissé un tapis pour toi. Répare le puzzle pour lire le message :"
+    copied: "Lien copié"
+    gift: "Un tapis secret t'attend !"
+    gift_text: "Quelqu'un l'a tissé pour toi. Répare-le pour lire le message."
+    gift_open: "Ouvrir le tapis"
+    picture: "Garder l'image"
+    picture_title: "Image de ton tapis"
+    share: "Partager"
+    share_text: "J'ai réparé un tapis marocain et il s'est envolé ! À toi d'essayer :"
+  rugs:
+    beni-ouarain: ["Beni Ouarain", "Moyen Atlas", "Le célèbre tapis berbère : laine blanche et losanges sombres."]
+    chefchaouen: ["Chefchaouen", "Pays Jbala", "Les rayures de la laine des Jbala, dans le bleu de la ville."]
+    rabat: ["Rabat", "Côte atlantique", "Un grand médaillon sur fond rouge et beaucoup de bordures."]
+    souss: ["Souss", "Tiznit et Agadir", "La fibule, le bijou d'argent qui ferme les vêtements amazighs."]
+    fes: ["Fès", "Ville impériale", "Une broderie d'une seule couleur, pareille des deux côtés du tissu."]
+    tetouan: ["Tétouan", "Nord du Maroc", "Un jardin brodé en soie : fleurs jaunes et framboise."]
+    tata: ["Tata", "Anti-Atlas", "Un soleil peint au henné, comme sur les voiles de laine de l'Anti-Atlas."]
+    azilal: ["Azilal", "Haut Atlas", "Des signes de toutes les couleurs, posés sur la laine comme les mots d'une lettre."]
+    oujda: ["Oujda", "L'Oriental", "Des tapis fins, inspirés de la Perse et de la Turquie."]
+    azemmour: ["Azemmour", "Près d'El Jadida", "Une broderie rouge et blanche : des oiseaux et des dragons autour d'un vase."]
+    sahara: ["Sahara", "Sous la tente", "Une natte de roseau et de cuir, faite pour poser sur le sable."]
+    zemmour: ["Zemmour", "Khémisset", "Du rouge profond et des rangées de petits motifs bien réguliers."]
+    boujad: ["Boujad", "Près de Khouribga", "Du rose, de l'orange et du violet, avec des formes très libres."]
+    chichaoua: ["Chichaoua", "Plaine du Haouz", "Une grande plaine rouge où se promènent quelques signes."]
+    taznakht: ["Taznakht", "Près de Ouarzazate", "Le jaune safran, avec des losanges et des zigzags."]
+    boucherouite: ["Boucherouite", "Tapis de chiffons", "De vieux habits découpés en bandes, puis noués : rien ne se perd !"]
+    glaoua: ["Glaoua", "Haut Atlas", "Plusieurs façons de tisser dans un seul tapis."]
+    rif: ["Rif", "Al Hoceima", "Des triangles et des damiers, comme sur les poteries du Rif."]
+    siroua: ["Siroua", "Près de Taliouine", "Le grand œil rouge de l'akhnif, une cape à capuche. On dit qu'il protège."]
+    beni-mguild: ["Beni M'Guild", "Azrou et Midelt", "Du violet et du rouge : une laine chaude pour l'hiver en montagne."]
+    maroc: ["Tout le Maroc", "Tapis surprise", "Un carré de chacun des 20 tapis, cousus ensemble."]
+en:
+  link: "Play the Moroccan Rug Puzzle (free)"
+  ui:
+    name: "Moroccan Rug Puzzle"
+    how: "How do you want to play?"
+    modes: { trip: "The 20 rugs", family: "Family", own: "My rug" }
+    mode_text:
+      trip: "Every rug is mended in its own way. Once finished, it takes off and flies over its region."
+      family: "2 to 6 players on the same screen: the same rug for everyone, with pieces to suit each age."
+      own: "Design your rug, play with it, then send it as a puzzle to someone you love."
+    level: "Age of the player"
+    levels: { small: "Ages 3–6", kid: "Ages 7–11", big: "Age 12+" }
+    choose: "Choose a rug"
+    finished: "Rugs finished: COUNT of TOTAL"
+    final: "Surprise rug: finish the 20 others first"
+    style: "Original drawings by feries.ma, inspired by the style of each region."
+    start: "Play"
+    player: "Player COUNT"
+    first_name: "First name"
+    add: "Add a player"
+    remove: "Remove NAME"
+    private: "Names and finished rugs stay on this device."
+    close: "Quit (finished rugs are kept)"
+    sound: "All sounds"
+    music: "Music"
+    full: "Full screen"
+    full_leave: "Leave full screen"
+    noscript: "This game needs JavaScript."
+    help: "Grandma's help"
+    model: "See the model larger"
+    progress: "COUNT of TOTAL"
+    stars: "COUNT stars out of 3"
+    tasks:
+      swap: "The pieces are mixed up. Drag each one to its place."
+      turn: "The pieces have turned. Tap them to put them straight."
+      turn_big: "Tap a piece to turn it, drag it to move it."
+      bands: "The stripes are in the wrong order. Drag them up or down."
+      slide: "The rows have slid. Push them left or right."
+      holes: "Moths have eaten the rug! Drag each piece into its hole."
+      weave: "Choose a ball of wool and weave the right side, like in a mirror."
+      weave_free: "Look at the model, choose a color and fill the holes."
+      differences: "The weaver made mistakes in the copy. Tap them!"
+      sand: "The wind has covered the rug with sand. Sweep it with your finger!"
+      cat: "The cat is asleep on your work! Tap it to make it leave."
+      own: "Mend this rug to see what is written on it."
+    words:
+      piece: "Piece COUNT"
+      band: "Stripe COUNT"
+      row: "Row COUNT"
+      hole: "Hole COUNT"
+      loose: "Piece from the basket COUNT"
+      loom: "Loom: arrow keys to move, space to tie a knot, numbers for the color"
+      color: "Ball of wool COUNT"
+      model: "Model"
+      copy: "Copy"
+      placed: "in its place"
+      sand: "Sweep the sand"
+      cat: "The cat: tap it to make it leave"
+    fly: "Fly up and down to catch the balls of wool!"
+    skip: "Skip the flight"
+    won: "Finished!"
+    wool: "Balls of wool caught: COUNT of TOTAL"
+    colors_won: "You win its colors for “My rug”"
+    next: "Next rug"
+    again: "Play again"
+    quit: "All the rugs"
+    leave: "Quit"
+    all_done: "All 20 rugs are finished! A surprise rug is waiting for you."
+    your_turn: "Your turn, NAME!"
+    turn_text: "The same rug for everyone. Be quick, but look carefully."
+    go: "Let's go!"
+    ranking: "Ranking"
+    winner: "NAME has golden fingers!"
+    points: "COUNT points"
+    new_rug: "Another rug"
+    own_colors: "Colors"
+    own_locked: "NAME: finish this rug to win its colors"
+    own_field: "Pattern"
+    own_fields: { diamonds: "Diamonds", medallion: "Medallion", waves: "Waves", stripes: "Stripes", garden: "Garden", steps: "Steps" }
+    own_border: "Border"
+    own_borders: { teeth: "Triangles", flowers: "Flowers", check: "Checks", lines: "Lines", none: "None" }
+    own_sign: "Sign in the middle"
+    own_signs: { yaz: "Yaz", hand: "Hand", camel: "Camel", bird: "Bird", teapot: "Teapot", palm: "Palm tree", kasbah: "Kasbah", eye: "Eye", goat: "Goat", spider: "Spider", none: "None" }
+    own_name: "Name or short word (12 letters)"
+    own_random: "Surprise me"
+    own_play: "Play with my rug"
+    own_send: "Send it as a puzzle"
+    own_done: "Here is your rug!"
+    own_private: "The word travels only in the link you send."
+    send_text: "I wove a rug for you. Mend the puzzle to read the message:"
+    copied: "Link copied"
+    gift: "A secret rug is waiting for you!"
+    gift_text: "Someone wove it for you. Mend it to read the message."
+    gift_open: "Open the rug"
+    picture: "Keep the picture"
+    picture_title: "Picture of your rug"
+    share: "Share"
+    share_text: "I mended a Moroccan rug and it flew away! Your turn:"
+  rugs:
+    beni-ouarain: ["Beni Ouarain", "Middle Atlas", "The famous Berber rug: white wool and dark diamonds."]
+    chefchaouen: ["Chefchaouen", "Jbala country", "The striped wool of the Jbala, in the blue of the town."]
+    rabat: ["Rabat", "Atlantic coast", "A large medallion on a red field, and many borders."]
+    souss: ["Souss", "Tiznit and Agadir", "The fibula, the silver brooch that fastens Amazigh clothes."]
+    fes: ["Fez", "Imperial city", "Embroidery in a single color, the same on both sides of the cloth."]
+    tetouan: ["Tetouan", "Northern Morocco", "A garden embroidered in silk: yellow and raspberry flowers."]
+    tata: ["Tata", "Anti-Atlas", "A sun painted with henna, as on the wool veils of the Anti-Atlas."]
+    azilal: ["Azilal", "High Atlas", "Signs of every color, laid on the wool like the words of a letter."]
+    oujda: ["Oujda", "Eastern Morocco", "Fine rugs, inspired by Persia and Turkey."]
+    azemmour: ["Azemmour", "Near El Jadida", "Red and white embroidery: birds and dragons around a vase."]
+    sahara: ["Sahara", "Under the tent", "A mat of reeds and leather, made to lie on the sand."]
+    zemmour: ["Zemmour", "Khemisset", "Deep red, with rows of small and very regular patterns."]
+    boujad: ["Boujad", "Near Khouribga", "Pink, orange and purple, with very free shapes."]
+    chichaoua: ["Chichaoua", "Haouz plain", "A wide red plain where a few signs go for a walk."]
+    taznakht: ["Taznakht", "Near Ouarzazate", "Saffron yellow, with diamonds and zigzags."]
+    boucherouite: ["Boucherouite", "Rag rug", "Old clothes cut into strips and knotted: nothing is wasted!"]
+    glaoua: ["Glaoua", "High Atlas", "Several ways of weaving in a single rug."]
+    rif: ["Rif", "Al Hoceima", "Triangles and checks, as on the pottery of the Rif."]
+    siroua: ["Siroua", "Near Taliouine", "The great red eye of the akhnif, a hooded cloak. It is said to protect."]
+    beni-mguild: ["Beni M'Guild", "Azrou and Midelt", "Purple and red: warm wool for winter in the mountains."]
+    maroc: ["All of Morocco", "Surprise rug", "A square of each of the 20 rugs, sewn together."]
+ar:
+  link: "العبوا «أحجية الزرابي المغربية» مجانا"
+  ui:
+    name: "أحجية الزرابي المغربية"
+    how: "كيف تريدون اللعب؟"
+    modes: { trip: "20 زربية", family: "مع العائلة", own: "زربيتي" }
+    mode_text:
+      trip: "كل زربية نصلحها بطريقة مختلفة. وعندما تكتمل، تطير فوق منطقتها."
+      family: "من لاعبين إلى 6 على نفس الشاشة: نفس الزربية للجميع، وقطع تناسب كل عمر."
+      own: "اصنع زربيتك، العب بها، ثم أرسلها أحجية إلى شخص تحبه."
+    level: "عمر اللاعب"
+    levels: { small: "من 3 إلى 6", kid: "من 7 إلى 11", big: "12 سنة وأكثر" }
+    choose: "اختر زربية"
+    finished: "الزرابي المكتملة: COUNT من TOTAL"
+    final: "زربية المفاجأة: أكمل أولا الزرابي العشرين"
+    style: "رسوم أصلية من feries.ma، مستوحاة من أسلوب كل منطقة."
+    start: "العب"
+    player: "اللاعب COUNT"
+    first_name: "الاسم"
+    add: "إضافة لاعب"
+    remove: "حذف NAME"
+    private: "الأسماء والزرابي المكتملة تبقى على هذا الجهاز."
+    close: "خروج (الزرابي المكتملة محفوظة)"
+    sound: "كل الأصوات"
+    music: "الموسيقى"
+    full: "ملء الشاشة"
+    full_leave: "الخروج من ملء الشاشة"
+    noscript: "هذه اللعبة تحتاج إلى JavaScript."
+    help: "مساعدة الجدة"
+    model: "عرض النموذج بحجم كبير"
+    progress: "COUNT من TOTAL"
+    stars: "النجوم: COUNT من 3"
+    tasks:
+      swap: "القطع مختلطة. اسحب كل قطعة إلى مكانها."
+      turn: "القطع دارت. المسها لتعود كما كانت."
+      turn_big: "المس القطعة لتديرها، واسحبها لتغير مكانها."
+      bands: "الأشرطة ليست في ترتيبها. اسحبها إلى الأعلى أو الأسفل."
+      slide: "الصفوف انزلقت. ادفعها إلى اليمين أو اليسار."
+      holes: "العثة أكلت الزربية! اسحب كل قطعة إلى ثقبها."
+      weave: "اختر كبة صوف وانسج الجهة اليمنى، كما في المرآة."
+      weave_free: "انظر إلى النموذج، اختر لونا واملأ الثقوب."
+      differences: "النساجة أخطأت وهي تنقل الزربية. المس الأخطاء!"
+      sand: "الريح غطت الزربية بالرمل. امسحه بإصبعك!"
+      cat: "القط نائم فوق عملك! المسه ليذهب."
+      own: "أصلح هذه الزربية لترى ما هو مكتوب عليها."
+    words:
+      piece: "القطعة COUNT"
+      band: "الشريط COUNT"
+      row: "الصف COUNT"
+      hole: "الثقب COUNT"
+      loose: "قطعة من السلة COUNT"
+      loom: "المنسج: الأسهم للتنقل، زر المسافة للعقد، الأرقام لاختيار اللون"
+      color: "كبة الصوف COUNT"
+      model: "النموذج"
+      copy: "النسخة"
+      placed: "في مكانها"
+      sand: "مسح الرمل"
+      cat: "القط: المسه ليذهب"
+    fly: "اصعد وانزل لتجمع كبب الصوف!"
+    skip: "تجاوز الطيران"
+    won: "اكتملت الزربية!"
+    wool: "كبب الصوف: COUNT من TOTAL"
+    colors_won: "ربحت ألوانها لتصنع بها «زربيتي»"
+    next: "الزربية التالية"
+    again: "العب من جديد"
+    quit: "كل الزرابي"
+    leave: "خروج"
+    all_done: "أكملت الزرابي العشرين! زربية المفاجأة في انتظارك."
+    your_turn: "دورك يا NAME!"
+    turn_text: "نفس الزربية للجميع. أسرع، لكن انظر جيدا."
+    go: "هيا بنا!"
+    ranking: "الترتيب"
+    winner: "NAME صاحب الأصابع الذهبية!"
+    points: "النقط: COUNT"
+    new_rug: "زربية أخرى"
+    own_colors: "الألوان"
+    own_locked: "NAME: أكمل هذه الزربية لتربح ألوانها"
+    own_field: "الرسم"
+    own_fields: { diamonds: "معينات", medallion: "وردة كبيرة", waves: "أمواج", stripes: "أشرطة", garden: "جنينة", steps: "درج" }
+    own_border: "الحاشية"
+    own_borders: { teeth: "مثلثات", flowers: "ورود", check: "مربعات", lines: "خطوط", none: "بدون" }
+    own_sign: "الرمز في الوسط"
+    own_signs: { yaz: "ياز", hand: "خميسة", camel: "جمل", bird: "طائر", teapot: "براد", palm: "نخلة", kasbah: "قصبة", eye: "عين", goat: "معزة", spider: "رتيلة", none: "بدون" }
+    own_name: "اسم أو كلمة قصيرة (12 حرفا)"
+    own_random: "بالصدفة"
+    own_play: "العب بزربيتي"
+    own_send: "أرسلها أحجية"
+    own_done: "هذه زربيتك!"
+    own_private: "الكلمة لا تسافر إلا في الرابط الذي ترسله."
+    send_text: "نسجت لك زربية. أصلح الأحجية لتقرأ الرسالة:"
+    copied: "تم نسخ الرابط"
+    gift: "زربية سرية في انتظارك!"
+    gift_text: "نسجها لك شخص يحبك. أصلحها لتقرأ الرسالة."
+    gift_open: "افتح الزربية"
+    picture: "احتفظ بالصورة"
+    picture_title: "صورة زربيتك"
+    share: "مشاركة"
+    share_text: "أصلحت زربية مغربية فطارت! دوركم الآن:"
+  rugs:
+    beni-ouarain: ["بني وراين", "الأطلس المتوسط", "الزربية الأمازيغية المشهورة: صوف أبيض ومعينات داكنة."]
+    chefchaouen: ["شفشاون", "بلاد جبالة", "خطوط صوف جبالة، بزرقة المدينة."]
+    rabat: ["الرباط", "ساحل الأطلسي", "وردة كبيرة في الوسط على أرضية حمراء، وحواش كثيرة."]
+    souss: ["سوس", "تيزنيت وأكادير", "الخلالة (تازرزيت)، حلية من الفضة تشد اللباس الأمازيغي."]
+    fes: ["فاس", "المدينة العتيقة", "طرز بلون واحد، نفسه على وجهي الثوب."]
+    tetouan: ["تطوان", "شمال المغرب", "جنينة مطرزة بالحرير: ورود صفراء ووردية."]
+    tata: ["طاطا", "الأطلس الصغير", "شمس مرسومة بالحناء، كما على أغطية الصوف في الأطلس الصغير."]
+    azilal: ["أزيلال", "الأطلس الكبير", "رموز بكل الألوان، موضوعة على الصوف مثل كلمات رسالة."]
+    oujda: ["وجدة", "الجهة الشرقية", "زرابي رقيقة، مستوحاة من بلاد فارس وتركيا."]
+    azemmour: ["أزمور", "قرب الجديدة", "طرز أحمر وأبيض: طيور وتنانين حول مزهرية."]
+    sahara: ["الصحراء", "تحت الخيمة", "حصيرة من القصب والجلد، تفرش على الرمل."]
+    zemmour: ["زمور", "الخميسات", "أحمر غامق وصفوف من الرسوم الصغيرة المنتظمة."]
+    boujad: ["أبي الجعد", "قرب خريبكة", "وردي وبرتقالي وبنفسجي، بأشكال حرة."]
+    chichaoua: ["شيشاوة", "سهل الحوز", "أرض حمراء واسعة تتجول فيها بعض الرموز."]
+    taznakht: ["تازناخت", "قرب ورزازات", "أصفر الزعفران، مع معينات وخطوط متعرجة."]
+    boucherouite: ["بوشرويط", "زربية الشراوط", "ملابس قديمة مقطعة ومعقودة من جديد: لا شيء يضيع!"]
+    glaoua: ["كلاوة", "الأطلس الكبير", "عدة طرق للنسج في زربية واحدة."]
+    rif: ["الريف", "الحسيمة", "مثلثات ومربعات، كما على فخار الريف."]
+    siroua: ["سيروا", "قرب تاليوين", "العين الحمراء الكبيرة في أخنيف، سلهام من الصوف. يقال إنها تحمي صاحبها."]
+    beni-mguild: ["بني مكيلد", "أزرو وميدلت", "بنفسجي وأحمر: صوف دافئ لشتاء الجبال."]
+    maroc: ["كل المغرب", "زربية المفاجأة", "مربع من كل زربية من الزرابي العشرين، مخيطة معا."]

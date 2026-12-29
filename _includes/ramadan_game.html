@@ -1,0 +1,13 @@
+{%- comment -%}Ramadan sparks game. Texts: _data/ramadan_game.yml, scripts: js/ramadan-game*.js, style: css/ramadan-game.css over css/amazigh-game.css{%- endcomment -%}
+{%- assign texts = site.data.ramadan_game[page.lang] -%}
+{%- assign last = site.data.ramadan | last -%}
+<link rel="stylesheet" href="/css/amazigh-game.css">
+<link rel="stylesheet" href="/css/ramadan-game.css">
+<noscript><p class="alert alert-warning">{{ texts.ui.noscript }}</p></noscript>
+<div class="ag rg" id="ramadan-game" data-first="{{ last[1].first | date: '%Y-%m-%d' }}" data-url="{{ site.url }}{{ page.url }}"></div>
+<script type="application/json" id="ramadan-game-data">{{ texts | jsonify }}</script>
+<script src="/js/ramadan-game-art.js" defer></script>
+<script src="/js/ramadan-game-places.js" defer></script>
+<script src="/js/ramadan-game-engine.js" defer></script>
+<script src="/js/ramadan-game-sound.js" defer></script>
+<script src="/js/ramadan-game.js" defer></script>

@@ -1,0 +1,46 @@
+---
+lang: en
+layout: default
+title: "Moroccan Rug Puzzle: 20 rugs to mend"
+description: "Free game: mend 20 rugs from Morocco, one style per region (Berber, Souss, Fez, Rabat, Sahara…), then watch them fly away. Alone or with the family."
+permalink: /en/moroccan-rug-puzzle-game.html
+translation_key: rug-game
+image: moroccan-rug-puzzle.jpg
+short: "Rug puzzle"
+---
+{%- assign amazigh = site.pages | where: "translation_key", "amazigh-game" | where: "lang", page.lang | first -%}
+{%- assign sparks = site.pages | where: "translation_key", "ramadan-game" | where: "lang", page.lang | first -%}
+{%- assign activities = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead">The moths, the wind, the cat: everyone has been at Grandma's rugs! Mend all 20, each in the style of a region of Morocco. As soon as a rug is finished, it flies away.</p>
+{%- include rug_game.html -%}
+<h2>How do you play?</h2>
+<p>The game changes with the rug:</p>
+<ul>
+    <li><strong>Mixed pieces:</strong> drag each piece to its place.</li>
+    <li><strong>Turned pieces:</strong> tap them to put them straight.</li>
+    <li><strong>Stripes out of order:</strong> put them back in the right order.</li>
+    <li><strong>Rows that have slid:</strong> push them left or right.</li>
+    <li><strong>Moth holes:</strong> find the right pieces in the basket.</li>
+    <li><strong>The loom:</strong> choose a ball of wool and weave the other half, like in a mirror.</li>
+    <li><strong>Mistakes in the copy:</strong> spot the differences between two rugs.</li>
+</ul>
+<p>Watch out for the cat that sleeps on your work, and for the wind that brings sand! If you are stuck, Grandma will help.</p>
+<h2>The 20 rugs and their style</h2>
+{%- include rug_list.html -%}
+<p>These are original drawings, inspired by the style of each region: knotted rugs, weavings, mats and embroidery. They are not copies of existing rugs.</p>
+<h2>Three ways to play</h2>
+<ul>
+    <li><strong>The 20 rugs:</strong> choose your age and any rug you like. A surprise rug opens at the end.</li>
+    <li><strong>Family:</strong> 2 to 6 players take turns. The rug is the same for everyone, but little ones get fewer pieces.</li>
+    <li><strong>My rug:</strong> choose the colors, the pattern, the sign and a name, then send the rug as a puzzle. The other person must mend it to read your message.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<h3 class="h5">What age is it for?</h3>
+<p>From 3 or 4 years old with the large pieces. The levels for ages 7–11 and 12+ have more pieces and some traps.</p>
+<h3 class="h5">Can you lose?</h3>
+<p>No. A rug can always be finished. The less help you ask for, the more stars you win.</p>
+<h3 class="h5">Do you need to sign up or install anything?</h3>
+<p>No. The game runs in the browser of your phone, tablet or computer. Names and finished rugs stay on your device. If you send your rug, the word written on it is part of the link.</p>
+<h3 class="h5">What to play next?</h3>
+<p>Try <a href="{{ sparks.url }}">Ramadan Sparks</a>, the <a href="{{ amazigh.url }}">Amazigh New Year game</a> or <a href="{{ activities.url }}">the holiday coloring pages</a>.</p>

@@ -1,0 +1,12 @@
+{%- comment -%}Rug puzzle. Texts: _data/rug_game.yml, scripts: js/rug-game*.js, music: js/rug-game-music.js, style: css/rug-game.css over css/amazigh-game.css. The towns of js/ramadan-game-places.js are asked when a game begins{%- endcomment -%}
+{%- assign texts = site.data.rug_game[page.lang] -%}
+<link rel="stylesheet" href="/css/amazigh-game.css">
+<link rel="stylesheet" href="/css/rug-game.css">
+<noscript><p class="alert alert-warning">{{ texts.ui.noscript }}</p></noscript>
+<div class="ag rz" id="rug-game" data-url="{{ site.url }}{{ page.url }}"></div>
+<script type="application/json" id="rug-game-data">{{ texts | jsonify }}</script>
+<script src="/js/rug-game-music.js" defer></script>
+<script src="/js/rug-game-rugs.js" defer></script>
+<script src="/js/rug-game-puzzle.js" defer></script>
+<script src="/js/rug-game-sound.js" defer></script>
+<script src="/js/rug-game.js" defer></script>

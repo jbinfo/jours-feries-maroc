@@ -50,13 +50,18 @@ window.onload = function () {
         });
     
         // School links can point to the current page: close the mobile panel so that the school is visible
-        document.querySelectorAll('.school-menu .dropdown-item').forEach(function (item) {
+        document.querySelectorAll('.school-menu a.dropdown-item').forEach(function (item) {
             item.addEventListener('click', () => {
                 const panel = bootstrap.Offcanvas.getInstance(document.querySelector('#navbarResponsive'));
                 if (panel) {
                     panel.hide();
                 }
             });
+        });
+
+        // Opening a sub menu must not close its menu
+        document.querySelectorAll('.sub-menu summary').forEach(function (summary) {
+            summary.addEventListener('click', function (event) { event.stopPropagation(); });
         });
 
         // Tooltip of a day of the calendar. It stays open while the mouse is on the day or on the

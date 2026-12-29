@@ -1,0 +1,46 @@
+---
+lang: fr
+layout: default
+title: "Puzzle des tapis marocains : 20 tapis à réparer"
+description: "Jeu gratuit : réparez 20 tapis du Maroc, un style par région (berbère, Souss, Fès, Rabat, Sahara…), puis regardez-les s'envoler. Seul ou en famille."
+permalink: /fr/jeu-puzzle-tapis-marocains.html
+translation_key: rug-game
+image: moroccan-rug-puzzle.jpg
+short: "Puzzle des tapis"
+---
+{%- assign amazigh = site.pages | where: "translation_key", "amazigh-game" | where: "lang", page.lang | first -%}
+{%- assign sparks = site.pages | where: "translation_key", "ramadan-game" | where: "lang", page.lang | first -%}
+{%- assign activities = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead">Les mites, le vent, le chat : tout le monde a touché aux tapis de grand-mère ! Réparez les 20 tapis, chacun dans le style d'une région du Maroc. Dès qu'un tapis est fini, il s'envole.</p>
+{%- include rug_game.html -%}
+<h2>Comment jouer ?</h2>
+<p>Le jeu change avec le tapis :</p>
+<ul>
+    <li><strong>Morceaux mélangés :</strong> glissez chaque morceau à sa place.</li>
+    <li><strong>Morceaux tournés :</strong> touchez-les pour les remettre droit.</li>
+    <li><strong>Bandes en désordre :</strong> remettez les rayures dans le bon ordre.</li>
+    <li><strong>Rangées qui ont glissé :</strong> poussez-les vers la gauche ou la droite.</li>
+    <li><strong>Trous de mites :</strong> cherchez les bons morceaux dans le panier.</li>
+    <li><strong>Métier à tisser :</strong> choisissez une pelote et tissez l'autre moitié, comme dans un miroir.</li>
+    <li><strong>Erreurs de la copie :</strong> trouvez les différences entre deux tapis.</li>
+</ul>
+<p>Attention au chat qui dort sur le travail et au vent qui apporte du sable ! Si vous êtes bloqué, Jedda (la grand-mère) vous aide.</p>
+<h2>Les 20 tapis et leur style</h2>
+{%- include rug_list.html -%}
+<p>Ce sont des dessins originaux, inspirés du style de chaque région : tapis noués, tissages, nattes et broderies. Ce ne sont pas des copies de tapis existants.</p>
+<h2>Trois façons de jouer</h2>
+<ul>
+    <li><strong>Les 20 tapis :</strong> choisissez votre âge et le tapis que vous voulez. Un tapis surprise s'ouvre à la fin.</li>
+    <li><strong>En famille :</strong> de 2 à 6 joueurs, chacun son tour. Le tapis est le même pour tous, mais les petits ont moins de morceaux.</li>
+    <li><strong>Mon tapis :</strong> choisissez les couleurs, le dessin, le signe et un prénom, puis envoyez le tapis en puzzle. La personne doit le réparer pour lire votre message.</li>
+</ul>
+<h2>Questions fréquentes</h2>
+<h3 class="h5">À partir de quel âge ?</h3>
+<p>Dès 3 ou 4 ans avec les grands morceaux. Les niveaux 7 à 11 ans et 12 ans et plus ont plus de morceaux et des pièges.</p>
+<h3 class="h5">Peut-on perdre ?</h3>
+<p>Non. On peut toujours finir le tapis. Moins on demande d'aide, plus on gagne d'étoiles.</p>
+<h3 class="h5">Faut-il s'inscrire ou installer quelque chose ?</h3>
+<p>Non. Le jeu fonctionne dans le navigateur du téléphone, de la tablette ou de l'ordinateur. Les prénoms et les tapis finis restent sur votre appareil. Si vous envoyez votre tapis, le mot écrit dessus se trouve dans le lien.</p>
+<h3 class="h5">À quoi jouer ensuite ?</h3>
+<p>Essayez les <a href="{{ sparks.url }}">Étincelles de Ramadan</a>, le <a href="{{ amazigh.url }}">jeu du Nouvel An amazigh</a> ou <a href="{{ activities.url }}">les coloriages des fêtes</a>.</p>

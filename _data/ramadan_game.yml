@@ -1,0 +1,336 @@
+# Texts of the Ramadan sparks game (js/ramadan-game.js). NAME, COUNT and TOTAL are replaced by the game.
+# "jex" is the everyday Moroccan word for steel wool. The game never explains how to light real steel wool.
+fr:
+  link: "Jouer aux Étincelles de Ramadan (gratuit)"
+  ui:
+    name: "Étincelles de Ramadan"
+    how: "On joue comment ?"
+    modes: { nights: "30 nuits", family: "En famille", free: "Libre" }
+    mode_text:
+      nights: "Un voyage de 30 nuits au Maroc : une autre ville chaque soir, jusqu'à l'Aïd."
+      family: "De 2 à 6 joueurs sur le même écran, chacun son tour dans la même rue."
+      free: "Sans fin et sans perdre : idéal pour les petits."
+    fire: "Couleur du feu"
+    fires: { gold: "Or", green: "Vert", blue: "Bleu", pink: "Rose", violet: "Violet", red: "Rouge", rainbow: "Arc-en-ciel" }
+    locked: "NAME : après la nuit COUNT"
+    choose_night: "Choisir une nuit"
+    tonight: "Ce soir"
+    album: "Mes feux d'artifice : COUNT sur TOTAL"
+    album_text: "Fais tourner le jex très vite avant de le lâcher : un nouveau feu peut apparaître."
+    player: "Joueur COUNT"
+    first_name: "Prénom"
+    small: "Petit : 3 jex de plus"
+    add: "Ajouter un joueur"
+    remove: "Retirer NAME"
+    start: "Jouer"
+    start_night: "Jouer la nuit COUNT"
+    safety: "Dans la vraie vie, on n'allume pas le jex : ses étincelles brûlent les yeux, la peau et les habits. Ici, faites-le tourner autant que vous voulez !"
+    private: "Les prénoms et les nuits gagnées restent sur cet appareil."
+    close: "Quitter (les nuits gagnées sont gardées)"
+    sound: "Tous les sons"
+    music: "Musique"
+    full: "Plein écran"
+    full_leave: "Quitter le plein écran"
+    noscript: "Ce jeu a besoin de JavaScript."
+    night: "Nuit COUNT"
+    lit: "Lanternes allumées : COUNT sur TOTAL"
+    left: "Jex restants : COUNT"
+    points: "COUNT points"
+    stars: "COUNT étoiles sur 3"
+    tips:
+      turn: "Garde le doigt appuyé et tourne : le jex accélère !"
+      turn_mouse: "Garde le bouton de la souris appuyé et tourne : le jex accélère !"
+      let_go: "Lâche au-dessus des lanternes : le jex s'envole !"
+      sparks: "Les étincelles allument aussi les lanternes proches."
+      cat: "Le chat porte une lanterne. Allume-la pour gagner un jex !"
+      wind: "Le vent pousse les étincelles. Place-toi bien !"
+      water: "La voisine veut dormir. Sors vite du rond bleu !"
+      nafar: "Quand le nafar joue, ton feu devient arc-en-ciel !"
+      dark: "Coupure de courant : seules tes étincelles éclairent la rue."
+      keys: "Au clavier : espace pour tourner, flèches pour marcher."
+    won: "La rue est éclairée !"
+    lost: "Plus de jex !"
+    lost_text: "Lanternes encore éteintes : COUNT. Les lanternes changent à chaque essai."
+    new_fire: "Nouveau feu : NAME"
+    new_color: "Nouvelle couleur de feu : NAME"
+    next: "Nuit suivante"
+    again: "Recommencer"
+    replay: "Rejouer"
+    picture: "Garder la photo"
+    picture_title: "La photo de tes étincelles"
+    share: "Partager"
+    quit: "Quitter"
+    eid: "C'est l'Aïd ! Aïd moubarak !"
+    eid_text: "30 nuits, 30 rues éclairées dans tout le Maroc. Tout le pays te dit merci !"
+    your_turn: "NAME, à toi !"
+    turn_text: "Même rue et mêmes surprises pour tous. Tes jex : COUNT"
+    go: "C'est parti !"
+    ranking: "Le classement"
+    winner: "NAME a fait briller la rue !"
+    new_street: "Nouvelle rue"
+    share_text: "Regarde mes étincelles de Ramadan ! À toi de faire tourner le jex :"
+    names: { ball: "la grande boule", willow: "le saule d'or", crackle: "le crépitant", rings: "les deux anneaux", zellige: "l'étoile de zellige", chebakia: "la chebakia", spiral: "la spirale", saturn: "Saturne", moon: "le croissant", heart: "le cœur", teapot: "la théière", fanous: "le fanous", glass: "le verre de thé", slipper: "la babouche", palm: "le palmier", cat: "le chat", butterfly: "le papillon", smile: "le sourire", crown: "la couronne", fish: "le poisson", bird: "l'oiseau", date: "la datte", drum: "le tambour", kasbah: "la kasbah" }
+  # The 30 places of the trip: name, and a few words shown on arrival (drawings: js/ramadan-game-places.js)
+  places:
+    casablanca: ["Casablanca", "le tramway et la mer"]
+    rabat: ["Rabat", "la tour et ses colonnes"]
+    meknes: ["Meknès", "la grande porte"]
+    volubilis: ["Volubilis", "les colonnes et la cigogne"]
+    fes: ["Fès", "la porte bleue"]
+    ifrane: ["Ifrane", "la neige et les cèdres"]
+    oujda: ["Oujda", "la musique de l'oud"]
+    al-hoceima: ["Al Hoceïma", "la falaise et la baie"]
+    chefchaouen: ["Chefchaouen", "la ville bleue"]
+    tetouan: ["Tétouan", "la colombe blanche"]
+    tangier: ["Tanger", "le port et le phare"]
+    asilah: ["Asilah", "les murs peints"]
+    merzouga: ["Merzouga", "les grandes dunes"]
+    tinghir: ["Tinghir", "les gorges du Todgha"]
+    kelaa: ["Kelaat M'Gouna", "la vallée des roses"]
+    ouarzazate: ["Ouarzazate", "la kasbah et les tapis"]
+    ait-ben-haddou: ["Aït Ben Haddou", "le village de terre"]
+    ouzoud: ["Ouzoud", "les cascades"]
+    imlil: ["Imlil", "au pied du Toubkal"]
+    taroudant: ["Taroudant", "les remparts"]
+    tafraout: ["Tafraout", "les amandiers en fleur"]
+    tiznit: ["Tiznit", "les bijoux en argent"]
+    sidi-ifni: ["Sidi Ifni", "l'arche sur la plage"]
+    laayoune: ["Laâyoune", "les tentes du désert"]
+    dakhla: ["Dakhla", "les flamants et le kitesurf"]
+    agadir: ["Agadir", "la plage et la grande roue"]
+    essaouira: ["Essaouira", "les bateaux bleus"]
+    safi: ["Safi", "la ville des potiers"]
+    el-jadida: ["El Jadida", "la citerne portugaise"]
+    marrakech: ["Marrakech", "la ville rouge"]
+  words:
+    combo: ["Double !", "Triple !", "Quadruple !", "Incroyable !"]
+    cheers: ["Waouh !", "Encore !", "Wa3er !", "Zwin bezzaf !", "Plus vite !", "Bravo !"]
+    wet: "Plouf !"
+    dry: "Raté !"
+    water: "Chut ! Le bébé dort !"
+    dark: "Coupure de courant !"
+    nafar: "Feu arc-en-ciel !"
+    cat: "+1 jex"
+en:
+  link: "Play Ramadan Sparks (free)"
+  ui:
+    name: "Ramadan Sparks"
+    how: "How do you want to play?"
+    modes: { nights: "30 nights", family: "Family", free: "Free play" }
+    mode_text:
+      nights: "A trip of 30 nights around Morocco: another town every night, until Eid."
+      family: "2 to 6 players on one screen, each in turn on the same street."
+      free: "No end and no losing: ideal for little ones."
+    fire: "Color of the fire"
+    fires: { gold: "Gold", green: "Green", blue: "Blue", pink: "Pink", violet: "Violet", red: "Red", rainbow: "Rainbow" }
+    locked: "NAME: after night COUNT"
+    choose_night: "Choose a night"
+    tonight: "Tonight"
+    album: "My fireworks: COUNT of TOTAL"
+    album_text: "Spin the jex very fast before you let go: a new firework may appear."
+    player: "Player COUNT"
+    first_name: "First name"
+    small: "Little one: 3 more jex"
+    add: "Add a player"
+    remove: "Remove NAME"
+    start: "Play"
+    start_night: "Play night COUNT"
+    safety: "In real life, never light steel wool: its sparks burn eyes, skin and clothes. Here, spin it as much as you like!"
+    private: "Names and nights won stay on this device."
+    close: "Quit (the nights you won are saved)"
+    sound: "All sounds"
+    music: "Music"
+    full: "Full screen"
+    full_leave: "Leave full screen"
+    noscript: "This game needs JavaScript."
+    night: "Night COUNT"
+    lit: "Lanterns lit: COUNT of TOTAL"
+    left: "Jex left: COUNT"
+    points: "COUNT points"
+    stars: "COUNT stars out of 3"
+    tips:
+      turn: "Keep your finger down and turn: the jex speeds up!"
+      turn_mouse: "Hold the mouse button and turn: the jex speeds up!"
+      let_go: "Let go over the lanterns: the jex flies away!"
+      sparks: "The sparks also light the lanterns close to you."
+      cat: "The cat carries a lantern. Light it to win a jex!"
+      wind: "The wind pushes the sparks. Choose your place well!"
+      water: "The neighbor wants to sleep. Get out of the blue circle!"
+      nafar: "When the nafar blows his horn, your fire turns rainbow!"
+      dark: "Power cut: only your sparks light the street."
+      keys: "On the keyboard: space to spin, arrows to walk."
+    won: "The street is lit!"
+    lost: "No more jex!"
+    lost_text: "Lanterns still dark: COUNT. The lanterns move every time."
+    new_fire: "New firework: NAME"
+    new_color: "New fire color: NAME"
+    next: "Next night"
+    again: "Try again"
+    replay: "Play again"
+    picture: "Save the photo"
+    picture_title: "The photo of your sparks"
+    share: "Share"
+    quit: "Quit"
+    eid: "It's Eid! Eid Mubarak!"
+    eid_text: "30 nights, 30 streets lit all around Morocco. The whole country says thank you!"
+    your_turn: "NAME, your turn!"
+    turn_text: "Same street and same surprises for everyone. Your jex: COUNT"
+    go: "Let's go!"
+    ranking: "The ranking"
+    winner: "NAME made the street shine!"
+    new_street: "New street"
+    share_text: "Look at my Ramadan sparks! Your turn to spin the jex:"
+    names: { ball: "the big ball", willow: "the golden willow", crackle: "the crackler", rings: "the two rings", zellige: "the zellige star", chebakia: "the chebakia", spiral: "the spiral", saturn: "Saturn", moon: "the crescent", heart: "the heart", teapot: "the teapot", fanous: "the fanous", glass: "the glass of tea", slipper: "the babouche", palm: "the palm tree", cat: "the cat", butterfly: "the butterfly", smile: "the smile", crown: "the crown", fish: "the fish", bird: "the bird", date: "the date", drum: "the drum", kasbah: "the kasbah" }
+  # The 30 places of the trip: name, and a few words shown on arrival (drawings: js/ramadan-game-places.js)
+  places:
+    casablanca: ["Casablanca", "the tram and the sea"]
+    rabat: ["Rabat", "the tower and its columns"]
+    meknes: ["Meknes", "the great gate"]
+    volubilis: ["Volubilis", "the columns and the stork"]
+    fes: ["Fez", "the blue gate"]
+    ifrane: ["Ifrane", "the snow and the cedars"]
+    oujda: ["Oujda", "the music of the oud"]
+    al-hoceima: ["Al Hoceima", "the cliff and the bay"]
+    chefchaouen: ["Chefchaouen", "the blue town"]
+    tetouan: ["Tetouan", "the white dove"]
+    tangier: ["Tangier", "the port and the lighthouse"]
+    asilah: ["Asilah", "the painted walls"]
+    merzouga: ["Merzouga", "the great dunes"]
+    tinghir: ["Tinghir", "the Todgha gorges"]
+    kelaa: ["Kelaat M'Gouna", "the valley of roses"]
+    ouarzazate: ["Ouarzazate", "the kasbah and the carpets"]
+    ait-ben-haddou: ["Ait Ben Haddou", "the village of earth"]
+    ouzoud: ["Ouzoud", "the waterfalls"]
+    imlil: ["Imlil", "at the foot of Toubkal"]
+    taroudant: ["Taroudant", "the ramparts"]
+    tafraout: ["Tafraout", "the almond trees in bloom"]
+    tiznit: ["Tiznit", "the silver jewelry"]
+    sidi-ifni: ["Sidi Ifni", "the arch on the beach"]
+    laayoune: ["Laayoune", "the desert tents"]
+    dakhla: ["Dakhla", "the flamingos and the kites"]
+    agadir: ["Agadir", "the beach and the big wheel"]
+    essaouira: ["Essaouira", "the blue boats"]
+    safi: ["Safi", "the potters' town"]
+    el-jadida: ["El Jadida", "the Portuguese cistern"]
+    marrakech: ["Marrakesh", "the red city"]
+  words:
+    combo: ["Double!", "Triple!", "Four at once!", "Incredible!"]
+    cheers: ["Wow!", "Again!", "Wa3er!", "Zwin bezzaf!", "Faster!", "Bravo!"]
+    wet: "Splash!"
+    dry: "Missed!"
+    water: "Shh! The baby is asleep!"
+    dark: "Power cut!"
+    nafar: "Rainbow fire!"
+    cat: "+1 jex"
+ar:
+  link: "العبوا «شرارات رمضان» مجانا"
+  ui:
+    name: "شرارات رمضان"
+    how: "كيف تريدون اللعب؟"
+    modes: { nights: "30 ليلة", family: "مع العائلة", free: "لعب حر" }
+    mode_text:
+      nights: "رحلة من 30 ليلة في المغرب: مدينة أخرى كل ليلة، إلى العيد."
+      family: "من لاعبين إلى 6 على نفس الشاشة، كل واحد بدوره وفي نفس الدرب."
+      free: "بلا نهاية وبلا خسارة: مناسب للصغار."
+    fire: "لون النار"
+    fires: { gold: "ذهبي", green: "أخضر", blue: "أزرق", pink: "وردي", violet: "بنفسجي", red: "أحمر", rainbow: "قوس قزح" }
+    locked: "NAME: بعد الليلة COUNT"
+    choose_night: "اختيار ليلة"
+    tonight: "الليلة"
+    album: "ألعابي النارية: COUNT من TOTAL"
+    album_text: "أدر الجيكس بسرعة كبيرة قبل أن تطلقه: قد يظهر شكل جديد."
+    player: "اللاعب COUNT"
+    first_name: "الاسم"
+    small: "صغير: 3 جيكسات إضافية"
+    add: "إضافة لاعب"
+    remove: "حذف NAME"
+    start: "العب"
+    start_night: "العب الليلة COUNT"
+    safety: "في الواقع لا نشعل الجيكس أبدا: شراراته تحرق العينين والجلد والملابس. هنا أديروه كما تشاؤون!"
+    private: "الأسماء والليالي التي ربحتموها تبقى على هذا الجهاز."
+    close: "خروج (الليالي التي ربحتها محفوظة)"
+    sound: "كل الأصوات"
+    music: "الموسيقى"
+    full: "ملء الشاشة"
+    full_leave: "الخروج من ملء الشاشة"
+    noscript: "هذه اللعبة تحتاج إلى JavaScript."
+    night: "الليلة COUNT"
+    lit: "الفوانيس المضاءة: COUNT من TOTAL"
+    left: "الجيكس المتبقي: COUNT"
+    points: "النقط: COUNT"
+    stars: "النجوم: COUNT من 3"
+    tips:
+      turn: "أبق إصبعك على الشاشة وأدره: الجيكس يسرع!"
+      turn_mouse: "أبق زر الفأرة مضغوطا وأدرها: الجيكس يسرع!"
+      let_go: "ارفع إصبعك فوق الفوانيس: الجيكس يطير!"
+      let_go_mouse: "اترك الزر فوق الفوانيس: الجيكس يطير!"
+      sparks: "الشرارات تضيء أيضا الفوانيس القريبة منك."
+      cat: "القط يحمل فانوسا. أشعله لتربح جيكس!"
+      wind: "الريح تدفع الشرارات. اختر مكانك جيدا!"
+      water: "الجارة تريد أن تنام. اخرج بسرعة من الدائرة الزرقاء!"
+      nafar: "عندما ينفخ النفار، تصبح نارك بألوان قوس قزح!"
+      dark: "انقطع الضوء: شراراتك وحدها تضيء الدرب."
+      keys: "بلوحة المفاتيح: زر المسافة للدوران والأسهم للمشي."
+    won: "الدرب كله مضيء!"
+    lost: "انتهى الجيكس!"
+    lost_text: "الفوانيس التي بقيت مطفأة: COUNT. الفوانيس تتغير في كل مرة."
+    new_fire: "شكل جديد: NAME"
+    new_color: "لون جديد للنار: NAME"
+    next: "الليلة التالية"
+    again: "حاول من جديد"
+    replay: "العب من جديد"
+    picture: "احتفظ بالصورة"
+    picture_title: "صورة شراراتك"
+    share: "مشاركة"
+    quit: "خروج"
+    eid: "إنه العيد! عيد مبارك سعيد!"
+    eid_text: "30 ليلة و30 دربا مضيئا في كل المغرب. البلاد كلها تشكرك!"
+    your_turn: "دورك يا NAME!"
+    turn_text: "نفس الدرب ونفس المفاجآت للجميع. عندك من الجيكس: COUNT"
+    go: "هيا بنا!"
+    ranking: "الترتيب"
+    winner: "نجم الليلة: NAME!"
+    new_street: "درب جديد"
+    share_text: "انظروا إلى شراراتي في رمضان! دوركم لتدوير الجيكس:"
+    names: { ball: "الكرة الكبيرة", willow: "الصفصاف الذهبي", crackle: "المفرقع", rings: "الحلقتان", zellige: "نجمة الزليج", chebakia: "الشباكية", spiral: "الحلزون", saturn: "زحل", moon: "الهلال", heart: "القلب", teapot: "البراد", fanous: "الفانوس", glass: "كاس أتاي", slipper: "البلغة", palm: "النخلة", cat: "القط", butterfly: "الفراشة", smile: "الابتسامة", crown: "التاج", fish: "الحوتة", bird: "الطائر", date: "التمرة", drum: "الطبل", kasbah: "القصبة" }
+  # The 30 places of the trip: name, and a few words shown on arrival (drawings: js/ramadan-game-places.js)
+  places:
+    casablanca: ["الدار البيضاء", "الطرام والبحر"]
+    rabat: ["الرباط", "الصومعة والأعمدة"]
+    meknes: ["مكناس", "الباب الكبير"]
+    volubilis: ["وليلي", "الأعمدة وبلارج"]
+    fes: ["فاس", "الباب الأزرق"]
+    ifrane: ["إفران", "الثلج وشجر الأرز"]
+    oujda: ["وجدة", "نغمات العود"]
+    al-hoceima: ["الحسيمة", "الجرف والخليج"]
+    chefchaouen: ["شفشاون", "المدينة الزرقاء"]
+    tetouan: ["تطوان", "الحمامة البيضاء"]
+    tangier: ["طنجة", "الميناء والمنارة"]
+    asilah: ["أصيلة", "الجداريات الملونة"]
+    merzouga: ["مرزوكة", "الكثبان الكبيرة"]
+    tinghir: ["تنغير", "مضايق تودغى"]
+    kelaa: ["قلعة مكونة", "وادي الورود"]
+    ouarzazate: ["ورزازات", "القصبة والزرابي"]
+    ait-ben-haddou: ["آيت بن حدو", "قصر من الطين"]
+    ouzoud: ["أوزود", "الشلالات"]
+    imlil: ["إمليل", "عند قدم توبقال"]
+    taroudant: ["تارودانت", "الأسوار"]
+    tafraout: ["تافراوت", "اللوز المزهر"]
+    tiznit: ["تيزنيت", "حلي الفضة"]
+    sidi-ifni: ["سيدي إفني", "القوس الصخري على الشاطئ"]
+    laayoune: ["العيون", "خيام الصحراء"]
+    dakhla: ["الداخلة", "النحام الوردي والكايت سورف"]
+    agadir: ["أكادير", "الشاطئ والناعورة"]
+    essaouira: ["الصويرة", "الفلايك الزرقاء"]
+    safi: ["آسفي", "مدينة الفخار"]
+    el-jadida: ["الجديدة", "المسقاة البرتغالية"]
+    marrakech: ["مراكش", "المدينة الحمراء"]
+  words:
+    combo: ["جوج دقة وحدة!", "ثلاثة دقة وحدة!", "أربعة دقة وحدة!", "روعة!"]
+    cheers: ["واعر!", "زوين بزاف!", "زيد!", "عاود!", "برافو!", "أسرع!"]
+    wet: "طشششش!"
+    dry: "نجوت!"
+    water: "شششت! الدري ناعس!"
+    dark: "تقطع الضو!"
+    nafar: "نار بألوان قوس قزح!"
+    cat: "+1 جيكس"

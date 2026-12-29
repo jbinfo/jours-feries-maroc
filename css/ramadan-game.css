@@ -1,0 +1,106 @@
+/* Ramadan sparks game (js/ramadan-game.js). Loaded after css/amazigh-game.css, with the colours of the night */
+.rg, .rg-play { --red: #ffcf73; --gold: #ffcf73; --cream: #141a45; --ink: #f3ecdb; --line: #4a55a0; --soft: #1f2860; }
+.rg .ag-small, .rg-play .ag-small { color: #c3c9ee; }
+.rg .ag-setup { border-color: #2b3576; }
+.rg button:focus-visible, .rg-play button:focus-visible, .rg input:focus-visible, .rg input:focus-visible + span, .rg summary:focus-visible { outline-color: #7cc8ff; }
+.rg-demo { display: block; width: 100%; height: clamp(300px, 46vw, 400px); background: #0b1033; }
+.rg .ag-form { gap: .9rem; }
+.rg .ag-segments span { border-color: var(--line); background: var(--soft); }
+.rg .ag-segments input:checked + span { border-color: var(--gold); background: var(--gold); color: #1a1f4d; }
+.rg .ag-button, .rg-play .ag-button { background: #37429a; color: #fff; }
+.rg .ag-button.is-main, .rg-play .ag-button.is-main { background: #ffb52e; box-shadow: 0 4px 0 #b06f0c; color: #241503 !important; }
+.rg .ag-button.is-main:active, .rg-play .ag-button.is-main:active { box-shadow: 0 1px 0 #b06f0c; }
+.rg .ag-add { border-color: var(--line) !important; }
+.rg .ag-name { border-color: var(--line); background: #0d1236; }
+.rg .ag-name::placeholder { color: #aab2e0; opacity: 1; }
+.rg-label { font-weight: 700 !important; }
+.rg-safety { padding: .6rem .8rem; border-inline-start: 4px solid #ff8a5c; border-radius: 10px; background: #37224a; font-size: .95rem; }
+.rg-safety .bi { color: #ff9d73; }
+
+.rg-fires { display: flex; flex-wrap: wrap; gap: .55rem; }
+.rg-fires label { position: relative; width: 45px; height: 45px; }
+.rg-fires input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.rg-fires span { display: block; width: 100%; height: 100%; border: 4px solid var(--cream); border-radius: 50%; background: var(--f); box-shadow: 0 0 0 2px var(--line); }
+.rg-fires input:checked + span { box-shadow: 0 0 0 4px #fff; }
+.rg-fires input:disabled { cursor: not-allowed; }
+.rg-fires input:disabled + span { opacity: .45; }
+.rg-fires input:disabled + span::after { content: "\F47A"; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font: 1.1rem/1 "bootstrap-icons"; }
+
+.rg-more { border: 2px solid var(--line); border-radius: 14px; }
+.rg-more summary { padding: .65rem .9rem; font-weight: 700; cursor: pointer; }
+.rg-more > :not(summary) { margin: 0 .9rem .9rem; }
+.rg-nights { display: grid; grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); gap: .4rem; }
+.rg-night { display: grid; min-height: 52px; padding: .3rem 0; border: 2px solid transparent !important; border-radius: 10px; background: var(--soft); font-weight: 700 !important; line-height: 1.1 !important; }
+.rg-night small { color: var(--gold); font-size: .7rem; letter-spacing: 1px; }
+.rg-night:disabled { cursor: not-allowed; opacity: .45; }
+.rg-night.is-tonight { border-color: #7cc8ff !important; }
+.rg-night.is-chosen { border-color: var(--gold) !important; background: #37429a; }
+.rg-album { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: .5rem; padding: 0; list-style: none; }
+.rg-album li { display: grid; justify-items: center; align-content: center; min-height: 104px; padding: .4rem .2rem; border-radius: 12px; background: #0d1236; color: #6d78c4; font-weight: 600 !important; text-align: center; }
+.rg-album b { font-size: 1.7rem; }
+.rg-album svg { width: 58px; height: 58px; fill: #ffcf73; }
+.rg-album li:nth-child(3n+2) svg { fill: #7cc8ff; }
+.rg-album li:nth-child(3n) svg { fill: #ff97cd; }
+.rg-album small { color: #f3ecdb; font-size: .78rem; line-height: 1.2; }
+
+.rg .ag-players li { grid-template-columns: 34px 1fr 40px; background: var(--soft); }
+.rg-small { grid-column: 2 / -1; display: flex; align-items: center; gap: .5rem; min-height: 32px; font-size: .95rem; cursor: pointer; }
+.rg-small input { width: 22px; height: 22px; accent-color: #ffb52e; }
+.rg-dot { flex: none; display: inline-block; width: 26px; height: 26px; border-radius: 50%; background: var(--c); box-shadow: 0 0 12px 1px rgba(255, 220, 150, .5); }
+.rg-dot.is-big { width: 74px; height: 74px; }
+
+/* The game */
+.rg-play { background: #0b1033; outline: 0; }
+.rg-area, .rg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rg-canvas { display: block; touch-action: none; cursor: crosshair; -webkit-touch-callout: none; }
+.rg-top { position: absolute; inset: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding: max(6px, env(safe-area-inset-top)) 8px 0; pointer-events: none; }
+.rg-title { min-width: 0; overflow: hidden; color: #fff; font: 700 1.35rem/1.2 "El Messiri", Cairo, serif; text-overflow: ellipsis; text-shadow: 0 1px 6px #0b1033; white-space: nowrap; }
+.rg-title small { display: block; overflow: hidden; color: #ffdf9a; font: 700 .92rem/1.25 Cairo, sans-serif; text-overflow: ellipsis; }
+.rg-top .rg-title { flex: 1 1 0; min-width: 90px; }
+/* Name of the town on arrival */
+.rg-town { position: absolute; left: 0; right: 0; top: 19%; display: grid; padding: 0 12px; color: #fff; text-align: center; text-shadow: 0 2px 14px #0b1033, 0 0 4px #0b1033; pointer-events: none; animation: rg-town 3.4s both; }
+.rg-town strong { color: #ffdf9a; font: 700 clamp(2rem, min(9vw, 11vh), 4.4rem)/1.15 "El Messiri", Cairo, serif; }
+.rg-town span { font-size: clamp(1.1rem, min(3.4vw, 5vh), 1.6rem); font-weight: 700; }
+@keyframes rg-town { 0% { opacity: 0; transform: translateY(18px); } 14%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.rg-buttons { display: flex; gap: 6px; margin-inline-start: auto; }
+.rg-buttons .ag-icon { background: rgba(43, 53, 118, .88); pointer-events: auto; }
+.rg-buttons .ag-icon.is-off { background: rgba(90, 94, 128, .88); }
+.rg-chips { display: flex; flex-basis: 100%; gap: 6px; }
+.rg-chip { display: flex; align-items: center; gap: 6px; padding: .15rem .65rem; border-radius: 20px; background: rgba(13, 18, 54, .78); color: #fff; font-size: 1.05rem; font-weight: 700; }
+.rg-chip .bi { color: var(--gold); font-size: .95rem; }
+.rg-chip svg { width: 15px !important; height: 21px !important; }
+.rg-wool { width: 17px; height: 17px; border-radius: 50%; background: repeating-radial-gradient(circle at 35% 35%, #d9dde2 0 1.5px, #7c8189 1.5px 3px); }
+.rg-chip.is-last { background: #a5341f; }
+.rg-message { position: absolute; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: center; gap: .6rem; width: max-content; max-width: calc(100% - 20px); padding: .5rem 1.1rem; border-radius: 18px; background: rgba(13, 18, 54, .9); box-shadow: 0 0 0 2px var(--gold); color: #fff; font-size: 1.1rem; font-weight: 700 !important; text-align: center; transform: translateX(-50%); pointer-events: none; }
+.rg-message svg { flex: none; width: 44px !important; height: 44px !important; fill: var(--gold); }
+.rg-play .ag-veil { background: rgba(8, 10, 36, .5); }
+.rg-card { max-width: 480px; border-color: #ffcf73; box-shadow: inset 0 0 0 4px #2b3576; text-align: center; }
+.rg-stars { display: flex; justify-content: center; gap: .6rem; font-size: 2.6rem; line-height: 1; }
+.rg-stars .bi { color: #38427f; }
+.rg-stars .is-won { color: var(--gold); filter: drop-shadow(0 0 10px #ffb52e); animation: ag-pop .5s backwards; }
+.rg-news { display: grid; gap: .3rem; margin: 0; padding: 0; list-style: none; }
+.rg-news li { display: flex; align-items: center; justify-content: center; gap: .6rem; font-weight: 700 !important; }
+.rg-news svg { width: 40px !important; height: 40px !important; fill: var(--gold); }
+.rg-photo canvas { max-height: 40vh; width: auto; max-width: 100%; box-shadow: 0 0 0 5px #f3ecdb; }
+.rg-news ~ .rg-photo canvas { max-height: 25vh; }
+.rg-news { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); width: 100%; font-size: .95rem; }
+.rg-keep { flex-wrap: nowrap; }
+.rg-keep .ag-button { flex: 1 1 0; min-height: 46px; padding: .4rem .5rem; font-size: 1rem !important; }
+.rg-ranking { display: grid; gap: .4rem; width: 100%; margin: 0; padding: 0; list-style: none; counter-reset: place; }
+.rg-ranking li { display: flex; align-items: center; gap: .7rem; padding: .45rem .8rem; border-radius: 12px; background: var(--soft); font-weight: 600 !important; }
+.rg-ranking li::before { counter-increment: place; content: counter(place); font-weight: 700; }
+.rg-ranking li:first-child { background: #37429a; }
+.rg-ranking li > :last-child { margin-inline-start: auto; }
+@media (min-width: 992px) {
+    .rg-top { flex-wrap: nowrap; justify-content: flex-start; gap: 16px; padding: 12px 16px 0; }
+    .rg-top .rg-title { flex: 0 1 auto; font-size: 1.7rem; }
+    .rg-chips { flex-basis: auto; order: 1; }
+    .rg-buttons { order: 2; }
+}
+@media (max-height: 460px) {
+    .rg-top { flex-wrap: nowrap; }
+    .rg-top .rg-title { flex: 0 1 auto; }
+    .rg-chips { flex-basis: auto; order: 1; }
+    .rg-buttons { order: 2; }
+    .rg-photo canvas { max-height: 60vh; }
+}

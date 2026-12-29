@@ -1,0 +1,49 @@
+---
+lang: en
+layout: default
+title: "Ramadan Sparks: the spinning steel wool game"
+description: "Free game for Ramadan nights in Morocco: spin the jex, launch fireworks and light the lanterns of 30 Moroccan towns. Alone or with the family."
+permalink: /en/ramadan-sparks-game.html
+translation_key: ramadan-game
+image: ramadan-sparks-game.jpg
+short: "Ramadan Sparks"
+---
+{%- assign ftour = site.pages | where: "translation_key", "ftour-times" | where: "lang", page.lang | first -%}
+{%- assign activities = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
+{%- assign amazigh = site.pages | where: "translation_key", "amazigh-game" | where: "lang", page.lang | first -%}
+{%- assign rug = site.pages | where: "translation_key", "rug-game" | where: "lang", page.lang | first -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead">After iftar, children in Moroccan streets used to spin the jex, steel wool that throws sparks into the night. Here is that memory as a free game, with no burns: spin fast, let go, and the sky lights up.</p>
+{%- include ramadan_game.html -%}
+<h2>How to play</h2>
+<ol>
+    <li>Press with your finger or the mouse and turn: the faster you turn, the more sparks you get.</li>
+    <li>Let go over the lanterns. The jex flies up and bursts into a firework.</li>
+    <li>Light all the lanterns in the street before you run out of jex.</li>
+</ol>
+<h2>What happens in the street?</h2>
+<ul>
+    <li><strong>The cat</strong> carries a lantern. Light it and you win a jex.</li>
+    <li><strong>The neighbor</strong> wants to sleep and throws a bucket of water. Get out of the blue circle.</li>
+    <li><strong>The nafar</strong> wakes the neighborhood for the meal before dawn with his long horn. Your sparks turn rainbow.</li>
+    <li><strong>The power cut:</strong> only your sparks light the street.</li>
+    <li><strong>The wind</strong> pushes the sparks to one side.</li>
+    <li><strong>The fireworks:</strong> 24 shapes to discover, such as the teapot, the babouche slipper and the zellige star.</li>
+</ul>
+<h2>Three ways to play</h2>
+<ul>
+    <li><strong>30 nights:</strong> a trip around Morocco, another town every night: Casablanca, Fez, Ifrane in the snow, blue Chefchaouen, the dunes of Merzouga, Essaouira, then Marrakesh for the last night. The moon changes shape and new fire colors open on the way.</li>
+    <li><strong>Family:</strong> 2 to 6 players, each in turn on the same street. Little ones can get three more jex.</li>
+    <li><strong>Free play:</strong> no end and no losing, for the youngest. Once the street is lit, you travel to another town.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<h3 class="h5">What is jex?</h3>
+<p>It is the everyday name in Morocco for the steel wool used to scrub pans. When it burns and spins, it throws a rain of sparks.</p>
+<h3 class="h5">Can we do it for real?</h3>
+<p><strong>No, please don't.</strong> The sparks are pieces of burning iron: they injure eyes, burn skin and can set clothes or a house on fire. The game gives the same fun without the danger.</p>
+<h3 class="h5">From what age?</h3>
+<p>From 3 or 4 in free play: putting a finger on the screen is enough. The 30 nights suit players from about 6, and adults who remember it.</p>
+<h3 class="h5">Do I need to sign up or install anything?</h3>
+<p>No. The game runs in the browser of your phone, tablet or computer. Names and nights won stay on your device.</p>
+<h3 class="h5">What else can we do during Ramadan?</h3>
+<p>See <a href="{{ ftour.url }}">the iftar time in your city</a>, print <a href="{{ activities.url }}">the holiday coloring pages</a> or play the <a href="{{ rug.url }}">Moroccan rug puzzle</a> and the <a href="{{ amazigh.url }}">Amazigh New Year game</a>.</p>
