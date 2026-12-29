@@ -39,7 +39,7 @@
         for (let i = result.length - 1; i > 0; i--) { const j = random(i + 1), kept = result[i]; result[i] = result[j]; result[j] = kept; }
         return result;
     }
-    function track(name, values) { if (window.gtag) window.gtag('event', name, values || {}); }
+    function track(name, values) { if (window.gtag) window.gtag('event', name, Object.assign({ game: 'amazigh' }, values)); }
 
     /* ---------- Full screen: at once on phones and tablets, with a button on computers ---------- */
     // The iPhone has no full screen for web pages: there the game fills the page and the button is not shown
