@@ -9,6 +9,7 @@ image: ramadan-sparks-game.jpg
 short: "لعبة شرارات رمضان"
 ---
 {%- assign ftour = site.pages | where: "translation_key", "ftour-times" | where: "lang", page.lang | first -%}
+{%- assign olive = site.pages | where: "translation_key", "olive-game" | where: "lang", page.lang | first -%}
 {%- assign activities = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
 {%- assign amazigh = site.pages | where: "translation_key", "amazigh-game" | where: "lang", page.lang | first -%}
 {%- assign rug = site.pages | where: "translation_key", "rug-game" | where: "lang", page.lang | first -%}
@@ -49,4 +50,4 @@ short: "لعبة شرارات رمضان"
 <h3 class="h5">هل يجب التسجيل أو تثبيت شيء؟</h3>
 <p>لا. تعمل اللعبة في متصفح الهاتف أو اللوحة أو الحاسوب. الأسماء والليالي التي ربحتموها تبقى على جهازكم.</p>
 <h3 class="h5">ماذا نفعل أيضا في رمضان؟</h3>
-<p>شاهدوا <a href="{{ ftour.url }}">وقت الفطور في مدينتكم</a>، أو اطبعوا <a href="{{ activities.url }}">رسوم الأعياد للتلوين</a>، أو العبوا <a href="{{ rug.url }}">أحجية الزرابي المغربية</a> و<a href="{{ amazigh.url }}">لعبة رأس السنة الأمازيغية</a>.</p>
+<p>شاهدوا <a href="{{ ftour.url }}">وقت الفطور في مدينتكم</a>، أو اطبعوا <a href="{{ activities.url }}">رسوم الأعياد للتلوين</a>، أو العبوا <a href="{{ rug.url }}">أحجية الزرابي المغربية</a> و<a href="{{ olive.url }}">لعبة الزيتون</a> و<a href="{{ amazigh.url }}">لعبة رأس السنة الأمازيغية</a>.</p>

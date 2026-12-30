@@ -1,0 +1,363 @@
+# Texts of the olive harvest game (js/olive-game.js). NAME, COUNT and TOTAL are replaced by the game.
+# steps: name, what to do, what to learn. tips: messages during the game. words: a few words in the air, drawn on the picture.
+fr:
+  link: "Jouer à Zitoun, le jeu des olives (gratuit)"
+  ui:
+    name: "Zitoun"
+    how: "On joue comment ?"
+    modes: { season: "La saison", family: "En famille", free: "Juste l'arbre" }
+    mode_text:
+      season: "Dix vergers du Maroc, dix jarres d'huile à remplir."
+      family: "La touiza : tout le monde travaille pour la même jarre. Chacun fait une étape."
+      free: "Pour les petits : on chatouille l'arbre, sans fin et sans perdre."
+    orchards: "Choisis un verger"
+    little: "Je suis petit : plus facile"
+    small: "Petit : plus facile"
+    player: "Joueur COUNT"
+    first_name: "Prénom"
+    add: "Ajouter un joueur"
+    remove: "Retirer NAME"
+    start: "Jouer"
+    start_at: "Jouer à NAME"
+    safety: "Dans un vrai verger, la canne est longue et lourde : on la prend seulement avec les parents."
+    private: "Les prénoms et les jarres gagnées restent sur cet appareil."
+    close: "Quitter (les jarres gagnées sont gardées)"
+    sound: "Tous les sons"
+    music: "Musique"
+    full: "Plein écran"
+    full_leave: "Quitter le plein écran"
+    noscript: "Ce jeu a besoin de JavaScript."
+    who: "Tu es un garçon ou une fille ?"
+    boy: "Un garçon"
+    girl: "Une fille"
+    step: "Étape COUNT sur TOTAL"
+    go: "C'est parti !"
+    kg: "COUNT kg"
+    kilos: "Olives : COUNT kg"
+    liters: "COUNT litres d'huile"
+    record: "Ton record : COUNT litres"
+    neighbors: "Les voisins ont ajouté leurs olives. C'est ça, la touiza !"
+    laugh: "Le rire de l'arbre"
+    progress: "Avancement"
+    stars: "COUNT étoiles sur 3"
+    won: "L'huile nouvelle est là !"
+    new_jar: "Nouvelle jarre : NAME"
+    all_jars: "Bravo, tu as les dix jarres du Maroc !"
+    next: "Verger suivant"
+    replay: "Rejouer"
+    quit: "Quitter"
+    picture: "Garder la photo"
+    picture_title: "La photo de la récolte"
+    share: "Partager"
+    share_text: "Regarde ma récolte d'olives ! À toi de chatouiller l'arbre :"
+    your_turn: "NAME, à toi !"
+    team: "La jarre de l'équipe"
+    know: "Le savais-tu ?"
+    steps:
+      tree: ["L'arbre", "Passe la canne dans les branches, de gauche à droite. Le vieil arbre est chatouilleux : quand il rit, les olives tombent !", "Les olives vertes et les olives noires poussent sur le même arbre. Les noires sont les plus mûres."]
+      toss: ["Le vent", "Attends le vent, puis lance le plateau vers le haut. Les feuilles s'envolent et les olives reviennent.", "Une olive cueillie sur l'arbre est très amère. Il faut la préparer avant de la manger."]
+      ride: ["L'âne", "Touche l'écran pour sauter. Saute aussi près des voisins : ils te donnent leur panier !", "Pour la récolte, des familles entières se retrouvent au village."]
+      mill: ["Le moulin", "Tourne la pierre, empile les nattes, puis presse avec tes amis.", "Les olives sont écrasées avec leur noyau. Les nattes du pressoir sont tressées avec des feuilles de palmier nain."]
+      jar: ["La jarre", "Laisse partir l'eau noire, remplis la jarre et fais goûter tout le monde.", "L'huile est plus légère que l'eau : elle flotte toujours au-dessus."]
+    did:
+      tree: "NAME a fait rire l'arbre"
+      toss: "NAME a parlé au vent"
+      ride: "NAME a conduit l'âne"
+      mill: "NAME a tourné la pierre"
+      jar: "NAME a rempli la jarre"
+    tips:
+      tree: "Chatouille les feuilles avec la canne, de gauche à droite."
+      toss: "Attends le vent, puis lance vers le haut !"
+      ride: "Touche l'écran pour sauter. Reste appuyé pour sauter plus loin."
+      free: "Chatouille l'arbre. Son nez aussi !"
+      keys_tree: "Avec le clavier : les flèches et la barre d'espace."
+      turn: "Fais des ronds avec le doigt pour tourner la pierre."
+      stack: "Touche l'écran quand la natte est au-dessus de la pile."
+      press: "Appuie quand le cercle touche le bouton. Hop !"
+      tap: "Garde le doigt appuyé. Lâche quand il n'y a plus d'eau noire."
+      fill: "Garde le doigt appuyé. Lâche à la ligne rouge."
+      taste: "Trempe le pain dans l'huile et donne-le à chacun."
+      nest: "Chut, il y a un nid ! Laisse cette branche tranquille."
+      ouch: "Pas si fort ! Une branche cassée ne donne pas d'olives l'an prochain."
+      laugh: "Il rit ! Regarde toutes ces olives !"
+      birds: "Les étourneaux mangent les olives ! Passe la canne à côté d'eux."
+      goat: "Une chèvre mange ta récolte ! Passe la canne à côté d'elle."
+      wind: "Le vent t'aide à faire tomber les olives."
+      cat: "Le chat dormait là-haut !"
+      chameleon: "Un caméléon ! Il te donne une olive d'or."
+      gold: "Une olive d'or vaut 5 kg !"
+      sneeze: "Tu lui as chatouillé le nez !"
+      thanks: "Tu as protégé le nid. La maman oiseau te donne 3 kg d'olives."
+      early: "Il n'y a pas de vent. Regarde le drapeau et attends un peu."
+      stones: "Il reste quelque chose dans le plateau. Enlève-le avec le doigt."
+      shoe: "Mais qui a perdu sa babouche ?"
+      friend: "Merci voisin ! 5 kg de plus."
+      arrived: "Voilà le moulin !"
+      dizzy: "Doucement, la mule a la tête qui tourne !"
+      miss: "La natte a glissé. Essaie encore !"
+      gold_out: "Lâche vite, l'huile s'en va !"
+      spill: "Ça déborde ! Le chat est content."
+      feast: "Bessaha ! Tout le monde a goûté."
+  places:
+    ouezzane: ["Ouezzane", "le village blanc"]
+    meknes: ["Meknès", "les colonnes de Volubilis"]
+    fes: ["Fès", "les vieux remparts"]
+    taounate: ["Taounate", "le grand lac"]
+    guercif: ["Guercif", "les rangées d'oliviers"]
+    benimellal: ["Béni Mellal", "le château et la source"]
+    chefchaouen: ["Chefchaouen", "la ville bleue"]
+    tinghir: ["Tinghir", "les kasbahs et les palmiers"]
+    taroudant: ["Taroudant", "les remparts ocre"]
+    marrakech: ["Marrakech", "la neige de l'Atlas"]
+  words: { gold: "Une olive d'or !", chicks: "Tchip tchip !", found: "Trouvé !", ouch: "Aïe !", laugh: "Ha ha ha !", many: ["Bravo !", "Waouh !", "Zwin !", "Encore !"], bravo: "Bravo !", shoo: "Bêêê !", sneeze: "Atchoum !", tasty: "Bnin !", perfect: "Parfait !", hop: "Hop !", oops: "Oups !", plus: "+5 kg", splash: "Plouf !", dizzy: "Oulala !", shoe: "Une babouche !", donkey: "Hi-han !", stop: "Stop !", gold_oil: "La belle huile !" }
+en:
+  link: "Play Zitoun, the olive game (free)"
+  ui:
+    name: "Zitoun"
+    how: "How do you want to play?"
+    modes: { season: "The season", family: "Family", free: "Just the tree" }
+    mode_text:
+      season: "Ten orchards in Morocco, ten oil jars to fill."
+      family: "The touiza: everybody works for the same jar. Each player does one step."
+      free: "For little ones: tickle the tree, with no end and no losing."
+    orchards: "Choose an orchard"
+    little: "I am little: make it easier"
+    small: "Little one: easier"
+    player: "Player COUNT"
+    first_name: "First name"
+    add: "Add a player"
+    remove: "Remove NAME"
+    start: "Play"
+    start_at: "Play in NAME"
+    safety: "In a real orchard the cane is long and heavy: only take it with your parents."
+    private: "Names and the jars you win stay on this device."
+    close: "Quit (the jars you won are saved)"
+    sound: "All sounds"
+    music: "Music"
+    full: "Full screen"
+    full_leave: "Leave full screen"
+    noscript: "This game needs JavaScript."
+    who: "Are you a boy or a girl?"
+    boy: "A boy"
+    girl: "A girl"
+    step: "Step COUNT of TOTAL"
+    go: "Let's go!"
+    kg: "COUNT kg"
+    kilos: "Olives: COUNT kg"
+    liters: "COUNT liters of oil"
+    record: "Your record: COUNT liters"
+    neighbors: "The neighbors added their olives. That is the touiza!"
+    laugh: "The tree's laugh"
+    progress: "Progress"
+    stars: "COUNT stars out of 3"
+    won: "The new oil is here!"
+    new_jar: "New jar: NAME"
+    all_jars: "Well done, you have the ten jars of Morocco!"
+    next: "Next orchard"
+    replay: "Play again"
+    quit: "Quit"
+    picture: "Save the photo"
+    picture_title: "The photo of the harvest"
+    share: "Share"
+    share_text: "Look at my olive harvest! Your turn to tickle the tree:"
+    your_turn: "NAME, your turn!"
+    team: "The jar of the team"
+    know: "Did you know?"
+    steps:
+      tree: ["The tree", "Move the cane through the branches, left and right. The old tree is ticklish: when he laughs, the olives fall!", "Green olives and black olives grow on the same tree. The black ones are the ripest."]
+      toss: ["The wind", "Wait for the wind, then toss the tray upwards. The leaves fly away and the olives come back.", "An olive picked from the tree is very bitter. It has to be prepared before we eat it."]
+      ride: ["The donkey", "Tap the screen to jump. Jump next to the neighbors too: they give you their basket!", "For the harvest, whole families meet in the village."]
+      mill: ["The mill", "Turn the stone, pile up the mats, then press with your friends.", "The olives are crushed with their stones. The mats of the press are woven from dwarf palm leaves."]
+      jar: ["The jar", "Let the dark water go, fill the jar and give everybody a taste.", "Oil is lighter than water: it always floats on top."]
+    did:
+      tree: "NAME made the tree laugh"
+      toss: "NAME talked to the wind"
+      ride: "NAME led the donkey"
+      mill: "NAME turned the stone"
+      jar: "NAME filled the jar"
+    tips:
+      tree: "Tickle the leaves with the cane, left and right."
+      toss: "Wait for the wind, then toss upwards!"
+      ride: "Tap the screen to jump. Hold to jump further."
+      free: "Tickle the tree. His nose too!"
+      keys_tree: "With the keyboard: the arrows and the space bar."
+      turn: "Draw circles with your finger to turn the stone."
+      stack: "Tap the screen when the mat is over the pile."
+      press: "Press when the circle touches the button. Hop!"
+      tap: "Keep your finger down. Let go when there is no dark water left."
+      fill: "Keep your finger down. Let go at the red line."
+      taste: "Dip the bread in the oil and give some to everyone."
+      nest: "Shh, there is a nest! Leave that branch alone."
+      ouch: "Not so hard! A broken branch gives no olives next year."
+      laugh: "He is laughing! Look at all these olives!"
+      birds: "The starlings are eating the olives! Move the cane next to them."
+      goat: "A goat is eating your harvest! Move the cane next to her."
+      wind: "The wind helps the olives fall."
+      cat: "The cat was asleep up there!"
+      chameleon: "A chameleon! It gives you a golden olive."
+      gold: "A golden olive is worth 5 kg!"
+      sneeze: "You tickled his nose!"
+      thanks: "You protected the nest. The mother bird gives you 3 kg of olives."
+      early: "There is no wind. Look at the flag and wait a little."
+      stones: "Something is left on the tray. Take it out with your finger."
+      shoe: "Now who lost a slipper?"
+      friend: "Thank you, neighbor! 5 kg more."
+      arrived: "Here is the mill!"
+      dizzy: "Gently, the mule is getting dizzy!"
+      miss: "The mat slipped. Try again!"
+      gold_out: "Let go quickly, the oil is running out!"
+      spill: "It is spilling over! The cat is happy."
+      feast: "Bessaha! Everybody had a taste."
+  places:
+    ouezzane: ["Ouezzane", "the white village"]
+    meknes: ["Meknes", "the columns of Volubilis"]
+    fes: ["Fez", "the old city walls"]
+    taounate: ["Taounate", "the great lake"]
+    guercif: ["Guercif", "the rows of olive trees"]
+    benimellal: ["Beni Mellal", "the castle and the spring"]
+    chefchaouen: ["Chefchaouen", "the blue town"]
+    tinghir: ["Tinghir", "the kasbahs and the palm trees"]
+    taroudant: ["Taroudant", "the ocher walls"]
+    marrakech: ["Marrakesh", "the snow of the Atlas"]
+  words: { gold: "A golden olive!", chicks: "Tweet tweet!", found: "Found!", ouch: "Ouch!", laugh: "Ha ha ha!", many: ["Bravo!", "Wow!", "Zwin!", "Again!"], bravo: "Bravo!", shoo: "Baaa!", sneeze: "Atchoo!", tasty: "Bnin!", perfect: "Perfect!", hop: "Hop!", oops: "Oops!", plus: "+5 kg", splash: "Splash!", dizzy: "Whoa!", shoe: "A slipper!", donkey: "Hee-haw!", stop: "Stop!", gold_oil: "Beautiful oil!" }
+ar:
+  link: "العبوا لعبة الزيتون مجانا"
+  ui:
+    name: "لعبة الزيتون"
+    how: "كيف تريدون اللعب؟"
+    modes: { season: "الموسم", family: "مع العائلة", free: "الشجرة فقط" }
+    mode_text:
+      season: "عشرة حقول زيتون في المغرب، وعشر خوابي نملؤها بالزيت."
+      family: "التويزة: الكل يعمل من أجل خابية واحدة. كل لاعب يقوم بمرحلة."
+      free: "للصغار: ندغدغ الشجرة، بلا نهاية وبلا خسارة."
+    orchards: "اختر الحقل"
+    little: "أنا صغير: لعبة أسهل"
+    small: "صغير: لعبة أسهل"
+    player: "اللاعب COUNT"
+    first_name: "الاسم"
+    add: "إضافة لاعب"
+    remove: "حذف NAME"
+    start: "العب"
+    start_at: "العب في NAME"
+    safety: "في الحقل الحقيقي القصبة طويلة وثقيلة: لا نحملها إلا مع الوالدين."
+    private: "الأسماء والخوابي التي ربحتموها تبقى على هذا الجهاز."
+    close: "خروج (الخوابي التي ربحتها محفوظة)"
+    sound: "كل الأصوات"
+    music: "الموسيقى"
+    full: "ملء الشاشة"
+    full_leave: "الخروج من ملء الشاشة"
+    noscript: "هذه اللعبة تحتاج إلى JavaScript."
+    who: "هل أنت ولد أم بنت؟"
+    boy: "ولد"
+    girl: "بنت"
+    step: "المرحلة COUNT من TOTAL"
+    go: "هيا بنا!"
+    kg: "COUNT كلغ"
+    kilos: "الزيتون: COUNT كلغ"
+    liters: "لترات الزيت: COUNT"
+    record: "رقمك القياسي باللتر: COUNT"
+    neighbors: "أضاف الجيران زيتونهم. هذه هي التويزة!"
+    laugh: "ضحك الشجرة"
+    progress: "التقدم"
+    stars: "النجوم: COUNT من 3"
+    won: "الزيت الجديد وصل!"
+    new_jar: "خابية جديدة: NAME"
+    all_jars: "تبارك الله! جمعت خوابي المغرب العشر!"
+    next: "الحقل التالي"
+    replay: "العب من جديد"
+    quit: "خروج"
+    picture: "احتفظ بالصورة"
+    picture_title: "صورة الموسم"
+    share: "مشاركة"
+    share_text: "انظروا إلى غلة الزيتون! دوركم لدغدغة الشجرة:"
+    your_turn: "دورك يا NAME!"
+    team: "خابية الفريق"
+    know: "هل تعلم؟"
+    steps:
+      tree: ["الشجرة", "حرك القصبة بين الأغصان يمينا ويسارا. الشجرة العجوز تضحك من الدغدغة، وعندما تضحك يتساقط الزيتون!", "الزيتون الأخضر والزيتون الأسود ينموان على نفس الشجرة. الأسود هو الأكثر نضجا."]
+      toss: ["الريح", "انتظر الريح ثم ارم الطبق إلى الأعلى. تطير الأوراق ويعود الزيتون.", "الزيتون الذي نقطفه من الشجرة مر جدا. يجب تحضيره قبل أكله."]
+      ride: ["الحمار", "المس الشاشة ليقفز الحمار. اقفز أيضا قرب الجيران: يعطونك سلتهم!", "في موسم الجني تجتمع عائلات كاملة في الدوار."]
+      mill: ["المعصرة", "أدر الرحى، ضع الشوامي فوق بعضها، ثم اعصر مع أصدقائك.", "نطحن الزيتون مع نواته. والشوامي قفاف مستديرة مصنوعة من الدوم."]
+      jar: ["الخابية", "اترك الماء الأسود يخرج، املأ الخابية، وأعط الجميع ليذوقوا.", "الزيت أخف من الماء: يطفو دائما فوقه."]
+    did:
+      tree: "صاحب ضحكة الشجرة: NAME"
+      toss: "صديق الريح: NAME"
+      ride: "قائد الحمار: NAME"
+      mill: "بطل الرحى: NAME"
+      jar: "حارس الخابية: NAME"
+    tips:
+      tree: "دغدغ الأوراق بالقصبة يمينا ويسارا."
+      toss: "انتظر الريح ثم ارم إلى الأعلى!"
+      ride: "المس الشاشة للقفز. أبق إصبعك لتقفز أبعد."
+      free: "دغدغ الشجرة، وأنفها أيضا!"
+      keys_tree: "بلوحة المفاتيح: الأسهم وزر المسافة."
+      turn: "ارسم دوائر بإصبعك لتدور الرحى."
+      stack: "المس الشاشة عندما تكون الشامية فوق الكومة."
+      press: "اضغط عندما تلمس الدائرة الزر. هوب!"
+      tap: "أبق إصبعك على الشاشة. ارفعه عندما ينتهي الماء الأسود."
+      fill: "أبق إصبعك على الشاشة. ارفعه عند الخط الأحمر."
+      taste: "اغمس الخبز في الزيت وأعط منه للجميع."
+      nest: "شششت، هنا عش! اترك هذا الغصن."
+      ouch: "ليس بهذه القوة! الغصن المكسور لا يعطي الزيتون في العام المقبل."
+      laugh: "الشجرة تضحك! انظر كم من الزيتون!"
+      birds: "الزرزور يأكل الزيتون! مرر القصبة بجانبه."
+      goat: "المعزة تأكل الغلة! مرر القصبة بجانبها."
+      wind: "الريح تساعدك على إسقاط الزيتون."
+      cat: "القط كان نائما فوق!"
+      chameleon: "هذه تاتة! تعطيك حبة زيتون ذهبية."
+      gold: "الحبة الذهبية تساوي 5 كلغ!"
+      sneeze: "دغدغت أنف الشجرة!"
+      thanks: "لقد حافظت على العش. العصفورة تعطيك 3 كلغ من الزيتون."
+      early: "لا توجد ريح. انظر إلى الراية وانتظر قليلا."
+      stones: "بقي شيء في الطبق. أخرجه بإصبعك."
+      shoe: "من الذي ضاعت منه البلغة؟"
+      friend: "شكرا يا جاري! 5 كلغ إضافية."
+      arrived: "هذه هي المعصرة!"
+      dizzy: "بالمهل، البغلة داخت!"
+      miss: "انزلقت الشامية. حاول مرة أخرى!"
+      gold_out: "ارفع إصبعك، الزيت يخرج!"
+      spill: "فاض الزيت! القط فرحان."
+      feast: "بالصحة والراحة! الكل ذاق الزيت."
+  # When the player is a girl, these replace the texts above
+  girl:
+    replay: "العبي من جديد"
+    picture: "احتفظي بالصورة"
+    all_jars: "تبارك الله! جمعت خوابي المغرب العشر!"
+    know: "هل تعلمين؟"
+    steps:
+      tree: "حركي القصبة بين الأغصان يمينا ويسارا. الشجرة العجوز تضحك من الدغدغة، وعندما تضحك يتساقط الزيتون!"
+      toss: "انتظري الريح ثم ارمي الطبق إلى الأعلى. تطير الأوراق ويعود الزيتون."
+      ride: "المسي الشاشة ليقفز الحمار. اقفزي أيضا قرب الجيران: يعطونك سلتهم!"
+      mill: "أديري الرحى، ضعي الشوامي فوق بعضها، ثم اعصري مع أصدقائك."
+      jar: "اتركي الماء الأسود يخرج، املئي الخابية، وأعطي الجميع ليذوقوا."
+    tips:
+      tree: "دغدغي الأوراق بالقصبة يمينا ويسارا."
+      toss: "انتظري الريح ثم ارمي إلى الأعلى!"
+      ride: "المسي الشاشة للقفز. أبقي إصبعك لتقفزي أبعد."
+      free: "دغدغي الشجرة، وأنفها أيضا!"
+      turn: "ارسمي دوائر بإصبعك لتدور الرحى."
+      stack: "المسي الشاشة عندما تكون الشامية فوق الكومة."
+      press: "اضغطي عندما تلمس الدائرة الزر. هوب!"
+      tap: "أبقي إصبعك على الشاشة. ارفعيه عندما ينتهي الماء الأسود."
+      fill: "أبقي إصبعك على الشاشة. ارفعيه عند الخط الأحمر."
+      taste: "اغمسي الخبز في الزيت وأعطي منه للجميع."
+      nest: "شششت، هنا عش! اتركي هذا الغصن."
+      laugh: "الشجرة تضحك! انظري كم من الزيتون!"
+      birds: "الزرزور يأكل الزيتون! مرري القصبة بجانبه."
+      goat: "المعزة تأكل الغلة! مرري القصبة بجانبها."
+      early: "لا توجد ريح. انظري إلى الراية وانتظري قليلا."
+      stones: "بقي شيء في الطبق. أخرجيه بإصبعك."
+      miss: "انزلقت الشامية. حاولي مرة أخرى!"
+      gold_out: "ارفعي إصبعك، الزيت يخرج!"
+  places:
+    ouezzane: ["وزان", "القرية البيضاء"]
+    meknes: ["مكناس", "أعمدة وليلي"]
+    fes: ["فاس", "الأسوار القديمة"]
+    taounate: ["تاونات", "البحيرة الكبيرة"]
+    guercif: ["كرسيف", "صفوف الزيتون"]
+    benimellal: ["بني ملال", "القصر والعين"]
+    chefchaouen: ["شفشاون", "المدينة الزرقاء"]
+    tinghir: ["تنغير", "القصبات والنخيل"]
+    taroudant: ["تارودانت", "الأسوار"]
+    marrakech: ["مراكش", "ثلج الأطلس"]
+  words: { gold: "حبة ذهبية!", chicks: "تشيب تشيب!", found: "وجدتها!", ouch: "أي!", laugh: "ها ها ها!", many: ["برافو!", "واعر!", "زوين بزاف!", "تبارك الله!"], bravo: "برافو!", shoo: "ماااع!", sneeze: "عطسة!", tasty: "بنين!", perfect: "ممتاز!", hop: "هوب!", oops: "أوبس!", plus: "+5 كلغ", splash: "طشششش!", dizzy: "ويلي ويلي!", shoe: "بلغة!", donkey: "هي هان!", stop: "حبس!", gold_oil: "زيت زوينة!" }

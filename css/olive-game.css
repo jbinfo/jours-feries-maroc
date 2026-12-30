@@ -1,0 +1,112 @@
+/* Olive harvest game (js/olive-game.js). Loaded after css/amazigh-game.css, with the colours of the olive tree */
+.oz, .oz-play { --red: #3f5a1f; --gold: #d9a520; --cream: #fbf8ea; --ink: #2c2a18; --line: #c9cf9f; --soft: #eef0d3; }
+.oz .ag-small, .oz-play .ag-small { color: #5d6142; }
+.oz .ag-setup { border-color: #5b7a2c; }
+.oz-demo { display: block; width: 100%; height: clamp(300px, 46vw, 400px); background: #8fcbe8; }
+.oz .ag-form { gap: .9rem; }
+.oz .ag-segments span, .oz .ag-name { border-color: var(--line); }
+.oz .ag-segments input:checked + span { border-color: var(--red); }
+.oz .ag-button, .oz-play .ag-button { background: #dfe4b8; }
+.oz .ag-button.is-main, .oz-play .ag-button.is-main { background: #4d6f22; box-shadow: 0 4px 0 #314a12; }
+.oz .ag-button.is-main:active, .oz-play .ag-button.is-main:active { box-shadow: 0 1px 0 #314a12; }
+.oz .ag-add { border-color: #8a9a55 !important; }
+.oz-label { font-weight: 700 !important; }
+.oz-safety { padding: .6rem .8rem; border-inline-start: 4px solid #c9641f; border-radius: 10px; background: #fbe6cd; font-size: .95rem; }
+.oz-safety .bi { color: #b4500f; }
+
+/* Shelf with the jars of the ten orchards */
+.oz-shelf { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; }
+.oz-shelf label { position: relative; display: block; min-width: 0; cursor: pointer; }
+.oz-shelf input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.oz-shelf label > span { display: grid; justify-items: center; align-content: end; gap: 1px; height: 100%; padding: .4rem .1rem .35rem; border: 3px solid transparent; border-radius: 14px; background: var(--soft); text-align: center; }
+.oz-shelf input:checked + span { border-color: var(--red); background: #fff; }
+.oz-shelf canvas { width: 100%; max-width: 74px; height: auto; }
+.oz-shelf b { max-width: 100%; overflow: hidden; font-size: .86rem; line-height: 1.2; text-overflow: ellipsis; }
+.oz-shelf small { min-height: 1.1em; color: #97690a; font-size: .8rem; line-height: 1.1; letter-spacing: 1px; }
+
+.oz .ag-players li { grid-template-columns: 34px 1fr 40px; background: var(--soft); }
+.oz-check { display: flex; align-items: center; gap: .5rem; min-height: 32px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+.oz .ag-players .oz-check { grid-column: 2 / -1; font-size: .95rem; }
+.oz-check input { width: 22px; height: 22px; accent-color: #4d6f22; }
+.oz-olive { flex: none; display: inline-block; width: 20px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, .6) 0 12%, transparent 26%), var(--c); box-shadow: 0 0 0 2px #2c2a18; transform: rotate(18deg); }
+
+/* The game */
+.oz-play { background: #8fcbe8; outline: 0; }
+.oz-area, .oz-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.oz-canvas { display: block; touch-action: none; cursor: pointer; -webkit-touch-callout: none; }
+.oz-top { position: absolute; inset: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding: max(6px, env(safe-area-inset-top)) 8px 0; pointer-events: none; }
+.oz-title { flex: 1 1 0; min-width: 90px; overflow: hidden; color: #fff; font: 700 1.4rem/1.2 "El Messiri", Cairo, serif; text-overflow: ellipsis; text-shadow: 0 0 3px #1d2410, 0 1px 6px #1d2410, 0 0 10px #1d2410; white-space: nowrap; }
+.oz-title small { display: block; overflow: hidden; color: #ffe9a8; font: 700 .95rem/1.25 Cairo, sans-serif; text-overflow: ellipsis; }
+.oz-buttons { display: flex; gap: 6px; margin-inline-start: auto; }
+.oz-buttons .ag-icon { background: rgba(52, 72, 26, .92); pointer-events: auto; }
+.oz-buttons .ag-icon.is-off { background: rgba(110, 112, 96, .92); }
+.oz-chips { display: flex; flex-basis: 100%; gap: 6px; }
+.oz-chip { flex: none; display: flex; align-items: center; gap: 7px; min-height: 32px; padding: .1rem .7rem; border-radius: 20px; background: rgba(38, 46, 18, .84); color: #fff; font-size: 1.05rem; font-weight: 700; white-space: nowrap; }
+.oz-chip .bi { color: #ffd766; font-size: 1.05rem; }
+.oz-steps { gap: 5px; }
+.oz-steps i { display: block; overflow: hidden; width: 15px; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .28); }
+.oz-steps b { display: block; width: 0; height: 100%; background: #ffd766; }
+.oz-steps .is-now { width: 38px; }
+.oz-laugh { flex: 0 1 180px; min-width: 0; }
+.oz-laugh span { flex: 1; overflow: hidden; min-width: 0; height: 12px; border-radius: 6px; background: rgba(255, 255, 255, .28); }
+.oz-laugh b { display: block; width: 0; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #9fcf4a, #ffd34a); transition: width .15s; }
+.oz-laugh.is-full .bi { animation: ag-wobble .5s infinite; }
+.oz-message { position: absolute; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); width: max-content; max-width: calc(100% - 20px); padding: .5rem 1.1rem; border-radius: 18px; background: rgba(38, 46, 18, .92); box-shadow: 0 0 0 2px #ffd766; color: #fff; font-size: 1.1rem; font-weight: 700 !important; text-align: center; text-wrap: balance; transform: translateX(-50%); pointer-events: none; }
+.oz-play .ag-veil { background: rgba(30, 38, 12, .45); }
+.oz-card { max-width: 480px; border-color: #5b7a2c; text-align: center; }
+.oz-card .ag-text { font-size: 1.12rem; text-wrap: pretty; }
+/* The five steps, on each card between two steps */
+.oz-road { display: flex; justify-content: center; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+.oz-road li { display: grid; place-items: center; width: 44px; height: 44px; border: 3px solid var(--line); border-radius: 50%; background: #fff; color: #7c8259; font-size: 1.25rem; line-height: 1; }
+.oz-road .is-done { border-color: #5b7a2c; background: #5b7a2c; color: #fff; }
+.oz-road .is-now { border-color: #d9a520; background: #ffe6a0; color: #5a3d05; transform: scale(1.18); }
+.oz-know { display: grid; gap: .1rem; width: 100%; padding: .55rem .9rem; border-radius: 14px; background: #fff0c4; font-size: 1rem; }
+.oz-know strong { color: #7a5200; }
+.oz-count { display: flex; align-items: center; justify-content: center; gap: .5rem; font-size: 1.3rem; font-weight: 700 !important; }
+.oz-count .bi { color: #a87808; }
+.oz-ask { font-weight: 700 !important; }
+.oz-who { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+.oz-kid { display: grid; justify-items: center; gap: .3rem; padding: .6rem .4rem .7rem; border: 4px solid var(--line) !important; border-radius: 20px; background: radial-gradient(circle at 50% 40%, #fffdf0, #cfe3a6); font-size: 1.25rem !important; font-weight: 700 !important; line-height: 1.2 !important; }
+.oz-kid canvas { width: auto; max-width: 100%; height: clamp(104px, 30vh, 230px); object-fit: contain; transform-origin: 50% 100%; transition: transform .2s; }
+.oz-kid:hover, .oz-kid.is-mine { border-color: #d9a520 !important; }
+.oz-kid:hover canvas, .oz-kid:focus-visible canvas { transform: scale(1.05) rotate(-2deg); }
+.oz-stars { display: flex; justify-content: center; gap: .6rem; font-size: 2.6rem; line-height: 1; }
+.oz-stars .bi { color: #cfd3b0; }
+.oz-stars .is-won { color: #e5a50e; filter: drop-shadow(0 2px 0 #8a5c00); animation: ag-pop .5s backwards; }
+.oz-new { display: flex; align-items: center; justify-content: center; gap: .6rem; font-weight: 700 !important; }
+.oz-new canvas { width: 52px; height: auto; }
+.oz-team { display: grid; gap: .25rem; width: 100%; margin: 0; padding: 0; list-style: none; text-align: start; }
+.oz-team li { display: flex; align-items: center; gap: .7rem; padding: .2rem .8rem; border-radius: 12px; background: var(--soft); font-weight: 600 !important; }
+.oz-team .bi { color: #5b7a2c; font-size: 1.2rem; }
+.oz-photo canvas { width: auto; max-width: 100%; max-height: 38vh; box-shadow: 0 0 0 5px #fff, 0 0 0 7px var(--line); }
+.oz-team ~ .oz-photo canvas { max-height: 24vh; }
+/* The way out of a card is always in sight, also on a small screen */
+.oz-card .ag-actions:last-child .ag-button { flex: 1 1 130px; }
+.oz-card .ag-actions:last-child { position: sticky; z-index: 1; bottom: -10px; margin: 0 -.4rem -.4rem; padding: .6rem .4rem; border-radius: 0 0 16px 16px; background: var(--cream); }
+.oz-keep { flex-wrap: nowrap; }
+.oz-keep .ag-button { flex: 1 1 0; min-height: 46px; padding: .4rem .5rem; font-size: 1rem !important; }
+@media (max-width: 480px) {
+    .oz-shelf { gap: .35rem; }
+    .oz-shelf b { font-size: .74rem; }
+    .oz-shelf small { font-size: .7rem; letter-spacing: 0; }
+}
+@media (min-width: 992px) {
+    .oz-top { flex-wrap: nowrap; justify-content: flex-start; gap: 16px; padding: 12px 16px 0; }
+    .oz-title { flex: 0 1 auto; font-size: 1.7rem; }
+    .oz-chips { flex-basis: auto; order: 1; }
+    .oz-buttons { order: 2; }
+}
+@media (max-height: 460px) {
+    .oz-top { flex-wrap: nowrap; }
+    .oz-title { flex: 0 1 auto; font-size: 1.2rem; }
+    .oz-chips { flex-basis: auto; order: 1; }
+    .oz-buttons { order: 2; }
+    .oz-laugh { flex: none; width: 150px; }
+    .oz-card { max-width: 640px; padding: .6rem 1rem; }
+    .oz-card .ag-body { gap: .45rem; margin-top: .3rem; }
+    .oz-road li { width: 34px; height: 34px; font-size: 1rem; }
+    .oz-kid { padding: .3rem; gap: 0; }
+    .oz-kid canvas { height: clamp(84px, 27vh, 124px); }
+    .oz-photo canvas { max-height: 60vh; }
+    .oz-message { font-size: 1rem; padding: .3rem .9rem; }
+}

@@ -2,14 +2,16 @@
 {%- assign gamePage = site.pages | where: "translation_key", "amazigh-game" | where: "lang", page.lang | first -%}
 {%- assign sparksPage = site.pages | where: "translation_key", "ramadan-game" | where: "lang", page.lang | first -%}
 {%- assign rugPage = site.pages | where: "translation_key", "rug-game" | where: "lang", page.lang | first -%}
+{%- assign olivePage = site.pages | where: "translation_key", "olive-game" | where: "lang", page.lang | first -%}
 {%- assign activitiesPage = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
 <li class="nav-item dropdown">
-    <button type="button" class="nav-link dropdown-toggle btn{% if page.url == gamePage.url or page.url == sparksPage.url or page.url == rugPage.url or page.url == activitiesPage.url %} active{% endif %}" data-bs-toggle="dropdown" aria-expanded="false">{{ labels.kids[page.lang] }}</button>
+    <button type="button" class="nav-link dropdown-toggle btn{% if page.url == gamePage.url or page.url == sparksPage.url or page.url == rugPage.url or page.url == olivePage.url or page.url == activitiesPage.url %} active{% endif %}" data-bs-toggle="dropdown" aria-expanded="false">{{ labels.kids[page.lang] }}</button>
     <ul class="dropdown-menu {% if page.lang == 'ar' %}dropdown-menu-end text-end{% endif %}">
         <li>
-            <details class="sub-menu"{% if page.url == gamePage.url or page.url == sparksPage.url or page.url == rugPage.url %} open{% endif %}>
+            <details class="sub-menu"{% if page.url == gamePage.url or page.url == sparksPage.url or page.url == rugPage.url or page.url == olivePage.url %} open{% endif %}>
                 <summary class="dropdown-item"><i class="bi bi-controller"></i> {{ labels.kids_games[page.lang] }}</summary>
                 <ul class="list-unstyled">
+                    <li><a class="dropdown-item" href="{{ olivePage.url }}"{% if page.url == olivePage.url %} aria-current="page"{% endif %}><i class="bi bi-tree"></i> {{ olivePage.short }}</a></li>
                     <li><a class="dropdown-item" href="{{ rugPage.url }}"{% if page.url == rugPage.url %} aria-current="page"{% endif %}><i class="bi bi-puzzle"></i> {{ rugPage.short }}</a></li>
                     <li><a class="dropdown-item" href="{{ sparksPage.url }}"{% if page.url == sparksPage.url %} aria-current="page"{% endif %}><i class="bi bi-stars"></i> {{ sparksPage.short }}</a></li>
                     <li><a class="dropdown-item" href="{{ gamePage.url }}"{% if page.url == gamePage.url %} aria-current="page"{% endif %}><i class="bi bi-dice-5"></i> {{ gamePage.short }}</a></li>

@@ -1,0 +1,57 @@
+---
+lang: fr
+layout: default
+title: "Zitoun : le jeu de la récolte des olives au Maroc"
+description: "Jeu gratuit pour enfants : chatouillez le vieil olivier avec la canne, lancez les olives au vent, montez l'âne et remplissez 10 jarres d'huile du Maroc."
+permalink: /fr/jeu-recolte-olives-maroc.html
+translation_key: olive-game
+image: olive-harvest-game-morocco.jpg
+short: "Zitoun, la récolte des olives"
+---
+{%- assign rug = site.pages | where: "translation_key", "rug-game" | where: "lang", page.lang | first -%}
+{%- assign sparks = site.pages | where: "translation_key", "ramadan-game" | where: "lang", page.lang | first -%}
+{%- assign amazigh = site.pages | where: "translation_key", "amazigh-game" | where: "lang", page.lang | first -%}
+{%- assign activities = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead">En automne, toute la famille part aux oliviers : on étend le filet, on prend la longue canne et on fait tomber les olives. Dans ce jeu, le vieil arbre est chatouilleux. Faites-le rire, et il donne tout !</p>
+{%- include olive_game.html -%}
+<h2>Les cinq étapes de la récolte</h2>
+<ol>
+    <li><strong>L'arbre :</strong> passez la canne dans les branches, de gauche à droite. L'arbre rit et les olives tombent dans le filet. Trop fort, il a mal !</li>
+    <li><strong>Le vent :</strong> attendez que le drapeau se lève et lancez le plateau. Les feuilles s'envolent, les olives restent.</li>
+    <li><strong>L'âne :</strong> il porte les olives au moulin. Touchez l'écran pour sauter par-dessus les pierres et les flaques, et pour attraper les paniers des voisins.</li>
+    <li><strong>Le moulin :</strong> faites des ronds avec le doigt pour tourner la pierre, empilez les nattes de palmier nain, puis pressez en rythme.</li>
+    <li><strong>La jarre :</strong> l'huile flotte sur l'eau noire. Laissez partir l'eau, remplissez la jarre jusqu'à la ligne, et trempez le pain pour toute la famille.</li>
+</ol>
+<h2>Qui se cache dans l'arbre ?</h2>
+<ul>
+    <li><strong>Le chat</strong> dort dans les feuilles.</li>
+    <li><strong>Les étourneaux</strong> viennent manger les olives : passez la canne à côté d'eux.</li>
+    <li><strong>Le nid :</strong> laissez cette branche tranquille, la maman oiseau vous remercie à la fin.</li>
+    <li><strong>Le caméléon</strong> change de couleur. Si vous le trouvez, il donne une olive d'or.</li>
+    <li><strong>La chèvre</strong> adore les olives du filet.</li>
+    <li><strong>Le nez de l'arbre :</strong> chatouillez-le, pour voir…</li>
+</ul>
+<h2>Dix vergers, dix jarres</h2>
+<p>Chaque région a son paysage, ses habits et sa jarre peinte : {% for place in site.data.olive_game.fr.places %}{{ place[1][0] }}{% unless forloop.last %}, {% endunless %}{% endfor %}. Les jarres sont des dessins originaux, inspirés du style de chaque région.</p>
+<h2>Trois façons de jouer</h2>
+<ul>
+    <li><strong>La saison :</strong> remplissez les dix jarres. Plus il y a d'huile, plus il y a d'étoiles.</li>
+    <li><strong>En famille :</strong> c'est la touiza, le travail partagé entre voisins. De 2 à 5 joueurs, chacun fait une étape et tous remplissent la même jarre.</li>
+    <li><strong>Juste l'arbre :</strong> pour les plus petits, sans fin et sans perdre.</li>
+</ul>
+<h2>Questions fréquentes</h2>
+<h3 class="h5">Quand récolte-t-on les olives au Maroc ?</h3>
+<p>La récolte se fait en automne et se termine le plus souvent en janvier. La date change avec la région et la pluie.</p>
+<h3 class="h5">Combien d'olives faut-il pour un litre d'huile ?</h3>
+<p>Environ 5 à 7 kg, selon la variété et la maturité des olives. Dans le jeu, on compte 5 kg.</p>
+<h3 class="h5">Pourquoi ne pas frapper fort ?</h3>
+<p>Un coup trop fort casse les jeunes branches, celles qui portent les olives de l'année suivante. C'est pour cela que l'arbre du jeu préfère les chatouilles.</p>
+<h3 class="h5">Peut-on goûter une olive sur l'arbre ?</h3>
+<p>Ce n'est pas dangereux, mais c'est très amer ! Les olives de la table sont préparées pendant des semaines, avec de l'eau et du sel.</p>
+<h3 class="h5">À partir de quel âge ?</h3>
+<p>Dès 3 ou 4 ans avec « Juste l'arbre ». La récolte complète convient à partir de 5 ou 6 ans, avec une option plus facile. On ne peut pas perdre.</p>
+<h3 class="h5">Faut-il s'inscrire ou installer quelque chose ?</h3>
+<p>Non. Le jeu fonctionne dans le navigateur du téléphone, de la tablette ou de l'ordinateur. Les prénoms et les jarres gagnées restent sur votre appareil.</p>
+<h3 class="h5">À quoi jouer ensuite ?</h3>
+<p>Essayez le <a href="{{ rug.url }}">puzzle des tapis marocains</a>, les <a href="{{ sparks.url }}">Étincelles de Ramadan</a>, le <a href="{{ amazigh.url }}">jeu du Nouvel An amazigh</a> ou <a href="{{ activities.url }}">les coloriages des fêtes</a>.</p>

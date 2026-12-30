@@ -1,0 +1,57 @@
+---
+lang: en
+layout: default
+title: "Zitoun: the olive harvest game from Morocco"
+description: "Free game for kids: tickle the old olive tree with the cane, toss the olives in the wind, ride the donkey and fill 10 oil jars of Morocco. Alone or as a family."
+permalink: /en/olive-harvest-game-morocco.html
+translation_key: olive-game
+image: olive-harvest-game-morocco.jpg
+short: "Zitoun, the olive harvest"
+---
+{%- assign rug = site.pages | where: "translation_key", "rug-game" | where: "lang", page.lang | first -%}
+{%- assign sparks = site.pages | where: "translation_key", "ramadan-game" | where: "lang", page.lang | first -%}
+{%- assign amazigh = site.pages | where: "translation_key", "amazigh-game" | where: "lang", page.lang | first -%}
+{%- assign activities = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead">In autumn the whole family goes to the olive trees: they spread the net, take the long cane and make the olives fall. In this game the old tree is ticklish. Make him laugh, and he gives everything!</p>
+{%- include olive_game.html -%}
+<h2>The five steps of the harvest</h2>
+<ol>
+    <li><strong>The tree:</strong> move the cane through the branches, left and right. The tree laughs and the olives fall into the net. Too hard, and it hurts him!</li>
+    <li><strong>The wind:</strong> wait until the flag flies and toss the tray. The leaves blow away, the olives stay.</li>
+    <li><strong>The donkey:</strong> he carries the olives to the mill. Tap the screen to jump over the stones and puddles, and to catch the baskets of the neighbors.</li>
+    <li><strong>The mill:</strong> draw circles with your finger to turn the stone, pile up the mats of dwarf palm, then press in rhythm.</li>
+    <li><strong>The jar:</strong> the oil floats on the dark water. Let the water go, fill the jar up to the line, and dip the bread for the whole family.</li>
+</ol>
+<h2>Who is hiding in the tree?</h2>
+<ul>
+    <li><strong>The cat</strong> sleeps in the leaves.</li>
+    <li><strong>The starlings</strong> come to eat the olives: move the cane next to them.</li>
+    <li><strong>The nest:</strong> leave that branch alone, and the mother bird thanks you at the end.</li>
+    <li><strong>The chameleon</strong> changes color. Find it and it gives you a golden olive.</li>
+    <li><strong>The goat</strong> loves the olives in the net.</li>
+    <li><strong>The nose of the tree:</strong> tickle it and see…</li>
+</ul>
+<h2>Ten orchards, ten jars</h2>
+<p>Each region has its landscape, its clothes and its painted jar: {% for place in site.data.olive_game.en.places %}{{ place[1][0] }}{% unless forloop.last %}, {% endunless %}{% endfor %}. The jars are original drawings, inspired by the style of each region.</p>
+<h2>Three ways to play</h2>
+<ul>
+    <li><strong>The season:</strong> fill the ten jars. The more oil, the more stars.</li>
+    <li><strong>Family:</strong> this is the touiza, the work shared between neighbors. From 2 to 5 players, each one does a step and all fill the same jar.</li>
+    <li><strong>Just the tree:</strong> for the youngest, with no end and no losing.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<h3 class="h5">When is the olive harvest in Morocco?</h3>
+<p>It takes place in autumn and usually ends in January. The date changes with the region and the rain.</p>
+<h3 class="h5">How many olives make one liter of oil?</h3>
+<p>About 5 to 7 kg, depending on the variety and on how ripe the olives are. The game counts 5 kg.</p>
+<h3 class="h5">Why not strike hard?</h3>
+<p>A strong blow breaks the young branches, the ones that carry the olives of the next year. That is why the tree in the game prefers to be tickled.</p>
+<h3 class="h5">Can you taste an olive from the tree?</h3>
+<p>It is not dangerous, but it is very bitter! Table olives are prepared for weeks with water and salt.</p>
+<h3 class="h5">From what age?</h3>
+<p>From 3 or 4 with “Just the tree”. The full harvest suits children from 5 or 6, with an easier option. Nobody can lose.</p>
+<h3 class="h5">Do I need to sign up or install anything?</h3>
+<p>No. The game runs in the browser of your phone, tablet or computer. Names and the jars you win stay on your device.</p>
+<h3 class="h5">What to play next?</h3>
+<p>Try the <a href="{{ rug.url }}">Moroccan rug puzzle</a>, <a href="{{ sparks.url }}">Ramadan Sparks</a>, the <a href="{{ amazigh.url }}">Amazigh New Year game</a> or <a href="{{ activities.url }}">the holiday coloring pages</a>.</p>

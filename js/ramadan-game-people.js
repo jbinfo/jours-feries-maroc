@@ -1,6 +1,7 @@
 /* The people of the Ramadan sparks game, drawn as cartoons: the boy or the girl who plays, the little ones who watch, the nafar, the neighbour, the cat.
    Their clothes follow the town (WARDROBE). Everybody stands on y = 0; a child is about 150 high.
-   RamadanGamePeople.cast() gives { figure, nafar, neighbour, cat, clear }. Clothes and heads are painted once by night and once by firelight, then mixed. */
+   RamadanGamePeople.cast() gives { figure, nafar, neighbour, cat, clear }. Clothes and heads are painted once by night and once by firelight, then mixed.
+   The olive game (js/olive-game-art.js) uses them too, with arms that hold something in real hands (arms and hold of figure, hand). */
 (function () {
     'use strict';
 
@@ -402,6 +403,36 @@
         c.lineCap = 'round';
         p.dot(from[0], from[1], sleeve[1] / 2 - 0.5, color);
     }
+    /* A real hand, with four fingers and a thumb, around something that passes along its own vertical line. at: middle; turn: angle of what it holds;
+       back: the palm, drawn before the thing; otherwise the fingers, drawn after it. pose: grip or open */
+    function hand(p, at, turn, skin, back, pose, size) {
+        const c = p.ctx, dark = mix(skin, '#7a2a1a', 0.45), finger = function (x, y, x2, y2, width) {
+            c.lineCap = 'round';
+            c.beginPath(); c.moveTo(x, y); c.lineTo(x2, y2);
+            c.strokeStyle = INK; c.lineWidth = width + 2.6; c.stroke();
+            c.strokeStyle = p.tone(skin); c.lineWidth = width; c.stroke();
+        };
+        c.save();
+        c.translate(at[0], at[1]);
+        c.rotate(turn || 0);
+        c.scale(size || 1, Math.abs(size || 1));
+        if (pose === 'open') {
+            if (!back) {
+                [[-6.5, -5, -10.5, -13], [-2.4, -7, -3.6, -17], [2, -7, 3, -17.5], [6, -5.5, 8.6, -14.5]].forEach(function (f) { finger(f[0], f[1], f[2], f[3], 4.4); });
+                finger(6.5, 2, 13, -3.5, 4.8);
+                p.oval(0, 0, 8.6, 8.2, skin, 1.6);
+                p.line('M-4 3Q0 -1 5 1', dark, 1.1);
+            }
+        } else if (back) p.oval(1.5, 0, 7.6, 10, skin, 1.7);
+        else {
+            [-7.4, -2.6, 2.2, 7].forEach(function (y, i) { finger(-5.4 + (i === 3 ? 1.4 : 0), y + 0.6, 5.6, y, 3.9); });
+            finger(6, -8.5, -2.4, -11.6, 4.3);
+            p.line('M-2 -5V6.5', dark, 0.9);
+        }
+        c.restore();
+    }
+    // The middle of a bent arm: outwards and a little down
+    const elbow = function (from, to, side) { const far = Math.hypot(to[0] - from[0], to[1] - from[1]), out = Math.max(6, 34 - far * 0.3); return [(from[0] + to[0]) / 2 + side * out, (from[1] + to[1]) / 2 + 12]; };
     const wearOf = function (place, who) { const town = WARDROBE[place] || WARDROBE.fes; return town[who === 'girl' ? 'girl' : 'boy']; };
     // The nafar wears the clothes of the men of the town, always long
     function elderWear(place) {
@@ -429,14 +460,16 @@
         const toneOf = function (glow) { const part = Math.max(0, Math.min(1, glow)), done = {}; return function (color) { return done[color] || (done[color] = mix(night(color), fire(color), part)); }; };
 
         /* A child. o: { place, who, look: number that changes the colours, skin and hair, hand: [x, y] raised or none, up: both arms in the air (0 to 1),
-           step: walk, hop: height of the jump, sway: lean of the head, eyes: [x, y], mood, blink, glow } */
+           step: walk, hop: height of the jump, sway: lean of the head, eyes: [x, y], mood, blink, glow }
+           who can be elder: a grandfather. arms: [left, right], each { to: [x, y], bend, turn, pose, size } with a real hand, or null for an arm that hangs;
+           hold: draws what the hands hold, between the palms and the fingers; seated: no legs */
         function figure(ctx, o) {
-            const look = o.look || 0, who = o.who === 'girl' ? 'girl' : 'boy', wear = wearOf(o.place, who), color = wear.colors[look % wear.colors.length], skin = SKINS[look % SKINS.length], p = pen(ctx, toneOf(o.glow));
+            const look = o.look || 0, who = o.who === 'girl' || o.who === 'elder' ? o.who : 'boy', wear = who === 'elder' ? elderWear(o.place) : wearOf(o.place, who), color = wear.colors[look % wear.colors.length], skin = SKINS[look % SKINS.length], p = pen(ctx, toneOf(o.glow));
             const name = [o.place, who, look].join(), swing = Math.sin(o.step || 0), sway = o.sway || 0, sleeve = SLEEVES[wear.robe], cut = CUT_OF[wear.robe], up = o.up || 0;
             ctx.save();
             ctx.translate(0, -(o.hop || 0));
             // Legs
-            [-1, 1].forEach(function (side) {
+            if (!o.seated) [-1, 1].forEach(function (side) {
                 const x = side * 12 + swing * side * 5, y = -Math.max(0, swing * side) * 7;
                 if (cut === 'tunic' || cut === 'short') p.both('M' + (side * 12 - 8.5) + ' -44h17L' + (x + 7) + ' ' + (y - 9) + 'h-14z', wear.legs || color, 2, true);
                 else p.both('M' + (x - 5) + ' -24h10V' + (y - 6) + 'h-10z', skin, 1.8, true);
@@ -444,12 +477,14 @@
             });
             const hang = up > 0.05 ? [47 + 3 * Math.sin(up * 30), -143] : o.hand ? [42, -58 - swing * 5] : [37 + swing * 4, -45];
             both(ctx, 'body' + name, [-62, -104, 124, 106], function (q) { clothes(q, wear, color); }, o.glow);
-            arm(p, [21, -79], up > 0.05 ? [52, -96] : [41, -68], hang, sleeve, color, wear.trim, skin);
-            p.dot(hang[0], hang[1], 5.8, skin, 1.8);
-            if (!o.hand) {
+            if (!o.arms || !o.arms[1]) {
+                arm(p, [21, -79], up > 0.05 ? [52, -96] : [41, -68], hang, sleeve, color, wear.trim, skin);
+                if (o.arms) hand(p, hang, 0.3, skin, false, 'grip', 0.72); else p.dot(hang[0], hang[1], 5.8, skin, 1.8);
+            }
+            if (!o.hand && (!o.arms || !o.arms[0])) {
                 const other = up > 0.05 ? [-47 - 3 * Math.sin(up * 30), -143] : [-37 + swing * 4, -45];
                 arm(p, [-21, -79], up > 0.05 ? [-52, -96] : [-41, -68], other, sleeve, color, wear.trim, skin);
-                p.dot(other[0], other[1], 5.8, skin, 1.8);
+                if (o.arms) hand(p, other, -0.3, skin, false, 'grip', -0.72); else p.dot(other[0], other[1], 5.8, skin, 1.8);
             }
             // The head
             ctx.save();
@@ -459,6 +494,12 @@
             faceOf(p, { look: o.eyes || [0, 0], blink: o.blink, mood: o.mood || 'calm', who: who }, skin);
             ctx.restore();
             ctx.restore();
+            if (o.arms) {
+                const list = o.arms.map(function (one, i) { return one && { from: [i ? 21 : -21, -79 - (o.hop || 0)], side: i ? 1 : -1, one: one }; }).filter(Boolean);
+                list.forEach(function (item) { arm(p, item.from, item.one.bend || elbow(item.from, item.one.to, item.side), item.one.to, sleeve, color, wear.trim, skin); hand(p, item.one.to, item.one.turn, skin, true, item.one.pose, item.one.size); });
+                if (o.hold) o.hold(ctx);
+                list.forEach(function (item) { hand(p, item.one.to, item.one.turn, skin, false, item.one.pose, item.one.size); });
+            }
             // The arm that turns the jex passes in front of everything
             if (o.hand) {
                 const hop = o.hop || 0, from = [-21, -80 - hop];
@@ -561,5 +602,9 @@
         cast().figure(c, Object.assign({ glow: 1, mood: 'happy', eyes: [0, 0], step: 0 }, o));
         if (o.hand) art.jex(c, o.hand, [o.hand[0] - 17, o.hand[1] + 74], { r: 9, colors: o.fire });
     }
-    window.RamadanGamePeople = { cast: cast, portrait: portrait, towns: Object.keys(WARDROBE) };
+    window.RamadanGamePeople = {
+        cast: cast, portrait: portrait, towns: Object.keys(WARDROBE),
+        // For the large hands of the olive game: skin, colour of the sleeve and its braid
+        looks: function (place, who, look) { const wear = wearOf(place, who); return { skin: SKINS[(look || 0) % SKINS.length], sleeve: wear.colors[(look || 0) % wear.colors.length], trim: wear.trim }; }
+    };
 }());

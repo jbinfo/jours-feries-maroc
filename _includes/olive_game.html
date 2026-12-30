@@ -1,0 +1,15 @@
+{%- comment -%}Olive harvest game. Texts: _data/olive_game.yml, scripts: js/olive-game*.js, people: js/ramadan-game-people.js, music: js/rug-game-music.js, style: css/olive-game.css over css/amazigh-game.css{%- endcomment -%}
+{%- assign texts = site.data.olive_game[page.lang] -%}
+<link rel="stylesheet" href="/css/amazigh-game.css">
+<link rel="stylesheet" href="/css/olive-game.css">
+<noscript><p class="alert alert-warning">{{ texts.ui.noscript }}</p></noscript>
+<div class="ag oz" id="olive-game" data-url="{{ site.url }}{{ page.url }}"></div>
+<script type="application/json" id="olive-game-data">{{ texts | jsonify }}</script>
+<script src="/js/ramadan-game-art.js" defer></script>
+<script src="/js/ramadan-game-people.js" defer></script>
+<script src="/js/rug-game-music.js" defer></script>
+<script src="/js/olive-game-art.js" defer></script>
+<script src="/js/olive-game-engine.js" defer></script>
+<script src="/js/olive-game-steps.js" defer></script>
+<script src="/js/olive-game-sound.js" defer></script>
+<script src="/js/olive-game.js" defer></script>

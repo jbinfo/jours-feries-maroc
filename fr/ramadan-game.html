@@ -9,6 +9,7 @@ image: ramadan-sparks-game.jpg
 short: "Étincelles de Ramadan"
 ---
 {%- assign ftour = site.pages | where: "translation_key", "ftour-times" | where: "lang", page.lang | first -%}
+{%- assign olive = site.pages | where: "translation_key", "olive-game" | where: "lang", page.lang | first -%}
 {%- assign activities = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
 {%- assign amazigh = site.pages | where: "translation_key", "amazigh-game" | where: "lang", page.lang | first -%}
 {%- assign rug = site.pages | where: "translation_key", "rug-game" | where: "lang", page.lang | first -%}
@@ -49,4 +50,4 @@ short: "Étincelles de Ramadan"
 <h3 class="h5">Faut-il s'inscrire ou installer quelque chose ?</h3>
 <p>Non. Le jeu fonctionne dans le navigateur du téléphone, de la tablette ou de l'ordinateur. Les prénoms et les nuits gagnées restent sur votre appareil.</p>
 <h3 class="h5">Que faire d'autre pendant Ramadan ?</h3>
-<p>Regardez <a href="{{ ftour.url }}">l'heure du ftour dans votre ville</a>, imprimez <a href="{{ activities.url }}">les coloriages des fêtes</a> ou jouez au <a href="{{ rug.url }}">puzzle des tapis marocains</a> et au <a href="{{ amazigh.url }}">jeu du Nouvel An amazigh</a>.</p>
+<p>Regardez <a href="{{ ftour.url }}">l'heure du ftour dans votre ville</a>, imprimez <a href="{{ activities.url }}">les coloriages des fêtes</a> ou jouez au <a href="{{ rug.url }}">puzzle des tapis marocains</a>, à <a href="{{ olive.url }}">la récolte des olives</a> et au <a href="{{ amazigh.url }}">jeu du Nouvel An amazigh</a>.</p>

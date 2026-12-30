@@ -9,6 +9,7 @@ image: ramadan-sparks-game.jpg
 short: "Ramadan Sparks"
 ---
 {%- assign ftour = site.pages | where: "translation_key", "ftour-times" | where: "lang", page.lang | first -%}
+{%- assign olive = site.pages | where: "translation_key", "olive-game" | where: "lang", page.lang | first -%}
 {%- assign activities = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
 {%- assign amazigh = site.pages | where: "translation_key", "amazigh-game" | where: "lang", page.lang | first -%}
 {%- assign rug = site.pages | where: "translation_key", "rug-game" | where: "lang", page.lang | first -%}
@@ -49,4 +50,4 @@ short: "Ramadan Sparks"
 <h3 class="h5">Do I need to sign up or install anything?</h3>
 <p>No. The game runs in the browser of your phone, tablet or computer. Names and nights won stay on your device.</p>
 <h3 class="h5">What else can we do during Ramadan?</h3>
-<p>See <a href="{{ ftour.url }}">the iftar time in your city</a>, print <a href="{{ activities.url }}">the holiday coloring pages</a> or play the <a href="{{ rug.url }}">Moroccan rug puzzle</a> and the <a href="{{ amazigh.url }}">Amazigh New Year game</a>.</p>
+<p>See <a href="{{ ftour.url }}">the iftar time in your city</a>, print <a href="{{ activities.url }}">the holiday coloring pages</a> or play the <a href="{{ rug.url }}">Moroccan rug puzzle</a>, <a href="{{ olive.url }}">the olive harvest game</a> and the <a href="{{ amazigh.url }}">Amazigh New Year game</a>.</p>

@@ -10,6 +10,7 @@ short: "Puzzle des tapis"
 ---
 {%- assign amazigh = site.pages | where: "translation_key", "amazigh-game" | where: "lang", page.lang | first -%}
 {%- assign sparks = site.pages | where: "translation_key", "ramadan-game" | where: "lang", page.lang | first -%}
+{%- assign olive = site.pages | where: "translation_key", "olive-game" | where: "lang", page.lang | first -%}
 {%- assign activities = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
 <h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
 <p class="lead">Les mites, le vent, le chat : tout le monde a touché aux tapis de grand-mère ! Réparez les 20 tapis, chacun dans le style d'une région du Maroc. Dès qu'un tapis est fini, il s'envole.</p>
@@ -43,4 +44,4 @@ short: "Puzzle des tapis"
 <h3 class="h5">Faut-il s'inscrire ou installer quelque chose ?</h3>
 <p>Non. Le jeu fonctionne dans le navigateur du téléphone, de la tablette ou de l'ordinateur. Les prénoms et les tapis finis restent sur votre appareil. Si vous envoyez votre tapis, le mot écrit dessus se trouve dans le lien.</p>
 <h3 class="h5">À quoi jouer ensuite ?</h3>
-<p>Essayez les <a href="{{ sparks.url }}">Étincelles de Ramadan</a>, le <a href="{{ amazigh.url }}">jeu du Nouvel An amazigh</a> ou <a href="{{ activities.url }}">les coloriages des fêtes</a>.</p>
+<p>Essayez <a href="{{ olive.url }}">Zitoun, la récolte des olives</a>, les <a href="{{ sparks.url }}">Étincelles de Ramadan</a>, le <a href="{{ amazigh.url }}">jeu du Nouvel An amazigh</a> ou <a href="{{ activities.url }}">les coloriages des fêtes</a>.</p>
