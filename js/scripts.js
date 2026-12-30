@@ -59,10 +59,60 @@ window.onload = function () {
             });
         });
 
-        // Opening a sub menu must not close its menu
-        document.querySelectorAll('.sub-menu summary').forEach(function (summary) {
-            summary.addEventListener('click', function (event) { event.stopPropagation(); });
+        // Sub menus of the header: one open at a time. With a mouse on a computer they open when the mouse is on their title
+        const subMenus = [].slice.call(document.querySelectorAll('.sub-menu')), wideScreen = window.matchMedia('(min-width: 992px)');
+        const isRtl = document.documentElement.dir === 'rtl';
+        let subMenuTimer = null;
+        subMenus.forEach(function (subMenu) {
+            const summary = subMenu.querySelector('summary');
+            let withMouse = false;
+            subMenu.addEventListener('toggle', function () {
+                subMenu.classList.remove('is-back');
+                if (!subMenu.open) {
+                    return;
+                }
+                subMenus.forEach(function (other) { if (other !== subMenu) { other.open = false; } });
+                const box = subMenu.querySelector('ul').getBoundingClientRect();
+                subMenu.classList.toggle('is-back', wideScreen.matches && box.width > 0 && (box.right > document.documentElement.clientWidth || box.left < 0));
+            });
+            subMenu.addEventListener('pointerenter', function (event) {
+                withMouse = event.pointerType === 'mouse' && wideScreen.matches;
+                if (!withMouse) {
+                    return;
+                }
+                // A short wait when another one is open: the mouse may only pass here on its way to a link
+                clearTimeout(subMenuTimer);
+                subMenuTimer = setTimeout(function () { subMenu.open = true; }, subMenus.some(function (other) { return other.open; }) ? 160 : 0);
+            });
+            subMenu.addEventListener('pointerleave', function () { withMouse = false; clearTimeout(subMenuTimer); });
+            summary.addEventListener('click', function (event) {
+                // The click must not close the whole menu, nor the sub menu that the mouse has just opened
+                event.stopPropagation();
+                if (withMouse && event.detail) {
+                    event.preventDefault();
+                    subMenu.open = true;
+                }
+            });
+            // Keyboard: the arrow towards the sub menu enters it, the other one comes back
+            subMenu.addEventListener('keydown', function (event) {
+                const enter = event.key === (isRtl ? 'ArrowLeft' : 'ArrowRight'), leave = event.key === (isRtl ? 'ArrowRight' : 'ArrowLeft');
+                if (enter && event.target === summary) {
+                    event.preventDefault();
+                    subMenu.open = true;
+                    subMenu.querySelector('a').focus();
+                } else if (leave && event.target !== summary) {
+                    event.preventDefault();
+                    summary.focus();
+                    subMenu.open = false;
+                }
+            });
         });
+        // When the menu closes, only the sub menu of the current page stays open for the next time
+        if (subMenus.length) {
+            subMenus[0].closest('.dropdown').addEventListener('hidden.bs.dropdown', function () {
+                subMenus.forEach(function (subMenu) { subMenu.open = !!subMenu.querySelector('[aria-current]'); });
+            });
+        }
 
         // Tooltip of a day of the calendar. It stays open while the mouse is on the day or on the
         // tooltip itself, so that the name of the holiday can be clicked.

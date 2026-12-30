@@ -1,29 +1,41 @@
-{%- comment -%}Kids menu of the header: a sub menu with the games, then the coloring page and activities of each holiday (_data/activities.yml){%- endcomment -%}
-{%- assign gamePage = site.pages | where: "translation_key", "amazigh-game" | where: "lang", page.lang | first -%}
-{%- assign sparksPage = site.pages | where: "translation_key", "ramadan-game" | where: "lang", page.lang | first -%}
-{%- assign rugPage = site.pages | where: "translation_key", "rug-game" | where: "lang", page.lang | first -%}
-{%- assign olivePage = site.pages | where: "translation_key", "olive-game" | where: "lang", page.lang | first -%}
+{%- comment -%}Activities menu of the header: two sub menus, the games and the coloring pages of each holiday (_data/activities.yml).
+On a computer they open on the side, on a phone under their title: js/scripts.js and css/styles-bis.css{%- endcomment -%}
 {%- assign activitiesPage = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
+{%- assign gameKeys = "olive-game:tree,rug-game:puzzle,ramadan-game:stars,amazigh-game:dice-5" | split: "," -%}
+{%- assign isGame = false -%}
+{%- assign isActivity = false -%}
+{%- if page.url == activitiesPage.url -%}{%- assign isActivity = true -%}{%- endif -%}
+{%- for key in gameKeys -%}
+    {%- assign parts = key | split: ":" -%}
+    {%- if page.translation_key == parts[0] -%}{%- assign isGame = true -%}{%- endif -%}
+{%- endfor -%}
 <li class="nav-item dropdown">
-    <button type="button" class="nav-link dropdown-toggle btn{% if page.url == gamePage.url or page.url == sparksPage.url or page.url == rugPage.url or page.url == olivePage.url or page.url == activitiesPage.url %} active{% endif %}" data-bs-toggle="dropdown" aria-expanded="false">{{ labels.kids[page.lang] }}</button>
+    <button type="button" class="nav-link dropdown-toggle btn{% if isGame or isActivity %} active{% endif %}" data-bs-toggle="dropdown" aria-expanded="false">{{ labels.kids[page.lang] }}</button>
     <ul class="dropdown-menu {% if page.lang == 'ar' %}dropdown-menu-end text-end{% endif %}">
         <li>
-            <details class="sub-menu"{% if page.url == gamePage.url or page.url == sparksPage.url or page.url == rugPage.url or page.url == olivePage.url %} open{% endif %}>
-                <summary class="dropdown-item"><i class="bi bi-controller"></i> {{ labels.kids_games[page.lang] }}</summary>
+            <details class="sub-menu"{% if isGame %} open{% endif %}>
+                <summary class="dropdown-item{% if isGame %} active{% endif %}"><i class="bi bi-controller"></i> {{ labels.kids_games[page.lang] }}</summary>
                 <ul class="list-unstyled">
-                    <li><a class="dropdown-item" href="{{ olivePage.url }}"{% if page.url == olivePage.url %} aria-current="page"{% endif %}><i class="bi bi-tree"></i> {{ olivePage.short }}</a></li>
-                    <li><a class="dropdown-item" href="{{ rugPage.url }}"{% if page.url == rugPage.url %} aria-current="page"{% endif %}><i class="bi bi-puzzle"></i> {{ rugPage.short }}</a></li>
-                    <li><a class="dropdown-item" href="{{ sparksPage.url }}"{% if page.url == sparksPage.url %} aria-current="page"{% endif %}><i class="bi bi-stars"></i> {{ sparksPage.short }}</a></li>
-                    <li><a class="dropdown-item" href="{{ gamePage.url }}"{% if page.url == gamePage.url %} aria-current="page"{% endif %}><i class="bi bi-dice-5"></i> {{ gamePage.short }}</a></li>
+                    {%- for key in gameKeys -%}
+                        {%- assign parts = key | split: ":" -%}
+                        {%- assign game = site.pages | where: "translation_key", parts[0] | where: "lang", page.lang | first -%}
+                        <li><a class="dropdown-item" href="{{ game.url }}"{% if page.url == game.url %} aria-current="page"{% endif %}><i class="bi bi-{{ parts[1] }}"></i> {{ game.short }}</a></li>
+                    {%- endfor -%}
                 </ul>
             </details>
         </li>
-        <li><a class="dropdown-item" href="{{ activitiesPage.url }}"{% if page.url == activitiesPage.url %} aria-current="page"{% endif %}><i class="bi bi-palette"></i> {{ labels.kids_activities[page.lang] }}</a></li>
-        <li><hr class="dropdown-divider"></li>
-        <li class="dropdown-header">{{ labels.kids_coloring[page.lang] }}</li>
-        {%- for item in site.data.activities.list -%}
-            {%- assign texts = item[page.lang] -%}
-            <li><a class="dropdown-item" href="{{ activitiesPage.url }}#{{ item.ref }}">{{ texts.name | default: site.data.holidays[item.ref][page.lang].name }}</a></li>
-        {%- endfor -%}
+        <li>
+            <details class="sub-menu"{% if isActivity %} open{% endif %}>
+                <summary class="dropdown-item{% if isActivity %} active{% endif %}"><i class="bi bi-palette"></i> {{ labels.kids_coloring[page.lang] }}</summary>
+                <ul class="list-unstyled">
+                    <li><a class="dropdown-item" href="{{ activitiesPage.url }}"{% if isActivity %} aria-current="page"{% endif %}>{{ labels.kids_activities[page.lang] }}</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    {%- for item in site.data.activities.list -%}
+                        {%- assign texts = item[page.lang] -%}
+                        <li><a class="dropdown-item" href="{{ activitiesPage.url }}#{{ item.ref }}">{{ texts.name | default: site.data.holidays[item.ref][page.lang].name }}</a></li>
+                    {%- endfor -%}
+                </ul>
+            </details>
+        </li>
     </ul>
 </li>

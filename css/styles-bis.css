@@ -94,7 +94,7 @@ content: var(--bs-breadcrumb-divider, "/");
 padding-left: var(--bs-breadcrumb-item-padding-x);
 padding-right: var(--bs-breadcrumb-item-padding-x);
 }
-/* School and kids menus: black like the rest of the header; red on their pages, and while they are open */
+/* School and activities menus: black like the rest of the header; red on their pages, and while they are open */
 #mainNav .school-menu .nav-item .nav-link.active, #mainNav .school-menu .nav-item .nav-link.show,
 .school-menu .dropdown-item[aria-current]:not(:active), .school-menu .dropdown-item.active:not(:active) {
 color: #c1272d;
@@ -115,7 +115,7 @@ text-align: inherit;
 .school-menu .dropdown-item {
 white-space: normal;
 }
-/* Sub menu inside a menu of the header: opens under its title */
+/* Sub menu inside a menu of the header: opens under its title on a phone, on the side on a computer */
 .sub-menu summary {
 display: flex;
 align-items: center;
@@ -129,7 +129,6 @@ display: none;
 .sub-menu summary::after {
 content: "\f282";
 margin-inline-start: auto;
-padding-inline-start: 1rem;
 font: .8em/1 bootstrap-icons;
 transition: transform .15s;
 }
@@ -143,6 +142,50 @@ color: inherit;
 .sub-menu ul {
 margin-inline-start: 1.4rem;
 border-inline-start: 2px solid #dee2e6;
+}
+@media (min-width: 992px) {
+.sub-menu {
+position: relative;
+}
+.sub-menu summary::after {
+content: "\f285";
+}
+[dir="rtl"] .sub-menu summary::after {
+content: "\f284";
+}
+.sub-menu[open] summary::after {
+transform: none;
+}
+.sub-menu[open] summary {
+background-color: var(--bs-dropdown-link-hover-bg);
+}
+/* The title that was clicked last is not gray any more when the other sub menu is open */
+.sub-menu:not([open]) summary:focus:not(:focus-visible):not(:hover) {
+background-color: transparent;
+}
+.sub-menu summary {
+padding-inline-end: .75rem;
+gap: .5rem;
+}
+.sub-menu ul {
+position: absolute;
+z-index: 1;
+top: -.5rem;
+inset-inline-start: 100%;
+min-width: 100%;
+max-height: 80vh;
+margin: 0;
+padding: .5rem 0;
+overflow-y: auto;
+background: #fff;
+border: 1px solid rgba(0, 0, 0, .175);
+border-radius: .375rem;
+box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15);
+}
+/* No room on that side of the screen */
+.sub-menu.is-back ul {
+inset-inline: auto 100%;
+}
 }
 [dir="rtl"] .school-menu .dropdown-toggle::after {
 margin-left: 0;
