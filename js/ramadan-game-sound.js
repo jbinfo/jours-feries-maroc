@@ -134,6 +134,8 @@
         function splash() { const at = now(); hiss(at, 0.6, filter('bandpass', 1100, 0.6, shape(at, 0.01, 0.5, 0.6, undefined, 0.3))).playbackRate.exponentialRampToValueAtTime(0.4, at + 0.5); for (let i = 0; i < 6; i++) { const late = at + 0.12 + Math.random() * 0.5; wave('sine', 500 + Math.random() * 500, late, 0.08, shape(late, 0.008, 0.09, 0.08), 1300); } }
         function off() { const at = now(); wave('triangle', 330, at, 0.8, shape(at, 0.01, 0.22, 0.8, undefined, 0.3), 45); }
         function spent() { const at = now(); hiss(at, 0.7, filter('bandpass', 1500, 0.6, shape(at, 0.02, 0.14, 0.7))); }
+        // A foot on a ball
+        function kick() { const at = now(); wave('sine', 210, at, 0.16, shape(at, 0.004, 0.55, 0.16), 80, 0.1); }
         function gift() { const at = now(); [4, 7, 9].forEach(function (step, i) { bell(at + i * 0.09, pitch(step, 2), 0.13); }); }
         function party() {
             const at = now();
@@ -213,6 +215,6 @@
             if (state.on && !timer) { fill(ctx.currentTime + 0.6); timer = setInterval(function () { if (ctx.state === 'running') fill(ctx.currentTime + 0.6); }, 200); }
             if (!state.on && timer) { clearInterval(timer); timer = null; }
         }
-        return { fizz: fizz, light: light, launch: launch, boom: boom, chime: chime, meow: meow, horn: horn, grumble: grumble, splash: splash, off: off, out: spent, gift: gift, party: party, lost: lost, music: music, fill: fill, state: state };
+        return { fizz: fizz, light: light, launch: launch, boom: boom, chime: chime, meow: meow, horn: horn, grumble: grumble, splash: splash, off: off, out: spent, gift: gift, kick: kick, party: party, lost: lost, music: music, fill: fill, state: state };
     };
 }());

@@ -72,6 +72,40 @@ fr:
     new_street: "Nouvelle rue"
     share_text: "Regarde mes étincelles de Ramadan ! À toi de faire tourner le jex :"
     names: { ball: "la grande boule", willow: "le saule d'or", crackle: "le crépitant", rings: "les deux anneaux", zellige: "l'étoile de zellige", chebakia: "la chebakia", spiral: "la spirale", saturn: "Saturne", moon: "le croissant", heart: "le cœur", teapot: "la théière", fanous: "le fanous", glass: "le verre de thé", slipper: "la babouche", palm: "le palmier", cat: "le chat", butterfly: "le papillon", smile: "le sourire", crown: "la couronne", fish: "le poisson", bird: "l'oiseau", date: "la datte", drum: "le tambour", kasbah: "la kasbah" }
+    # Level 2, in 3D (js/ramadan-village.js). AGE, TEXT, NAME, COUNT and TOTAL are replaced by the game
+    village:
+      level: "Niveau"
+      levels: ["Niveau 1 : les lanternes", "Niveau 2 : le village en 3D"]
+      where: "On joue où ce soir ?"
+      text: "Promène-toi dans le village en 3D, retrouve les enfants du quartier et faites tourner le jex tous ensemble."
+      places: { street: "La rue du village", souk: "Le souk", mosque: "La place de la mosquée" }
+      age: "Tu as quel âge ?"
+      loading: "Le village se prépare…"
+      no_3d: "Cet appareil ne peut pas afficher la 3D. Le niveau 1 marche partout."
+      no_net: "Le village n'a pas pu se charger. Vérifie la connexion et réessaie."
+      retry: "Réessayer"
+      label: { few: "NAME, AGE ans", many: "NAME, AGE ans" }
+      friends: "Enfants avec toi : COUNT sur TOTAL"
+      cat: "Lanterne du chat"
+      walk: "Touche le sol pour marcher, ou pousse la manette avec le pouce gauche."
+      walk_mouse: "Clique sur le sol pour marcher, ou utilise les flèches du clavier."
+      turn: "Maintenant, fais des ronds avec le doigt : le jex tourne !"
+      turn_mouse: "Maintenant, garde le bouton de la souris appuyé et fais des ronds : le jex tourne !"
+      find: "Trouve les COUNT enfants : la flèche jaune te guide."
+      said: "NAME : « TEXT »"
+      wishes: { wheel: "Fais-moi une grande roue de feu !", chase: "Attrape-moi si tu peux !", fly: "Lance ton jex dans le ciel !" }
+      let_go: "Tourne vite, puis lâche : le jex s'envole !"
+      join: "NAME joue avec toi !"
+      lanterns: "Toutes les lanternes brillent !"
+      cat_lit: "Tu as allumé la lanterne du chat !"
+      water: "Attention, la voisine jette de l'eau : sors du rond bleu !"
+      gather: "Tout le monde est là ! Va dans le cercle de lumière."
+      together: "Tous ensemble : tourne le plus vite possible !"
+      won: "Tout le quartier brille !"
+      goals: { friends: "Tous les enfants jouent ensemble", lanterns: "Les lanternes : COUNT sur TOTAL", cat: "La lanterne du chat" }
+      next: "Un autre endroit"
+      boys: ["Yassine", "Omar", "Anas", "Adam", "Ilyas", "Ziri", "Rayan", "Hamza", "Mehdi", "Idir"]
+      girls: ["Salma", "Aya", "Zineb", "Hiba", "Nour", "Kenza", "Tilila", "Malak", "Rim", "Itto"]
   # The 30 places of the trip: name, and a few words shown on arrival (drawings: js/ramadan-game-places.js)
   places:
     casablanca: ["Casablanca", "le tramway et la mer"]
@@ -186,6 +220,39 @@ en:
     new_street: "New street"
     share_text: "Look at my Ramadan sparks! Your turn to spin the jex:"
     names: { ball: "the big ball", willow: "the golden willow", crackle: "the crackler", rings: "the two rings", zellige: "the zellige star", chebakia: "the chebakia", spiral: "the spiral", saturn: "Saturn", moon: "the crescent", heart: "the heart", teapot: "the teapot", fanous: "the fanous", glass: "the glass of tea", slipper: "the babouche", palm: "the palm tree", cat: "the cat", butterfly: "the butterfly", smile: "the smile", crown: "the crown", fish: "the fish", bird: "the bird", date: "the date", drum: "the drum", kasbah: "the kasbah" }
+    village:
+      level: "Level"
+      levels: ["Level 1: the lanterns", "Level 2: the village in 3D"]
+      where: "Where do we play tonight?"
+      text: "Walk around the village in 3D, find the children of the neighborhood and spin the jex all together."
+      places: { street: "The village street", souk: "The souk", mosque: "The mosque square" }
+      age: "How old are you?"
+      loading: "Getting the village ready…"
+      no_3d: "This device cannot show 3D. Level 1 works everywhere."
+      no_net: "The village could not load. Check the connection and try again."
+      retry: "Try again"
+      label: { few: "NAME, age AGE", many: "NAME, age AGE" }
+      friends: "Children with you: COUNT of TOTAL"
+      cat: "The cat's lantern"
+      walk: "Touch the ground to walk, or push the stick with your left thumb."
+      walk_mouse: "Click on the ground to walk, or use the arrow keys."
+      turn: "Now draw circles with your finger: the jex spins!"
+      turn_mouse: "Now hold the mouse button and draw circles: the jex spins!"
+      find: "Find the COUNT children: the yellow arrow shows the way."
+      said: "NAME: “TEXT”"
+      wishes: { wheel: "Make me a big wheel of fire!", chase: "Catch me if you can!", fly: "Throw your jex up in the sky!" }
+      let_go: "Spin fast, then let go: the jex flies away!"
+      join: "NAME plays with you!"
+      lanterns: "All the lanterns are shining!"
+      cat_lit: "You lit the cat's lantern!"
+      water: "Watch out, the neighbor is throwing water: leave the blue circle!"
+      gather: "Everybody is here! Go to the circle of light."
+      together: "All together: spin as fast as you can!"
+      won: "The whole neighborhood is shining!"
+      goals: { friends: "All the children play together", lanterns: "The lanterns: COUNT of TOTAL", cat: "The cat's lantern" }
+      next: "Another place"
+      boys: ["Yassine", "Omar", "Anas", "Adam", "Ilyas", "Ziri", "Rayan", "Hamza", "Mehdi", "Idir"]
+      girls: ["Salma", "Aya", "Zineb", "Hiba", "Nour", "Kenza", "Tilila", "Malak", "Rim", "Itto"]
   # The 30 places of the trip: name, and a few words shown on arrival (drawings: js/ramadan-game-places.js)
   places:
     casablanca: ["Casablanca", "the tram and the sea"]
@@ -301,6 +368,39 @@ ar:
     new_street: "درب جديد"
     share_text: "انظروا إلى شراراتي في رمضان! دوركم لتدوير الجيكس:"
     names: { ball: "الكرة الكبيرة", willow: "الصفصاف الذهبي", crackle: "المفرقع", rings: "الحلقتان", zellige: "نجمة الزليج", chebakia: "الشباكية", spiral: "الحلزون", saturn: "زحل", moon: "الهلال", heart: "القلب", teapot: "البراد", fanous: "الفانوس", glass: "كاس أتاي", slipper: "البلغة", palm: "النخلة", cat: "القط", butterfly: "الفراشة", smile: "الابتسامة", crown: "التاج", fish: "الحوتة", bird: "الطائر", date: "التمرة", drum: "الطبل", kasbah: "القصبة" }
+    village:
+      level: "المستوى"
+      levels: ["المستوى 1: الفوانيس", "المستوى 2: الدوار بتقنية 3D"]
+      where: "أين نلعب الليلة؟"
+      text: "جولة في الدوار بتقنية 3D: ابحث عن أولاد وبنات الحومة، ثم أديروا الجيكس كلكم معا."
+      places: { street: "درب الدوار", souk: "السوق", mosque: "ساحة المسجد" }
+      age: "كم عمرك؟"
+      loading: "الدوار يستعد…"
+      no_3d: "هذا الجهاز لا يعرض 3D. المستوى 1 يعمل على كل الأجهزة."
+      no_net: "لم يتم تحميل الدوار. تحقق من الاتصال وحاول من جديد."
+      retry: "حاول من جديد"
+      label: { few: "NAME، AGE سنوات", many: "NAME، AGE سنة" }
+      friends: "الأطفال الذين معك: COUNT من TOTAL"
+      cat: "فانوس القط"
+      walk: "المس الأرض لتمشي، أو حرك العصا بالإبهام الأيسر."
+      walk_mouse: "انقر على الأرض لتمشي، أو استعمل أسهم لوحة المفاتيح."
+      turn: "الآن ارسم دوائر بإصبعك: الجيكس يدور!"
+      turn_mouse: "الآن أبق زر الفأرة مضغوطا وارسم دوائر: الجيكس يدور!"
+      find: "ابحث عن الأطفال، عددهم COUNT: السهم الأصفر يدلك على الطريق."
+      said: "NAME: «TEXT»"
+      wishes: { wheel: "بغيت نشوف دائرة كبيرة ديال النار!", chase: "شدني إيلا قدرتي!", fly: "بغيت نشوف الجيكس فالسما!" }
+      let_go: "أدر الجيكس بسرعة ثم ارفع إصبعك: الجيكس يطير!"
+      join: "NAME معك في اللعب!"
+      lanterns: "كل الفوانيس مضيئة!"
+      cat_lit: "أشعلت فانوس القط!"
+      water: "انتبه، الجارة ترمي الماء: اخرج من الدائرة الزرقاء!"
+      gather: "الكل هنا! اذهب إلى دائرة الضوء."
+      together: "كلنا معا: أدر الجيكس بأقصى سرعة!"
+      won: "الحومة كلها مضيئة!"
+      goals: { friends: "كل الأطفال يلعبون معا", lanterns: "الفوانيس: COUNT من TOTAL", cat: "فانوس القط" }
+      next: "مكان آخر"
+      boys: ["ياسين", "عمر", "أنس", "آدم", "إلياس", "زيري", "ريان", "حمزة", "المهدي", "إيدير"]
+      girls: ["سلمى", "آية", "زينب", "هبة", "نور", "كنزة", "تيليلا", "ملاك", "ريم", "إيطو"]
   # When the player is a girl, these replace the texts above
   girl:
     again: "حاولي من جديد"
@@ -315,6 +415,19 @@ ar:
       cat: "القط يحمل فانوسا. أشعليه لتربحي جيكس!"
       wind: "الريح تدفع الشرارات. اختاري مكانك جيدا!"
       water: "الجارة تريد أن تنام. اخرجي بسرعة من الدائرة الزرقاء!"
+    village:
+      text: "جولة في الدوار بتقنية 3D: ابحثي عن أولاد وبنات الحومة، ثم أديروا الجيكس كلكم معا."
+      no_net: "لم يتم تحميل الدوار. تحققي من الاتصال وحاولي من جديد."
+      retry: "حاولي من جديد"
+      walk: "المسي الأرض لتمشي، أو حركي العصا بالإبهام الأيسر."
+      walk_mouse: "انقري على الأرض لتمشي، أو استعملي أسهم لوحة المفاتيح."
+      turn: "الآن ارسمي دوائر بإصبعك: الجيكس يدور!"
+      turn_mouse: "الآن أبقي زر الفأرة مضغوطا وارسمي دوائر: الجيكس يدور!"
+      find: "ابحثي عن الأطفال، عددهم COUNT: السهم الأصفر يدلك على الطريق."
+      let_go: "أديري الجيكس بسرعة ثم ارفعي إصبعك: الجيكس يطير!"
+      water: "انتبهي، الجارة ترمي الماء: اخرجي من الدائرة الزرقاء!"
+      gather: "الكل هنا! اذهبي إلى دائرة الضوء."
+      together: "كلنا معا: أديري الجيكس بأقصى سرعة!"
   # The 30 places of the trip: name, and a few words shown on arrival (drawings: js/ramadan-game-places.js)
   places:
     casablanca: ["الدار البيضاء", "الطرام والبحر"]
