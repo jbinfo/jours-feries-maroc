@@ -1,17 +1,17 @@
 /* Ramadan sparks game: 30 nights alone, a challenge for 2 to 6 players, or free play for little ones.
-   Everything runs in the browser. Texts: _data/ramadan_game.yml, drawings: js/ramadan-game-art.js, the 30 towns: js/ramadan-game-places.js, rules of the fire: js/ramadan-game-engine.js, sounds: js/ramadan-game-sound.js */
+   Everything runs in the browser. Texts: _data/ramadan_game.yml, drawings: js/ramadan-game-art.js, the people and their clothes: js/ramadan-game-people.js, the 30 towns: js/ramadan-game-places.js, rules of the fire: js/ramadan-game-engine.js, sounds: js/ramadan-game-sound.js */
 (function () {
     'use strict';
 
-    const root = document.getElementById('ramadan-game'), art = window.RamadanGameArt, places = window.RamadanGamePlaces, engine = window.RamadanSparks;
-    if (!root || !art || !places || !engine) return;
+    const root = document.getElementById('ramadan-game'), art = window.RamadanGameArt, places = window.RamadanGamePlaces, people = window.RamadanGamePeople, engine = window.RamadanSparks;
+    if (!root || !art || !places || !people || !engine) return;
     const lang = document.documentElement.lang;
     // French: no line break before ? ! :
     const data = JSON.parse(document.getElementById('ramadan-game-data').textContent, function (name, value) { return typeof value === 'string' && lang === 'fr' ? value.replace(/ ([?!:])/g, '\u00a0$1') : value; }), ui = data.ui;
     const KEY = 'ramadan-game', NIGHTS = 30, MODES = ['nights', 'family', 'free'], FIRES = ['gold', 'green', 'blue', 'pink', 'violet', 'red'];
     // Night that opens each colour of the fire
     const OPENS = { gold: 0, green: 3, blue: 7, pink: 12, violet: 18, rainbow: 25 };
-    const COATS = { gold: '#2f7f9e', green: '#8a4a2c', blue: '#c8452f', pink: '#4f6b35', violet: '#c98a1e', red: '#31518f', rainbow: '#7a4f9a' };
+    const WHO = ['boy', 'girl'];
     const calm = !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* ---------- Small tools ---------- */
@@ -33,6 +33,9 @@
     const seed = function () { return Math.floor(Math.random() * 1e9); };
     // Name of a town and a few words about it. Each night has its own
     const townOf = function (index) { return data.places[places.list[index]]; };
+    // In Arabic the game does not speak to a girl as to a boy
+    const textOf = function (name) { return who() === 'girl' && data.girl && data.girl[name] || ui[name]; };
+    const tip = function (name) { return who() === 'girl' && data.girl && data.girl.tips && data.girl.tips[name] || ui.tips[name]; };
     const icon = function (name) { return '<i class="bi bi-' + name + '"></i>'; };
     function track(name, values) { if (window.gtag) window.gtag('event', name, values || {}); }
 
@@ -65,6 +68,7 @@
     if (MODES.indexOf(store.mode) < 0) store.mode = 'nights';
     if (!store.stars || typeof store.stars !== 'object') store.stars = {};
     if (!Array.isArray(store.found)) store.found = [];
+    if (WHO.indexOf(store.who) < 0) store.who = '';
     store.found = store.found.filter(function (name) { return art.shapes.indexOf(name) >= 0; });
     if (!Array.isArray(store.players) || store.players.length < 2 || store.players.length > 6 || !store.players.every(function (player) { return player && typeof player.name === 'string'; })) store.players = [{ name: '' }, { name: '' }];
     // Nights won one after the other
@@ -99,7 +103,7 @@
     });
     document.addEventListener('visibilitychange', function () {
         if (audio) { if (document.hidden) audio.suspend(); else audio.resume(); }
-        if (view) view.sparks.pause(document.hidden || !!openCard);
+        if (view && view.sparks) view.sparks.pause(document.hidden || !!openCard);
     });
 
     /* ---------- Fireworks to collect ---------- */
@@ -127,6 +131,8 @@
     }
 
     /* ---------- Before the game ---------- */
+    const player = function () { return run && run.mode === 'family' ? store.players[run.turn] : store; };
+    const who = function () { return player().who; };
     const nameOf = function (player, index) { return player.name.trim() || fill(ui.player, { COUNT: index + 1 }); };
     // Inside an Arabic sentence, a name in Latin letters keeps its own direction
     const inText = function (player, index) { return lang === 'ar' ? '\u2068' + nameOf(player, index) + '\u2069' : nameOf(player, index); };
@@ -194,12 +200,12 @@
         const on = seen && !page.classList.contains('ag-open') && !document.hidden;
         if (on && !show) {
             show = engine(demo, { demo: true, calm: calm });
-            show.play({ seed: seed(), night: 4 + Math.floor(Math.random() * 20), place: anywhere(), lanterns: 9, free: true, color: store.color, coat: COATS[store.color] });
+            show.play({ seed: seed(), night: 4 + Math.floor(Math.random() * 20), place: anywhere(), lanterns: 9, free: true, color: store.color, who: Math.random() < 0.5 ? 'boy' : 'girl' });
             show.bot(0.8);
             if (calm) { show.run(1.4); setTimeout(function () { if (show) show.pause(true); }, 120); }
         } else if (show && !calm) show.pause(!on);
     }
-    if (window.IntersectionObserver) new IntersectionObserver(function (list) { seen = list[list.length - 1].isIntersecting; playDemo(); }).observe(demo);
+    if (window.IntersectionObserver) new IntersectionObserver(function (list) { seen = list[list.length - 1].isIntersecting; playDemo(); }).observe(demo.parentNode);
     else { seen = true; playDemo(); }
 
     /* ---------- The screen of the game ---------- */
@@ -240,6 +246,7 @@
         document.body.append(view.screen);
         // The keyboard belongs to the game now, not to the button behind it
         view.screen.focus({ preventScroll: true });
+        canvas.addEventListener('contextmenu', function (event) { event.preventDefault(); });
         view.sparks = engine(canvas, { calm: calm, touch: touch, rtl: lang === 'ar', words: data.words, sound: speaker, on: happens, known: function () { return store.found.concat(['ball', 'willow', 'rings']); }, shape: function (strength) { return run.mode === 'family' ? { name: pick(art.shapes), isNew: false } : nextShape(strength); } });
         const at = function (action) { return function (event) { const box = canvas.getBoundingClientRect(); action(event.clientX - box.left, event.clientY - box.top); }; };
         let finger = null;
@@ -253,7 +260,6 @@
         });
         canvas.addEventListener('pointermove', function (event) { if (event.pointerId === finger) at(view.sparks.move)(event); });
         ['pointerup', 'pointercancel'].forEach(function (name) { canvas.addEventListener(name, function (event) { if (event.pointerId !== finger) return; finger = null; at(view.sparks.move)(event); view.sparks.up(); }); });
-        canvas.addEventListener('contextmenu', function (event) { event.preventDefault(); });
     }
     // Arriving in a town: its name in large letters for a moment
     let townTimer = null;
@@ -265,6 +271,9 @@
         townTimer = setTimeout(function () { if (view) view.town.hidden = true; }, 3400);
     }
     let messageTimer = null;
+    // sign, number and label of one chip at the top of the screen
+    const chip = function (node, sign, text, label) { node.innerHTML = sign; node.append(el('span', { text: text, dir: 'ltr' })); node.setAttribute('aria-label', label); };
+    const LANTERN = '<svg viewBox="0 0 20 28" aria-hidden="true" focusable="false"><path d="M10 1v4M5 9q0-4 5-4t5 4zM7 23h6v3H7z" fill="#c98a1e" stroke="#c98a1e" stroke-width="2"/><path d="M4 10h12l2 6-4 7H6l-4-7z" fill="#ffcf73"/></svg>';
     function say(text, time, html) {
         clearTimeout(messageTimer);
         view.message.replaceChildren();
@@ -278,8 +287,7 @@
         if (!view) return;
         view.title.textContent = run.mode === 'family' ? nameOf(store.players[run.turn], run.turn) : run.mode === 'free' ? ui.modes.free : fill(ui.night, { COUNT: night });
         view.title.append(el('small', { text: townOf(state.place)[0] }));
-        const chip = function (node, sign, text, label) { node.innerHTML = sign; node.append(el('span', { text: text, dir: 'ltr' })); node.setAttribute('aria-label', label); };
-        chip(view.lanterns, '<svg viewBox="0 0 20 28" aria-hidden="true" focusable="false"><path d="M10 1v4M5 9q0-4 5-4t5 4zM7 23h6v3H7z" fill="#c98a1e" stroke="#c98a1e" stroke-width="2"/><path d="M4 10h12l2 6-4 7H6l-4-7z" fill="#ffcf73"/></svg>', state.lit + '/' + state.lanterns, fill(ui.lit, { COUNT: state.lit, TOTAL: state.lanterns }));
+        chip(view.lanterns, LANTERN, state.lit + '/' + state.lanterns, fill(ui.lit, { COUNT: state.lit, TOTAL: state.lanterns }));
         chip(view.jex, '<i class="rg-wool"></i>', state.stock === Infinity ? '∞' : String(state.stock), fill(ui.left, { COUNT: state.stock === Infinity ? '∞' : state.stock }));
         chip(view.points, icon('star-fill'), String(state.score), fill(ui.points, { COUNT: state.score }));
         view.jex.classList.toggle('is-last', state.stock === 1);
@@ -291,30 +299,45 @@
     const NEWS = { 2: 'sparks', 3: 'cat', 5: 'water', 7: 'nafar', 9: 'wind', 11: 'dark' };
     function levelOf(n) {
         const all = [[3, 'cat'], [5, 'water'], [7, 'nafar'], [11, 'dark']], events = all.filter(function (item) { return n >= item[0]; }).map(function (item) { return item[1]; });
-        return { seed: seed(), night: n, lanterns: 5 + Math.round(n * 0.45), events: all.some(function (item) { return item[0] === n; }) ? events.slice(-1) : events, wind: n < 9 ? 0 : n === 9 ? 0.6 : [-1, 0, 1][Math.floor(Math.random() * 3)] * Math.min(1, n / 18), color: store.color, coat: COATS[store.color] };
+        return { seed: seed(), night: n, lanterns: 5 + Math.round(n * 0.45), events: all.some(function (item) { return item[0] === n; }) ? events.slice(-1) : events, wind: n < 9 ? 0 : n === 9 ? 0.6 : [-1, 0, 1][Math.floor(Math.random() * 3)] * Math.min(1, n / 18), color: store.color };
     }
     function begin() {
         let level;
         if (run.mode === 'nights') level = levelOf(night);
-        else if (run.mode === 'free') level = { seed: seed(), night: 1 + Math.floor(Math.random() * NIGHTS), place: anywhere(), lanterns: 8, free: true, events: ['cat', 'nafar'], color: 'rainbow', coat: COATS[store.color] };
-        else level = Object.assign({}, run.street, { extra: store.players[run.turn].small ? 3 : 0, color: FIRES[run.turn], coat: COATS[FIRES[run.turn]] });
-        run.lesson = store.taught && run.mode !== 'free' ? 0 : 1;
+        else if (run.mode === 'free') level = { seed: seed(), night: 1 + Math.floor(Math.random() * NIGHTS), place: anywhere(), lanterns: 8, free: true, easy: true, events: ['cat', 'nafar'], color: 'rainbow' };
+        else level = Object.assign({}, run.street, { extra: store.players[run.turn].small ? 3 : 0, easy: !!store.players[run.turn].small, color: FIRES[run.turn], look: run.turn });
+        run.lesson = store.turned && run.mode !== 'free' ? 0 : 1;
+        level.who = who() || 'boy';
+        level.teach = run.lesson > 0;
         run.over = false;
         view.sparks.play(level);
-        view.sparks.pause(false);
         paint(view.sparks.state());
-        if (run.mode !== 'family') arrive();
-        if (run.lesson) say(touch ? ui.tips.turn : ui.tips.turn_mouse);
-        else if (run.mode === 'nights' && NEWS[night]) say(ui.tips[NEWS[night]], 6500);
-        else say('');
+        say('');
+    }
+    // The name of the town, then what to do
+    function greet() {
+        view.sparks.pause(false);
+        arrive();
+        if (run.lesson) say(touch ? tip('turn') : tip('turn_mouse'));
+        else if (run.mode === 'nights' && NEWS[night]) say(tip(NEWS[night]), 6500);
+    }
+    const again = function () { begin(); greet(); };
+    // Boy or girl? The answer is the button that starts the game
+    function choose(shown, action) {
+        const town = places.list[view.sparks.state().place], mine = player(), look = run.mode === 'family' ? run.turn : 0;
+        shown.body.append(el('p', { class: 'ag-text rg-ask', id: 'rg-ask', text: ui.who }), el('div', { class: 'rg-who', role: 'group', 'aria-labelledby': 'rg-ask' }, WHO.map(function (name) {
+            const canvas = el('canvas', { width: 300, height: 400, 'aria-hidden': 'true' });
+            people.portrait(canvas, { place: town, who: name, look: look, hand: [-50, -169], eyes: [-0.6, 0], fire: engine.colors[run.mode === 'family' ? FIRES[run.turn] : store.color] });
+            return el('button', { type: 'button', class: 'rg-kid' + (mine.who === name ? ' is-mine' : ''), onclick: function () { startAudio(); mine.who = name; save(); openCard.close(); view.sparks.dress(name); action(); } }, [canvas, el('span', { text: ui[name] })]);
+        })));
     }
     function happens(name, value) {
         if (!view || !run) return;
         if (name === 'change' || name === 'again') paint(view.sparks ? view.sparks.state() : value);
         if (name === 'again') arrive();
-        if (name === 'spin' && run.lesson === 1) { run.lesson = 2; setTimeout(function () { if (view && run && run.lesson === 2 && !openCard) say(!touch && ui.tips.let_go_mouse || ui.tips.let_go); }, 1500); }
+        if (name === 'spin' && run.lesson === 1) { run.lesson = 2; setTimeout(function () { if (view && run && run.lesson === 2 && !openCard) say(!touch && tip('let_go_mouse') || tip('let_go')); }, 700); }
         if (name === 'launch') {
-            if (run.lesson) { run.lesson = 0; say(!touch && !store.taught ? ui.tips.keys : '', 5000); store.taught = true; save(); }
+            if (run.lesson) { run.lesson = 0; say(!touch && !store.turned ? tip('keys') : '', 5000); store.turned = true; save(); }
         }
         if (name === 'found') setTimeout(function () { if (view && !openCard) say(fill(ui.new_fire, { NAME: ui.names[value] }), 3200, drawing(value)); }, 350);
         if (name === 'end' && !run.over) { run.over = true; setTimeout(function () { if (view && run && run.over) finish(value); }, value.won ? 100 : 700); }
@@ -327,7 +350,7 @@
             speaker.lost();
             const shown = card(ui.lost);
             shown.body.append(el('p', { class: 'ag-text', text: fill(ui.lost_text, { COUNT: state.lanterns - state.lit }) }));
-            shown.body.append(actions([[ui.again, begin, true], [ui.quit, close]]));
+            shown.body.append(actions([[textOf('again'), again, true], [ui.quit, close]]));
             shown.show();
             return;
         }
@@ -341,7 +364,7 @@
         shown.body.append(el('p', { class: 'ag-text', text: last ? ui.eid_text : fill(ui.points, { COUNT: state.score }) }));
         if (state.found.length || colors.length) shown.body.append(el('ul', { class: 'rg-news' }, colors.map(function (color) { return el('li', {}, [el('span', { class: 'rg-dot', style: '--c:' + fireColor(color) }), fill(ui.new_color, { NAME: ui.fires[color] })]); }).concat(state.found.slice(0, 3).map(function (name) { return el('li', { html: drawing(name) }, [fill(ui.new_fire, { NAME: ui.names[name] })]); }))));
         photo(shown, fill(ui.night, { COUNT: night }) + ' · ' + townOf(night - 1)[0]);
-        shown.body.append(actions([last ? [ui.replay, begin, true] : [ui.next, function () { night++; begin(); }, true], [ui.quit, close]]));
+        shown.body.append(actions([last ? [textOf('replay'), again, true] : [ui.next, function () { night++; again(); }, true], [ui.quit, close]]));
         shown.show();
     }
 
@@ -353,12 +376,12 @@
         nextTurn();
     }
     function nextTurn() {
-        const player = store.players[run.turn];
+        const one = store.players[run.turn];
         begin();
-        const jex = view.sparks.state().stock, shown = card(fill(ui.your_turn, { NAME: inText(player, run.turn) }));
-        shown.body.append(el('span', { class: 'rg-dot is-big', style: '--c:' + fireColor(FIRES[run.turn]) }), el('p', { class: 'ag-text', text: fill(ui.turn_text, { COUNT: jex }) }));
+        const jex = view.sparks.state().stock, shown = card(fill(ui.your_turn, { NAME: inText(one, run.turn) }));
+        shown.body.append(el('p', { class: 'ag-text rg-turn' }, [el('span', { class: 'rg-dot', style: '--c:' + fireColor(FIRES[run.turn]) }), ' ' + fill(ui.turn_text, { COUNT: jex })]));
         if (run.scores.length) shown.body.append(ranking());
-        shown.body.append(actions([[ui.go, function () { view.sparks.pause(false); arrive(); }, true]]));
+        choose(shown, greet);
         shown.show();
     }
     function ranking() {
@@ -369,7 +392,7 @@
         run.scores.push({ player: run.turn, score: state.score });
         if (run.turn < store.players.length - 1) { run.turn++; nextTurn(); return; }
         const best = Math.max.apply(null, run.scores.map(function (item) { return item.score; })), winners = run.scores.filter(function (item) { return item.score === best; });
-        const shown = card(winners.length === 1 ? fill(ui.winner, { NAME: inText(store.players[winners[0].player], winners[0].player) }) : ui.ranking);
+        const shown = card(winners.length === 1 ? fill(store.players[winners[0].player].who === 'girl' && data.girl && data.girl.winner || ui.winner, { NAME: inText(store.players[winners[0].player], winners[0].player) }) : ui.ranking);
         speaker.party();
         shown.body.append(ranking());
         photo(shown, townOf(run.street.place)[0]);
@@ -381,7 +404,7 @@
     function card(text) {
         const title = el('h2', { class: 'ag-title', tabindex: '-1', text: text }), body = el('div', { class: 'ag-body' });
         const veil = el('div', { class: 'ag-veil' }, [el('section', { class: 'ag-card rg-card', 'aria-label': text }, [title, body])]);
-        view.sparks.pause(true);
+        if (view.sparks) view.sparks.pause(true);
         view.area.inert = true;
         tune(0.6);
         openCard = { close: function () { veil.remove(); openCard = null; if (view) { view.area.inert = false; view.screen.focus({ preventScroll: true }); } tune(); } };
@@ -394,15 +417,15 @@
     // The picture of the night: every spark of the player on one photo
     function photo(shown, text) {
         const canvas = el('canvas', { role: 'img', 'aria-label': ui.picture_title }), name = 'ramadan-feries.ma.png';
-        view.sparks.photo(canvas, 1080);
+        view.sparks.photo(canvas, 1080, 150);
         const c = canvas.getContext('2d'), w = canvas.width, h = canvas.height;
         c.setTransform(1, 0, 0, 1, 0, 0);
         c.globalCompositeOperation = 'source-over';
-        const shade = c.createLinearGradient(0, h - 260, 0, h);
+        const shade = c.createLinearGradient(0, h - 240, 0, h - 150);
         shade.addColorStop(0, 'rgba(8,9,34,0)');
-        shade.addColorStop(0.55, 'rgba(8,9,34,.82)');
+        shade.addColorStop(1, 'rgba(8,9,34,1)');
         c.fillStyle = shade;
-        c.fillRect(0, h - 260, w, 260);
+        c.fillRect(0, h - 240, w, 240);
         c.textAlign = 'center';
         c.direction = lang === 'ar' ? 'rtl' : 'ltr';
         c.fillStyle = '#ffd98a';
@@ -429,7 +452,7 @@
                     setTimeout(function () { URL.revokeObjectURL(link.href); }, 20000);
                 });
                 track('game_picture', { game: 'ramadan' });
-            } }, [ui.picture]),
+            } }, [textOf('picture')]),
             el('button', { type: 'button', class: 'ag-button', html: icon('share') + ' ', onclick: function () {
                 track('game_share', { game: 'ramadan' });
                 const link = root.dataset.url, message = { title: ui.name, text: ui.share_text + ' ' + link };
@@ -451,7 +474,12 @@
         run = { mode: store.mode, turn: 0, scores: [] };
         buildScreen();
         track('game_start', { game: 'ramadan', mode: run.mode, players: run.mode === 'family' ? store.players.length : 1 });
-        if (run.mode === 'family') startFamily(); else begin();
+        if (run.mode === 'family') { startFamily(); return; }
+        begin();
+        const shown = card(run.mode === 'nights' ? fill(ui.night, { COUNT: night }) + ' · ' + townOf(night - 1)[0] : ui.name);
+        choose(shown, greet);
+        shown.body.append(actions([[ui.quit, close]]));
+        shown.show();
     }
     // The back button of the phone closes the game, not the page
     function hide() {
@@ -459,7 +487,7 @@
         clearTimeout(messageTimer);
         clearTimeout(townTimer);
         if (openCard) openCard.close();
-        view.sparks.stop();
+        if (view.sparks) view.sparks.stop();
         view.screen.remove();
         view = run = null;
         page.classList.remove('ag-open');
@@ -472,7 +500,7 @@
     }
     function close() { if (history.state && history.state.ramadanGame) history.back(); else hide(); }
     window.addEventListener('popstate', hide);
-    window.addEventListener('resize', function () { if (view) view.sparks.resize(); if (show) show.resize(); });
+    window.addEventListener('resize', function () { if (view && view.sparks) view.sparks.resize(); if (show) show.resize(); });
     const KEYS = { ArrowLeft: 'left', ArrowRight: 'right', ' ': 'turn' };
     ['keydown', 'keyup'].forEach(function (type) {
         document.addEventListener(type, function (event) {
@@ -480,7 +508,7 @@
             // In full screen, Escape leaves the full screen; once more closes the game
             if (type === 'keydown' && event.key === 'Escape' && !isFull() && Date.now() - leftFull > 600) { close(); return; }
             const name = KEYS[event.key], onButton = event.target && event.target.closest && event.target.closest('button');
-            if (!name || openCard || (onButton && name === 'turn')) return;
+            if (!name || openCard || !view.sparks || (onButton && name === 'turn')) return;
             event.preventDefault();
             if (!event.repeat) { startAudio(); view.sparks.key(name, type === 'keydown'); }
         });

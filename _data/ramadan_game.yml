@@ -38,8 +38,8 @@ fr:
     points: "COUNT points"
     stars: "COUNT étoiles sur 3"
     tips:
-      turn: "Garde le doigt appuyé et tourne : le jex accélère !"
-      turn_mouse: "Garde le bouton de la souris appuyé et tourne : le jex accélère !"
+      turn: "Garde le doigt appuyé et fais des ronds : le jex prend feu !"
+      turn_mouse: "Garde le bouton de la souris appuyé et fais des ronds : le jex prend feu !"
       let_go: "Lâche au-dessus des lanternes : le jex s'envole !"
       sparks: "Les étincelles allument aussi les lanternes proches."
       cat: "Le chat porte une lanterne. Allume-la pour gagner un jex !"
@@ -64,7 +64,9 @@ fr:
     eid_text: "30 nuits, 30 rues éclairées dans tout le Maroc. Tout le pays te dit merci !"
     your_turn: "NAME, à toi !"
     turn_text: "Même rue et mêmes surprises pour tous. Tes jex : COUNT"
-    go: "C'est parti !"
+    who: "Tu es un garçon ou une fille ?"
+    boy: "Un garçon"
+    girl: "Une fille"
     ranking: "Le classement"
     winner: "NAME a fait briller la rue !"
     new_street: "Nouvelle rue"
@@ -107,6 +109,7 @@ fr:
     cheers: ["Waouh !", "Encore !", "Wa3er !", "Zwin bezzaf !", "Plus vite !", "Bravo !"]
     wet: "Plouf !"
     dry: "Raté !"
+    turn: "Tourne plus vite !"
     water: "Chut ! Le bébé dort !"
     dark: "Coupure de courant !"
     nafar: "Feu arc-en-ciel !"
@@ -149,8 +152,8 @@ en:
     points: "COUNT points"
     stars: "COUNT stars out of 3"
     tips:
-      turn: "Keep your finger down and turn: the jex speeds up!"
-      turn_mouse: "Hold the mouse button and turn: the jex speeds up!"
+      turn: "Keep your finger down and draw circles: the jex catches fire!"
+      turn_mouse: "Hold the mouse button and draw circles: the jex catches fire!"
       let_go: "Let go over the lanterns: the jex flies away!"
       sparks: "The sparks also light the lanterns close to you."
       cat: "The cat carries a lantern. Light it to win a jex!"
@@ -175,7 +178,9 @@ en:
     eid_text: "30 nights, 30 streets lit all around Morocco. The whole country says thank you!"
     your_turn: "NAME, your turn!"
     turn_text: "Same street and same surprises for everyone. Your jex: COUNT"
-    go: "Let's go!"
+    who: "Are you a boy or a girl?"
+    boy: "A boy"
+    girl: "A girl"
     ranking: "The ranking"
     winner: "NAME made the street shine!"
     new_street: "New street"
@@ -218,6 +223,7 @@ en:
     cheers: ["Wow!", "Again!", "Wa3er!", "Zwin bezzaf!", "Faster!", "Bravo!"]
     wet: "Splash!"
     dry: "Missed!"
+    turn: "Spin faster!"
     water: "Shh! The baby is asleep!"
     dark: "Power cut!"
     nafar: "Rainbow fire!"
@@ -260,8 +266,8 @@ ar:
     points: "النقط: COUNT"
     stars: "النجوم: COUNT من 3"
     tips:
-      turn: "أبق إصبعك على الشاشة وأدره: الجيكس يسرع!"
-      turn_mouse: "أبق زر الفأرة مضغوطا وأدرها: الجيكس يسرع!"
+      turn: "أبق إصبعك على الشاشة وارسم دوائر: الجيكس يشتعل!"
+      turn_mouse: "أبق زر الفأرة مضغوطا وارسم دوائر: الجيكس يشتعل!"
       let_go: "ارفع إصبعك فوق الفوانيس: الجيكس يطير!"
       let_go_mouse: "اترك الزر فوق الفوانيس: الجيكس يطير!"
       sparks: "الشرارات تضيء أيضا الفوانيس القريبة منك."
@@ -287,12 +293,28 @@ ar:
     eid_text: "30 ليلة و30 دربا مضيئا في كل المغرب. البلاد كلها تشكرك!"
     your_turn: "دورك يا NAME!"
     turn_text: "نفس الدرب ونفس المفاجآت للجميع. عندك من الجيكس: COUNT"
-    go: "هيا بنا!"
+    who: "هل أنت ولد أم بنت؟"
+    boy: "ولد"
+    girl: "بنت"
     ranking: "الترتيب"
     winner: "نجم الليلة: NAME!"
     new_street: "درب جديد"
     share_text: "انظروا إلى شراراتي في رمضان! دوركم لتدوير الجيكس:"
     names: { ball: "الكرة الكبيرة", willow: "الصفصاف الذهبي", crackle: "المفرقع", rings: "الحلقتان", zellige: "نجمة الزليج", chebakia: "الشباكية", spiral: "الحلزون", saturn: "زحل", moon: "الهلال", heart: "القلب", teapot: "البراد", fanous: "الفانوس", glass: "كاس أتاي", slipper: "البلغة", palm: "النخلة", cat: "القط", butterfly: "الفراشة", smile: "الابتسامة", crown: "التاج", fish: "الحوتة", bird: "الطائر", date: "التمرة", drum: "الطبل", kasbah: "القصبة" }
+  # When the player is a girl, these replace the texts above
+  girl:
+    again: "حاولي من جديد"
+    replay: "العبي من جديد"
+    picture: "احتفظي بالصورة"
+    winner: "نجمة الليلة: NAME!"
+    tips:
+      turn: "أبقي إصبعك على الشاشة وارسمي دوائر: الجيكس يشتعل!"
+      turn_mouse: "أبقي زر الفأرة مضغوطا وارسمي دوائر: الجيكس يشتعل!"
+      let_go: "ارفعي إصبعك فوق الفوانيس: الجيكس يطير!"
+      let_go_mouse: "اتركي الزر فوق الفوانيس: الجيكس يطير!"
+      cat: "القط يحمل فانوسا. أشعليه لتربحي جيكس!"
+      wind: "الريح تدفع الشرارات. اختاري مكانك جيدا!"
+      water: "الجارة تريد أن تنام. اخرجي بسرعة من الدائرة الزرقاء!"
   # The 30 places of the trip: name, and a few words shown on arrival (drawings: js/ramadan-game-places.js)
   places:
     casablanca: ["الدار البيضاء", "الطرام والبحر"]
@@ -327,9 +349,10 @@ ar:
     marrakech: ["مراكش", "المدينة الحمراء"]
   words:
     combo: ["جوج دقة وحدة!", "ثلاثة دقة وحدة!", "أربعة دقة وحدة!", "روعة!"]
-    cheers: ["واعر!", "زوين بزاف!", "زيد!", "عاود!", "برافو!", "أسرع!"]
+    cheers: ["واعر!", "زوين بزاف!", "تبارك الله!", "مرة أخرى!", "برافو!", "أسرع!"]
     wet: "طشششش!"
     dry: "نجوت!"
+    turn: "دورة أسرع!"
     water: "شششت! الدري ناعس!"
     dark: "تقطع الضو!"
     nafar: "نار بألوان قوس قزح!"

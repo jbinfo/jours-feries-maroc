@@ -1,10 +1,12 @@
 /* Engine of the Ramadan sparks game: turning, sparks, fireworks, lanterns and what happens in the street.
-   RamadanSparks(canvas, { calm, touch, rtl, words, shape, on, sound }) gives { play, stop, pause, resize, down, move, up, key, photo, state, step, bot }.
+   RamadanSparks(canvas, { calm, touch, rtl, words, shape, on, sound }) gives { play, dress, stop, pause, resize, down, move, up, key, photo, state, step, bot }.
    Lengths are in units of a world 900 high (js/ramadan-game-art.js). */
 (function () {
     'use strict';
 
-    const art = window.RamadanGameArt, places = window.RamadanGamePlaces, H = art.H, GROUND = art.GROUND, TAU = Math.PI * 2, RING = 92, HAND = GROUND - 205, FAST = 21;
+    const art = window.RamadanGameArt, places = window.RamadanGamePlaces, people = window.RamadanGamePeople, H = art.H, GROUND = art.GROUND, TAU = Math.PI * 2, RING = 92, HAND = GROUND - 205, FAST = 21;
+    // The hand that holds the string is REACH to the left, the child stands ASIDE to the right. SPIN: how much faster than the finger the jex turns
+    const TALL = 1.25, REACH = 28, ASIDE = 34, SPIN = 1.7;
     // From the hottest to the coldest spark
     const FIRE = {
         gold: ['#ffe7a8', '#ffc24d', '#ff9a2a', '#f2641a', '#9c2c0c'], green: ['#d9ffc4', '#86f59a', '#35d37c', '#14a066', '#0a5a44'], blue: ['#cfeeff', '#7cc8ff', '#3f9dff', '#2f6cf0', '#1c3a9c'],
@@ -17,7 +19,7 @@
     const pick = function (list) { return list[Math.floor(Math.random() * list.length)]; };
 
     window.RamadanSparks = function (canvas, options) {
-        const ctx = canvas.getContext('2d', { alpha: false }), sheet = function () { return document.createElement('canvas'); };
+        const crowd = people.cast(), ctx = canvas.getContext('2d', { alpha: false }), sheet = function () { return document.createElement('canvas'); };
         const dark = sheet(), warm = sheet(), light = sheet(), trail = sheet(), bloom = sheet(), memory = sheet();
         const lightCtx = light.getContext('2d'), trailCtx = trail.getContext('2d'), bloomCtx = bloom.getContext('2d'), memoryCtx = memory.getContext('2d');
         const sound = options.sound || {}, words = options.words || {}, most = options.demo ? 420 : options.calm ? 420 : options.touch ? 900 : 1500;
@@ -26,7 +28,7 @@
 
         let W = 1600, scale = 1, level = null, night = null, sprites = {}, frame = 0, last = 0, paused = false, quality = 1, slow = 0;
         let sparks = [], flights = [], flashes = [], texts = [], drops = [];
-        const pointer = { on: false, x: 0, y: 0, turn: null, swirl: 0, held: 0, mean: 0, meanY: 0, lastX: 0, lastY: 0, since: 0, keys: 0, auto: false };
+        const pointer = { on: false, x: 0, y: 0, turn: null, swirl: 0, stir: 0, path: [], spun: false, held: 0, mean: 0, meanY: 0, lastX: 0, lastY: 0, since: 0, keys: 0, auto: false };
 
         /* ---------- Size and drawings made once ---------- */
         function resize() {
@@ -41,6 +43,7 @@
             [[warm, 2], [light, 3], [bloom, 8], [memory, 2]].forEach(function (item) { item[0].width = Math.max(1, Math.round(canvas.width / item[1])); item[0].height = Math.max(1, Math.round(canvas.height / item[1])); });
             if (night) { night.kid.x = clamp(night.kid.x * W / before, low(), high()); paintStreet(); place(0); }
             sprites = {};
+            crowd.clear();
         }
         function paintStreet() {
             [[dark, false], [warm, true]].forEach(function (item) {
@@ -71,7 +74,8 @@
         const low = function () { return art.sideOf(W) + 42; }, high = function () { return W - art.sideOf(W) - 42; };
 
         /* ---------- A night: where the lanterns are, and what will happen ---------- */
-        // level: { seed, night, lanterns, jex or extra, events, wind, free, color, coat }. Without jex, the number follows the lanterns
+        // level: { seed, night, lanterns, jex or extra, events, wind, free, easy, color, who, look }. Without jex, the number follows the lanterns.
+        // who: boy or girl, look: other colours of the clothes, teach: shows how to turn, easy: any quick movement turns the jex
         function build() {
             const next = art.dice(level.seed), inner = W - art.sideOf(W) * 2, columns = clamp(Math.floor(inner / 72), 3, 8), slots = [], strings = [];
             const hard = clamp((level.night - 1) / 14, 0, 1);
@@ -108,15 +112,16 @@
             });
         }
         function play(chosen) {
-            level = Object.assign({ seed: 1, night: 1, lanterns: 6, events: [], wind: 0, free: false, color: 'gold', coat: '#2f7f9e' }, chosen);
+            level = Object.assign({ seed: 1, night: 1, lanterns: 6, events: [], wind: 0, free: false, color: 'gold', who: 'boy', look: 0 }, chosen);
+            crowd.clear();
             if (level.place === undefined) level.place = (level.night - 1) % places.list.length;
             sparks = []; flights = []; flashes = []; texts = []; drops = [];
             const made = build();
             night = Object.assign(made, {
-                time: 0, clock: 0, shot: 0.3, stock: level.jex = level.jex || Math.ceil(made.lanterns.length / (W < 700 ? 4 : 2.4)) + (level.night < 4 ? 3 : 2) + (level.extra || 0), score: 0, best: 0, shots: 0, water: null, cat: null, nafar: null, dark: 0, boost: 0, state: 'play', wait: 0, nextEvent: made.plan.between(5, 8), found: [], joy: 0, cheer: 0,
+                time: 0, clock: 0, shot: 0.3, stock: level.jex = level.jex || Math.ceil(made.lanterns.length / (W < 700 ? 4 : 2.4)) + (level.night < 4 ? 3 : 2) + (level.extra || 0), score: 0, best: 0, shots: 0, water: null, cat: null, nafar: null, dark: 0, boost: 0, state: 'play', wait: 0, nextEvent: made.plan.between(5, 8), found: [], joy: 0, cheer: 0, hint: 0, spun: false,
                 kid: { x: W / 2, step: 0, speed: 0 }, jex: newJex()
             });
-            pointer.on = false; pointer.turn = null; pointer.swirl = 0; pointer.keys = 0; pointer.auto = false;
+            pointer.on = false; pointer.turn = null; pointer.swirl = pointer.stir = 0; pointer.path = []; pointer.keys = 0; pointer.auto = false;
             place(0);
             paintStreet();
             trailCtx.setTransform(1, 0, 0, 1, 0, 0);
@@ -127,7 +132,9 @@
             tell('change', state());
             if (!frame) { last = 0; frame = requestAnimationFrame(loop); }
         }
-        const newJex = function () { return { angle: Math.PI / 2, speed: 0, way: 1, fuel: 1, hot: false }; };
+        // The jex always burns. At rest it swings gently beside the child
+        const rest = function () { return Math.PI / 2 + 0.26 + 0.1 * Math.sin((night ? night.time : 0) * 2.2); };
+        const newJex = function () { return { angle: rest(), speed: 0, way: 1, fuel: 1 }; };
         const left = function () { return night.lanterns.filter(function (item) { return !item.lit; }).length; };
         function state() {
             return night && { place: level.place, jex: level.jex, lanterns: night.lanterns.length, lit: night.lanterns.length - left(), stock: level.free ? Infinity : night.stock, fuel: night.jex ? night.jex.fuel : 0, score: night.score, shots: night.shots, best: night.best, found: night.found, state: night.state, time: night.time, power: power(), kid: night.kid.x, width: W, dark: night.dark > 0, boost: night.boost > 0, water: Boolean(night.water), sparks: sparks.length };
@@ -179,26 +186,35 @@
             night.joy = Math.max(night.joy, 1.1);
             if (count > 1 || Math.random() < 0.3) cheer();
         }
-        function cheer() { if (night.cheer <= 0 && words.cheers && !options.demo) night.cheer = 1.5, night.shout = pick(words.cheers), night.who = Math.random() < 0.5 ? 0 : 1; }
+        function cheer() { if (night.cheer <= 0 && words.cheers && !options.demo) night.cheer = 1.5, night.shout = pick(words.cheers), night.who = night.kid.x + ASIDE > W / 2 ? 0 : 1; }
 
         /* ---------- Turn, then let go ---------- */
-        const hand = function () { return [night.kid.x, HAND]; };
+        const hand = function () { return [night.kid.x - REACH, HAND]; };
+        const palette = function () { return FIRE[level.color === 'rainbow' || night.boost > 0 ? NAMES[Math.floor(night.time * 5) % NAMES.length] : level.color]; };
         const head = function () { const at = hand(), jex = night.jex; return [at[0] + Math.cos(jex.angle) * RING, at[1] + Math.sin(jex.angle) * RING]; };
-        function down(x, y) { if (!night) return; Object.assign(pointer, { on: true, x: x / canvas.clientHeight * H, y: y / canvas.clientHeight * H, turn: null, swirl: 0, held: 0, since: 0 }); pointer.mean = pointer.lastX = pointer.x; pointer.meanY = pointer.lastY = pointer.y; if (night.jex && night.state !== 'over') { night.jex.hot = true; hear('light'); tell('spin'); } }
+        function down(x, y) { if (!night) return; Object.assign(pointer, { on: true, x: x / canvas.clientHeight * H, y: y / canvas.clientHeight * H, turn: null, swirl: 0, stir: 0, path: [], spun: false, held: 0, since: 0 }); pointer.mean = pointer.lastX = pointer.x; pointer.meanY = pointer.lastY = pointer.y; if (night.jex && night.state !== 'over') hear('light'); }
         function move(x, y) { pointer.x = x / canvas.clientHeight * H; pointer.y = y / canvas.clientHeight * H; }
         function up() {
             if (!pointer.on || !night) return;
             pointer.on = false;
             const strength = power();
-            if (night.jex && night.jex.hot && strength >= 0.2 && night.state !== 'over') launch(strength);
+            if (!night.jex || night.state === 'over') return;
+            if (strength >= 0.2) launch(strength); else if (pointer.held > 0.25) say(night.kid.x + ASIDE, HAND - 60, words.turn, '#ffe493', 40);
+        }
+        // The middle of the circles drawn by the finger, or the finger itself when it goes straight
+        function target() {
+            const list = pointer.path;
+            if (pointer.auto || list.length < 3) return [pointer.x, pointer.y];
+            const xs = list.map(function (at) { return at[0]; }), ys = list.map(function (at) { return at[1]; }), round = clamp(Math.abs(pointer.swirl) / 5, 0, 1);
+            return [pointer.x + ((Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2 - pointer.x) * round, pointer.y + ((Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2 - pointer.y) * round];
         }
         // Circles drawn around the child give only a direction; elsewhere, the finger shows the exact place
-        const aims = function () { return Boolean(pointer.bot) || Math.hypot(pointer.mean - night.kid.x, pointer.meanY - HAND) > 84; };
+        const aims = function () { return Boolean(pointer.bot) || Math.hypot(pointer.mean - hand()[0], pointer.meanY - HAND) > 84; };
         // It flies where the finger was; not farther than its speed allows
         function launch(strength) {
-            const at = head(), from = hand();
-            let dx = pointer.x - from[0], dy = pointer.y - from[1], far = Math.hypot(dx, dy);
-            const reach = 210 + strength * 520, exact = aims();
+            const at = head(), from = hand(), exact = aims(), goal1 = exact ? target() : [pointer.x, pointer.y];
+            let dx = goal1[0] - from[0], dy = goal1[1] - from[1], far = Math.hypot(dx, dy);
+            const reach = 210 + strength * 520;
             if (!exact && (dy > -30 || far < 30)) { dx = clamp(dx, -110, 110) * 0.6 + rnd(-30, 30); dy = -160; }
             const length = Math.max(1, Math.hypot(dx, dy)), go = exact ? Math.min(far, reach) : reach * 0.8;
             const x = clamp(from[0] + dx / length * go, 36, W - 36), y = clamp(from[1] + dy / length * go, 78, HAND + 60);
@@ -225,7 +241,7 @@
             if (name === 'dark' && night.dark <= 0) { night.dark = 8; hear('off'); say(W / 2, 360, words.dark, '#cfd6ff', 40); }
         }
         const window1 = function (way) { return [way > 0 ? art.sideOf(W) / 2 : W - art.sideOf(W) / 2, 470]; };
-        function people(dt) {
+        function passers(dt) {
             const cat = night.cat, nafar = night.nafar, water = night.water;
             if (cat) {
                 cat.x += cat.way * dt * 96;
@@ -250,8 +266,9 @@
                     hear('splash');
                     for (let i = 0; i < 46; i++) { const a = rnd(-Math.PI, 0), v = rnd(80, 380); drops.push({ x: water.at + rnd(-26, 26), y: GROUND - 6, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(0.4, 0.9) }); }
                     if (Math.abs(night.kid.x - water.at) < 58 && night.state === 'play') {
+                        night.wet = 1.6;
                         say(night.kid.x, HAND - 70, words.wet, '#a9d8ff', 46);
-                        if (night.jex && night.jex.hot && !level.free) { smoke(head()); used(); night.wait = 0.9; pointer.held = 0; } else if (night.jex) { night.jex.hot = pointer.on; night.jex.speed *= 0.2; }
+                        if (night.jex && !level.free) { smoke(head()); used(); night.wait = 0.9; pointer.held = 0; } else if (night.jex) night.jex.speed *= 0.2;
                     } else { say(water.at, GROUND - 190, words.dry, '#a9ffc8', 38); night.score += 5; }
                 }
                 if (water.age > 3.6) night.water = null;
@@ -273,7 +290,7 @@
             if (pointer.on && !pointer.keys) {
                 pointer.mean += (pointer.x - pointer.mean) * Math.min(1, dt * 2.4);
                 pointer.meanY += (pointer.y - pointer.meanY) * Math.min(1, dt * 2.4);
-                const away = pointer.mean - kid.x;
+                const away = pointer.mean - hand()[0];
                 if (Math.abs(away) > 34) go = clamp((Math.abs(away) - 30) * 4, 0, 240) * Math.sign(away);
             }
             kid.speed += (go - kid.speed) * Math.min(1, dt * 9);
@@ -284,39 +301,50 @@
             if (jex) {
                 let wanted = 0;
                 if (pointer.on) {
-                    // Circles count wherever the finger draws them: the direction of its path turns
-                    const dx = pointer.x - pointer.lastX, dy = pointer.y - pointer.lastY;
+                    // Circles count wherever the finger draws them: the direction of its path turns. A finger that stays still does nothing
+                    const dx = pointer.x - pointer.lastX, dy = pointer.y - pointer.lastY, gone = Math.hypot(dx, dy);
                     pointer.since += dt;
+                    pointer.path.push([pointer.x, pointer.y, night.time]);
+                    while (pointer.path[0][2] < night.time - 0.7) pointer.path.shift();
                     if (pointer.bot) pointer.since = 0;
-                    else if (Math.hypot(dx, dy) > 5) {
+                    else if (pointer.auto) pointer.swirl = 11;
+                    else if (gone > 5) {
                         const turn = Math.atan2(dy, dx), by = pointer.turn === null ? 0 : wrap(turn - pointer.turn);
                         pointer.swirl += (clamp(by / pointer.since, -40, 40) - pointer.swirl) * Math.min(1, pointer.since * 7);
+                        pointer.stir += (gone / pointer.since - pointer.stir) * Math.min(1, pointer.since * 6);
                         pointer.turn = turn; pointer.lastX = pointer.x; pointer.lastY = pointer.y; pointer.since = 0;
-                    } else if (pointer.since > 0.15) pointer.swirl *= Math.max(0, 1 - dt * 4);
-                    if (Math.abs(pointer.swirl) > 3) jex.way = Math.sign(pointer.swirl);
-                    wanted = Math.min(FAST + 1, 7 + Math.min(9, pointer.held * 4.2) + Math.min(13, Math.abs(pointer.swirl) * 0.85));
-                    if (!jex.hot) jex.hot = true;
+                    } else if (pointer.since > 0.1) { pointer.swirl *= Math.max(0, 1 - dt * 7); pointer.stir *= Math.max(0, 1 - dt * 7); }
+                    if (Math.abs(pointer.swirl) > 2.5) jex.way = Math.sign(pointer.swirl);
+                    wanted = Math.abs(pointer.swirl) * SPIN;
+                    // For the little ones, any quick movement of the finger turns the jex
+                    if (level.easy) wanted = Math.max(wanted, Math.min(FAST * 0.8, pointer.stir / 36));
+                    wanted = wanted < 2.6 ? 0 : Math.min(FAST + 1, wanted);
+                    if (!pointer.spun && power() > 0.45) { pointer.spun = night.spun = true; tell('spin'); }
                 }
-                jex.speed += (wanted - jex.speed) * Math.min(1, dt * (pointer.on ? 3.4 : 1.5));
+                // It speeds up with the finger and slows down gently: time enough to aim before letting go
+                jex.speed += (wanted - jex.speed) * Math.min(1, dt * (wanted > jex.speed ? 4.2 : pointer.on ? 0.8 : 1.5));
                 const from = jex.angle;
-                if (jex.speed > 2.5) jex.angle += jex.way * jex.speed * dt;
-                else jex.angle += wrap(Math.PI / 2 - jex.angle) * Math.min(1, dt * 5);
-                if (jex.hot) {
-                    const strength = power(), rate = (26 + 620 * strength * strength + (pointer.on ? 30 : 0)) * (night.boost > 0 ? 1.7 : 1) * quality * (options.demo ? 0.5 : options.calm ? 0.45 : 1), count = Math.floor(rate * dt + Math.random()), at = hand(), v = jex.speed * RING;
-                    for (let i = 0; i < count; i++) {
-                        const a = from + (jex.angle - from) * Math.random(), cos = Math.cos(a), sin = Math.sin(a), part = rnd(0.16, 0.44), out = rnd(-0.03, 0.2);
-                        spark(at[0] + cos * RING, at[1] + sin * RING, (-sin * jex.way * part + cos * out) * v + rnd(-26, 26), (cos * jex.way * part + sin * out) * v + rnd(-26, 26), rnd(0.35, 0.8) + strength * rnd(0, 0.75), fireOf(), 'ring', 420, 0.75);
-                    }
-                    // The flame lights what it touches, also inside its circle
-                    if (jex.speed > 6) night.lanterns.forEach(function (item) { if (!item.lit && Math.hypot(item.x - at[0], item.y + 41 - at[1]) < RING + 26) { item.heat += dt * (0.7 + 1.6 * strength); if (item.heat >= 1) lightUp(item, 'spark'); } });
-                    if (!level.free && !over && night.boost <= 0) jex.fuel -= dt * (pointer.on ? 0.05 + 0.035 * strength : 0.02);
-                    if (jex.fuel <= 0) { smoke(head()); hear('out'); used(); }
+                if (jex.speed > 2.5) {
+                    jex.angle += jex.way * jex.speed * dt;
+                    // At the start the jex sticks to the finger, then it turns faster than it
+                    if (pointer.on && pointer.turn !== null && jex.speed < 10 && wanted > jex.speed) jex.angle += wrap(pointer.turn - jex.way * Math.PI / 2 - jex.angle) * Math.min(1, dt * 7) * (1 - jex.speed / 10);
+                } else jex.angle += wrap(rest() - jex.angle) * Math.min(1, dt * 5);
+                const strength = power(), rate = (jex.speed < 3 ? 0 : 26 + 620 * strength * strength + (pointer.on ? 30 * clamp(jex.speed / 8, 0, 1) : 0)) * (night.boost > 0 ? 1.7 : 1) * quality * (options.demo ? 0.5 : options.calm ? 0.45 : 1), count = Math.floor(rate * dt + Math.random()), at = hand(), v = jex.speed * RING;
+                for (let i = 0; i < count; i++) {
+                    const a = from + (jex.angle - from) * Math.random(), cos = Math.cos(a), sin = Math.sin(a), part = rnd(0.16, 0.44), out = rnd(-0.03, 0.2);
+                    spark(at[0] + cos * RING, at[1] + sin * RING, (-sin * jex.way * part + cos * out) * v + rnd(-26, 26), (cos * jex.way * part + sin * out) * v + rnd(-26, 26), rnd(0.35, 0.8) + strength * rnd(0, 0.75), fireOf(), 'ring', 420, 0.75);
                 }
+                // Hanging from the hand, it burns quietly: embers fall, sparks rise
+                if (jex.speed < 3 && Math.random() < dt * 34 * quality) { const end = head(), rises = Math.random() < 0.45; spark(end[0] + rnd(-7, 7), end[1] + rnd(-5, 7), rnd(-26, 26), rises ? rnd(-120, -60) : rnd(-20, 30), rnd(0.35, 0.8), fireOf(), 'small', rises ? -40 : 320, 0.8); }
+                // The flame lights what it touches, also inside its circle
+                if (jex.speed > 6) night.lanterns.forEach(function (item) { if (!item.lit && Math.hypot(item.x - at[0], item.y + 41 - at[1]) < RING + 26) { item.heat += dt * (0.7 + 1.6 * strength); if (item.heat >= 1) lightUp(item, 'spark'); } });
+                if (!level.free && !over && night.boost <= 0 && jex.speed > 3) jex.fuel -= dt * (pointer.on ? 0.05 + 0.035 * strength : 0.02);
+                if (jex.fuel <= 0) { smoke(head()); hear('out'); used(); }
             } else {
                 night.wait -= dt;
-                if (night.wait <= 0 && (night.stock > 0 || level.free || over)) { night.jex = newJex(); night.jex.hot = pointer.on; night.jex.speed = pointer.on ? 5 : 0; pointer.held = 0; tell('change', state()); }
+                if (night.wait <= 0 && (night.stock > 0 || level.free || over)) { night.jex = newJex(); pointer.held = 0; pointer.spun = false; tell('change', state()); }
             }
-            hear('fizz', night.jex && night.jex.hot ? 0.12 + power() : 0, night.jex ? night.jex.angle : 0);
+            hear('fizz', night.jex ? (night.jex.speed < 3 ? 0.04 : 0.12) + power() : 0, night.jex ? night.jex.angle : 0);
 
             // Sparks: they fall, bounce on the ground, light the lanterns they touch
             const wind = level.wind * (170 + 90 * Math.sin(night.time * 0.8)), waiting = night.lanterns.filter(function (item) { return !item.lit; }), cat = night.cat;
@@ -354,16 +382,21 @@
                 f.age += dt;
                 const t = Math.min(1, f.age / f.time), ease = 1 - (1 - t) * (1 - t), x = f.x0 + (f.tx - f.x0) * ease, y = f.y0 + (f.ty - f.y0) * ease;
                 for (let n = 0; n < 7; n++) spark(f.x + (x - f.x) * n / 7, f.y + (y - f.y) * n / 7, rnd(-46, 46), rnd(-20, 70), rnd(0.25, 0.7), f.fire, 'small', 160, 1.2);
+                if (x !== f.x || y !== f.y) f.tail = Math.atan2(f.y - y, f.x - x);
                 f.x = x; f.y = y;
                 if (t >= 1) { flights.splice(i, 1); burst(x, y, f.strength, f.made.name, f.made.isNew); }
             }
             [flashes, texts].forEach(function (list) { for (let i = list.length - 1; i >= 0; i--) { list[i].age += dt; if (list[i].age > (list === texts ? 1.3 : 0.9)) list.splice(i, 1); } });
             for (let i = drops.length - 1; i >= 0; i--) { const d = drops[i]; d.life -= dt; d.vy += (d.smoke ? 0 : 900) * dt; d.x += d.vx * dt; d.y += d.vy * dt; if (d.life <= 0) drops.splice(i, 1); }
             night.joy = Math.max(0, night.joy - dt);
+            night.wet = Math.max(0, (night.wet || 0) - dt);
             night.cheer = Math.max(0, night.cheer - dt);
             night.dark = Math.max(0, night.dark - dt);
             night.boost = Math.max(0, night.boost - dt);
-            people(dt);
+            passers(dt);
+            // Shows how to turn: to a new player, and to the one who only presses
+            const lost = night.state === 'play' && night.jex && night.jex.speed < 4 && !options.demo && (pointer.on ? pointer.held > 0.5 : level.teach && !night.spun);
+            night.hint = clamp(night.hint + (lost ? dt * 3 : -dt * 5), 0, 1);
 
             if (night.state === 'play') {
                 if (level.events.length && night.clock > night.nextEvent) { event(night.plan.pick(level.events)); night.nextEvent = night.clock + night.plan.between(7, 12); }
@@ -386,7 +419,7 @@
                     burst(rnd(W * 0.12, W * 0.88), rnd(100, 420), rnd(0.35, 1), pick(options.known ? options.known() : art.shapes), false);
                 }
                 if (night.end > 5) {
-                    if (level.free || options.demo) { const kept = { x: kid.x, score: night.score, found: night.found }, again = Object.assign({}, level, { seed: Math.floor(Math.random() * 1e9), night: level.night % 30 + 1, place: (level.place + 1) % places.list.length }), on = pointer.on, bot = pointer.bot; play(again); night.kid.x = kept.x; night.score = kept.score; night.found = kept.found; pointer.on = on; pointer.bot = bot; tell('again', state()); }
+                    if (level.free || options.demo) { const kept = { x: kid.x, score: night.score, found: night.found }, again = Object.assign({}, level, { seed: Math.floor(Math.random() * 1e9), night: level.night % 30 + 1, place: (level.place + 1) % places.list.length, who: options.demo ? (level.who === 'girl' ? 'boy' : 'girl') : level.who }), on = pointer.on, bot = pointer.bot; play(again); night.kid.x = kept.x; night.score = kept.score; night.found = kept.found; pointer.on = on; pointer.bot = bot; tell('again', state()); }
                     else { night.state = 'over'; tell('end', Object.assign({ won: true }, state())); }
                 }
             }
@@ -432,7 +465,7 @@
             trailCtx.globalCompositeOperation = 'lighter';
             // The ring of fire
             const jex = night.jex;
-            if (jex && jex.hot && jex.speed > 2.5) {
+            if (jex && jex.speed > 2.5) {
                 const at = hand(), strength = power(), back = jex.angle - jex.way * jex.speed * dt * 1.6;
                 [[9, 3], [4.5, 1], [2, 0]].forEach(function (line) {
                     trailCtx.strokeStyle = FIRE[level.color === 'rainbow' || night.boost > 0 ? pick(NAMES) : level.color][line[1]];
@@ -463,7 +496,7 @@
             lightCtx.globalCompositeOperation = 'source-over';
             lightCtx.clearRect(0, 0, light.width, light.height);
             lightCtx.setTransform(k, 0, 0, k, 0, 0);
-            if (jex && jex.hot) { const at = hand(), strength = power(); blob(at[0], at[1] + 40, 230 + strength * 400, (0.5 + strength * 0.5) * flicker); }
+            if (jex) { const at = hand(), strength = power(); blob(at[0], at[1] + 40, 230 + strength * 400, (0.5 + strength * 0.5) * flicker); }
             flights.forEach(function (f) { blob(f.x, f.y, 170, 0.5); });
             flashes.forEach(function (f) { blob(f.x, f.y + 60, f.size * 1.5, (options.calm ? 0.3 : 0.75) * (1 - f.age / 0.9)); });
             night.lanterns.forEach(function (item) { if (item.lit) blob(item.x, item.y + 42, 118, 0.42); });
@@ -486,8 +519,41 @@
             ctx.textAlign = 'center';
             ctx.fillText(text, left + w / 2, y + h * 0.68);
         }
+        // The burning jex and its string, always tied to the hand. After a throw, the next one catches fire at once
+        function burning(c, at, strength) {
+            const jex = night.jex, comes = night.stock > 0 || level.free || night.state !== 'play', angle = jex ? jex.angle : rest(), speed = jex ? jex.speed : 0, end = [at[0] + Math.cos(angle) * RING, at[1] + Math.sin(angle) * RING];
+            const size = jex ? 7.5 + 5.5 * jex.fuel : comes ? 13 * clamp(1 - night.wait / 0.42, 0, 1) : 0, colors = palette(), fast = clamp((speed - 2.5) / 6, 0, 1), back = angle - (jex ? jex.way : 1) * Math.PI / 2;
+            c.save();
+            if (size > 1) { c.globalCompositeOperation = 'lighter'; put(c, glow(colors[2]), end[0], end[1], (0.7 + strength * 0.9) * (0.88 + 0.12 * Math.sin(night.time * 23))); c.globalCompositeOperation = 'source-over'; }
+            // At rest the flame goes up; in the circle it stays behind
+            art.jex(c, at, end, { r: size, colors: colors, heat: strength, time: night.time, bend: speed > 2.5 ? 0 : -5, tail: Math.atan2(Math.sin(back) * fast - (1 - fast), Math.cos(back) * fast) });
+            c.restore();
+        }
+        // The player: the raised hand holds the string of the jex
+        function child(c, set) {
+            c.save();
+            c.translate(night.kid.x + ASIDE, GROUND + 6);
+            c.scale(TALL, TALL);
+            crowd.figure(c, Object.assign({ place: places.list[level.place % places.list.length], who: level.who, look: level.look, hand: [-(REACH + ASIDE) / TALL, (HAND - GROUND - 6) / TALL] }, set));
+            c.restore();
+        }
+        // Two arrows turn around the hand, with a fingertip that shows the movement
+        function drawHint() {
+            const at = hand(), r = RING + 30, turn = night.time * 5;
+            ctx.globalAlpha = night.hint * 0.92;
+            ctx.lineCap = 'round';
+            [0, Math.PI].forEach(function (from) {
+                const a = turn + from, x = at[0] + Math.cos(a) * r, y = at[1] + Math.sin(a) * r;
+                ctx.strokeStyle = 'rgba(8,8,34,.55)'; ctx.lineWidth = 13; ctx.beginPath(); ctx.arc(at[0], at[1], r, a - 2.2, a); ctx.stroke();
+                ctx.strokeStyle = '#ffe493'; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(at[0], at[1], r, a - 2.2, a); ctx.stroke();
+                ctx.save(); ctx.translate(x, y); ctx.rotate(a + Math.PI / 2);
+                ctx.fillStyle = '#ffe493'; ctx.strokeStyle = 'rgba(8,8,34,.55)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(24, 0); ctx.lineTo(-3, -16); ctx.lineTo(-3, 16); ctx.closePath(); ctx.stroke(); ctx.fill();
+                ctx.restore();
+            });
+            ctx.globalAlpha = 1;
+        }
         function draw(dt) {
-            const time = night.time, jex = night.jex, flicker = 0.86 + 0.14 * Math.sin(time * 31) * Math.sin(time * 17), fired = jex && jex.hot ? power() : 0;
+            const time = night.time, jex = night.jex, flicker = 0.86 + 0.14 * Math.sin(time * 31) * Math.sin(time * 17), fired = power();
             drawSparks(dt);
             ctx.setTransform(1, 0, 0, 1, 0, 0);
             ctx.globalCompositeOperation = 'source-over';
@@ -533,7 +599,7 @@
                 ctx.save();
                 ctx.beginPath(); ctx.rect(at[0] - 60, at[1] - 110, 120 + (water.way > 0 ? 60 : 0), 112); ctx.rect(at[0] - 120, at[1] - 110, 130, 112); ctx.clip();
                 ctx.translate(at[0], at[1] + (1 - up1) * 90);
-                art.neighbour(ctx, water.way, water.age > 1.4);
+                crowd.neighbour(ctx, water.way, water.age > 1.4, places.list[level.place % places.list.length], time);
                 ctx.restore();
                 if (water.age < 1.7) bubble(at[0] + water.way * 30, at[1] - 128, words.water || '!', 20);
                 if (water.at !== null && !water.fallen) {
@@ -543,42 +609,26 @@
                     if (t > 0) for (let i = 0; i < 9; i++) { const q = clamp(t - i * 0.035, 0, 1), x = at[0] + water.way * 40 + (water.at - at[0] - water.way * 40) * q, y = at[1] - 30 + (GROUND - at[1] + 30) * q * q - 70 * 4 * q * (1 - q) * 0.5; ctx.fillStyle = i % 2 ? '#a9d8ff' : '#5fb0ff'; ctx.beginPath(); ctx.arc(x, y, 15 - i, 0, TAU); ctx.fill(); }
                 }
             }
-            const near = function (x) { return clamp(1 - Math.abs(x - night.kid.x) / 420, 0, 1) * (jex && jex.hot ? 0.3 + fired * 0.7 : 0.05) + (flashes.length ? 0.25 : 0); };
-            const watchers = [[art.sideOf(W) + 20, '#c8452f', 0.86], [W - art.sideOf(W) - 20, '#3aa66b', 0.94], [W - art.sideOf(W) - 52, '#b07bff', 0.72]];
+            const head1 = function () { return flights.length ? [flights[0].x, flights[0].y] : jex ? head() : flashes.length ? [flashes[0].x, flashes[0].y] : hand(); };
+            const lookAt = function (x, y, at) { const dx = at[0] - x, dy = at[1] - y, far = Math.max(60, Math.hypot(dx, dy)); return [dx / far, dy / far]; };
+            const near = function (x) { return clamp(1 - Math.abs(x - night.kid.x) / 420, 0, 1) * (jex ? 0.3 + fired * 0.7 : 0.05) + (flashes.length ? 0.25 : 0); };
+            const side1 = art.sideOf(W), town = places.list[level.place % places.list.length], hot = head1();
+            const watchers = [[side1 + 14, 'girl', 1, 0.62], [W - side1 - 12, 'boy', 2, 0.66], [W - side1 - 54, 'girl', 3, 0.54]];
             watchers.forEach(function (one, i) {
-                ctx.save(); ctx.translate(one[0], GROUND + 3); ctx.scale(one[2], one[2]);
-                art.small(ctx, one[1], night.joy > 0 ? time * 9 + i * 1.3 : 0, near(one[0]));
+                const glad = night.joy > 0, x = one[0];
+                ctx.save(); ctx.translate(x, GROUND + 4); ctx.scale(one[3], one[3]);
+                crowd.figure(ctx, { place: town, who: one[1], look: one[2], glow: 0.18 + near(x) * 0.82, hop: glad ? Math.abs(Math.sin(time * 9 + i * 1.3)) * 30 : 0, up: glad ? 0.5 + 0.5 * Math.sin(time * 1.7 + i) : 0, eyes: lookAt(x, GROUND - 75, hot), mood: glad ? 'happy' : fired > 0.75 ? 'wow' : 'calm', blink: (time * 0.31 + i * 0.37) % 1 < 0.035 });
                 ctx.restore();
             });
-            if (night.nafar) { ctx.save(); ctx.translate(night.nafar.x, GROUND + 6); ctx.scale(night.nafar.way, 1); art.nafar(ctx, night.nafar.step, night.nafar.blow > 0 && !night.nafar.done, near(night.nafar.x)); ctx.restore(); }
+            if (night.nafar) { ctx.save(); ctx.translate(night.nafar.x, GROUND + 6); ctx.scale(night.nafar.way * TALL, TALL); crowd.nafar(ctx, { place: town, step: night.nafar.step, blowing: night.nafar.blow > 0 && !night.nafar.done, glow: 0.2 + near(night.nafar.x) * 0.8 }); ctx.restore(); }
             if (night.cat) {
                 const c = night.cat, x = c.x - c.way * 38;
-                ctx.save(); ctx.translate(c.x, GROUND + 5); ctx.scale(c.way, 1); art.cat(ctx, c.step, near(c.x)); ctx.restore();
+                ctx.save(); ctx.translate(c.x, GROUND + 5); ctx.scale(c.way, 1); crowd.cat(ctx, c.step, 0.25 + near(c.x) * 0.75); ctx.restore();
                 if (c.lit) { ctx.globalCompositeOperation = 'lighter'; put(ctx, glow('#ffb52e'), x, GROUND - 48, 0.9); ctx.globalCompositeOperation = 'source-over'; }
                 ctx.save(); ctx.translate(x, GROUND - 58 + Math.sin(c.step) * 2); ctx.scale(0.62, 0.62); art.lantern(ctx, '#ffb52e', c.lit); ctx.restore();
             }
             const at = hand();
-            ctx.save();
-            ctx.translate(night.kid.x + 12, GROUND + 6);
-            ctx.scale(1.16, 1.16);
-            art.child(ctx, [-12 / 1.16, (HAND - GROUND - 6) / 1.16], level.coat, night.kid.step, 0.12 + fired * 0.85 * flicker, night.joy > 0.2 && !pointer.on ? time : 0);
-            ctx.restore();
-
-            if (night.cheer > 0) bubble(watchers[night.who][0] + (night.who ? -30 : 30), GROUND - 118, night.shout, 20);
-
-            // The string and the ball of steel wool
-            if (jex) {
-                const end = head(), bend = jex.speed > 2.5 ? 0 : 6;
-                ctx.strokeStyle = '#c9b48a'; ctx.lineWidth = 2;
-                ctx.beginPath(); ctx.moveTo(at[0], at[1]); ctx.quadraticCurveTo((at[0] + end[0]) / 2 + bend, (at[1] + end[1]) / 2, end[0], end[1]); ctx.stroke();
-                const ball = 6 + 8 * jex.fuel, wool = sprite('wool', 40, 40, function (c) {
-                    c.fillStyle = '#8e9298'; c.beginPath(); c.arc(20, 20, 15, 0, TAU); c.fill();
-                    c.lineWidth = 1.1;
-                    for (let i = 0; i < 34; i++) { c.strokeStyle = i % 2 ? '#c6cad0' : '#5d6168'; c.beginPath(); c.arc(rnd(12, 28), rnd(12, 28), rnd(4, 11), rnd(0, 6), rnd(6, 9)); c.stroke(); }
-                });
-                put(ctx, wool, end[0], end[1], ball / 15);
-                if (jex.hot) { ctx.globalCompositeOperation = 'lighter'; put(ctx, glow(FIRE[level.color === 'rainbow' ? 'gold' : level.color][2]), end[0], end[1], (0.7 + fired * 1.1) * flicker); ctx.globalCompositeOperation = 'source-over'; }
-            }
+            if (night.cheer > 0) bubble(watchers[night.who][0] + (night.who ? -30 : 30), GROUND - 168, night.shout, 20);
 
             // Light over everything
             ctx.globalCompositeOperation = 'lighter';
@@ -589,6 +639,13 @@
             ctx.drawImage(trail, 0, 0, W, H);
             flights.forEach(function (f) { put(ctx, glow(FIRE[f.fire][1]), f.x, f.y, 0.9); });
             ctx.globalCompositeOperation = 'source-over';
+            flights.forEach(function (f) { art.jex(ctx, null, [f.x, f.y], { r: 9, colors: FIRE[f.fire], heat: f.strength, time: time, tail: f.tail }); });
+
+            // Fast, the jex passes behind the player, whose face is always seen; slow, it hangs in front
+            const wheel = jex && jex.speed > 5;
+            if (wheel) burning(ctx, at, fired);
+            child(ctx, { step: night.kid.step, glow: 0.55 + fired * 0.45 * flicker, hop: night.joy > 0.2 && !pointer.on ? Math.abs(Math.sin(time * 9)) * 12 : 0, sway: jex && jex.speed > 3 ? Math.cos(jex.angle) * (0.4 + fired) : 0, eyes: lookAt(at[0] + ASIDE, HAND + 60, hot), mood: night.wet > 0 ? 'wet' : fired > 0.85 ? 'wow' : fired > 0.3 || night.joy > 0.2 ? 'happy' : 'calm', blink: (time * 0.27) % 1 < 0.03 });
+            if (!wheel) burning(ctx, at, fired);
             drops.forEach(function (d) { ctx.globalAlpha = d.smoke ? d.life * 0.25 : 0.9; ctx.fillStyle = d.smoke ? '#c9ccdf' : '#8fcaff'; ctx.beginPath(); ctx.arc(d.x, d.y, d.smoke ? 16 - d.life * 7 : 3.6, 0, TAU); ctx.fill(); });
             ctx.globalAlpha = 1;
             if (level.wind && !options.calm) {
@@ -609,18 +666,18 @@
             }
 
             // Power around the hand, and the place where it will burst
-            if (jex && jex.hot && pointer.on && night.state === 'play' && !options.demo) {
+            if (jex && pointer.on && night.state === 'play' && !options.demo) {
                 const strength = power(), ready = strength >= 0.2;
                 ctx.lineWidth = 7; ctx.lineCap = 'round';
                 ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.beginPath(); ctx.arc(at[0], at[1], 34, 0, TAU); ctx.stroke();
                 ctx.strokeStyle = strength > 0.85 ? '#fff' : ready ? '#ffd35a' : '#ff9a4a'; ctx.beginPath(); ctx.arc(at[0], at[1], 34, -Math.PI / 2, -Math.PI / 2 + TAU * strength); ctx.stroke();
-                const far = Math.hypot(pointer.x - at[0], pointer.y - at[1]);
                 if (ready && aims()) {
-                    const go = Math.min(far, 210 + strength * 520) / far, x = at[0] + (pointer.x - at[0]) * go, y = clamp(at[1] + (pointer.y - at[1]) * go, 78, HAND + 60);
+                    const goal1 = target(), far = Math.max(1, Math.hypot(goal1[0] - at[0], goal1[1] - at[1])), go = Math.min(far, 210 + strength * 520) / far, x = at[0] + (goal1[0] - at[0]) * go, y = clamp(at[1] + (goal1[1] - at[1]) * go, 78, HAND + 60);
                     ctx.strokeStyle = 'rgba(255,255,255,.65)'; ctx.lineWidth = 2.5; ctx.setLineDash([8, 9]);
                     ctx.beginPath(); ctx.arc(x, y, 74 + strength * 98, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
                 }
             }
+            if (night.hint > 0.02) drawHint();
             texts.forEach(function (item) {
                 const grow = Math.min(1, item.age * 7), y = item.y - item.age * 46;
                 ctx.globalAlpha = clamp((1.3 - item.age) * 2.4, 0, 1);
@@ -646,11 +703,14 @@
         }
 
         /* ---------- A picture of the night: all the sparks together, as with a long exposure ---------- */
-        function photo(target, width) {
+        // below: more room under the street for the words, in pixels
+        function photo(target, width, below) {
             const wide = Math.min(W, 780), x = clamp(night.kid.x - wide / 2, 0, W - wide), top = 46, tall = 840, k = width / wide;
             target.width = width;
-            target.height = Math.round(tall * k);
+            target.height = Math.round(tall * k) + (below || 0);
             const c = target.getContext('2d');
+            c.fillStyle = '#080922';
+            c.fillRect(0, 0, target.width, target.height);
             c.setTransform(k, 0, 0, k, -x * k, -top * k);
             c.imageSmoothingQuality = 'high';
             c.drawImage(dark, 0, 0, W, H);
@@ -661,9 +721,10 @@
                 if (item.lit) { c.globalCompositeOperation = 'lighter'; put(c, glow(item.color), item.x, item.y + 44, 1.4); c.globalCompositeOperation = 'source-over'; }
                 c.save(); c.translate(item.x, item.y); art.lantern(c, item.color, Boolean(item.lit)); c.restore();
             });
-            c.save(); c.translate(night.kid.x + 12, GROUND + 6); c.scale(1.16, 1.16);
-            art.child(c, [-12 / 1.16, (HAND - GROUND - 6) / 1.16], level.coat, 0, 0.9, 0.17);
-            c.restore();
+            child(c, { glow: 1, mood: 'happy', eyes: [-0.5, 0.1] });
+            const from = hand();
+            put(c, glow(palette()[2]), from[0] - 60, from[1] + 70, 0.85);
+            art.jex(c, from, [from[0] - 60, from[1] + 70], { r: 12, colors: palette(), heat: 0.4 });
             c.globalCompositeOperation = 'lighter';
             c.filter = 'blur(' + Math.round(6 * k) + 'px)';
             c.globalAlpha = 0.6;
@@ -691,10 +752,10 @@
             pointer.bot = skill === false ? null : function (dt) {
                 rest -= dt;
                 if (!night.jex || rest > 0 || night.state === 'over') return;
-                if (!aim) { const at = goal(), miss = (1 - skill) * 150; aim = [clamp(at[0] + rnd(-miss, miss), 40, W - 40), clamp(at[1] + rnd(-miss, miss), 80, 700)]; wanted = clamp(rnd(0.45, 0.75) + skill * 0.3, 0.3, 0.97); pointer.on = true; pointer.held = 0; pointer.turn = null; pointer.mean = night.kid.x; night.jex.hot = true; }
-                const turn = night.time * (9 + skill * 6);
+                if (!aim) { const at = goal(), miss = (1 - skill) * 150; aim = [clamp(at[0] + rnd(-miss, miss), 40, W - 40), clamp(at[1] + rnd(-miss, miss), 80, 700)]; wanted = clamp(rnd(0.45, 0.75) + skill * 0.3, 0.3, 0.97); pointer.on = true; pointer.held = 0; pointer.turn = null; pointer.path = []; pointer.mean = night.kid.x; }
+                const turn = night.time * 13;
                 pointer.x = aim[0] + Math.cos(turn) * 12; pointer.y = aim[1] + Math.sin(turn) * 12;
-                pointer.swirl = 6 + skill * 8;
+                pointer.swirl = 13;
                 if (night.water && night.water.at !== null && !night.water.fallen && Math.random() < skill * 0.3) pointer.x = night.water.at + (night.water.at > W / 2 ? -160 : 160);
                 if (power() >= wanted && Math.abs(night.kid.x - clamp(aim[0], low(), high())) < 130 + (1 - skill) * 100) { pointer.x = aim[0]; pointer.y = aim[1]; up(); aim = null; rest = rnd(0.3, 0.8); }
             };
@@ -702,7 +763,7 @@
         function key(name, on) {
             if (!night) return;
             if (name === 'left' || name === 'right') { pointer.keys = on ? (name === 'left' ? -1 : 1) : 0; return; }
-            if (on && !pointer.on) { const at = goal(); pointer.auto = true; down(at[0] / H * canvas.clientHeight, at[1] / H * canvas.clientHeight); } else if (!on && pointer.on && pointer.auto) { const at = goal(); pointer.auto = false; pointer.x = at[0]; pointer.y = at[1]; up(); }
+            if (on && !pointer.on) { const at = goal(); pointer.auto = true; down(at[0] / H * canvas.clientHeight, at[1] / H * canvas.clientHeight); } else if (!on && pointer.on && pointer.auto) { const at = goal(); pointer.auto = false; pointer.path = []; pointer.x = at[0]; pointer.y = at[1]; up(); }
         }
 
         resize();
@@ -710,6 +771,8 @@
             play: play, resize: resize, down: down, move: move, up: up, key: key, photo: photo, state: state, step: step, bot: bot, event: event,
             pause: function (on) { paused = on; if (on) hear('fizz', 0, 0); },
             color: function (name) { if (level) level.color = name; },
+            // The boy or the girl, chosen when the street is already there
+            dress: function (who) { if (level) { level.who = who; draw(0.016); } },
             stop: function () { cancelAnimationFrame(frame); frame = 0; night = null; hear('fizz', 0, 0); },
             burst: burst,
             // For the tests: a lot of time at once, without drawing

@@ -26,7 +26,7 @@
             if (o.roof === 'gable') shape(p.ctx, 'M' + (x - 4) + ' ' + (top + 1) + 'l' + (w / 2 + 4) + ' ' + -w * 0.62 + 'l' + (w / 2 + 4) + ' ' + w * 0.62 + 'z', p.far(o.cap || '#b5442f'));
             if (o.roof === 'tile') shape(p.ctx, 'M' + (x - 3) + ' ' + (top + 1) + 'l8 -12h' + (w - 10) + 'l8 12z', p.far(o.cap || '#2c8a63'));
             if (o.roof === 'dome' && next() > 0.5) { p.ctx.fillStyle = color; p.ctx.beginPath(); p.ctx.arc(x + w / 2, top + 2, w * 0.32, Math.PI, 0); p.ctx.fill(); }
-            for (let i = 0; i < 3; i++) if (next() > 1 - o.lit) arch(p.ctx, x + 8 + i * w * 0.28, top + next.between(30, 58), 8, 14, p.warm ? '#ffd98c' : next() > 0.4 ? '#f7b955' : '#8a6a6a');
+            for (let i = 0; i < 3; i++) if (next() > 1 - o.lit) arch(p.ctx, x + 8 + i * w * 0.28, top + next.between(30, 58), 8, 14, next() > 0.4 || p.warm ? p.warm ? '#ffd98c' : '#f7b955' : '#8a6a6a');
             if (o.roof === 'flat' && next() > 0.65) { p.ctx.fillStyle = p.far('#d8d8e0'); p.ctx.beginPath(); p.ctx.ellipse(x + w * 0.4, top - 9, 10, 7, -0.6, 0, TAU); p.ctx.fill(); rect(p.ctx, x + w * 0.4, top - 6, 2, 8, p.far('#d8d8e0')); }
             x += w;
         }

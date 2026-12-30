@@ -1,4 +1,4 @@
-/* Drawings of the Ramadan sparks game: the moon, the lanterns, the people, the shapes of the fireworks.
+/* Drawings of the Ramadan sparks game: the moon, the lanterns, the shapes of the fireworks.
    Everything is drawn in code. The world is 900 high; its width follows the screen. Street level: 820 */
 (function () {
     'use strict';
@@ -88,8 +88,47 @@
         if (lit) disc(ctx, 0, 47, 5, '#fff');
     }
 
-    /* ---------- People. All are drawn standing on y = 0 ---------- */
-    // The child who turns the jex. hand: position of the hand, step: walk, glow: 0 to 1
+    /* ---------- The burning jex on its string ---------- */
+    const GOLDEN = ['#ffe7a8', '#ffc24d', '#ff9a2a', '#f2641a', '#9c2c0c'];
+    // from: the hand, or nothing when it flies. o: { r: size of the ball, colors: from the hottest to the coldest, tail: where the flame goes, heat: 0 to 1, time, bend: curve of the string }
+    function jex(ctx, from, to, o) {
+        const r = o.r, colors = o.colors || GOLDEN, heat = o.heat || 0, time = o.time || 0;
+        ctx.save();
+        ctx.lineCap = ctx.lineJoin = 'round';
+        if (from) {
+            [[5.6, 'rgba(24,12,44,.8)'], [2.9, '#fbe9bd']].forEach(function (line) {
+                ctx.lineWidth = line[0]; ctx.strokeStyle = line[1];
+                ctx.beginPath(); ctx.moveTo(from[0], from[1]); ctx.quadraticCurveTo((from[0] + to[0]) / 2 + (o.bend || 0), (from[1] + to[1]) / 2, to[0], to[1]); ctx.stroke();
+            });
+            // The knot around the fingers
+            ctx.lineWidth = 3; ctx.strokeStyle = '#fbe9bd';
+            ctx.beginPath(); ctx.ellipse(from[0], from[1], 9.5, 3.4, 0, 0, TAU); ctx.stroke();
+        }
+        ctx.translate(to[0], to[1]);
+        if (r > 1) {
+            ctx.save();
+            ctx.rotate(o.tail === undefined ? -Math.PI / 2 : o.tail);
+            [[3, 1.16, 2.2], [2, 0.97, 1.7], [1, 0.77, 1.3], [0, 0.5, 0.95]].forEach(function (layer, n) {
+                ctx.fillStyle = colors[layer[0]];
+                // One long tongue of fire and two short ones, never still
+                [[0, 1], [-0.55, 0.62], [0.55, 0.66]].forEach(function (tongue, i) {
+                    const w = r * layer[1], long = r * layer[2] * tongue[1] * (1 + heat * 0.3) * (0.86 + 0.16 * Math.sin(time * (19 + i * 6) + n + i * 2)), sway = Math.sin(time * 13 + n * 0.8 + i * 3) * r * 0.35;
+                    ctx.save();
+                    ctx.rotate(tongue[0]);
+                    ctx.beginPath(); ctx.moveTo(-w * 0.55, -w * 0.8); ctx.quadraticCurveTo(long * 0.4, -w * 1.05, w * 0.2 + long, sway); ctx.quadraticCurveTo(long * 0.4, w * 1.05, -w * 0.55, w * 0.8); ctx.quadraticCurveTo(-w * 1.25, 0, -w * 0.55, -w * 0.8); ctx.fill();
+                    ctx.restore();
+                });
+            });
+            ctx.restore();
+            // The steel wool, red-hot
+            disc(ctx, 0, 0, r, '#5a3a3a');
+            for (let i = 0; i < 11; i++) { ctx.strokeStyle = [colors[0], colors[1], '#c9ccd2', colors[2]][i % 4]; ctx.lineWidth = r * 0.13; ctx.beginPath(); ctx.arc(Math.cos(i * 2.4) * r * 0.34, Math.sin(i * 2.4) * r * 0.34, r * (0.28 + i % 3 * 0.13), i, i + 3.6); ctx.stroke(); }
+        }
+        ctx.restore();
+    }
+
+    /* ---------- The child and the cat of the rug game, on y = 0; the people of this game are in js/ramadan-game-people.js ---------- */
+    // hand: position of the hand, step: walk, glow: 0 to 1
     function child(ctx, hand, coat, step, glow, joy) {
         const dark = function (part) { return mix(coat, '#0a0c26', part - glow * 0.42); }, body = dark(0.5), shade = dark(0.7), swing = Math.sin(step) * 7, hop = joy ? -Math.abs(Math.sin(joy * 9)) * 12 : 0;
         ctx.save();
@@ -113,19 +152,6 @@
         ctx.beginPath(); ctx.moveTo(-12, -100 + hop); ctx.quadraticCurveTo(-26, -140, hand[0], hand[1] + 9); ctx.stroke();
         disc(ctx, hand[0], hand[1], 7.5, mix('#d99a6a', '#1b1433', 0.35 - glow * 0.33));
     }
-    // The little ones who watch, sitting or jumping
-    function small(ctx, coat, jump, glow) {
-        const body = mix(coat, '#0a0c26', 0.55 - glow * 0.4);
-        ctx.save();
-        ctx.translate(0, -Math.abs(Math.sin(jump)) * 22);
-        if (jump) { ctx.strokeStyle = body; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-11, -34); ctx.lineTo(-21, -58); ctx.moveTo(11, -34); ctx.lineTo(21, -58); ctx.stroke(); }
-        shape(ctx, 'M-17 0q1-30 7-42h20q6 12 7 42z', body);
-        disc(ctx, 0, -51, 12, mix('#d99a6a', '#1b1433', 0.45 - glow * 0.4));
-        shape(ctx, 'M-13 -51q-2-15 13-15t13 15q-6-7-13-7t-13 7z', mix('#22130c', '#0a0c26', 0.4));
-        disc(ctx, -4, -51, 1.7, '#140c18'); disc(ctx, 4, -51, 1.7, '#140c18');
-        shape(ctx, jump ? 'M-3.5 -46q3.5 6 7 0z' : 'M-3 -45q3 2.4 6 0', jump ? '#fff' : null, '#3a1a18', 1);
-        ctx.restore();
-    }
     function cat(ctx, step, glow) {
         const fur = mix('#e08a3c', '#0a0c26', 0.5 - glow * 0.4), swing = Math.sin(step) * 6;
         shape(ctx, 'M-22 -20q-16-6-13-36', null, fur, 6);
@@ -134,39 +160,6 @@
         ctx.beginPath(); ctx.ellipse(0, -20, 26, 11, 0, 0, TAU); ctx.fill();
         shape(ctx, 'M17 -24l1-20 8 7h7l8-7 1 20q-3 11-12 11t-13-11z', fur);
         disc(ctx, 26, -28, 2, '#d8ff9a'); disc(ctx, 34, -28, 2, '#d8ff9a');
-    }
-    // The nafar: he walks through the streets with his long horn to wake people up before dawn
-    function nafar(ctx, step, blowing, glow) {
-        const cloth = mix('#f4ead6', '#0a0c26', 0.5 - glow * 0.4), swing = Math.sin(step) * 8;
-        shape(ctx, 'M' + (-12 + swing) + ' -12h12l5 12h-19zM' + (2 - swing) + ' -12h12l5 12h-19z', mix('#f3c24a', '#0a0c26', 0.5));
-        shape(ctx, 'M-26 -9q4-90 10-122q16-14 32 0q8 32 12 122z', cloth);
-        disc(ctx, 0, -150, 17, mix('#c98a5a', '#1b1433', 0.45 - glow * 0.4));
-        shape(ctx, 'M-15 -156l3-22h24l3 22q-15-6-30 0z', mix('#b3262a', '#0a0c26', 0.35 - glow * 0.3));
-        shape(ctx, 'M-14 -143q14 22 28 0q-2 16-14 18t-14-18z', '#e8e2da');
-        disc(ctx, 7, -153, 2, '#140c18');
-        ctx.save();
-        ctx.translate(12, -142);
-        ctx.rotate(blowing ? -0.62 : 0.5);
-        shape(ctx, 'M0 -2.5h122q10-3 18-10v25q-8-7-18-10h-122z', mix('#f3c24a', '#0a0c26', 0.3 - glow * 0.25));
-        ctx.restore();
-        shape(ctx, 'M12 -122Q34 -118 ' + (blowing ? '44 -160' : '46 -122'), null, cloth, 11);
-    }
-    // The neighbour at the window, with a bucket. side: 1 when the house is on the left
-    function neighbour(ctx, side, angry) {
-        ctx.save();
-        ctx.scale(side, 1);
-        shape(ctx, 'M-24 0q2-34 22-36t24 36z', '#c2568c');
-        disc(ctx, 0, -46, 17, '#e0a878');
-        shape(ctx, 'M-19 -46q-4-24 19-24t19 24q-8-10-19-10t-19 10z', '#7d4ab0');
-        [[-14, -62], [-5, -69], [6, -69], [15, -62]].forEach(function (at) { disc(ctx, at[0], at[1], 5, '#f7a8c8'); });
-        shape(ctx, 'M-10 -53l8 4M11 -53l-8 4', null, '#3a1a18', 2.4);
-        disc(ctx, -5, -46, 2.2, '#1a1020'); disc(ctx, 6, -46, 2.2, '#1a1020');
-        ctx.fillStyle = '#7c2418';
-        ctx.beginPath(); ctx.ellipse(1, -36, angry ? 6 : 4, angry ? 5 : 1.5, 0, 0, TAU); ctx.fill();
-        ctx.translate(30, -24);
-        ctx.rotate(angry ? 0.9 : 0);
-        shape(ctx, 'M-15 -14h30l-5 28h-20z', '#3f9dff', '#cfe6ff', 2);
-        ctx.restore();
     }
     function mix(first, second, part) {
         const p = Math.max(0, Math.min(1, part)), a = parseInt(first.slice(1), 16), b = parseInt((second.length === 4 ? '#ffffff' : second).slice(1), 16);
@@ -214,6 +207,6 @@
 
     window.RamadanGameArt = {
         H: H, GROUND: GROUND, dice: dice, mix: mix, tools: { shape: shape, rect: rect, disc: disc, arch: arch, palm: palm, moon: moon }, sideOf: sideOf, lantern: lantern, GLASS: GLASS,
-        child: child, small: small, cat: cat, nafar: nafar, neighbour: neighbour, shapes: NAMES, points: points, star: star
+        child: child, cat: cat, jex: jex, shapes: NAMES, points: points, star: star
     };
 }());
