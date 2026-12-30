@@ -314,8 +314,10 @@
         const plate = function (x, at, r, tint) { p.dot(x, at, r, tint[0], 3); p.dot(x, at, r * 0.78, tint[1]); window.RamadanGameArt.star(c, x, at, r * 0.62, tint[0]); p.dot(x, at, r * 0.24, tint[1]); };
         lamp(w * 0.5, tall ? 300 : 110, tall ? 1.25 : 0.9);
         string(w * 0.1, y + 10, 0); string(w * 0.9, y + 10, 1);
-        plate(w * 0.27, y + 60, 38, ['#1f4f9a', '#f8f6ee']); plate(w * 0.73, y + 60, 38, ['#2f8a5a', '#f3ead2']);
-        if (w > 1100) { plate(w * 0.19, y + 130, 30, ['#c8452f', '#f6e2b8']); plate(w * 0.81, y + 130, 30, ['#c98a1e', '#fff3da']); }
+        // In the mill the window and the shelf are on the sides: the plates go near the lamp
+        const near = low && !tall && w > 800, one = near ? 310 : w * 0.23;
+        plate(w / 2 - one, y + 60, 38, ['#1f4f9a', '#f8f6ee']); plate(w / 2 + one, y + 60, 38, ['#2f8a5a', '#f3ead2']);
+        if (w > 1100 && !near) { plate(w * 0.19, y + 130, 30, ['#c8452f', '#f6e2b8']); plate(w * 0.81, y + 130, 30, ['#c98a1e', '#fff3da']); }
         // Sacks and baskets on the floor in front
         if (tall && low) { [[0.1, 0.9, 1.5], [0.29, 0.97, 1.2], [0.9, 0.93, 1.55]].forEach(function (at, i) { A.basket(c, w * at[0], low + (h - low) * at[1], at[2], i === 1 ? 0.3 : 0.95, i + 2); }); }
         return next;
@@ -325,15 +327,21 @@
     STEPS.mill = function (S) {
         const TURNS = S.game.easy ? 4 : 6, MATS = S.game.easy ? 4 : 5, PUSHES = 9;
         const mule = { a: 0.6, speed: 0, step: 0, dizzy: 0 }, hand = { on: false, last: null, spin: 0, fast: 0 }, mats = [], falls = [], keys = {};
-        let part = 'turn', cx = 320, cy = 600, done = 0, back = null, swing = 0, misses = 0, neat = 0, push = 0, pushed = 0, lower = 0, beat = 0, drops = 0, end = 0, pause = 0, pullY = 0, spun = 0, oil = 0;
+        let part = 'turn', cx = 320, cy = 600, done = 0, back = null, swing = 0, misses = 0, neat = 0, push = 0, pushed = 0, lower = 0, beat = 0, drops = 0, end = 0, pause = 0, pullY = 0, oil = 0;
         function layout() {
             cx = S.W / 2;
             cy = S.H < 1000 ? 600 : S.H * 0.58;
+            FLAT = clamp(0.46 + (S.H - 900) / 3400, 0.46, 0.62);
+            zoom = S.H < 1000 ? clamp(S.W / 800, 1, 1.25) : 1;
             back = A.picture([0, 0, S.W, S.H], S.k, function (p, c) { room(p, c); });
+            paintRings();
+            lift();
         }
+        // The press stands a little higher than the stone on a low screen, so that we see the whole bucket
+        function lift() { if (part !== 'turn' && S.H < 1000) cy = 560; }
         // Inside the old mill: thick walls, beams, one window, one lamp
         function room(p, c) {
-            const wall = c.createRadialGradient(cx, cy - 260, 60, cx, cy - 100, Math.max(S.W, S.H) * 0.7), floor = cy - 90;
+            const wall = c.createRadialGradient(cx, cy - 260, 60, cx, cy - 100, Math.max(S.W, S.H) * 0.7), floor = cy - RX * FLAT * zoom - 10;
             wall.addColorStop(0, '#f0cb92'); wall.addColorStop(0.5, '#cf9a62'); wall.addColorStop(1, '#7a4a38');
             c.fillStyle = wall; c.fillRect(0, 0, S.W, S.H);
             const next = A.dice(12);
@@ -354,46 +362,169 @@
             p.way([[shelf - 74, floor - 120], [shelf + 74, floor - 120]], INK, 14); p.way([[shelf - 74, floor - 120], [shelf + 74, floor - 120]], '#8a5c3e', 9);
             ['jbala', 'fes', 'rif'].forEach(function (name, i) { p.at(shelf - 48 + i * 48, floor - 126, 0, 0.36, function () { A.jar(c, name, {}); }); });
         }
-        /* ----- The stone and the mule ----- */
-        const RX = 236, FLAT = 0.42, BASIN = 158;
-        function stone(ctx, p, a, roll) {
-            const R = 74, x = cx + Math.cos(a) * 88, y = cy + Math.sin(a) * 88 * FLAT - R + 8, nx = Math.cos(a), ny = Math.sin(a) * FLAT, w = Math.max(10, Math.abs(Math.sin(a)) * R);
-            for (let i = -5; i <= 5; i++) p.oval(x + nx * i * 4.6, y + ny * i * 4.6, w + 2.2, R + 2.2, INK);
-            for (let i = -5; i <= 5; i++) p.oval(x + nx * i * 4.6, y + ny * i * 4.6, w, R, '#9a929c');
-            // The face we can see
-            const s = Math.sin(a) >= 0 ? 1 : -1, fx = x + nx * s * 23, fy = y + ny * s * 23;
-            p.oval(fx, fy, w, R, '#cfc8cc', 2.4); p.oval(fx, fy, w * 0.78, R * 0.78, '#bdb5bb');
-            for (let i = 0; i < 6; i++) { const t = roll + i * TAU / 6; p.way([[fx + Math.cos(t) * w * 0.3, fy + Math.sin(t) * R * 0.3], [fx + Math.cos(t) * w * 0.7, fy + Math.sin(t) * R * 0.7]], '#8f8690', 4); }
-            p.oval(fx, fy, w * 0.2, R * 0.2, '#6b442f', 2);
+        /* ----- The stone. Its edge is carved: turn after turn it prints a star of zellige in the paste. It sings like a music box, and at each turn someone jumps on, as on a merry-go-round ----- */
+        const RX = 306, BASIN = 236, STONE = 98, ROAD = 134, PALE = '#f8efd2';
+        const COLORS = { ouezzane: ['#e8c04a', '#c8452f'], meknes: ['#5fb87a', '#e0a52d'], fes: ['#4f8fe0', '#1f4f9a'], taounate: ['#e07a3a', '#7a2f2a'], guercif: ['#e0a52d', '#8d5bb0'], benimellal: ['#d85a4a', '#2f7f9a'], chefchaouen: ['#6fb8f0', '#2f6fc0'], tinghir: ['#5fb06a', '#c8752f'], taroudant: ['#e89a3a', '#b03a2a'], marrakech: ['#e5604a', '#8a2030'], sraghna: ['#a9b83e', '#a8542a'], laattaouia: ['#b07ad8', '#e8893a'], chiadma: ['#4fb8c8', '#e8893a'] }[S.place.id] || ['#e8c04a', '#c8452f'];
+        const olives = [], riders = [{ who: 'hen' }, { who: 'cat' }, { who: 'friend' }];
+        let FLAT = 0.46, zoom = 1, rings = [], lap = 0, origin = mule.a, low = mule.a, high = mule.a, note = 0, roll = 0, shine = 0, tune = 0, cheer = false;
+        (function () { const next = A.dice(8); for (let i = 0; i < 84; i++) { const f = 0.24 + 0.68 * Math.sqrt(next()), life = next(); olives.push({ a: next() * TAU, f: f, turn: i, kind: ['black', 'turning', 'black', 'green'][i % 4], life: 1 + Math.floor(life * (TURNS - 1)), hop: 0, vy: 0, near: false }); } }());
+        // The six rings of the star, from the edge to the middle, painted once. r: half of its width
+        function paintRings() {
+            const r = BASIN - 14, dark = '#4a2c3a', turn = function (p, count, shift, draw) { for (let i = 0; i < count; i++) p.at(0, 0, (i + shift) * TAU / count, 1, function () { draw(i); }); };
+            const petal = function (a, b, w) { return 'M0 ' + -a * r + 'Q' + w * r + ' ' + -(a + b) / 2 * r + ' 0 ' + -b * r + 'Q' + -w * r + ' ' + -(a + b) / 2 * r + ' 0 ' + -a * r + 'z'; };
+            const line = function (c, at, color, width) { c.strokeStyle = color; c.lineWidth = width; c.beginPath(); c.arc(0, 0, at * r, 0, TAU); c.stroke(); };
+            const draws = [
+                function (p, c) { turn(p, 32, 0, function (i) { p.both('M' + -0.085 * r + ' ' + -0.875 * r + 'L0 ' + -0.985 * r + 'L' + 0.085 * r + ' ' + -0.875 * r + 'z', i % 2 ? COLORS[0] : COLORS[1], 2); }); line(c, 0.865, PALE, 5); },
+                function (p, c) { turn(p, 16, 0, function () { p.both('M0 ' + -0.85 * r + 'L' + 0.075 * r + ' ' + -0.77 * r + 'L0 ' + -0.69 * r + 'L' + -0.075 * r + ' ' + -0.77 * r + 'z', PALE, 2.4); p.dot(0, -0.77 * r, 0.026 * r, COLORS[1]); }); turn(p, 16, 0.5, function () { p.dot(0, -0.77 * r, 0.034 * r, COLORS[0], 2); }); line(c, 0.675, COLORS[0], 5); },
+                function (p) { turn(p, 16, 0.5, function () { p.both(petal(0.45, 0.66, 0.1), COLORS[1], 2.2); }); turn(p, 16, 0, function () { p.both(petal(0.43, 0.66, 0.1), COLORS[0], 2.2); p.fill(petal(0.49, 0.61, 0.045), PALE); }); },
+                function (p) { [0, 0.5].forEach(function (shift) { const list = []; for (let i = 0; i < 4; i++) { const a = (i + shift) * TAU / 4; list.push([Math.cos(a) * 0.455 * r, Math.sin(a) * 0.455 * r]); } p.way(list, dark, 13, true, shift ? null : 'rgba(74,44,58,.5)'); p.way(list, PALE, 8, true); }); },
+                function (p) { turn(p, 8, 0.5, function () { p.both(petal(0.1, 0.31, 0.13), COLORS[0], 2.4); p.fill(petal(0.17, 0.27, 0.05), PALE); }); turn(p, 8, 0, function () { p.dot(0, -0.27 * r, 0.026 * r, COLORS[1], 2); }); },
+                function (p, c) { window.RamadanGameArt.star(c, 0, 0, 0.17 * r, dark); window.RamadanGameArt.star(c, 0, 0, 0.15 * r, PALE); p.dot(0, 0, 0.075 * r, COLORS[1], 2); }
+            ];
+            // With fewer turns, the first and the last ones print two rings
+            rings = (TURNS < 6 ? [[0, 1], [2], [3], [4, 5]] : [[0], [1], [2], [3], [4], [5]]).map(function (group) { return A.picture([-r - 4, -r - 4, r * 2 + 8, r * 2 + 8], S.k, function (p, c) { group.forEach(function (i) { draws[i](p, c); }); }); });
         }
+        const spot = function (a, r) { return [cx + Math.cos(a) * r, cy + Math.sin(a) * r * FLAT]; };
+        // The scene is drawn larger on a wide screen: from its own measures to those of the world
+        const world = function (at) { return [cx + (at[0] - cx) * zoom, cy + (at[1] - cy) * zoom]; };
+        const juice = { black: '#6a3458', turning: '#9a5668', green: '#a9c03e' };
+        // The stone has moved by step (in radians)
+        function rolled(step, dt) {
+            const way = step < 0 ? -1 : 1;
+            roll += step * ROAD / STONE;
+            low = Math.min(low, mule.a); high = Math.max(high, mule.a);
+            // Olives under it: some jump away, the others burst
+            olives.forEach(function (o) {
+                if (o.hop || o.vy) { o.vy -= 900 * dt; o.hop = Math.max(0, o.hop + o.vy * dt); if (!o.hop) o.vy = 0; }
+                const gap = Math.atan2(Math.sin(o.a - mule.a), Math.cos(o.a - mule.a)), near = Math.abs(gap) < 0.22;
+                if (near && !o.near && Math.abs(step) > 0.002) {
+                    o.life--;
+                    const at = world(spot(o.a, o.f * BASIN));
+                    if (o.life > 0) { o.vy = S.rnd(120, 230); o.a += way * S.rnd(0.02, 0.3); }
+                    else for (let i = 0; i < 3; i++) S.bit({ x: at[0], y: at[1], vx: S.rnd(-120, 120), vy: S.rnd(-230, -90), g: 900, life: 0.5, draw: function (c) { c.fillStyle = juice[o.kind]; c.beginPath(); c.ellipse(0, 0, 4.5, 3.4, 0, 0, TAU); c.fill(); } });
+                    S.hear(o.life > 0 ? 'patter' : 'crunch');
+                }
+                o.near = near;
+            });
+            for (let i = olives.length - 1; i >= 0; i--) if (olives[i].life <= 0) olives.splice(i, 1);
+            // The music box: twelve notes for one turn
+            const beat1 = Math.floor((mule.a - origin) / TAU * 12);
+            if (beat1 !== note) {
+                note = beat1;
+                S.hear('crank', [tune++, lap]);
+                if (note % 3 === 0 && Math.abs(mule.speed) > 1.2) { const at = world(spot(mule.a, RX)), color = [COLORS[0], PALE, '#ffd34a'][Math.abs(note / 3) % 3]; S.bit({ x: at[0] + S.rnd(-20, 20), y: at[1] - 150, vx: S.rnd(-30, 30), vy: -110, g: -20, drag: 0.6, life: 1.3, turn: S.rnd(-0.3, 0.3), draw: function (c) { const q = A.pen(c); q.way([[6, 0], [6, -26], [18, -20]], INK, 7.5); q.way([[6, 0], [6, -26], [18, -20]], color, 4); q.oval(0, 1, 8, 6, color, 2.4, -0.4); } }); }
+            }
+            done = lap + Math.min(1, (high - low) / TAU);
+            if (high - low < TAU) return;
+            // One turn more: a ring of the star is finished
+            lap++;
+            low = high = mule.a;
+            if (lap >= TURNS) return;
+            S.hear('right', lap * 2);
+            const next = riders.find(function (one) { return one.since === undefined; });
+            if (next) { next.since = S.time; S.hear('boing'); }
+            S.stars(cx, cy - 40, 10, COLORS[0]);
+        }
+        // A wheel that stands on its edge. Seen from the front it is round, seen from the side we see its carved edge
+        function stone(ctx, p, a) {
+            const at = spot(a, ROAD), y = at[1] - STONE + 10, x = at[0], nx = Math.cos(a), ny = Math.sin(a) * FLAT, w = Math.max(9, Math.abs(Math.sin(a)) * STONE), half = 31, s = Math.sin(a) >= 0 ? 1 : -1;
+            p.oval(x, at[1] + 6, w * 0.9 + half * Math.abs(nx), 16, 'rgba(30,10,25,.35)');
+            for (let i = -8; i <= 8; i++) p.oval(x + nx * i * half / 8, y + ny * i * half / 8, w + 2.4, STONE + 2.4, INK);
+            for (let i = -8; i <= 8; i++) p.oval(x + nx * i * half / 8, y + ny * i * half / 8, w, STONE, '#a59ca6');
+            // The carving on the edge
+            const fx = x + nx * s * half, fy = y + ny * s * half, bx = x - nx * s * half, by = y - ny * s * half, out = nx * s > 0 ? -1 : 1;
+            if (Math.abs(nx) > 0.2) for (let i = 0; i < 16; i++) {
+                const t = roll + i * TAU / 16, c = Math.cos(t) * -out, h = Math.sin(t) * STONE;
+                if (c < 0.05) continue;
+                const reach = -out * -1 * Math.cos(t) * w; ctx.globalAlpha = Math.min(1, c * 2) * Math.min(1, (Math.abs(nx) - 0.2) * 3);
+                p.way([[bx + reach, by + h], [fx + reach, fy + h]], i % 2 ? COLORS[1] : COLORS[0], 8); ctx.globalAlpha = 1;
+            }
+            // The face, with its star that rolls
+            p.oval(fx, fy, w, STONE, '#d6cfd4', 2.6); p.oval(fx, fy, w * 0.84, STONE * 0.84, '#c2bac1');
+            ctx.save(); ctx.translate(fx, fy); ctx.scale(w / STONE, 1); ctx.rotate(roll * s);
+            window.RamadanGameArt.star(ctx, 0, 0, STONE * 0.72, '#8f8690'); window.RamadanGameArt.star(ctx, 0, 0, STONE * 0.62, COLORS[0]); p.dot(0, 0, STONE * 0.36, PALE, 2);
+            for (let i = 0; i < 8; i++) p.at(0, 0, i * TAU / 8, 1, function () { p.dot(0, -STONE * 0.74, 5, COLORS[1]); });
+            ctx.restore();
+            p.oval(fx, fy, Math.max(5, w * 0.17), STONE * 0.17, '#6b442f', 2.4);
+        }
+        // Someone jumps on: from the side of the picture to the seat
+        const arrive = function (one, x, y) { const t = clamp((S.time - one.since) / 0.7, 0, 1), soft = t * (2 - t), sx = cx + (one.who === 'cat' ? 1 : -1) * Math.min(S.W * 0.5, 480), sy = cy + 120; return [sx + (x - sx) * soft, sy + (y - sy) * soft - Math.sin(t * Math.PI) * 190, t]; };
         function drawTurn(ctx, p) {
-            const a = mule.a, mx = cx + Math.cos(a) * RX, my = cy + Math.sin(a) * RX * FLAT + 26, behind = Math.sin(a) < 0, paste = clamp(done / TURNS, 0, 1);
-            const animal = function () {
-                const way = -Math.sin(a) * (mule.speed < -0.05 ? -1 : 1), flat = way >= 0 ? Math.max(0.42, Math.abs(way)) : -Math.max(0.42, Math.abs(way));
-                // The child walks next to the mule
-                const back1 = a - 0.62 * (mule.speed < -0.05 ? -1 : 1), kx = cx + Math.cos(back1) * (RX + 22), ky = cy + Math.sin(back1) * (RX + 22) * FLAT + 34;
-                const child = function () { S.person(ctx, kx, ky, 0.98, { step: mule.step * 0.8, mood: mule.dizzy > 0 ? 'wow' : Math.abs(mule.speed) > 0.3 ? 'happy' : 'calm', eyes: [way, 0], arms: [{ to: [way * 34 - 12, -76], turn: 1.4 }, { to: [way * 34 + 12, -80], turn: 1.4 }] }); };
-                const beast = function () { ctx.save(); ctx.translate(mx, my); ctx.scale(flat * 1.02, 1.02); ctx.fillStyle = 'rgba(40,15,30,.25)'; ctx.beginPath(); ctx.ellipse(0, 2, 74, 10, 0, 0, TAU); ctx.fill(); A.donkey(ctx, { step: mule.step, mule: true, time: S.time, mood: mule.dizzy > 0 ? 'shy' : 'calm', blink: S.blinks(6) }); ctx.restore(); };
-                if (ky < my) { child(); beast(); } else { beast(); child(); }
-                if (mule.dizzy > 0) for (let i = 0; i < 4; i++) { const t = S.time * 5 + i * TAU / 4; window.RamadanGameArt.star(ctx, mx + (flat > 0 ? 70 : -70) + Math.cos(t) * 40, my - 176 + Math.sin(t) * 12, 9, '#ffd34a'); }
+            const a = mule.a, moving = Math.abs(mule.speed), dir = mule.speed < -0.05 ? -1 : 1, paste = clamp(done / TURNS, 0, 1), jig = Math.abs(Math.sin((a - origin) * 6)) * Math.min(1, moving);
+            const end1 = spot(a, RX), end2 = spot(a + Math.PI, RX - 24), HIGH = 88;
+            const facing = function (angle) { const way = -Math.sin(angle) * dir; return way >= 0 ? Math.max(0.42, way) : Math.min(-0.42, way); };
+            const mulePart = function () {
+                const flat = facing(a), friend = riders[2];
+                ctx.save(); ctx.translate(end1[0], end1[1] + 26); ctx.scale(flat, 1);
+                p.oval(0, 2, 74, 10, 'rgba(40,15,30,.25)');
+                if (friend.since !== undefined) {
+                    // The friend rides on the back of the mule
+                    const at = arrive(friend, end1[0], end1[1] - 74), px = (at[0] - end1[0]) / flat, py = at[1] - end1[1] - 26;
+                    if (at[2] >= 1) A.donkey(ctx, { step: mule.step, mule: true, time: S.time, mood: mule.dizzy > 0 ? 'shy' : 'happy', blink: S.blinks(6) });
+                    ctx.save(); ctx.translate(px - 8, py + 26 - jig * 5); ctx.scale(Math.max(0.86, Math.abs(flat)) / Math.abs(flat), 1); S.people.figure(ctx, { place: S.place.town, who: S.game.who === 'girl' ? 'boy' : 'girl', look: 2, glow: 1, seated: true, mood: mule.dizzy > 0 ? 'wow' : 'happy', eyes: [0.6, 0], blink: S.blinks(2), up: moving > 1.5 ? 0.45 + 0.25 * Math.sin(S.time * 9) : 0, step: 0 }); ctx.restore();
+                    if (at[2] < 1) A.donkey(ctx, { step: mule.step, mule: true, time: S.time, mood: 'happy', blink: false });
+                } else A.donkey(ctx, { step: mule.step, mule: true, time: S.time, mood: mule.dizzy > 0 ? 'shy' : moving > 1.2 ? 'happy' : 'calm', blink: S.blinks(6) });
+                ctx.restore();
+                if (mule.dizzy > 0) for (let i = 0; i < 4; i++) { const t = S.time * 5 + i * TAU / 4; window.RamadanGameArt.star(ctx, end1[0] + (flat > 0 ? 70 : -70) + Math.cos(t) * 40, end1[1] - 150 + Math.sin(t) * 12, 9, '#ffd34a'); }
             };
-            const beam = function () { p.limb([[cx, cy - 118], [cx + Math.cos(a) * RX * 0.92, cy - 92 + Math.sin(a) * RX * FLAT]], '#8a5c3e', 11); };
-            if (behind) { beam(); animal(); }
-            p.oval(cx, cy + 30, BASIN + 12, (BASIN + 12) * FLAT, 'rgba(40,15,30,.3)');
+            // The child pushes the other end of the beam
+            const childPart = function () { const way = facing(a + Math.PI), lean = Math.sign(way); S.person(ctx, end2[0] - lean * 24, end2[1] + 32, 1, { step: mule.step * 0.8, mood: mule.dizzy > 0 ? 'wow' : moving > 0.3 ? 'happy' : 'calm', eyes: [lean * 0.8, 0], arms: [{ to: [lean * 30 - 9, -80], turn: 1.4 }, { to: [lean * 30 + 9, -84], turn: 1.4 }] }); };
+            const tall = function (r, down) { return HIGH - r / RX * down; }, beam = function (r0, r1, angle, down) { const u = spot(angle, r0), v = spot(angle, r1); p.limb([[u[0], u[1] - tall(r0, down)], [v[0], v[1] - tall(r1, down)]], '#8a5c3e', 13); };
+            const back1 = Math.sin(a) < 0;
+            if (back1) mulePart(); else childPart();
             // The basin
-            p.oval(cx, cy + 26, BASIN + 8, (BASIN + 8) * FLAT, '#8f8078', 3.4); ctx.fillStyle = '#8f8078'; ctx.fillRect(cx - BASIN - 8, cy - 4, (BASIN + 8) * 2, 30); p.way([[cx - BASIN - 8, cy - 2], [cx - BASIN - 8, cy + 26]], INK, 3.4); p.way([[cx + BASIN + 8, cy - 2], [cx + BASIN + 8, cy + 26]], INK, 3.4);
-            p.oval(cx, cy - 4, BASIN + 8, (BASIN + 8) * FLAT, '#c2b4a8', 3.4);
-            p.oval(cx, cy, BASIN - 10, (BASIN - 10) * FLAT, mix('#5a4a3a', '#6f4a58', paste), 2.4);
-            const next = A.dice(8), count = Math.round(70 * (1 - paste));
-            for (let i = 0; i < 26; i++) { const t = next() * TAU, f = Math.sqrt(next()) * 0.86; ctx.globalAlpha = paste * 0.9; p.oval(cx + Math.cos(t) * f * BASIN, cy + Math.sin(t) * f * BASIN * FLAT, 24, 7, i % 3 ? '#8a5f6a' : '#a87f6a', 0, t); } ctx.globalAlpha = 1;
-            for (let i = 0; i < count; i++) { const t = next() * TAU, f = Math.sqrt(next()) * 0.84; ctx.save(); ctx.translate(cx + Math.cos(t) * f * BASIN, cy + Math.sin(t) * f * BASIN * FLAT); ctx.rotate(i); ctx.scale(0.85, 0.85); S.olives[['black', 'turning', 'black', 'green'][i % 4]].put(ctx, 0, 0); ctx.restore(); }
-            const front = Math.sin(a) >= 0, post = function () { p.limb([[cx, cy + 4], [cx, cy - 150]], '#7a4f36', 22); p.oval(cx, cy - 150, 13, 6, '#a8764a', 2.4); };
-            if (!front) stone(ctx, p, a, mule.step * 0.35);
-            post();
-            if (front) stone(ctx, p, a, mule.step * 0.35);
-            if (!behind) { beam(); animal(); }
-            // Show the gesture until the mule walks
-            if (spun < 0.7) { const t = S.time * 2.6; ctx.globalAlpha = 0.95; [0, Math.PI].forEach(function (shift) { const list = []; for (let i = 0; i <= 14; i++) { const q = t + shift + i * 0.13; list.push([cx + Math.cos(q) * 200, cy - 40 + Math.sin(q) * 150]); } p.way(list, INK, 15); p.way(list, '#ffd34a', 9); const tipA = t + shift + 1.95, x = cx + Math.cos(tipA) * 200, y = cy - 40 + Math.sin(tipA) * 150; p.at(x, y, tipA + Math.PI / 2, 1, function () { p.both('M-16 -20L20 0L-16 20z', '#ffd34a', 3); }); }); ctx.globalAlpha = 1; A.finger(ctx, cx + Math.cos(t + 2.2) * 200, cy - 40 + Math.sin(t + 2.2) * 150, 1.3, true); }
+            const wide = BASIN + 14;
+            p.oval(cx, cy + 40, wide + 8, (wide + 8) * FLAT, 'rgba(40,15,30,.3)');
+            p.oval(cx, cy + 34, wide, wide * FLAT, '#8f8078', 3.4); ctx.fillStyle = '#8f8078'; ctx.fillRect(cx - wide, cy - 4, wide * 2, 38); p.way([[cx - wide, cy - 2], [cx - wide, cy + 34]], INK, 3.4); p.way([[cx + wide, cy - 2], [cx + wide, cy + 34]], INK, 3.4);
+            p.oval(cx, cy - 4, wide, wide * FLAT, '#cbbdb0', 3.4);
+            p.oval(cx, cy, BASIN - 8, (BASIN - 8) * FLAT, mix('#6a5844', '#6f4a58', Math.min(1, paste * 1.6)), 2.6);
+            // The star that comes out behind the stone
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.scale(1, FLAT);
+            rings.forEach(function (ring, i) {
+                if (i > lap || (i === lap && high - low < 0.02)) return;
+                ctx.save();
+                if (i === lap) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, BASIN, low, Math.min(high, low + TAU)); ctx.closePath(); ctx.clip(); }
+                ring.put(ctx, 0, 0);
+                ctx.restore();
+            });
+            ctx.restore();
+            olives.forEach(function (o) { const at = spot(o.a, o.f * BASIN * 0.93); ctx.save(); ctx.translate(at[0], at[1] - o.hop); ctx.rotate(o.turn + o.hop * 0.05); ctx.scale(0.92, 0.92); S.olives[o.kind].put(ctx, 0, 0); ctx.restore(); });
+            // What stands in the middle, from the back to the front
+            const cat = riders[1], hen = riders[0], parts = [
+                [Math.sin(a) * ROAD, function () { stone(ctx, p, a); }],
+                [Math.sin(a) * 60, function () { beam(0, ROAD - 26, a, 6); }],
+                [Math.sin(a) * 215, function () { beam(ROAD + 34, RX - 26, a, 6); }],
+                [-Math.sin(a) * 150, function () { beam(0, RX - 38, a + Math.PI, 36); if (cat.since !== undefined) { const seat = spot(a + Math.PI, 128), at = arrive(cat, seat[0], seat[1] - tall(128, 36) - 5 - jig * 4); p.at(at[0], at[1], at[2] < 1 ? (1 - at[2]) * -6 : 0, 0.92 * facing(a + Math.PI), function () { ctx.scale(1, 1 / Math.max(0.42, Math.abs(facing(a + Math.PI)))); S.people.cat(ctx, 0.4, 1); }); } }],
+                [0, function () {
+                    p.oval(cx, cy + 6, 30, 13, '#5a3a2a', 2.6);
+                    p.limb([[cx, cy + 4], [cx, cy - 214]], '#7a4f36', 25); p.way([[cx - 5, cy], [cx - 5, cy - 205]], '#a8764a', 4);
+                    p.oval(cx, cy - 214, 19, 8, '#a8764a', 2.6);
+                    if (hen.since !== undefined) { const at = arrive(hen, cx, cy - 214 - jig * 7); p.at(at[0], at[1], 0, 1.15 * (Math.cos(a) * dir > 0 ? 1 : -1), function () { A.hen(ctx, S.time * 3, '#d8743a', moving > 1.6 && jig > 0.7); }); }
+                }]
+            ];
+            parts.sort(function (u, v) { return u[0] - v[0]; }).forEach(function (one) { one[1](); });
+            if (back1) childPart(); else mulePart();
+            // At the end the star leaves the stone table, stands up in front of us and flies away
+            if (shine) {
+                const t = clamp(shine * 1.5, 0, 1), up = t * t * (3 - 2 * t), gone = clamp((shine - 0.82) / 0.18, 0, 1), y = cy - up * Math.min(300, cy * 0.52) / zoom;
+                ctx.save();
+                ctx.globalAlpha = 1 - gone;
+                const halo = ctx.createRadialGradient(cx, y, 40, cx, y, 380);
+                halo.addColorStop(0, 'rgba(255,236,150,' + 0.85 * up + ')'); halo.addColorStop(1, 'rgba(255,236,150,0)');
+                ctx.fillStyle = halo; ctx.fillRect(cx - 380, y - 380, 760, 760);
+                for (let i = 0; i < 16; i++) p.at(cx, y, i * TAU / 16 + S.time * 0.5, 1, function () { p.way([[-13, -236 * up], [0, -236 * up - 90 * up], [13, -236 * up]], null, 0, true, i % 2 ? 'rgba(255,211,74,.75)' : 'rgba(255,255,255,.65)'); });
+                ctx.translate(cx, y);
+                const big = (zoom > 1 ? 1 : 1 + 0.16 * up) * (1 + gone * 0.5);
+                ctx.scale(big, big * (FLAT + (1 - FLAT) * up));
+                ctx.rotate(up * 1.6 + S.time * 0.25);
+                p.dot(0, 0, BASIN - 8, '#6f4a58', 4);
+                rings.forEach(function (ring) { ring.put(ctx, 0, 0); });
+                ctx.restore();
+            }
+            // Show the gesture until the stone rolls
+            if (done < 0.22 && !shine) { const t = S.time * 2.2, list = []; for (let i = 0; i <= 18; i++) { const at = spot(t + i * 0.1, 268); list.push([at[0], at[1] - 26]); } p.way(list, INK, 15); p.way(list, '#ffd34a', 9); const tip = spot(t + 1.95, 268); A.finger(ctx, tip[0], tip[1] - 26, 1.5, true); }
         }
         /* ----- The mats and the press ----- */
         const TALL = 34, WIDE = 104, base = function () { return cy + 150; }, top = function () { return base() - mats.length * TALL; }, plate = function () { return part === 'press' ? base() - MATS * TALL + lower * 62 - 14 : cy - 330; };
@@ -464,22 +595,32 @@
             S.hear('trickle');
             for (let i = 0; i < 10; i++) S.bit({ x: cx + rnd(-WIDE, WIDE), y: base() - rnd(10, 120), vx: rnd(-120, 120), vy: rnd(-160, 0), g: 1200, life: 0.7, draw: function (c) { c.fillStyle = '#ffd32c'; c.beginPath(); c.ellipse(0, 0, 4, 7, 0, 0, TAU); c.fill(); } });
         }
-        function next(name) { part = name; pause = 0.5; S.tell('part', name); }
+        function next(name) { part = name; pause = 0.5; lift(); S.tell('part', name); }
         function update(dt) {
             pause = Math.max(0, pause - dt);
             if (part === 'turn') {
-                const wanted = keys.turn ? 2.3 : clamp(hand.spin, -2.7, 2.7), slow = mule.dizzy > 0 ? 0 : wanted;
-                hand.spin *= Math.exp(-dt * (hand.on ? 2.6 : 3.4));
+                // At the end the star shines, then we go to the press
+                if (shine) {
+                    shine = Math.min(1, shine + dt / 2.6);
+                    mule.speed *= Math.exp(-dt * 4);
+                    S.hear('rumble', 0);
+                    if (shine > 0.5 && !cheer) { cheer = true; S.hear('gold'); S.text(cx, cy + 120, S.words.bravo, '#ffd34a', 52); S.stars(cx, cy - 280, 18, '#ffffff'); }
+                    if (shine >= 1) { next('stack'); pause = 0.7; }
+                    return;
+                }
+                // The beam comes under the finger: a little faster when the finger is in front, slower when it is behind
+                const ahead = hand.on ? Math.atan(Math.tan(hand.last - mule.a)) * (hand.spin < 0 ? -1 : 1) : 0;
+                const wanted = keys.turn ? 2.1 : clamp(hand.spin * (1 + 0.5 * clamp(ahead, -0.9, 0.9)), -2.3, 2.3), slow = mule.dizzy > 0 ? 0 : wanted, before = mule.a;
+                hand.spin *= Math.exp(-dt * (hand.on ? 2.6 : 2));
                 mule.speed += (slow - mule.speed) * Math.min(1, dt * 3.4);
                 mule.a += mule.speed * dt;
-                mule.step += mule.speed * dt * 4.4;
+                mule.step += mule.speed * dt * 5;
                 mule.dizzy = Math.max(0, mule.dizzy - dt);
                 hand.fast = Math.abs(hand.spin) > 11 ? hand.fast + dt : Math.max(0, hand.fast - dt * 2);
-                if (hand.fast > 1.1 && !mule.dizzy) { mule.dizzy = 1.5; hand.fast = 0; hand.spin = 0; S.hear('heehaw'); S.tell('dizzy'); S.text(cx, cy - 230, S.words.dizzy, '#ffffff', 42); }
-                const turn = Math.abs(mule.speed) * dt / TAU;
-                done += turn; spun += turn;
-                S.hear('rumble', clamp(Math.abs(mule.speed) / 2.6, 0, 1));
-                if (done >= TURNS && !end) { S.hear('rumble', 0); S.hear('party'); S.text(cx, cy - 220, S.words.bravo, '#ffd34a', 52); S.stars(cx, cy - 60, 14); hand.spin = 0; next('stack'); pause = 1.1; }
+                if (hand.fast > 1.1 && !mule.dizzy) { mule.dizzy = 1.5; hand.fast = 0; hand.spin = 0; S.hear('heehaw'); S.tell('dizzy'); S.text(cx, cy - 290, S.words.dizzy, '#ffffff', 42); }
+                rolled(mule.a - before, dt);
+                S.hear('rumble', clamp(Math.abs(mule.speed) / 2.6, 0, 1) * 0.6);
+                if (done >= TURNS) { shine = 0.001; olives.length = 0; S.hear('rumble', 0); S.hear('party'); S.stars(cx, cy, 22, COLORS[0]); S.stars(cx, cy - 100, 16); hand.spin = 0; }
             } else if (part === 'stack') {
                 const tempo = Math.max(0.9, 1.5 + mats.length * (S.game.easy ? 0.1 : 0.24) - misses * 0.12);
                 if (!pause) swing = Math.sin(S.time * tempo) * 150;
@@ -512,14 +653,15 @@
             }
         }
         let from = null, wait = 0;
+        const angle = function (x, y) { return Math.atan2((y - cy + 50) / 0.62, x - cx); };
         return {
             wide: 690, layout: layout, update: update,
-            draw: function (ctx) { const p = A.pen(ctx); back.put(ctx, 0, 0); if (part === 'turn') drawTurn(ctx, p); else drawPress(ctx, p); },
-            down: function (x, y) { hand.on = true; hand.last = Math.atan2(y - cy + 30, x - cx); from = y; if (part === 'stack') drop(); if (part === 'press') press(); },
+            draw: function (ctx) { const p = A.pen(ctx); back.put(ctx, 0, 0); if (part === 'turn') { ctx.save(); ctx.translate(cx, cy); ctx.scale(zoom, zoom); ctx.translate(-cx, -cy); drawTurn(ctx, p); ctx.restore(); } else drawPress(ctx, p); },
+            down: function (x, y) { hand.on = true; hand.last = angle(x, y); from = y; if (part === 'stack') drop(); if (part === 'press') press(); },
             move: function (x, y) {
                 if (part === 'press' && from !== null && y - from > 60) { press(); from = y; }
-                if (part !== 'turn' || !hand.on || Math.hypot(x - cx, y - cy + 30) < 26) return;
-                const a = Math.atan2(y - cy + 30, x - cx), step = Math.atan2(Math.sin(a - hand.last), Math.cos(a - hand.last));
+                if (part !== 'turn' || !hand.on || Math.hypot(x - cx, y - cy + 50) < 26) return;
+                const a = angle(x, y), step = Math.atan2(Math.sin(a - hand.last), Math.cos(a - hand.last));
                 hand.last = a;
                 hand.spin = clamp(hand.spin + step * 2.9, -16, 16);
             },
@@ -666,7 +808,7 @@
             p.oval(b[0], b[1] + 8, 66, 25, '#23508a', 3); p.oval(b[0], b[1] + 4, 56, 19, '#f8f6ee', 2); p.oval(b[0], b[1] + 5, 45, 13, '#e8b81c'); p.oval(b[0] - 12, b[1] + 1, 15, 4, '#fff0a8');
             const o = [cx - w * 0.02, y + 50]; p.oval(o[0], o[1] + 6, 36, 14, '#c8452f', 2.6); for (let i = 0; i < 12; i++) { ctx.save(); ctx.translate(o[0] - 20 + i % 5 * 10, o[1] - 2 + Math.floor(i / 5) * 5); ctx.rotate(i); ctx.scale(0.7, 0.7); S.olives[['black', 'green', 'turning'][i % 3]].put(ctx, 0, 0); ctx.restore(); }
             // Teapot
-            p.at(cx + w * 0.33, y + 96, 0, 1, function () { p.limb([[-26, -28], [-48, -36, -52, -58]], '#d5dbe4', 8); p.limb([[28, -44], [52, -40, 32, -12]], '#d5dbe4', 6); p.both('M-28 0Q-40 -34 -14 -50H14Q40 -34 28 0Q0 8 -28 0z', '#d5dbe4'); p.both('M-14 -50Q0 -72 14 -50z', '#d5dbe4'); p.dot(0, -66, 5, '#e0a02d', 2); p.line('M-28 -22Q0 -12 28 -22', '#9aa4b4', 3); });
+            p.at(cx + w * 0.33, y + 96, 0, 1, function () { A.teapot(ctx, 0); });
             // Round bread
             p.oval(bread.home[0], bread.home[1] + 12, 72, 30, '#a8642c', 3); p.oval(bread.home[0], bread.home[1] + 4, 72, 30, '#e0a45a', 3); p.oval(bread.home[0], bread.home[1], 54, 20, '#edc07c'); [-24, 0, 24].forEach(function (d) { p.oval(bread.home[0] + d, bread.home[1] - 2, 5, 2.4, '#b5763f'); });
             if (!end) {

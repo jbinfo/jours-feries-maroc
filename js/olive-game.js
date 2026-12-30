@@ -90,7 +90,7 @@
     function tune(level) { if (music) music.set({ on: !store.mute && store.music !== false && page.classList.contains('ag-open'), level: level || 1 }); }
     // The engine calls the sounds by name; nothing is heard when the player has switched them off
     const speaker = {}, LASTING = ['rumble', 'trickle_on'];
-    ['tac', 'patter', 'giggle', 'ouch', 'sneeze', 'tweet', 'flap', 'goat', 'meow', 'cluck', 'heehaw', 'munch', 'whoosh', 'boing', 'toss', 'tok', 'jump', 'hoof', 'splash', 'gift', 'gold', 'right', 'step', 'creak', 'push', 'drop', 'trickle', 'rumble', 'trickle_on', 'party', 'quiet'].forEach(function (name) {
+    ['tac', 'patter', 'giggle', 'ouch', 'sneeze', 'tweet', 'flap', 'goat', 'meow', 'cluck', 'heehaw', 'munch', 'whoosh', 'boing', 'toss', 'tok', 'jump', 'hoof', 'splash', 'gift', 'gold', 'right', 'step', 'creak', 'push', 'drop', 'trickle', 'rumble', 'trickle_on', 'party', 'caught', 'lid', 'hiss', 'sip', 'crank', 'crunch', 'quiet'].forEach(function (name) {
         speaker[name] = function (value) { if (!sounds || audio.state !== 'running') return; if (LASTING.indexOf(name) >= 0) sounds[name](store.mute ? 0 : value); else if (!store.mute || name === 'quiet') sounds[name](value); };
     });
     document.addEventListener('visibilitychange', function () {
@@ -210,19 +210,20 @@
         view.screen.focus({ preventScroll: true });
         canvas.addEventListener('contextmenu', function (event) { event.preventDefault(); });
         view.game = engine(canvas, { calm: calm, touch: touch, words: data.words, sound: speaker, on: happens });
-        const at = function (action) { return function (event) { const box = canvas.getBoundingClientRect(); action(event.clientX - box.left, event.clientY - box.top); }; };
-        let finger = null;
+        const at = function (action) { return function (event) { const box = canvas.getBoundingClientRect(); action(event.clientX - box.left, event.clientY - box.top, event.pointerId); }; };
+        // Several fingers at once: one child tickles the tree, another one holds the basket
+        const fingers = {};
         canvas.addEventListener('pointerdown', function (event) {
-            if (finger !== null || event.button > 0) return;
-            finger = event.pointerId;
+            if (event.button > 0) return;
+            fingers[event.pointerId] = true;
             startAudio();
-            if (canvas.setPointerCapture) canvas.setPointerCapture(finger);
+            if (canvas.setPointerCapture) canvas.setPointerCapture(event.pointerId);
             at(view.game.down)(event);
             event.preventDefault();
         });
-        // With a mouse, the cane follows without any click
-        canvas.addEventListener('pointermove', function (event) { if (event.pointerId === finger || (finger === null && event.pointerType === 'mouse')) at(view.game.move)(event); });
-        ['pointerup', 'pointercancel'].forEach(function (name) { canvas.addEventListener(name, function (event) { if (event.pointerId !== finger) return; finger = null; at(view.game.move)(event); view.game.up(); }); });
+        // With a mouse, the cane and the basket follow without any click
+        canvas.addEventListener('pointermove', function (event) { if (fingers[event.pointerId] || event.pointerType === 'mouse') at(view.game.move)(event); });
+        ['pointerup', 'pointercancel'].forEach(function (name) { canvas.addEventListener(name, function (event) { if (!fingers[event.pointerId]) return; delete fingers[event.pointerId]; at(view.game.move)(event); view.game.up(event.pointerId); }); });
     }
     let messageTimer = null;
     const said = {};
@@ -244,6 +245,7 @@
         if (!view || !run || !state) return;
         const step = run.mode === 'free' ? -1 : run.step;
         view.title.textContent = run.mode === 'family' ? nameOf(store.players[run.turn], run.turn) : townOf(run.place)[0];
+        view.title.classList.toggle('is-long', view.title.textContent.length > 13);
         view.title.append(el('small', { text: run.mode === 'free' ? ui.modes.free : ui.steps[state.step][0] }));
         view.steps.hidden = step < 0;
         view.steps.setAttribute('aria-label', fill(ui.step, { COUNT: step + 1, TOTAL: STEPS.length }));
@@ -260,7 +262,7 @@
 
     /* ---------- The harvest, step after step ---------- */
     // What the game says when something happens. The first message of a step stays until the player has understood
-    const EVENTS = { tree: ['nest', 'ouch', 'laugh', 'birds', 'goat', 'cat', 'chameleon', 'gold', 'sneeze', 'thanks'], toss: ['stones', 'shoe'], ride: ['friend', 'arrived'], mill: ['dizzy', 'miss'], jar: ['gold_out', 'spill', 'feast'] };
+    const EVENTS = { tree: ['nest', 'ouch', 'laugh', 'birds', 'goat', 'cat', 'chameleon', 'gold', 'sneeze', 'thanks', 'full', 'tea', 'served', 'over'], toss: ['stones', 'shoe'], ride: ['friend', 'arrived'], mill: ['dizzy', 'miss'], jar: ['gold_out', 'spill', 'feast'] };
     const FIRST = { tree: 'laugh', toss: 'toss', ride: 'friend' };
     function happens(name, value) {
         if (!view || !run || !view.game) return;
@@ -282,6 +284,8 @@
     function begin() {
         const step = run.mode === 'free' ? 'tree' : STEPS[run.step], one = player();
         run.over = false;
+        // Under the tree the basket is at the bottom of the screen: the messages go to the top
+        view.message.classList.toggle('is-high', step === 'tree');
         view.game.play(step, { place: run.place, who: one.who || 'boy', look: run.mode === 'family' ? run.turn : 0, kg: run.kg, liters: run.liters, free: run.mode === 'free', easy: run.mode === 'free' || !!(run.mode === 'family' ? one.small : store.little), seed: seed() });
         // The place is seen behind the card
         view.game.redraw();
@@ -341,7 +345,7 @@
         announce(step);
     }
     function finish() {
-        const id = art.places[run.place].id, before = store.jars[id], liters = Math.round(run.liters), stars = liters >= 15 ? 3 : liters >= 10 ? 2 : 1, all = missing(0) < 0;
+        const id = art.places[run.place].id, before = store.jars[id], liters = Math.round(run.liters), stars = liters >= 25 ? 3 : liters >= 15 ? 2 : 1, all = missing(0) < 0;
         store.jars[id] = { stars: Math.max(stars, before ? before.stars : 0), liters: Math.max(liters, before ? before.liters : 0) };
         save();
         track('game_end', { game: 'olive', mode: run.mode, place: id, stars: stars });

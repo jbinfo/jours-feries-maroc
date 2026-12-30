@@ -58,6 +58,7 @@
             S.bits = [];
             S.texts = [];
             ended = false;
+            main = null;
             step = null;
             S.people.clear();
             const next = window.OliveGameSteps[name](S);
@@ -120,11 +121,19 @@
 
         /* ---------- Finger, mouse, keyboard, and the robot of the tests ---------- */
         const at = function (x, y) { return [x / S.unit, y / S.unit]; };
-        let robot = null;
-        const pass = function (name) { return function (x, y) { if (!step || paused || robot || ended) return; const p = at(x, y); if (step[name]) step[name](p[0], p[1]); }; };
+        let robot = null, main = null;
+        // id: number of the finger. Only the tree is played with several fingers: one for the cane, one for the basket. Elsewhere the first finger counts
+        const down = function (x, y, id) {
+            if (!step || paused || robot || ended) return;
+            const p = at(x, y);
+            if (!step.fingers) { if (main !== null) return; main = id || 0; }
+            if (step.down) step.down(p[0], p[1], id || 0);
+        };
+        const move = function (x, y, id) { if (!step || paused || robot || ended || (!step.fingers && main !== null && main !== (id || 0))) return; const p = at(x, y); if (step.move) step.move(p[0], p[1], id || 0); };
+        const up = function (id) { if (!step || (!step.fingers && main !== (id || 0))) return; main = null; if (step.up && !robot) step.up(id || 0); };
         resize();
         return {
-            play: play, state: state, resize: resize, down: pass('down'), move: pass('move'), up: function () { if (step && step.up && !robot) step.up(); },
+            play: play, state: state, resize: resize, down: down, move: move, up: up,
             key: function (name, on) { if (step && !paused && !robot && !ended && step.key) step.key(name, on); },
             pause: function (on) { paused = on; last = 0; if (on) S.hear('quiet'); else if (step) S.hear('noisy'); },
             stop: function () { cancelAnimationFrame(frame); frame = 0; step = null; S.hear('quiet'); },
@@ -147,7 +156,13 @@
         const bunches = SPOTS.map(function (spot, i) { return { i: i, u: spot[0], up: spot[1], turn: 0, spin: 0, work: 0, rest: 0, sore: 0, list: [], picture: i % 4 }; });
         const falling = [], lying = [], heap = new Float32Array(64), actors = [];
         let cx = 450, half = 300, size = 1, ground = 800, total = 0, laugh = 0, laughing = 0, ouch = 0, sneeze = 0, tickle = 0, rested = 0, over = 0, kg = 0, back = null, trunk = null, leaves = [], kidSize = 1.25, gust = 0, gustWay = 1, busy = 0, bend = 0, bendTo = 0, thanked = false, late = 0, hinted = 0;
-        const events = [];
+        const events = [], easy = game.easy || free, demo = Boolean(game.demo);
+        // The basket under the tree. want: where the finger is, count: olives inside, away: the full basket goes out of the picture and comes back empty
+        const FULL = 24, basket = { x: 500, want: 500, vx: 0, held: false, known: false, count: 0, dip: 0, run: 0, last: -9, away: 0, size: 1.6 }, hands = window.RamadanGamePeople.looks(S.place.town, game.who === 'girl' ? 'boy' : 'girl', 1);
+        const rim = function () { return { x: basket.x, y: ground + 74 - 45 * basket.size, half: 38 * basket.size }; };
+        // The tea at the side gives strength for a while
+        let strong = 0;
+        const tea = window.OliveGameTea(S, function () { strong = 10; laugh = Math.min(0.97, laugh + 0.35); kid.vy = 380; });
 
         function fillTree() {
             bunches.forEach(function (b) {
@@ -177,8 +192,11 @@
             ground = S.H - 104;
             cx = S.W / 2;
             kidSize = S.W < 700 ? 1.22 : 1.4;
+            basket.size = (S.W < 700 ? 1.6 : 1.95) * (easy ? 1.2 : 1);
+            // Grandfather and his tea sit on the right
+            if (S.W < 700) tea.layout(S.W - 44, ground - 2, 0.86); else tea.layout(Math.min(S.W - 62, cx + Math.max(half + 170, 330)), ground + 12, 1.12);
             bunches.forEach(place);
-            if (before && before !== S.W) { const part = S.W / before; [kid, tip, aim].forEach(function (one) { one.x *= part; }); falling.concat(lying).forEach(function (one) { one.x *= part; }); }
+            if (before && before !== S.W) { const part = S.W / before; [kid, tip, aim].forEach(function (one) { one.x *= part; }); falling.concat(lying).forEach(function (one) { one.x *= part; }); basket.x *= part; basket.want *= part; }
             leaves = [0, 1, 2, 3].map(function (n) { return A.bunch(n * 7 + 3, S.k * size * 0.9); });
             const dark = A.bunch(31, S.k * size * 0.7, true);
             trunk = A.trunk(S.k);
@@ -202,11 +220,59 @@
             if (one.kind === 'gold') { S.hear('gold'); S.tell('gold'); S.text(b.x, b.y, S.words.gold, '#ffd34a', 40); }
         }
         const column = function (x) { return clamp(Math.floor((x - cx + half * 1.3) / (half * 2.6) * 64), 0, 63); };
+        // An olive in the basket, caught in the air or gathered on the net
+        function inside(o) {
+            basket.count++;
+            basket.dip = 1;
+            if (basket.count < FULL || basket.away) return;
+            const at = rim();
+            basket.away = 0.01;
+            kg += 5;
+            S.hear('gift'); S.tell('full'); S.text(at.x, at.y - 60, S.words.full, '#ffd34a', 40); S.stars(at.x, at.y, 14);
+        }
+        function gather(dt) {
+            if (keys.low) basket.want += ((keys.right ? 1 : 0) - (keys.left ? 1 : 0)) * 700 * dt;
+            // For the little ones, the basket goes alone to the olives
+            else if (easy && !basket.held && falling.length) { const low = falling.reduce(function (a, b) { return b.y > a.y ? b : a; }); basket.want += clamp(low.x - basket.want, -190 * dt, 190 * dt); }
+            basket.want = clamp(basket.want, 58, S.W - 58);
+            const from = basket.x;
+            basket.x += (basket.want - basket.x) * Math.min(1, dt * 15);
+            basket.vx = (basket.x - from) / dt;
+            basket.dip = Math.max(0, basket.dip - dt * 5);
+            if (basket.away) { basket.away += dt; if (basket.away > 0.45 && basket.count) basket.count = 0; if (basket.away > 0.9) basket.away = 0; return; }
+            // What it passes over on the net goes in too
+            if (Math.abs(basket.vx) < 40) return;
+            const at = rim();
+            for (let i = lying.length - 1, most = 3; i >= 0 && most && !basket.away; i--) {
+                const o = lying[i];
+                if (Math.abs(o.x - at.x) > at.half) continue;
+                lying.splice(i, 1);
+                most--;
+                heap[column(o.x)] = Math.max(0, heap[column(o.x)] - 2.2);
+                S.bit({ x: o.x, y: o.y, vx: (at.x - o.x) * 2 + basket.vx * 0.6, vy: -330, g: 1500, life: 0.36, turn: o.turn, spin: 6, draw: function (c) { S.olives[o.kind].put(c, 0, 0); } });
+                S.hear('patter');
+                inside(o);
+            }
+        }
+        function caught(o) {
+            const at = rim();
+            basket.run = S.time - basket.last < 1.1 ? basket.run + 1 : 1;
+            basket.last = S.time;
+            basket.known = true;
+            kg += o.kind === 'gold' ? 10 : 1;
+            S.hear('caught', basket.run);
+            if (o.kind === 'gold') { S.text(at.x, at.y - 50, '+10 kg', '#ffd34a', 46); S.stars(at.x, at.y, 12); }
+            else if (basket.run % 5 === 0) { S.text(at.x, at.y - 40, '×' + basket.run, '#ffd34a', Math.min(64, 34 + basket.run)); S.stars(at.x, at.y, 7); }
+            inside(o);
+        }
         function fall(dt) {
+            const at = rim();
             for (let i = falling.length - 1; i >= 0; i--) {
                 const o = falling[i], n = column(o.x), floor = ground + 6 + o.row - Math.min(34, heap[n]);
-                o.vy += 1700 * dt; o.x += o.vx * dt; o.y += o.vy * dt; o.turn += o.spin * dt;
+                // Slow enough to run under them with the basket
+                o.vy = Math.min(easy ? 480 : 600, o.vy + 1000 * dt); o.x += o.vx * dt; o.y += o.vy * dt; o.turn += o.spin * dt;
                 if (o.x < 16) { o.x = 16; o.vx = Math.abs(o.vx) * 0.5; } if (o.x > S.W - 16) { o.x = S.W - 16; o.vx = -Math.abs(o.vx) * 0.5; }
+                if (!basket.away && o.vy > 0 && o.y > at.y - 10 && o.y < at.y + 36 && Math.abs(o.x - at.x) < at.half + 6) { falling.splice(i, 1); caught(o); continue; }
                 if (o.y < floor || o.vy < 0) continue;
                 if (o.jumps < 1 && o.vy > 300) { o.jumps++; o.y = floor; o.vy *= -0.24; o.vx = o.vx * 0.5 + (cx - o.x) * 0.12; S.hear('patter'); continue; }
                 falling.splice(i, 1);
@@ -238,20 +304,21 @@
                 b.sore = 0; ouch = 1.3; laugh = Math.max(0, laugh - 0.3); S.shake = 0.5; S.hear('ouch'); S.tell('ouch'); S.text(cx, ground - 200, S.words.ouch, '#ff9d73', 46); S.leaves(b.x, b.y, 12, 0, 0);
                 return;
             }
-            const chance = { black: 0.15, turning: 0.085, green: 0.035, gold: 0 }, power = clamp(speed / 1500, 0.4, 1.25) * (game.easy || free ? 1.5 : 1);
+            const chance = { black: 0.15, turning: 0.085, green: 0.035, gold: 0 }, power = clamp(speed / 1500, 0.4, 1.25) * (easy ? 1.5 : 1) * (strong > 0 ? 1.7 : 1) * clamp(half / 260, 0.5, 1);
             let count = 0;
             b.list.slice().forEach(function (o) {
                 const near = Math.hypot(b.x + o.x * size - x, b.y + o.y * size - y) < 62 * size ? 1.3 : 0.35;
                 if (o.kind === 'gold') { o.hits++; if (o.hits > 2) drop(b, o, way * 90); return; }
                 if (Math.random() < chance[o.kind] * power * near) { drop(b, o, way * clamp(speed * 0.08, 20, 160)); count++; }
             });
-            laugh = Math.min(1, laugh + 0.008 + count * 0.01);
+            laugh = Math.min(1, laugh + 0.006 + count * 0.008);
             if (count >= 3) S.text(x, y - 20, S.words.many ? S.pick(S.words.many) : '', '#ffffff', 36);
-            if (laugh >= 1 && laughing <= 0) { laughing = 3.3; laugh = 0; ouch = 0; S.hear('giggle', 3.2); S.tell('laugh'); S.text(cx, ground - 215, S.words.laugh, '#ffd34a', 54); }
+            if (laugh >= 1 && laughing <= 0) { laughing = 4.4; laugh = 0; ouch = 0; S.hear('giggle', 4.2); S.tell('laugh'); S.text(cx, ground - 215, S.words.laugh, '#ffd34a', 54); }
         }
         function cane(dt) {
             // The arrows and the space bar move the cane too
-            if (keys.left || keys.right) { aim.x = clamp(aim.x + (keys.right ? 1 : -1) * 620 * dt, 30, S.W - 30); aim.on = true; }
+            if (keys.down && aim.y > ground - 62) keys.low = true; else if (keys.up) keys.low = false;
+            if ((keys.left || keys.right) && !keys.low) { aim.x = clamp(aim.x + (keys.right ? 1 : -1) * 620 * dt, 30, S.W - 30); aim.on = true; }
             if (keys.up || keys.down) aim.y = clamp(aim.y + (keys.down ? 1 : -1) * 560 * dt, 120, ground - 60);
             const swing = keys.turn ? Math.sin(S.time * 17) * 85 : 0, from = [tip.x, tip.y], follow = Math.min(1, dt * 24);
             tip.x += (aim.x + swing - tip.x) * follow;
@@ -313,7 +380,7 @@
         function moods(dt) {
             if (laughing > 0) {
                 laughing -= dt;
-                bunches.forEach(function (b) { b.spin += Math.sin(S.time * 40 + b.i) * 34 * dt * 6; if (!b.nest && b.list.length && Math.random() < dt * 0.75) { const o = S.pick(b.list); if (o.kind !== 'gold') drop(b, o, S.rnd(-120, 120)); } });
+                bunches.forEach(function (b) { b.spin += Math.sin(S.time * 40 + b.i) * 34 * dt * 6; if (!b.nest && b.list.length && Math.random() < dt * 0.55) { const o = S.pick(b.list); if (o.kind !== 'gold') drop(b, o, S.rnd(-120, 120)); } });
                 if (Math.random() < dt * 10) S.leaves(S.rnd(cx - half, cx + half), S.rnd(200, ground - 300), 1, 0, 0);
             } else laugh = Math.max(0, laugh - dt * 0.012);
             ouch = Math.max(0, ouch - dt);
@@ -332,7 +399,8 @@
         function update(dt) {
             cane(dt);
             // The child runs under the cane, never in front of the face for long
-            const side = aim.x < cx ? -1 : 1, near = 104, wanted = side < 0 ? clamp(aim.x - 30, 46, Math.max(46, cx - near)) : clamp(aim.x + 30, Math.min(S.W - 46, cx + near), S.W - 46), way = clamp(wanted - kid.x, -520 * dt, 520 * dt);
+            // On a phone the child leaves the place to grandfather when the tea is ready. On a wide screen it never stands in front of him
+            const small = S.W < 700, side = aim.x < cx || (small && tea.state().now !== 'warm') ? -1 : 1, near = 104, right = small ? S.W - 46 : tea.state().left - 40, wanted = side < 0 ? clamp(aim.x - 30, 46, Math.max(46, cx - near)) : clamp(aim.x + 30, Math.min(right, cx + near), right), way = clamp(wanted - kid.x, -520 * dt, 520 * dt);
             kid.x += way;
             kid.side = side;
             kid.step = Math.abs(way) > 0.4 ? kid.step + dt * 15 : 0;
@@ -342,6 +410,9 @@
             bunches.forEach(function (b) { b.spin += (-b.turn * 90 - b.spin * 5.5) * dt; b.turn = clamp(b.turn + b.spin * dt * 0.35, -0.24, 0.24); if (b.nest) b.nest.fright = Math.max(0, b.nest.fright - dt); if (b.chameleon && b.chameleon.found) b.chameleon.found += dt; });
             visitors(dt);
             moods(dt);
+            strong = Math.max(0, strong - dt);
+            tea.update(dt);
+            gather(dt);
             fall(dt);
             busy -= dt;
             if (!hinted && S.time > 11 && kg < 3) { hinted = 1; S.tell('hint'); }
@@ -399,6 +470,7 @@
                 ctx.restore();
             });
             lying.forEach(function (o) { put(ctx, o, 0.86); });
+            tea.draw(ctx);
             falling.forEach(function (o) { put(ctx, o, 1); });
             // The mother bird flies around the head of the child
             const nest = bunches.find(function (b) { return b.nest; });
@@ -409,7 +481,7 @@
                 if (a.kind === 'cat') p.at(a.x, a.y, a.state === 'fall' ? S.time * 5 : 0, (a.way || 1) * 1.05, function () { S.people.cat(ctx, a.step, 1); });
             });
             // Someone of the family, when there is room
-            if (S.W > 760) { S.person(ctx, cx - Math.min(S.W * 0.44, half + 190), ground + 40, 1.12, { who: S.game.who === 'girl' ? 'boy' : 'girl', look: 1, mood: laughing > 0 ? 'happy' : 'calm', up: laughing > 0 ? 0.5 + 0.5 * Math.sin(S.time * 9) : 0, eyes: [0.7, -0.4], arms: laughing > 0 ? undefined : [null, null] }); A.basket(ctx, cx + Math.min(S.W * 0.43, half + 180), ground + 52, 1.3, clamp(kg / 60, 0, 1)); }
+            if (S.W > 760) { S.person(ctx, cx - Math.min(S.W * 0.44, half + 190), ground + 40, 1.12, { who: S.game.who === 'girl' ? 'boy' : 'girl', look: 1, mood: laughing > 0 ? 'happy' : 'calm', up: laughing > 0 ? 0.5 + 0.5 * Math.sin(S.time * 9) : 0, eyes: [0.7, -0.4], arms: laughing > 0 ? undefined : [null, null] }); if (S.W > 1040) A.basket(ctx, cx - Math.min(S.W * 0.44, half + 190) - 92, ground + 52, 1.3, clamp(kg / 100, 0, 1)); }
             const y = ground + 60, at = [kid.x + kid.side * -22, y - kid.hop - 84 * kidSize], long = Math.hypot(tip.x - at[0], tip.y - at[1]) || 1, ux = (tip.x - at[0]) / long, uy = (tip.y - at[1]) / long, turn = Math.atan2(ux, -uy), local = function (d) { return [(at[0] + ux * d - kid.x) / kidSize, (at[1] + uy * d - y) / kidSize]; };
             const low = local(-15 * kidSize), high = local(17 * kidSize);
             S.person(ctx, kid.x, y, kidSize, {
@@ -417,29 +489,56 @@
                 arms: kid.side < 0 ? [{ to: low, turn: turn }, { to: high, turn: turn }] : [{ to: high, turn: turn }, { to: low, turn: turn }],
                 hold: function (c) { c.save(); c.scale(1 / kidSize, 1 / kidSize); c.translate(-kid.x, -y); A.cane(c, at, [tip.x, tip.y], bend, Math.min(92, 40 + Math.max(0, REACH - long) * 0.4)); c.restore(); }
             });
-            lesson(ctx);
+            if (strong > 0) { const glow = ctx.createRadialGradient(tip.x, tip.y, 4, tip.x, tip.y, 62); glow.addColorStop(0, 'rgba(255,240,140,' + 0.7 * Math.min(1, strong) + ')'); glow.addColorStop(1, 'rgba(255,240,140,0)'); ctx.fillStyle = glow; ctx.fillRect(tip.x - 64, tip.y - 64, 128, 128); }
+            drawBasket(ctx, p);
+            // In front of everything: the child can hide the teapot
+            if (!tea.hint(ctx)) lesson(ctx);
+        }
+        // Two hands hold the basket: a brother or a sister, or the second finger of the player
+        function drawBasket(ctx, p) {
+            const gone = basket.away ? Math.sin(Math.min(1, basket.away / 0.9) * Math.PI) * 190 : 0, y = ground + 74 + gone + basket.dip * 5, wide = 38 * basket.size;
+            ctx.save(); ctx.globalAlpha = 0.2; p.oval(basket.x, ground + 78, wide * 0.95, 12, '#2b1030'); ctx.restore();
+            p.at(basket.x, y, clamp(basket.vx / 9000, -0.12, 0.12), 1, function () {
+                A.basket(ctx, 0, 0, basket.size, Math.min(1, basket.count / FULL), 6);
+                [-1, 1].forEach(function (side) { A.bigHand(ctx, side * wide * 0.86, -30 * basket.size, side, hands, 'tray', 0.42 * basket.size, [40, 260]); });
+            });
         }
         // Show the gesture until the first olives fall
-        const lesson = function (ctx) { if (kg < 1.5 && !demo && !aim.on) A.finger(ctx, bunches[2].x + Math.sin(S.time * 8) * 62 * size, bunches[2].y + 20, 1.5, true); };
+        const lesson = function (ctx) { if (laughing > 0 && !basket.known && !demo) { A.finger(ctx, basket.x + Math.sin(S.time * 4) * 80, ground + 44, 1.4, true); return; } if (kg < 1.5 && !demo && !aim.on) A.finger(ctx, bunches[2].x + Math.sin(S.time * 8) * 62 * size, bunches[2].y + 20, 1.5, true); };
         const put = function (ctx, o, big) { ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(o.turn); const scale = big * Math.sqrt(size) * (o.kind === 'gold' ? 1.2 : 1); ctx.scale(scale, scale); S.olives[o.kind].put(ctx, 0, 0); ctx.restore(); };
 
         // The robot of the tests and of the picture before the game
-        const demo = Boolean(game.demo);
         let goal = null, change = 0;
+        // The basket leaves the place to the glasses too
+        const pour = function () { if (!tea.serve()) return false; if (S.W < 700) basket.want = Math.min(basket.want, cx - 60); return true; };
+        // Which finger holds what: the cane, the basket, or nothing
+        const holds = {}, low = function (x, y) { const at = rim(); return y > ground - 34 || Math.hypot(x - at.x, y - at.y - 24) < at.half + 26; };
+        const lead = function (what, x, y) { if (what === 'basket') { basket.want = x; basket.known = true; } else if (what === 'cane') { aim.x = x; aim.y = Math.min(y, ground - 40); } };
         return {
-            wide: 0, layout: layout, update: update, draw: draw,
-            begin: function () { kid.x = cx - 120; aim.x = tip.x = cx - Math.min(130, half * 0.8); aim.y = tip.y = ground - 360; },
-            down: function (x, y) { aim.on = true; aim.x = x; aim.y = Math.min(y, ground - 40); },
-            move: function (x, y) { aim.x = x; aim.y = Math.min(y, ground - 40); },
-            up: function () { aim.on = false; },
-            key: function (name, on) { keys[name] = on; },
-            state: function () { return { kg: kg, count: lying.length, left: remaining(), laugh: laughing > 0 ? 1 : laugh, part: free ? 0 : Math.min(1, S.time / DAY), birds: actors.length }; },
+            wide: 0, fingers: true, layout: layout, update: update, draw: draw,
+            begin: function () { basket.x = basket.want = cx + Math.min(110, half * 0.5); kid.x = cx - 120; aim.x = tip.x = cx - Math.min(130, half * 0.8); aim.y = tip.y = ground - 360; },
+            down: function (x, y, id) {
+                holds[id] = tea.hit(x, y) ? 'tea' : low(x, y) ? 'basket' : 'cane';
+                if (holds[id] === 'tea') pour(); else if (holds[id] === 'cane') aim.on = true; else basket.held = true;
+                lead(holds[id], x, y);
+            },
+            // A mouse that moves without a click leads the basket near the ground, and the cane above
+            move: function (x, y, id) { lead(holds[id] || (y > ground - 34 ? 'basket' : 'cane'), x, y); },
+            up: function (id) { if (holds[id] === 'cane') aim.on = false; if (holds[id] === 'basket') basket.held = false; delete holds[id]; },
+            key: function (name, on) { if (on && name === 'turn' && pour()) return; keys[name] = on; },
+            state: function () { return { kg: kg, count: lying.length, basket: basket.count, tea: tea.state().now, left: remaining(), laugh: laughing > 0 ? 1 : laugh, part: free ? 0 : Math.min(1, S.time / DAY), birds: actors.length }; },
+            // For the tests
+            where: function () { return { cane: [tip.x, tip.y], basket: [basket.x, ground + 30], tea: tea.state().at }; },
             done: function () { return late > 1.8; },
-            result: function () { return { kg: Math.max(kg, 20), own: kg, full: total / 2 }; },
+            result: function () { return { kg: Math.max(kg, 20), own: kg, full: total }; },
             bot: function (dt, skill) {
                 change -= dt;
                 const bird = actors.find(function (a) { return a.state === 'eat'; });
                 if (!goal || change < 0) { const list = bunches.filter(function (b) { return !b.nest && b.list.length > 1; }); goal = list.length ? S.pick(list) : bunches[5]; change = S.rnd(0.9, 1.8); }
+                // Catch what falls, then gather what lies on the net
+                const lowest = falling.length ? falling.reduce(function (a, b) { return b.y > a.y ? b : a; }) : lying.length ? lying[Math.floor(S.time / 1.6) * 7 % lying.length] : null;
+                if (lowest) { const pace = (120 + 620 * skill) * dt; basket.want += clamp(lowest.x - basket.want, -pace, pace); }
+                if (skill > 0.25 && tea.state().now === 'ready' && tea.state().time > 1.6) pour();
                 const target = bird && skill > 0.5 ? { x: bird.x, y: bird.kind === 'goat' ? bird.y - 60 : bird.y } : goal;
                 aim.x = target.x + Math.sin(S.time * (9 + skill * 6)) * 95 * size; aim.y = target.y + Math.cos(S.time * 5) * 20;
             }

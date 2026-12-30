@@ -44,7 +44,7 @@
         return { canvas: canvas, box: box, put: function (to, x, y) { to.drawImage(canvas, (x || 0) + box[0], (y || 0) + box[1], box[2], box[3]); } };
     }
 
-    /* ---------- The ten orchards ----------
+    /* ---------- The orchards ----------
        town: whose clothes the people wear; soil, grass: ground; hill, far: distance; mark: what we see behind; jar: decoration of the oil jar; guests: surprises in the tree */
     const PLACES = [
         { id: 'ouezzane', town: 'chefchaouen', soil: '#c98d55', grass: '#8fa94f', hill: '#7fa05a', far: '#8fb0a8', mark: 'village', jar: 'jbala', guests: ['cat'] },
@@ -56,7 +56,10 @@
         { id: 'chefchaouen', town: 'chefchaouen', soil: '#c08a5a', grass: '#83a252', hill: '#6f9860', far: '#7f9ab8', mark: 'blue', jar: 'blue', guests: ['chameleon', 'birds'] },
         { id: 'tinghir', town: 'tinghir', soil: '#d59a62', grass: '#8fae55', hill: '#c98a5c', far: '#c98f78', mark: 'kasbah', jar: 'green', guests: ['wind', 'gold'] },
         { id: 'taroudant', town: 'taroudant', soil: '#d28f58', grass: '#a5a552', hill: '#b89a5a', far: '#b79a92', mark: 'ramparts', jar: 'souss', guests: ['goat', 'nest'] },
-        { id: 'marrakech', town: 'marrakech', soil: '#c97a4c', grass: '#93a552', hill: '#a6a060', far: '#8fa4c8', mark: 'red', jar: 'red', guests: ['birds', 'cat', 'gold'] }
+        { id: 'marrakech', town: 'marrakech', soil: '#c97a4c', grass: '#93a552', hill: '#a6a060', far: '#8fa4c8', mark: 'red', jar: 'red', guests: ['birds', 'cat', 'gold'] },
+        { id: 'sraghna', town: 'sraghna', soil: '#c98f50', grass: '#a3a84e', hill: '#b3ae5e', far: '#a9b0a0', mark: 'plain', jar: 'plain', guests: ['nest', 'birds', 'gold'] },
+        { id: 'laattaouia', town: 'laattaouia', soil: '#c4804c', grass: '#8fa850', hill: '#8fa65a', far: '#8a9cc4', mark: 'feast', jar: 'feast', guests: ['cat', 'chameleon', 'gold'] },
+        { id: 'chiadma', town: 'chiadma', soil: '#d2a068', grass: '#9cab58', hill: '#a9ab64', far: '#5fb2cf', mark: 'ocean', jar: 'ocean', guests: ['wind', 'goat', 'gold'] }
     ];
 
     /* ---------- Sky ---------- */
@@ -152,6 +155,38 @@
         blue: function (p) { const next = dice(21), tints = ['#5fa3dc', '#83bfe8', '#3f86c8', '#e6f1f8', '#6fb1e2']; for (let row = 0; row < 5; row++) for (let i = 0; i < 11 - row * 2; i++) house(p, -176 + row * 32 + i * 33 + next.between(-4, 4), 10 - row * 20, 31, 25, tints[(i + row * 2) % 5], '#23508a', (i + row) % 3 ? 0 : '#c0683f'); },
         kasbah: function (p) { [[-170, 74, 60], [-96, 104, 70], [-10, 86, 80], [86, 116, 66]].forEach(function (b, n) { const x = b[0], h = b[1], w = b[2], wall = n % 2 ? '#c98352' : '#bd7647', c = p.ctx; p.way([[x + 4, -h], [x + w - 4, -h], [x + w, 0], [x, 0]], null, 0, true, wall); [x, x + w - 16].forEach(function (left) { p.way([[left + 3, -h - 22], [left + 14, -h - 22], [left + 17, 0], [left, 0]], null, 0, true, mix(wall, '#7a3f22', 0.14)); c.fillStyle = '#f0d3a0'; for (let i = 0; i < 3; i++) c.fillRect(left + 5 + i * 3, -h - 14 + i % 2 * 4, 2, 7); }); c.fillStyle = '#6b3820'; for (let i = 0; i < 3; i++) c.fillRect(x + 21 + i * (w - 40) / 3, -h * 0.62, 5, 9); }); [-184, -108, 0, 74, 168, 192].forEach(function (x, i) { p.at(x, 10, 0, 0.8 + i % 3 * 0.12, function () { palm(p, 62, '#c98f78', 0.1); }); }); },
         ramparts: function (p) { merlons(p, -240, 4, 480, 58, '#d59b5e', 15); [-210, -110, -10, 90, 190].forEach(function (x) { merlons(p, x, 6, 38, 82, '#cb8d50', 12); }); const c = p.ctx; c.fillStyle = '#7a4a2c'; c.beginPath(); c.arc(56, -26, 15, Math.PI, 0); c.rect(41, -27, 30, 30); c.fill(); [-160, -60, 140].forEach(function (x, i) { p.at(x, 0, 0, 1.1, function () { palm(p, 84 + i * 8, '#b79a92', 0.05); }); }); },
+        // Olive trees in rows on the great plain, and the walls of the old citadel
+        plain: function (p) {
+            const c = p.ctx;
+            merlons(p, -96, -34, 192, 44, '#d29a62', 12); [-112, -30, 6, 88].forEach(function (x) { merlons(p, x, -32, 26, 66, '#c48a54', 9); });
+            c.fillStyle = '#6b3f28'; c.beginPath(); c.arc(1, -48, 9, Math.PI, 0); c.rect(-8, -49, 18, 16); c.fill();
+            p.fill('M-280 26Q-150 -38 0 -40Q150 -38 280 26z', '#c79a54');
+            for (let i = -6; i <= 6; i++) p.way([[i * 13, -39 + Math.abs(i) * 1.4], [i * 44, 24]], '#b08244', 3);
+            [[-26, 0.36, 26], [-10, 0.52, 40], [12, 0.74, 60]].forEach(function (row, n) { for (let i = -3; i <= 3; i++) p.at((i + 0.5 * (n % 2)) * row[2], row[0] + Math.abs(i) * 3 * row[1], 0, row[1], function () { smallTree(p, i + n * 7 + 5, '#c8c090', 0.06); }); });
+        },
+        // The feast of the olive tree: large white tents, flags of all colours and a jar as high as a house
+        feast: function (p) {
+            const tent = function (x, y, w, h, tint) {
+                p.way([[x - w / 2, y], [x - w / 2 + 3, y - h * 0.45], [x + w / 2 - 3, y - h * 0.45], [x + w / 2, y]], null, 0, true, '#f3ead8');
+                p.way([[x - w * 0.6, y - h * 0.4], [x - w * 0.18, y - h * 0.62, x, y - h], [x + w * 0.18, y - h * 0.62, x + w * 0.6, y - h * 0.4]], null, 0, true, '#ffffff');
+                p.way([[x - w * 0.58, y - h * 0.42], [x + w * 0.58, y - h * 0.42]], tint, 5);
+                for (let i = -2; i <= 2; i++) p.at(x + i * w * 0.16, y - h * 0.22, 0, 1, function () { p.way([[-6, 0], [0, -9], [6, 0], [0, 9]], null, 0, true, tint); });
+                p.dot(x, y - h - 2, 4, '#ffcf4a');
+            };
+            tent(-150, 6, 104, 96, '#2f62a8'); tent(150, 6, 104, 96, '#8d4ba8'); tent(-62, 12, 84, 74, '#c8452f'); tent(70, 12, 84, 74, '#2f8a5a');
+            const flags = ['#ffcf4a', '#e8609a', '#35b0c8', '#ff8a3c', '#9ac04a'];
+            [[-150, -92, 0, -136], [0, -136, 150, -92]].forEach(function (rope) { const at = function (t) { return [rope[0] + (rope[2] - rope[0]) * t, rope[1] + (rope[3] - rope[1]) * t + Math.sin(t * Math.PI) * 26]; }, list = []; for (let i = 0; i <= 10; i++) list.push(at(i / 10)); p.way(list, '#8a6a4a', 2); for (let i = 1; i < 10; i++) { const u = at(i / 10); p.way([[u[0] - 6, u[1]], [u[0] + 6, u[1]], [u[0], u[1] + 14]], null, 0, true, flags[(i + (rope[0] ? 0 : 2)) % 5]); } });
+            p.at(0, 14, 0, 0.82, function () { jar(p.ctx, 'feast', {}); });
+        },
+        // White farms over the Atlantic Ocean, and goats who climb in the argan tree
+        ocean: function (p) {
+            p.fill('M-270 30Q-60 -34 270 30z', '#b9b26a');
+            house(p, -196, 6, 66, 38, '#ffffff', '#2f7fc0', 0); house(p, -132, 6, 40, 28, '#f2f0ea', '#2f7fc0', 0); house(p, -60, 0, 40, 26, '#ffffff', '#2f7fc0', 0);
+            p.way([[86, 8], [80, -26, 96, -52]], '#7a5a40', 13); p.way([[92, -34], [112, -48, 132, -66]], '#7a5a40', 8); p.way([[88, -36], [66, -50, 50, -62]], '#7a5a40', 8);
+            [[40, -72, 27], [70, -92, 32], [106, -98, 34], [140, -78, 28], [90, -70, 30]].forEach(function (b) { p.oval(b[0], b[1] + 3, b[2] + 2, b[2] * 0.72, '#5d7436'); }); [[40, -74, 24], [70, -95, 29], [106, -101, 31], [140, -80, 25], [90, -74, 27]].forEach(function (b) { p.oval(b[0], b[1], b[2], b[2] * 0.66, '#86a04a'); });
+            [[52, -84, 1], [98, -116, -1], [140, -92, 1]].forEach(function (one, i) { p.at(one[0], one[1], 0, one[2] * 0.42, function () { goat(p.ctx, i * 2, false); }); });
+            p.at(196, 14, 0, 0.42, function () { goat(p.ctx, 1, false); });
+        },
         red: function (p) { p.at(-150, 0, 0, 1.15, function () { palm(p, 96, '#8fa4c8', 0.05); }); p.at(120, 0, 0, 1, function () { palm(p, 110, '#8fa4c8', 0.05); }); p.ctx.fillStyle = '#d38a62'; p.ctx.fillRect(-40, -142, 30, 110); p.ctx.fillRect(-33, -160, 16, 20); p.ctx.fillStyle = '#2f8a7a'; p.ctx.fillRect(-40, -136, 30, 6); p.ctx.fillStyle = '#7a3f2c'; for (let y = 0; y < 3; y++) p.ctx.fillRect(-29, -118 + y * 24, 8, 12); merlons(p, -230, 4, 460, 60, '#cf7a54', 15); [-190, -70, 60, 170].forEach(function (x) { merlons(p, x, 6, 34, 76, '#c26c48', 11); }); p.at(-104, 6, 0, 1, function () { palm(p, 74, '#8fa4c8', 0); }); p.at(178, 6, 0, 1.1, function () { palm(p, 80, '#8fa4c8', 0); }); }
     };
     // Heights that come back after one period: the landscape can turn without end
@@ -165,13 +200,21 @@
         const soft = k > 1.2 ? 1.2 : k, strip = function (height, draw) { return picture([0, -height, PERIOD, height + 60], soft, draw); };
         const tile = function (p, x, y, size, draw) { [-PERIOD, 0, PERIOD].forEach(function (shift) { if (x + shift > -400 && x + shift < PERIOD + 400) p.at(x + shift, y, 0, size, draw); }); };
         const ridge = function (p, line, color, foot) { const list = [[0, foot]]; for (let x = 0; x <= PERIOD; x += 12) list.push([x, line(x)]); list.push([PERIOD, foot]); p.way(list, null, 0, true, color); };
-        const seed = place.id.length * 31 + place.id.charCodeAt(0), high = ['chefchaouen', 'benimellal', 'marrakech', 'tinghir', 'taroudant'].indexOf(place.id) >= 0;
+        const seed = place.id.length * 31 + place.id.charCodeAt(0), high = ['chefchaouen', 'benimellal', 'marrakech', 'tinghir', 'taroudant', 'laattaouia'].indexOf(place.id) >= 0;
         const far = strip(420, function (p, c) {
+            // The ocean, with its waves and small blue boats
+            if (place.mark === 'ocean') {
+                ridge(p, function () { return -178; }, place.far, 60);
+                const next = dice(seed); p.way([[0, -178], [PERIOD, -178]], '#d8f0f6', 3);
+                for (let i = 0; i < 90; i++) { const x = next() * PERIOD, y = -170 + next() * 120; p.way([[x, y], [x + next.between(8, 16), y - 4, x + next.between(22, 40), y]], 'rgba(255,255,255,.55)', 2.4); }
+                for (let i = 0; i < 6; i++) { const x = 130 + i * 300 + next.between(-60, 60), y = -150 + next() * 22; p.at(x, y, 0, next.between(0.8, 1.2), function () { p.way([[-26, -8], [26, -10], [16, 5], [-16, 5]], null, 0, true, '#1f62b8'); p.way([[-24, -4], [23, -6]], '#ffffff', 2); p.way([[0, -8], [0, -34]], '#7a5a40', 2.4); p.way([[2, -34], [20, -13], [2, -12]], null, 0, true, i % 2 ? '#ffffff' : '#ffb84a'); }); }
+                return;
+            }
             const line = wavy(PERIOD, seed, high ? 150 : 46, high), at = function (x) { return (high ? -190 : -128) - line(x); };
             ridge(p, function (x) { return at(x + 300) * 0.86 - 60; }, mix(place.far, '#e8f0f4', 0.45), 60);
             ridge(p, at, place.far, 60);
             // Snow on the Atlas
-            if (place.id === 'marrakech' || place.id === 'benimellal') {
+            if (place.id === 'marrakech' || place.id === 'benimellal' || place.id === 'laattaouia') {
                 c.save(); c.globalCompositeOperation = 'source-atop'; c.fillStyle = '#ffffff'; c.beginPath(); c.moveTo(0, -420);
                 const edge = wavy(PERIOD, seed + 8, 30, false);
                 for (let x = 0; x <= PERIOD; x += 9) c.lineTo(x, -258 + edge(x) + (x / 9 % 2 ? 13 : -9));
@@ -338,6 +381,39 @@
             const d = 'M-38 -46L-30 -4Q0 6 30 -4L38 -46Q0 -36 -38 -46z';
             p.both(d, '#d8a657');
             p.inside(d, function () { for (let i = 0; i < 6; i++) p.way([[-40, -39 + i * 8], [0, -31 + i * 8, 40, -39 + i * 8]], i % 2 ? '#b57f38' : '#e9c683', 2.4); p.way([[-38, -26], [0, -18, 38, -26]], '#c8452f', 5); for (let i = -4; i < 5; i++) p.way([[i * 8 - 4, -26], [i * 8, -18], [i * 8 + 4, -26]], '#2f6b8a', 2); });
+        });
+    }
+    // Silver teapot, its foot at 0, 0, the spout on the left. lid: 0 closed, 1 pushed up by the steam
+    function teapot(ctx, lid) {
+        const p = pen(ctx), up = (lid || 0) * 9;
+        p.limb([[-26, -28], [-48, -36, -52, -58]], '#d5dbe4', 8);
+        p.limb([[28, -44], [54, -40, 34, -12]], '#d5dbe4', 6);
+        p.both('M-28 0Q-40 -34 -14 -50H14Q40 -34 28 0Q0 8 -28 0z', '#d5dbe4');
+        p.at(0, -up, up * 0.02, 1, function () { p.both('M-14 -50Q0 -72 14 -50z', '#d5dbe4'); p.dot(0, -66, 5, '#e0a02d', 2); });
+        p.line('M-28 -22Q0 -12 28 -22', '#9aa4b4', 3);
+        p.line('M-20 -34Q-24 -20 -20 -8', '#ffffff', 3.4);
+    }
+    // Tea glass. full: 0 to 1, with its foam
+    function glass(ctx, full) {
+        const p = pen(ctx), d = 'M-9 -26H9L6.5 0H-6.5z';
+        p.fill(d, 'rgba(235,248,255,.75)');
+        if (full > 0) p.inside(d, function () { const top = -1 - 20 * full; p.fill('M-12 ' + top + 'H12V4H-12z', '#d9a520'); p.fill('M-12 ' + (top - 3) + 'H12V' + (top + 2) + 'H-12z', '#f7edc8'); });
+        p.line('M-8 -15H8', '#c8452f', 2);
+        p.line(d, INK, 2);
+    }
+    // Brazier of baked clay with its embers. heat: 0 to 1
+    function brazier(ctx, x, y, size, time, heat) {
+        const p = pen(ctx);
+        p.at(x, y, 0, size, function () {
+            const glow = ctx.createRadialGradient(0, -26, 4, 0, -26, 58);
+            glow.addColorStop(0, 'rgba(255,150,50,' + (0.45 + 0.12 * Math.sin(time * 7)) + ')'); glow.addColorStop(1, 'rgba(255,150,50,0)');
+            ctx.fillStyle = glow; ctx.fillRect(-60, -86, 120, 116);
+            p.oval(0, 0, 30, 7, 'rgba(40,15,30,.25)');
+            p.both('M-14 -2L-18 -14H18L14 -2Q0 3 -14 -2z', '#a9552f');
+            [-15, -5, 6, 16].forEach(function (at, i) { const high = (9 + 7 * Math.sin(time * 9 + i * 2)) * (0.6 + 0.6 * heat); p.fill('M' + (at - 5) + ' -30Q' + (at - 4) + ' ' + (-34 - high) + ' ' + at + ' ' + (-38 - high) + 'Q' + (at + 6) + ' ' + (-34 - high * 0.5) + ' ' + (at + 5) + ' -30z', i % 2 ? '#ffb52e' : '#ff7a2e'); });
+            p.both('M-32 -32H32Q30 -12 16 -10H-16Q-30 -12 -32 -32z', '#c4683a');
+            [-20, -8, 5, 18].forEach(function (at, i) { p.oval(at, -31, 8, 4.5, i % 2 ? '#e5552a' : '#5a2a22', 1.6); });
+            p.line('M-24 -22l6 5l6 -5l6 5l6 -5l6 5l6 -5l6 5l6 -5', '#f3dfb8', 2.2);
         });
     }
     // The large round tray, seen from above. r: half of its width
@@ -509,6 +585,9 @@
         blue: ['#7fbbe8', '#ffffff', [-136, 'dots', '#ffffff', '', 6], [-110, 'waves', '#23508a', '', 9], [-80, 'stars', '#ffffff', '#23508a', 14], [-48, 'waves', '#23508a', '', 9], [-28, 'dots', '#ffffff', '', 5]],
         green: ['#2f8f5f', '#1f5f42', [-138, 'stripe', '#8fd8a4', '', 5], [-108, 'zigzag', '#8fd8a4', '', 11], [-78, 'dots', '#e8f5c8', '', 8], [-48, 'zigzag', '#8fd8a4', '', 11], [-26, 'stripe', '#8fd8a4', '', 4]],
         souss: ['#f0d8a8', '#2f62a8', [-136, 'zigzag', '#c8452f', '', 7], [-112, 'cross', '#2f62a8', '#c8452f', 10], [-84, 'diamonds', '#c8452f', '#2f62a8', 14], [-54, 'cross', '#2f62a8', '#c8452f', 10], [-30, 'zigzag', '#c8452f', '', 7]],
+        plain: ['#d8a55a', '#5f7030', [-138, 'stripe', '#5f7030', '', 5], [-114, 'waves', '#5f7030', '', 9], [-82, 'arches', '#8a3f24', '#5f7030', 13], [-50, 'dots', '#5f7030', '', 6], [-28, 'stripe', '#8a3f24', '', 5]],
+        feast: ['#fbf3df', '#8d4ba8', [-138, 'dots', '#e8893a', '', 5], [-112, 'zigzag', '#8d4ba8', '', 9], [-82, 'stars', '#e8893a', '#8d4ba8', 15], [-50, 'zigzag', '#8d4ba8', '', 9], [-28, 'dots', '#e8893a', '', 5]],
+        ocean: ['#eef6f4', '#1f7f9a', [-138, 'waves', '#1f7f9a', '', 8], [-112, 'dots', '#e8893a', '', 5], [-82, 'diamonds', '#1f7f9a', '#e8893a', 14], [-50, 'waves', '#1f7f9a', '', 10], [-28, 'stripe', '#e8893a', '', 5]],
         red: ['#b8432f', '#ffd98a', [-138, 'stripe', '#ffd98a', '', 5], [-110, 'arches', '#ffd98a', '#6b1f1a', 13], [-78, 'stars', '#ffd98a', '#6b1f1a', 15], [-46, 'diamonds', '#ffd98a', '#6b1f1a', 11], [-26, 'stripe', '#ffd98a', '', 4]]
     };
     const BANDS = {
@@ -548,7 +627,7 @@
 
     window.OliveGameArt = {
         places: PLACES, pen: pen, picture: picture, mix: mix, dice: dice, clamp: clamp, INK: INK, sky: sky, land: land, scenery: scenery, soil: soil, olives: olives, olive: olive, leaf: leaf, LEAVES: LEAVES,
-        bunch: bunch, trunk: trunk, face: face, cane: cane, net: net, basket: basket, tray: tray, FLAT: FLAT, bigHand: bigHand, finger: finger, donkey: donkey, saddle: saddle, hen: hen, starling: starling, nest: nest, mother: mother,
+        bunch: bunch, trunk: trunk, face: face, cane: cane, net: net, basket: basket, teapot: teapot, glass: glass, brazier: brazier, tray: tray, FLAT: FLAT, bigHand: bigHand, finger: finger, donkey: donkey, saddle: saddle, hen: hen, starling: starling, nest: nest, mother: mother,
         chameleon: chameleon, goat: goat, jar: jar, smallTree: smallTree, palm: palm
     };
 }());

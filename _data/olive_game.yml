@@ -7,7 +7,7 @@ fr:
     how: "On joue comment ?"
     modes: { season: "La saison", family: "En famille", free: "Juste l'arbre" }
     mode_text:
-      season: "Dix vergers du Maroc, dix jarres d'huile à remplir."
+      season: "Treize vergers du Maroc, treize jarres d'huile à remplir."
       family: "La touiza : tout le monde travaille pour la même jarre. Chacun fait une étape."
       free: "Pour les petits : on chatouille l'arbre, sans fin et sans perdre."
     orchards: "Choisis un verger"
@@ -42,7 +42,7 @@ fr:
     stars: "COUNT étoiles sur 3"
     won: "L'huile nouvelle est là !"
     new_jar: "Nouvelle jarre : NAME"
-    all_jars: "Bravo, tu as les dix jarres du Maroc !"
+    all_jars: "Bravo, tu as les treize jarres du Maroc !"
     next: "Verger suivant"
     replay: "Rejouer"
     quit: "Quitter"
@@ -54,10 +54,10 @@ fr:
     team: "La jarre de l'équipe"
     know: "Le savais-tu ?"
     steps:
-      tree: ["L'arbre", "Passe la canne dans les branches, de gauche à droite. Le vieil arbre est chatouilleux : quand il rit, les olives tombent !", "Les olives vertes et les olives noires poussent sur le même arbre. Les noires sont les plus mûres."]
+      tree: ["L'arbre", "Passe la canne dans les branches, de gauche à droite. Le vieil arbre est chatouilleux : quand il rit, attrape les olives avec le panier !", "Les olives vertes et les olives noires poussent sur le même arbre. Les noires sont les plus mûres."]
       toss: ["Le vent", "Attends le vent, puis lance le plateau vers le haut. Les feuilles s'envolent et les olives reviennent.", "Une olive cueillie sur l'arbre est très amère. Il faut la préparer avant de la manger."]
       ride: ["L'âne", "Touche l'écran pour sauter. Saute aussi près des voisins : ils te donnent leur panier !", "Pour la récolte, des familles entières se retrouvent au village."]
-      mill: ["Le moulin", "Tourne la pierre, empile les nattes, puis presse avec tes amis.", "Les olives sont écrasées avec leur noyau. Les nattes du pressoir sont tressées avec des feuilles de palmier nain."]
+      mill: ["Le moulin", "Tourne la pierre pour dessiner l'étoile, empile les nattes, puis presse avec tes amis.", "Les olives sont écrasées avec leur noyau. Les nattes du pressoir sont tressées avec des feuilles de palmier nain."]
       jar: ["La jarre", "Laisse partir l'eau noire, remplis la jarre et fais goûter tout le monde.", "L'huile est plus légère que l'eau : elle flotte toujours au-dessus."]
     did:
       tree: "NAME a fait rire l'arbre"
@@ -70,8 +70,8 @@ fr:
       toss: "Attends le vent, puis lance vers le haut !"
       ride: "Touche l'écran pour sauter. Reste appuyé pour sauter plus loin."
       free: "Chatouille l'arbre. Son nez aussi !"
-      keys_tree: "Avec le clavier : les flèches et la barre d'espace."
-      turn: "Fais des ronds avec le doigt pour tourner la pierre."
+      keys_tree: "Avec le clavier : les flèches et la barre d'espace. Flèche du bas pour le panier."
+      turn: "Fais des ronds avec le doigt : la pierre écrase les olives et dessine une étoile !"
       stack: "Touche l'écran quand la natte est au-dessus de la pile."
       press: "Appuie quand le cercle touche le bouton. Hop !"
       tap: "Garde le doigt appuyé. Lâche quand il n'y a plus d'eau noire."
@@ -79,7 +79,11 @@ fr:
       taste: "Trempe le pain dans l'huile et donne-le à chacun."
       nest: "Chut, il y a un nid ! Laisse cette branche tranquille."
       ouch: "Pas si fort ! Une branche cassée ne donne pas d'olives l'an prochain."
-      laugh: "Il rit ! Regarde toutes ces olives !"
+      laugh: "Il rit ! Attrape la pluie d'olives avec le panier !"
+      full: "Panier plein ! 5 kg de plus."
+      tea: "Le thé est prêt ! Touche la théière."
+      served: "Grand-père verse de haut pour faire la mousse. Bessaha, quelle force !"
+      over: "Le thé déborde ! Grand-père remet de la menthe."
       birds: "Les étourneaux mangent les olives ! Passe la canne à côté d'eux."
       goat: "Une chèvre mange ta récolte ! Passe la canne à côté d'elle."
       wind: "Le vent t'aide à faire tomber les olives."
@@ -109,7 +113,10 @@ fr:
     tinghir: ["Tinghir", "les kasbahs et les palmiers"]
     taroudant: ["Taroudant", "les remparts ocre"]
     marrakech: ["Marrakech", "la neige de l'Atlas"]
-  words: { gold: "Une olive d'or !", chicks: "Tchip tchip !", found: "Trouvé !", ouch: "Aïe !", laugh: "Ha ha ha !", many: ["Bravo !", "Waouh !", "Zwin !", "Encore !"], bravo: "Bravo !", shoo: "Bêêê !", sneeze: "Atchoum !", tasty: "Bnin !", perfect: "Parfait !", hop: "Hop !", oops: "Oups !", plus: "+5 kg", splash: "Plouf !", dizzy: "Oulala !", shoe: "Une babouche !", donkey: "Hi-han !", stop: "Stop !", gold_oil: "La belle huile !" }
+    sraghna: ["El Kelaa des Sraghna", "la grande plaine d'oliviers"]
+    laattaouia: ["Laattaouia", "la fête de l'olivier"]
+    chiadma: ["Chiadma", "l'océan et les chèvres dans l'arganier"]
+  words: { gold: "Une olive d'or !", chicks: "Tchip tchip !", found: "Trouvé !", ouch: "Aïe !", laugh: "Ha ha ha !", many: ["Bravo !", "Waouh !", "Zwin !", "Encore !"], bravo: "Bravo !", shoo: "Bêêê !", sneeze: "Atchoum !", tasty: "Bnin !", perfect: "Parfait !", hop: "Hop !", oops: "Oups !", plus: "+5 kg", splash: "Plouf !", dizzy: "Oulala !", shoe: "Une babouche !", donkey: "Hi-han !", stop: "Stop !", gold_oil: "La belle huile !", full: "Panier plein !", tea: "Atay !", health: "Bessaha !" }
 en:
   link: "Play Zitoun, the olive game (free)"
   ui:
@@ -117,7 +124,7 @@ en:
     how: "How do you want to play?"
     modes: { season: "The season", family: "Family", free: "Just the tree" }
     mode_text:
-      season: "Ten orchards in Morocco, ten oil jars to fill."
+      season: "Thirteen orchards in Morocco, thirteen oil jars to fill."
       family: "The touiza: everybody works for the same jar. Each player does one step."
       free: "For little ones: tickle the tree, with no end and no losing."
     orchards: "Choose an orchard"
@@ -152,7 +159,7 @@ en:
     stars: "COUNT stars out of 3"
     won: "The new oil is here!"
     new_jar: "New jar: NAME"
-    all_jars: "Well done, you have the ten jars of Morocco!"
+    all_jars: "Well done, you have the thirteen jars of Morocco!"
     next: "Next orchard"
     replay: "Play again"
     quit: "Quit"
@@ -164,10 +171,10 @@ en:
     team: "The jar of the team"
     know: "Did you know?"
     steps:
-      tree: ["The tree", "Move the cane through the branches, left and right. The old tree is ticklish: when he laughs, the olives fall!", "Green olives and black olives grow on the same tree. The black ones are the ripest."]
+      tree: ["The tree", "Move the cane through the branches, left and right. The old tree is ticklish: when he laughs, catch the olives with the basket!", "Green olives and black olives grow on the same tree. The black ones are the ripest."]
       toss: ["The wind", "Wait for the wind, then toss the tray upwards. The leaves fly away and the olives come back.", "An olive picked from the tree is very bitter. It has to be prepared before we eat it."]
       ride: ["The donkey", "Tap the screen to jump. Jump next to the neighbors too: they give you their basket!", "For the harvest, whole families meet in the village."]
-      mill: ["The mill", "Turn the stone, pile up the mats, then press with your friends.", "The olives are crushed with their stones. The mats of the press are woven from dwarf palm leaves."]
+      mill: ["The mill", "Turn the stone to draw the star, pile up the mats, then press with your friends.", "The olives are crushed with their stones. The mats of the press are woven from dwarf palm leaves."]
       jar: ["The jar", "Let the dark water go, fill the jar and give everybody a taste.", "Oil is lighter than water: it always floats on top."]
     did:
       tree: "NAME made the tree laugh"
@@ -180,8 +187,8 @@ en:
       toss: "Wait for the wind, then toss upwards!"
       ride: "Tap the screen to jump. Hold to jump further."
       free: "Tickle the tree. His nose too!"
-      keys_tree: "With the keyboard: the arrows and the space bar."
-      turn: "Draw circles with your finger to turn the stone."
+      keys_tree: "With the keyboard: the arrows and the space bar. Down arrow for the basket."
+      turn: "Draw circles with your finger: the stone crushes the olives and draws a star!"
       stack: "Tap the screen when the mat is over the pile."
       press: "Press when the circle touches the button. Hop!"
       tap: "Keep your finger down. Let go when there is no dark water left."
@@ -189,7 +196,11 @@ en:
       taste: "Dip the bread in the oil and give some to everyone."
       nest: "Shh, there is a nest! Leave that branch alone."
       ouch: "Not so hard! A broken branch gives no olives next year."
-      laugh: "He is laughing! Look at all these olives!"
+      laugh: "He is laughing! Catch the olive rain with the basket!"
+      full: "The basket is full! 5 kg more."
+      tea: "The tea is ready! Tap the teapot."
+      served: "Grandfather pours from high to make the foam. Bessaha, what strength!"
+      over: "The tea is boiling over! Grandfather adds more mint."
       birds: "The starlings are eating the olives! Move the cane next to them."
       goat: "A goat is eating your harvest! Move the cane next to her."
       wind: "The wind helps the olives fall."
@@ -219,7 +230,10 @@ en:
     tinghir: ["Tinghir", "the kasbahs and the palm trees"]
     taroudant: ["Taroudant", "the ocher walls"]
     marrakech: ["Marrakesh", "the snow of the Atlas"]
-  words: { gold: "A golden olive!", chicks: "Tweet tweet!", found: "Found!", ouch: "Ouch!", laugh: "Ha ha ha!", many: ["Bravo!", "Wow!", "Zwin!", "Again!"], bravo: "Bravo!", shoo: "Baaa!", sneeze: "Atchoo!", tasty: "Bnin!", perfect: "Perfect!", hop: "Hop!", oops: "Oops!", plus: "+5 kg", splash: "Splash!", dizzy: "Whoa!", shoe: "A slipper!", donkey: "Hee-haw!", stop: "Stop!", gold_oil: "Beautiful oil!" }
+    sraghna: ["El Kelaa des Sraghna", "the great plain of olive trees"]
+    laattaouia: ["Laattaouia", "the feast of the olive tree"]
+    chiadma: ["Chiadma", "the ocean and the goats in the argan tree"]
+  words: { gold: "A golden olive!", chicks: "Tweet tweet!", found: "Found!", ouch: "Ouch!", laugh: "Ha ha ha!", many: ["Bravo!", "Wow!", "Zwin!", "Again!"], bravo: "Bravo!", shoo: "Baaa!", sneeze: "Atchoo!", tasty: "Bnin!", perfect: "Perfect!", hop: "Hop!", oops: "Oops!", plus: "+5 kg", splash: "Splash!", dizzy: "Whoa!", shoe: "A slipper!", donkey: "Hee-haw!", stop: "Stop!", gold_oil: "Beautiful oil!", full: "Basket full!", tea: "Atay!", health: "Bessaha!" }
 ar:
   link: "العبوا لعبة الزيتون مجانا"
   ui:
@@ -227,7 +241,7 @@ ar:
     how: "كيف تريدون اللعب؟"
     modes: { season: "الموسم", family: "مع العائلة", free: "الشجرة فقط" }
     mode_text:
-      season: "عشرة حقول زيتون في المغرب، وعشر خوابي نملؤها بالزيت."
+      season: "13 حقل زيتون في المغرب، و13 خابية نملؤها بالزيت."
       family: "التويزة: الكل يعمل من أجل خابية واحدة. كل لاعب يقوم بمرحلة."
       free: "للصغار: ندغدغ الشجرة، بلا نهاية وبلا خسارة."
     orchards: "اختر الحقل"
@@ -262,7 +276,7 @@ ar:
     stars: "النجوم: COUNT من 3"
     won: "الزيت الجديد وصل!"
     new_jar: "خابية جديدة: NAME"
-    all_jars: "تبارك الله! جمعت خوابي المغرب العشر!"
+    all_jars: "تبارك الله! جمعت كل خوابي المغرب!"
     next: "الحقل التالي"
     replay: "العب من جديد"
     quit: "خروج"
@@ -274,10 +288,10 @@ ar:
     team: "خابية الفريق"
     know: "هل تعلم؟"
     steps:
-      tree: ["الشجرة", "حرك القصبة بين الأغصان يمينا ويسارا. الشجرة العجوز تضحك من الدغدغة، وعندما تضحك يتساقط الزيتون!", "الزيتون الأخضر والزيتون الأسود ينموان على نفس الشجرة. الأسود هو الأكثر نضجا."]
+      tree: ["الشجرة", "حرك القصبة بين الأغصان يمينا ويسارا. الشجرة العجوز تضحك من الدغدغة، وعندما تضحك اجمع الزيتون في السلة!", "الزيتون الأخضر والزيتون الأسود ينموان على نفس الشجرة. الأسود هو الأكثر نضجا."]
       toss: ["الريح", "انتظر الريح ثم ارم الطبق إلى الأعلى. تطير الأوراق ويعود الزيتون.", "الزيتون الذي نقطفه من الشجرة مر جدا. يجب تحضيره قبل أكله."]
       ride: ["الحمار", "المس الشاشة ليقفز الحمار. اقفز أيضا قرب الجيران: يعطونك سلتهم!", "في موسم الجني تجتمع عائلات كاملة في الدوار."]
-      mill: ["المعصرة", "أدر الرحى، ضع الشوامي فوق بعضها، ثم اعصر مع أصدقائك.", "نطحن الزيتون مع نواته. والشوامي قفاف مستديرة مصنوعة من الدوم."]
+      mill: ["المعصرة", "أدر الرحى لترسم النجمة، ضع الشوامي فوق بعضها، ثم اعصر مع أصدقائك.", "نطحن الزيتون مع نواته. والشوامي قفاف مستديرة مصنوعة من الدوم."]
       jar: ["الخابية", "اترك الماء الأسود يخرج، املأ الخابية، وأعط الجميع ليذوقوا.", "الزيت أخف من الماء: يطفو دائما فوقه."]
     did:
       tree: "صاحب ضحكة الشجرة: NAME"
@@ -290,8 +304,8 @@ ar:
       toss: "انتظر الريح ثم ارم إلى الأعلى!"
       ride: "المس الشاشة للقفز. أبق إصبعك لتقفز أبعد."
       free: "دغدغ الشجرة، وأنفها أيضا!"
-      keys_tree: "بلوحة المفاتيح: الأسهم وزر المسافة."
-      turn: "ارسم دوائر بإصبعك لتدور الرحى."
+      keys_tree: "بلوحة المفاتيح: الأسهم وزر المسافة. السهم إلى الأسفل للسلة."
+      turn: "ارسم دوائر بإصبعك: الرحى تطحن الزيتون وترسم نجمة!"
       stack: "المس الشاشة عندما تكون الشامية فوق الكومة."
       press: "اضغط عندما تلمس الدائرة الزر. هوب!"
       tap: "أبق إصبعك على الشاشة. ارفعه عندما ينتهي الماء الأسود."
@@ -299,7 +313,11 @@ ar:
       taste: "اغمس الخبز في الزيت وأعط منه للجميع."
       nest: "شششت، هنا عش! اترك هذا الغصن."
       ouch: "ليس بهذه القوة! الغصن المكسور لا يعطي الزيتون في العام المقبل."
-      laugh: "الشجرة تضحك! انظر كم من الزيتون!"
+      laugh: "الشجرة تضحك! اجمع الزيتون في السلة!"
+      full: "امتلأت السلة! 5 كلغ إضافية."
+      tea: "أتاي وجد! المس البراد."
+      served: "الجد يصب أتاي من الأعلى ليعمل الكشكوشة. بالصحة والقوة!"
+      over: "فاض أتاي! الجد يزيد النعناع."
       birds: "الزرزور يأكل الزيتون! مرر القصبة بجانبه."
       goat: "المعزة تأكل الغلة! مرر القصبة بجانبها."
       wind: "الريح تساعدك على إسقاط الزيتون."
@@ -322,27 +340,28 @@ ar:
   girl:
     replay: "العبي من جديد"
     picture: "احتفظي بالصورة"
-    all_jars: "تبارك الله! جمعت خوابي المغرب العشر!"
+    all_jars: "تبارك الله! جمعت كل خوابي المغرب!"
     know: "هل تعلمين؟"
     steps:
-      tree: "حركي القصبة بين الأغصان يمينا ويسارا. الشجرة العجوز تضحك من الدغدغة، وعندما تضحك يتساقط الزيتون!"
+      tree: "حركي القصبة بين الأغصان يمينا ويسارا. الشجرة العجوز تضحك من الدغدغة، وعندما تضحك اجمعي الزيتون في السلة!"
       toss: "انتظري الريح ثم ارمي الطبق إلى الأعلى. تطير الأوراق ويعود الزيتون."
       ride: "المسي الشاشة ليقفز الحمار. اقفزي أيضا قرب الجيران: يعطونك سلتهم!"
-      mill: "أديري الرحى، ضعي الشوامي فوق بعضها، ثم اعصري مع أصدقائك."
+      mill: "أديري الرحى لترسم النجمة، ضعي الشوامي فوق بعضها، ثم اعصري مع أصدقائك."
       jar: "اتركي الماء الأسود يخرج، املئي الخابية، وأعطي الجميع ليذوقوا."
     tips:
       tree: "دغدغي الأوراق بالقصبة يمينا ويسارا."
       toss: "انتظري الريح ثم ارمي إلى الأعلى!"
       ride: "المسي الشاشة للقفز. أبقي إصبعك لتقفزي أبعد."
       free: "دغدغي الشجرة، وأنفها أيضا!"
-      turn: "ارسمي دوائر بإصبعك لتدور الرحى."
+      turn: "ارسمي دوائر بإصبعك: الرحى تطحن الزيتون وترسم نجمة!"
       stack: "المسي الشاشة عندما تكون الشامية فوق الكومة."
       press: "اضغطي عندما تلمس الدائرة الزر. هوب!"
       tap: "أبقي إصبعك على الشاشة. ارفعيه عندما ينتهي الماء الأسود."
       fill: "أبقي إصبعك على الشاشة. ارفعيه عند الخط الأحمر."
       taste: "اغمسي الخبز في الزيت وأعطي منه للجميع."
       nest: "شششت، هنا عش! اتركي هذا الغصن."
-      laugh: "الشجرة تضحك! انظري كم من الزيتون!"
+      laugh: "الشجرة تضحك! اجمعي الزيتون في السلة!"
+      tea: "أتاي وجد! المسي البراد."
       birds: "الزرزور يأكل الزيتون! مرري القصبة بجانبه."
       goat: "المعزة تأكل الغلة! مرري القصبة بجانبها."
       early: "لا توجد ريح. انظري إلى الراية وانتظري قليلا."
@@ -360,4 +379,7 @@ ar:
     tinghir: ["تنغير", "القصبات والنخيل"]
     taroudant: ["تارودانت", "الأسوار"]
     marrakech: ["مراكش", "ثلج الأطلس"]
-  words: { gold: "حبة ذهبية!", chicks: "تشيب تشيب!", found: "وجدتها!", ouch: "أي!", laugh: "ها ها ها!", many: ["برافو!", "واعر!", "زوين بزاف!", "تبارك الله!"], bravo: "برافو!", shoo: "ماااع!", sneeze: "عطسة!", tasty: "بنين!", perfect: "ممتاز!", hop: "هوب!", oops: "أوبس!", plus: "+5 كلغ", splash: "طشششش!", dizzy: "ويلي ويلي!", shoe: "بلغة!", donkey: "هي هان!", stop: "حبس!", gold_oil: "زيت زوينة!" }
+    sraghna: ["قلعة السراغنة", "سهل الزيتون الكبير"]
+    laattaouia: ["العطاوية", "موسم الزيتون"]
+    chiadma: ["الشياظمة", "البحر والماعز فوق شجر أركان"]
+  words: { gold: "حبة ذهبية!", chicks: "تشيب تشيب!", found: "وجدتها!", ouch: "أي!", laugh: "ها ها ها!", many: ["برافو!", "واعر!", "زوين بزاف!", "تبارك الله!"], bravo: "برافو!", shoo: "ماااع!", sneeze: "عطسة!", tasty: "بنين!", perfect: "ممتاز!", hop: "هوب!", oops: "أوبس!", plus: "+5 كلغ", splash: "طشششش!", dizzy: "ويلي ويلي!", shoe: "بلغة!", donkey: "هي هان!", stop: "حبس!", gold_oil: "زيت زوينة!", full: "السلة عامرة!", tea: "أتاي!", health: "بالصحة!" }

@@ -92,6 +92,22 @@
             gold: function () { const t = now(); [5, 7, 9, 12].forEach(function (step, i) { string(step, t + i * 0.07, 0.16); tone('sine', pitch(step) * 4, pitch(step) * 4, t + i * 0.07, 0.05, 0.5); }); },
             right: function (step) { const t = now(); string(step % 9, t, 0.26); string(step % 9 + 2, t + 0.09, 0.24); },
             step: function () { air('bandpass', 1300, 800, now(), 0.8, 0.09, 1.2); },
+            // Olives in the basket: the more in a row, the higher
+            caught: function (run) { if (often('caught', 0.04)) return; const t = now(), f = pitch(Math.min(12, Math.floor((run || 1) / 2)) + 5); tone('triangle', f, f, t, 0.2, 0.16); tone('sine', 260, 170, t, 0.22, 0.07); },
+            // The lid of the teapot dances, the tea boils over, everyone drinks
+            lid: function () { const t = now(); for (let i = 0; i < 6; i++) { const f = any(1900, 2300); tone('triangle', f, f * 0.98, t + i * 0.075, 0.13, 0.09); tone('sine', f * 2.7, f * 2.7, t + i * 0.075, 0.05, 0.12); } },
+            hiss: function () { air('highpass', 2600, 4200, now(), 0.4, 1.3, 0.5, 0.05); },
+            sip: function () { const t = now(); [0, 0.36].forEach(function (late) { air('bandpass', 700, 1900, t + late, 0.4, 0.24, 2.4, 0.08); }); [4, 7].forEach(function (step, i) { string(step, t + 0.75 + i * 0.12, 0.17); }); },
+            // The stone sings like a music box: one note after the other, the melody lasts two turns. Turn after turn come a low string, a drum, then hands
+            crank: function (at) {
+                const t = now(), i = at[0] % 24, lap = at[1], f = pitch([5, 7, 6, 5, 3, 5, 7, 8, 7, 6, 5, 6, 8, 7, 8, 10, 8, 7, 6, 7, 6, 5, 3, 5][i]), strong = i % 3 === 0;
+                tone('triangle', f, f, t, strong ? 0.36 : 0.24, 0.55); tone('sine', f * 3, f * 3, t, 0.06, 0.24);
+                if (lap > 0 && i % 6 === 0) { const low = pitch([0, 1, 0, -1][i / 6]) / 2; tone('triangle', low, low * 0.995, t, 0.34, 0.8); }
+                if (lap > 1 && i % 6 === 0) tone('sine', 150, 74, t, 0.36, 0.2);
+                if (lap > 2 && i % 6 === 3) { air('bandpass', 1900, 1200, t, 0.3, 0.09, 1.2); air('bandpass', 1700, 1100, t + 0.014, 0.2, 0.09, 1.2); }
+            },
+            // An olive under the stone
+            crunch: function () { if (often('crunch', 0.045)) return; const t = now(); air('bandpass', any(900, 1500), 420, t, 0.55, 0.08, 1); tone('sine', any(240, 330), 110, t, 0.24, 0.07); },
             // The wooden press
             creak: function () { const t = now(); for (let i = 0; i < 9; i++) tone('sawtooth', any(95, 130) + i * 5, any(90, 110), t + i * 0.055, 0.6, 0.05, 0.004, [900, 4]); },
             push: function (power) { const t = now(); for (let i = 0; i < 6; i++) tone('sawtooth', any(100, 125) + i * 7, 95, t + i * 0.05, 0.2 * power, 0.05, 0.004, [850, 4]); tone('sine', 120, 60, t + 0.18, 0.42 * power, 0.22); },

@@ -133,6 +133,19 @@
         marrakech: {
             boy: { robe: 'gandoura', colors: ['#d8332f', '#e0843c', '#3f8f6a'], trim: '#ffe08a', print: ['hem', '#ffe08a'], belt: '#ffd04a', hat: ['guerrab', '#d8332f', '#ffd04a'], neck: ['cups', '#f0b93a'], shoes: babouche() },
             girl: { robe: 'kaftan', colors: ['#f07a2c', '#c23f63', '#2f9a8a'], trim: GOLD, print: ['brocade', '#ffe08a'], belt: GOLD, hat: ['tiara', GOLD, '#d8332f'], shoes: babouche() }
+        },
+        // The countryside of the olive game
+        sraghna: {
+            boy: { robe: 'djellaba', colors: ['#f4ead2', '#b98a5a', '#8f9a6a'], trim: '#8a5a34', print: ['lines', '#c9a878'], hat: ['turban', '#ffd98a', '#e0a02d'], shoes: babouche() },
+            girl: { robe: 'dress', colors: ['#d8432f', '#3f8f6a', '#e0a02d'], trim: '#ffe08a', print: ['flowers', '#ffe08a'], belt: GOLD, over: ['shawl', '#fdf7ea', '#c8452f'], hat: ['scarf', '#9ab03e', '#fff4d8'], shoes: babouche('#c8452f') }
+        },
+        laattaouia: {
+            boy: { robe: 'gandoura', colors: ['#7fb8dc', '#fdf7ea', '#c9b0dc'], trim: '#ffffff', belt: '#8d4ba8', hat: ['turban', '#ffffff', '#b07ad8'], shoes: babouche() },
+            girl: { robe: 'kaftan', colors: ['#8d4ba8', '#e8893a', '#2f9a8a'], trim: '#ffd98a', print: ['flowers', '#ffd98a'], belt: '#ffd98a', hat: ['scarf', '#e8893a', '#ffffff'], shoes: babouche('#8d4ba8') }
+        },
+        chiadma: {
+            boy: { robe: 'djellaba', colors: ['#e9dcc0', '#6f8fae', '#a8764a'], trim: '#5a3820', hat: ['taguia', '#1f7f9a', '#ffffff'], shoes: babouche() },
+            girl: { robe: 'dress', colors: ['#2fa0b8', '#e8609a', '#e8893a'], trim: '#ffffff', print: ['bands', '#ffffff'], belt: '#e8893a', over: ['cape', '#fdfaf0', '#c9b48a'], hat: ['scarf', '#fdfaf0', '#2fa0b8'], shoes: babouche() }
         }
     };
 
@@ -605,6 +618,6 @@
     window.RamadanGamePeople = {
         cast: cast, portrait: portrait, towns: Object.keys(WARDROBE),
         // For the large hands of the olive game: skin, colour of the sleeve and its braid
-        looks: function (place, who, look) { const wear = wearOf(place, who); return { skin: SKINS[(look || 0) % SKINS.length], sleeve: wear.colors[(look || 0) % wear.colors.length], trim: wear.trim }; }
+        looks: function (place, who, look) { const wear = who === 'elder' ? elderWear(place) : wearOf(place, who); return { skin: SKINS[(look || 0) % SKINS.length], sleeve: wear.colors[(look || 0) % wear.colors.length], trim: wear.trim }; }
     };
 }());
