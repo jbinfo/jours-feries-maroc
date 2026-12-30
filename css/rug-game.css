@@ -136,7 +136,7 @@
 .rz-help:disabled { opacity: .5; }
 .rz-tray { display: flex; flex: 1; flex-wrap: wrap; align-items: center; justify-content: center; gap: 7px; min-width: 0; }
 .rz-tray.is-basket { align-self: stretch; padding: 7px; border: 3px solid #8a5630; border-radius: 14px; background: repeating-linear-gradient(90deg, #c58a50 0 9px, #b77a42 9px 18px); }
-.rz-loose { position: relative; flex: 0 1 calc((100% - 7px * (var(--loose) - 1)) / var(--loose)); max-width: 84px; padding: 0; background: transparent; box-shadow: 0 2px 5px rgba(40, 15, 5, .6); cursor: grab !important; touch-action: none !important; }
+.rz-loose { position: relative; flex: 0 1 calc((100% + 7px) / var(--loose) - 7px); max-width: 84px; padding: 0; background: transparent; box-shadow: 0 2px 5px rgba(40, 15, 5, .6); cursor: grab !important; touch-action: none !important; }
 .rz-loose canvas { width: 100%; height: auto; pointer-events: none; }
 .rz-loose.is-held { z-index: 20; box-shadow: 0 8px 18px rgba(40, 15, 5, .6); }
 .rz-panel:has(.is-held) { position: relative; z-index: 9; }
@@ -144,7 +144,7 @@
 @media (max-aspect-ratio: 1/1) {
     [data-kind="holes"] .rz-panel { flex-wrap: wrap; }
     [data-kind="holes"] .rz-tray { order: -1; flex-basis: 100%; }
-    [data-kind="holes"] .rz-loose { flex-basis: calc((100% - 7px * (var(--line) - 1)) / var(--line)); }
+    [data-kind="holes"] .rz-loose { flex-basis: calc((100% + 7px) / var(--line) - 7px); }
     [data-kind="holes"] .rz-model canvas { height: 84px; }
     [data-kind="holes"] .rz-help { width: auto; grid-template-columns: auto auto; align-items: center; gap: 8px; padding: 6px 14px; }
 }
