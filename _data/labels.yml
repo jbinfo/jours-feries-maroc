@@ -44,7 +44,7 @@ moroccan_schools: { fr: "Écoles marocaines", en: "Moroccan schools", ar: "ال�
 all_international: { fr: "Toutes les écoles internationales", en: "All international schools", ar: "كل المدارس الدولية" }
 kids:       { fr: "Activités", en: "Activities", ar: "أنشطة" }
 kids_games: { fr: "Jeux", en: "Games", ar: "ألعاب" }
-kids_activities: { fr: "Tous les coloriages et activités", en: "All coloring pages and activities", ar: "كل رسوم التلوين والأنشطة" }
+kids_activities: { fr: "Toutes les fêtes : coloriages et activités", en: "All holidays: coloring pages and activities", ar: "كل الأعياد: رسوم للتلوين وأنشطة" }
 kids_coloring: { fr: "Coloriages", en: "Coloring pages", ar: "رسوم للتلوين" }
 international_schools: { fr: "Mission française et écoles internationales", en: "French, American and British schools", ar: "البعثة الفرنسية والمدارس الدولية" }
 first_day_of: { fr: "Premier jour", en: "First day", ar: "اليوم الأول" }

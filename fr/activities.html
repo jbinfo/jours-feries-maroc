@@ -2,21 +2,22 @@
 lang: fr
 layout: default
 title: "Fêtes du Maroc à l'école : activités et coloriages gratuits"
-description: "Activités pour le préscolaire et le primaire sur les fêtes nationales et religieuses du Maroc : 10 coloriages, des exercices et des cartes à imprimer en PDF."
+description: "Activités pour le préscolaire et le primaire sur les fêtes nationales et religieuses du Maroc : 15 coloriages, des exercices et des cartes à imprimer en PDF."
 permalink: /fr/activites-ecole-fetes-maroc.html
 translation_key: activities
 image: activities-morocco-holidays.jpg
 short: "Activités pour l'école"
 ---
+{%- assign coloring = site.pages | where: "translation_key", "coloring" | where: "lang", page.lang | first -%}
 {%- assign school = site.pages | where: "translation_key", "school-holidays" | where: "lang", page.lang | first -%}
 <h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
-<p class="lead">Dix fêtes nationales et religieuses du Maroc à raconter aux enfants. Pour chacune : une activité pour le préscolaire, une pour le primaire, et une fiche gratuite à imprimer avec un coloriage et des exercices.</p>
+<p class="lead">Les 15 fêtes nationales et religieuses du Maroc à raconter aux enfants. Pour chacune : une activité pour le préscolaire, une pour le primaire, et une fiche gratuite à imprimer avec un coloriage et des exercices.</p>
 {%- include activities.html -%}
 <h2>Comment utiliser les fiches ?</h2>
 <ul>
     <li><strong>Imprimer :</strong> les fiches sont en noir et blanc, au format A4. Aucune inscription n'est demandée.</li>
     <li><strong>Page 1 :</strong> un dessin à colorier, pour les petits comme pour les grands.</li>
-    <li><strong>Page 2 :</strong> des exercices pour le primaire. Les réponses sont écrites à l'envers en bas de la page.</li>
+    <li><strong>Page 2 :</strong> des exercices pour le primaire : mots, nombres, labyrinthes, points à relier et dessins à finir. Les réponses sont écrites à l'envers en bas de la page.</li>
     <li><strong>Page 3 :</strong> pour l'Aïd al-Fitr et l'Aïd al-Adha, une carte de vœux à colorier et à plier.</li>
     <li><strong>Langues :</strong> chaque fiche existe en français, en arabe et en anglais.</li>
     <li><strong>En classe :</strong> vous pouvez les photocopier pour vos élèves. L'année n'y figure pas, donc elles servent tous les ans.</li>
@@ -24,5 +25,7 @@ short: "Activités pour l'école"
 <h2>Quand préparer l'activité ?</h2>
 <p>Les écoles sont fermées le jour de la fête : prévoyez l'activité la semaine d'avant. Pour les fêtes religieuses, gardez un ou deux jours de marge, car la date dépend de la lune. Les congés des élèves sont dans la page <a href="{{ school.url }}">{{ site.data.labels.school_holidays[page.lang] }}</a>.</p>
 <h2>Et les fêtes de l'été ?</h2>
-<p>Quatre fêtes nationales tombent pendant les vacances d'été : la <a href="/fr/feries/fete-du-trone.html">Fête du Trône</a> (30 juillet), <a href="/fr/feries/allegeance-oued-eddahab.html">Oued Eddahab</a> (14 août), la <a href="/fr/feries/revolution-du-roi-et-du-peuple.html">Révolution du Roi et du Peuple</a> (20 août) et la <a href="/fr/feries/fete-de-la-jeunesse.html">Fête de la Jeunesse</a> (21 août). En 2027, l'Aïd al-Mawlid tombe aussi en août : gardez sa fiche pour le centre de vacances ou pour la rentrée.</p>
+<p>Quatre fêtes nationales tombent pendant les vacances d'été : la <a href="/fr/feries/fete-du-trone.html">Fête du Trône</a> (30 juillet), <a href="/fr/feries/allegeance-oued-eddahab.html">Oued Eddahab</a> (14 août), la <a href="/fr/feries/revolution-du-roi-et-du-peuple.html">Révolution du Roi et du Peuple</a> (20 août) et la <a href="/fr/feries/fete-de-la-jeunesse.html">Fête de la Jeunesse</a> (21 août). En 2027, l'Aïd al-Mawlid tombe aussi en août. Leurs fiches servent à la maison, au centre de vacances ou à la rentrée.</p>
+<h2>D'autres coloriages gratuits</h2>
+<p>Un zellige et un tapis à colorier avec des numéros, les animaux, la récolte des olives, le thé, le caftan, la médina et la mer : voyez les <a href="{{ coloring.url }}">coloriages du Maroc</a>.</p>
 {%- include calendar_download.html school="ministry" -%}

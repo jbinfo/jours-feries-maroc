@@ -1,0 +1,29 @@
+---
+lang: fr
+layout: default
+title: "Coloriages du Maroc à imprimer : 8 fiches gratuites"
+description: "Coloriages du Maroc gratuits à imprimer en PDF : zellige et tapis avec des numéros, animaux, olives, thé, caftan, médina et mer, avec labyrinthes et jeux."
+permalink: /fr/coloriages-maroc.html
+translation_key: coloring
+image: morocco-coloring-pages.jpg
+short: "Le Maroc à colorier"
+---
+{%- assign activities = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
+{%- assign zellige = site.pages | where: "translation_key", "zellige-game" | where: "lang", page.lang | first -%}
+{%- assign rug = site.pages | where: "translation_key", "rug-game" | where: "lang", page.lang | first -%}
+{%- assign olive = site.pages | where: "translation_key", "olive-game" | where: "lang", page.lang | first -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead">Huit dessins sur la vie au Maroc, à imprimer et à colorier gratuitement. Deux se colorient avec des numéros. Chaque fiche a une deuxième page de jeux : labyrinthe, points à relier, objets à compter ou dessin à finir.</p>
+{%- include activities.html family="themes" -%}
+<h2>Comment imprimer les fiches ?</h2>
+<ul>
+    <li><strong>Format :</strong> deux pages A4 en noir et blanc, dans un fichier PDF. Aucune inscription n'est demandée.</li>
+    <li><strong>Avec les numéros :</strong> pour le zellige et le tapis, les couleurs sont écrites sous le dessin. L'enfant peut aussi oublier les numéros et choisir ses couleurs.</li>
+    <li><strong>Âge :</strong> les dessins conviennent dès 4 ans environ. Pour les numéros, les labyrinthes et les jeux de lecture, c'est plus facile à partir de 6 ans.</li>
+    <li><strong>Langues :</strong> chaque fiche existe en français, en arabe et en anglais.</li>
+    <li><strong>En classe :</strong> les enseignants peuvent photocopier les fiches pour leurs élèves.</li>
+</ul>
+<h2>Les coloriages des fêtes</h2>
+<p>Ramadan, l'Aïd, la Marche Verte, la Fête du Trône et les autres : les <a href="{{ activities.url }}">fiches des 15 fêtes du Maroc</a> ont une histoire à raconter, des activités pour la classe et des exercices.</p>
+<h2>Jouez aussi sur l'écran</h2>
+<p>Fabriquez un mur de zellige dans <a href="{{ zellige.url }}">Zellayji</a>, réparez des tapis dans le <a href="{{ rug.url }}">puzzle des tapis marocains</a> ou chatouillez le vieil arbre dans <a href="{{ olive.url }}">Zitoun, la récolte des olives</a>.</p>

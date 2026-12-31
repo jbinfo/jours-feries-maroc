@@ -1,15 +1,18 @@
-{%- comment -%}School activities, one block per holiday: story for the children, one activity per age, sheets to print.
+{%- comment -%}School activities, one block per holiday or per theme: story for the children, activities, sheets to print.
+family: "themes" for the page Morocco to color; the holidays if it is not given.
 Texts: _data/activities.yml. The PDF files and their previews are made by scripts/activity_sheets.rb{%- endcomment -%}
 {%- assign ui = site.data.activities.ui[page.lang] -%}
 {%- assign days = site.feries | where: "lang", page.lang -%}
 {%- assign holidays = site.data.holidays -%}
+{%- assign items = site.data.activities.list -%}
+{%- if include.family -%}{%- assign items = site.data.activities[include.family] -%}{%- endif -%}
 <ul class="activity-list list-unstyled d-flex flex-wrap gap-2 p-0 my-4">
-    {%- for item in site.data.activities.list -%}
+    {%- for item in items -%}
         {%- assign texts = item[page.lang] -%}
         <li><a class="btn btn-outline-dark btn-sm" href="#{{ item.ref }}">{{ texts.name | default: holidays[item.ref][page.lang].name }}</a></li>
     {%- endfor -%}
 </ul>
-{%- for item in site.data.activities.list -%}
+{%- for item in items -%}
     {%- assign texts = item[page.lang] -%}
     {%- assign name = texts.name | default: holidays[item.ref][page.lang].name -%}
     {%- assign day = days | where: "ref", item.ref | first -%}
@@ -17,15 +20,24 @@ Texts: _data/activities.yml. The PDF files and their previews are made by script
     {%- if page.lang == 'ar' -%}{%- assign file = item.file.en | append: '-ar' -%}{%- endif -%}
     <section class="activity" id="{{ item.ref }}">
         <h2>{{ name }}</h2>
-        <p class="activity-date"><i class="bi bi-calendar-event"></i> {{ day.facts.date }}{% if day.facts.provisional %} ({{ site.data.labels.provisional[page.lang] }}*){% endif %}</p>
+        {%- if day -%}<p class="activity-date"><i class="bi bi-calendar-event"></i> {{ day.facts.date }}{% if day.facts.provisional %} ({{ site.data.labels.provisional[page.lang] }}*){% endif %}</p>{%- endif -%}
         <div class="activity-body">
             <div class="activity-text">
                 <h3 class="h5">{{ ui.tell }}</h3>
                 <p>{{ texts.tell }}</p>
-                <h3 class="h5">{{ ui.little }}</h3>
-                <p><strong>{{ texts.little.title }}.</strong> {{ texts.little.text }}</p>
-                <h3 class="h5">{{ ui.big }}</h3>
-                <p><strong>{{ texts.big.title }}.</strong> {{ texts.big.text }}</p>
+                {%- if texts.idea -%}
+                    <h3 class="h5">{{ ui.idea }}</h3>
+                    <p><strong>{{ texts.idea.title | append: "." | replace: "?.", "?" | replace: "؟.", "؟" }}</strong> {{ texts.idea.text }}</p>
+                {%- else -%}
+                    <h3 class="h5">{{ ui.little }}</h3>
+                    <p><strong>{{ texts.little.title | append: "." | replace: "!.", "!" }}</strong> {{ texts.little.text }}</p>
+                    <h3 class="h5">{{ ui.big }}</h3>
+                    <p><strong>{{ texts.big.title }}.</strong> {{ texts.big.text }}</p>
+                {%- endif -%}
+                {%- if item.game -%}
+                    {%- assign game = site.pages | where: "translation_key", item.game | where: "lang", page.lang | first -%}
+                    <p><a href="{{ game.url }}"><i class="bi bi-controller"></i> {{ ui.game }}{% if page.lang == 'fr' %} {% endif %}: {{ game.short }}</a></p>
+                {%- endif -%}
                 {%- if item.ref == 'amazigh-new-year' -%}
                     {%- assign game = site.pages | where: "translation_key", "amazigh-game" | where: "lang", page.lang | first -%}
                     <p><a href="{{ game.url }}"><i class="bi bi-dice-5"></i> {{ site.data.amazigh_game[page.lang].link }}</a></p>
@@ -41,7 +53,7 @@ Texts: _data/activities.yml. The PDF files and their previews are made by script
                 </p>
             </div>
         </div>
-        <p><a href="{{ day.url }}">{{ ui.more }}</a></p>
+        {%- if day -%}<p><a href="{{ day.url }}">{{ ui.more }}</a></p>{%- endif -%}
     </section>
 {%- endfor -%}
-<p class="small">{{ site.data.labels.provisional_note[page.lang] }}</p>
+{%- unless include.family -%}<p class="small">{{ site.data.labels.provisional_note[page.lang] }}</p>{%- endunless -%}

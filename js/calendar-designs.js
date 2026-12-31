@@ -1220,7 +1220,7 @@
     });
 
     designs.forEach(function (design) {
-        design.group = design.id === 'rug' ? 'amazigh' : 'culture';
+        design.group = { rug: 'amazigh', zellige: 'zellige' }[design.id] || 'culture';
         design.picture = Boolean(design.scene);
     });
 

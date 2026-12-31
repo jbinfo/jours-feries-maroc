@@ -2,15 +2,20 @@
 
 # Builds the printable sheets of the school activities (PDF, black and white) and their preview images:
 #   bundle exec ruby scripts/activity_sheets.rb            all of them
-#   bundle exec ruby scripts/activity_sheets.rb mawlid     only this holiday
+#   bundle exec ruby scripts/activity_sheets.rb mawlid     only this holiday, or only this theme
 # Page 1: drawing to colour. Page 2: exercises. Page 3 for the two Eids: greeting card to fold.
-# Texts: _data/activities.yml. Drawings: scripts/activity_drawings.rb. Needs Google Chrome, pdftoppm, magick and cwebp.
+# Texts: _data/activities.yml (list: the holidays, themes: Morocco to colour).
+# Drawings: scripts/activity_drawings.rb, activity_scenes.rb and activity_themes.rb. Mazes and other games: scripts/activity_games.rb.
+# Needs Google Chrome, pdftoppm, magick and cwebp.
 
 require "cgi"
 require "fileutils"
 require "tmpdir"
 require "yaml"
 require_relative "activity_drawings"
+require_relative "activity_scenes"
+require_relative "activity_themes"
+require_relative "activity_games"
 
 ROOT = File.expand_path("..", __dir__)
 CHROME = ENV["CHROME"] || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -71,7 +76,7 @@ module Exercise
   end
 
   def ideas(block, _ui, _lang)
-    %(<ul class="ideas">#{block["items"].map { |item| "<li>#{text(item)}</li>" }.join}</ul>)
+    %(<ul class="ideas#{" boxes-list" if block["boxes"]}">#{block["items"].map { |item| "<li>#{text(item)}</li>" }.join}</ul>)
   end
 
   def match(block, _ui, _lang)
@@ -127,6 +132,9 @@ def css
     h2 { display: flex; align-items: baseline; gap: 2.5mm; font-size: 5mm; font-weight: 700; line-height: 1.4; margin: 6mm 0 2.5mm } h2 b { flex: none; width: 7.4mm; height: 7.4mm; border-radius: 50%; background: #111; color: #fff; text-align: center; font-size: 4.4mm; line-height: 7.4mm; print-color-adjust: exact }
     svg.drawing { display: block; width: 180mm; height: 190mm; margin: auto; stroke: #111; stroke-width: .8; fill: #fff; border: .8mm solid #111; border-radius: 4mm } svg * { stroke-linejoin: round; stroke-linecap: round }
     .outline { font: 900 21px Sheet; text-anchor: middle; letter-spacing: 1px } .tifinagh { font-family: "Noto Sans Tifinagh"; text-anchor: middle; stroke-width: .9 }
+    svg.game { display: block; margin: 0 auto; max-width: 180mm; stroke: #111; stroke-width: .8; fill: #fff } .key { font-family: Sheet; font-weight: 700; text-anchor: middle }
+    .colors { display: flex; justify-content: center; gap: 7mm; margin-top: 3mm; font-size: 4.8mm } .colors span { display: flex; align-items: center; gap: 2mm } .colors b { width: 9.5mm; height: 9.5mm; border: .5mm solid #111; border-radius: 50%; text-align: center; line-height: 8.6mm }
+    .boxes-list { list-style: none } .boxes-list li::before { content: ""; display: inline-block; width: 4.6mm; height: 4.6mm; border: .4mm solid #111; margin-inline-end: 2.5mm; vertical-align: -.8mm }
     footer { position: absolute; inset: auto 15mm 6mm; text-align: center; font-size: 3.3mm; color: #444 } .solution { margin-top: auto; padding-bottom: 4mm; transform: rotate(180deg); font-size: 3.2mm; line-height: 1.4; color: #333; text-align: center }
     .gap { display: inline-block; min-width: 34mm; border-bottom: .35mm dotted #111; height: 1em } .words { display: flex; flex-wrap: wrap; gap: 2mm; align-items: center; margin-bottom: 2mm } .words b { border: .35mm solid #111; border-radius: 3mm; padding: 0 3mm; font-weight: 600 } .gaps { line-height: 2.1; font-size: 4.7mm }
     .line { height: 9.5mm; border-bottom: .3mm solid #777; display: flex; align-items: end; font-weight: 700 } .boxes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm } .boxes i { height: 17mm; border: .35mm solid #111; border-radius: 2mm }
@@ -157,13 +165,15 @@ def html(item, lang)
   end
   solution = %(<p class="solution">#{ui["answers"]} #{Exercise.text(texts["answers"])}</p>) if texts["answers"]
   drawing = ActivityDrawings.svg(item["ref"])
+  # To colour by number: the names of the colours under the drawing
+  key = %(<div class="colors">#{texts["key"].each_with_index.map { |color, i| "<span><b>#{i + 1}</b>#{Exercise.text(color)}</span>" }.join}</div>) if texts["key"]
   if item["card"]
     star = %(<svg viewBox="-14 -14 28 28">#{ActivityDrawings.zellige(0, 0, 13)}</svg>)
     card = %(<section class="card"><div class="half back">#{star}www.feries.ma</div><div class="foldline"><span>✂ #{ui["fold"]}</span></div><div class="half">#{drawing}<h1>#{Exercise.text(texts["card"])}</h1></div></section>).sub("✂ ", "")
   end
   <<~HTML
     <!DOCTYPE html><html lang="#{lang}" dir="#{lang == "ar" ? "rtl" : "ltr"}"><head><meta charset="utf-8"><title>#{title}</title><style>#{css}</style></head><body>
-    <section>#{who}<h1>#{title}</h1><p class="say">#{Exercise.text(texts["sheet"])}</p>#{drawing}#{footer}</section>
+    <section>#{who}<h1>#{title}</h1><p class="say">#{Exercise.text(texts["sheet"])}</p>#{drawing}#{key}#{footer}</section>
     <section>#{who}<h1>#{title}</h1>#{exercises.join}#{solution}#{footer}</section>#{card}
     </body></html>
   HTML
@@ -186,11 +196,11 @@ def build(item, lang, tmp)
   run("magick", *pages, "-bordercolor", "#adb5bd", "-border", "1", "+append", "#{work}.png")
   # The name ends in -pdf: the holiday pages show the image whose name ends like their own address
   run("cwebp", "-quiet", "-q", "70", "#{work}.png", "-o", File.join(ROOT, "assets/img/activites", "#{file}-pdf.webp"))
-  puts "#{file}: #{`pdfinfo #{pdf}`[/Pages:\s+(\d+)/, 1]} pages, #{File.size(pdf) / 1024} KB"
+  puts "#{file}: #{`pdfinfo #{pdf}`.b[/Pages:\s+(\d+)/, 1]} pages, #{File.size(pdf) / 1024} KB"
 end
 
 FileUtils.mkdir_p([File.join(ROOT, "activites"), File.join(ROOT, "assets/img/activites")])
-wanted = DATA["list"].select { |item| ARGV.empty? || ARGV.include?(item["ref"]) }
+wanted = (DATA["list"] + DATA["themes"]).select { |item| ARGV.empty? || ARGV.include?(item["ref"]) }
 Dir.mktmpdir do |tmp|
   jobs = Queue.new
   wanted.product(%w[fr en ar]).each { |job| jobs << job }

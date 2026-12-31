@@ -1,10 +1,11 @@
-{%- comment -%}Activities menu of the header: two sub menus, the games and the coloring pages of each holiday (_data/activities.yml).
+{%- comment -%}Activities menu of the header: two sub menus, the games and the coloring pages (Morocco, then each holiday: _data/activities.yml).
 On a computer they open on the side, on a phone under their title: js/scripts.js and css/styles-bis.css{%- endcomment -%}
 {%- assign activitiesPage = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
+{%- assign coloringPage = site.pages | where: "translation_key", "coloring" | where: "lang", page.lang | first -%}
 {%- assign gameKeys = "zellige-game:grid-3x3-gap-fill,olive-game:tree,rug-game:puzzle,ramadan-game:stars,amazigh-game:dice-5" | split: "," -%}
 {%- assign isGame = false -%}
 {%- assign isActivity = false -%}
-{%- if page.url == activitiesPage.url -%}{%- assign isActivity = true -%}{%- endif -%}
+{%- if page.url == activitiesPage.url or page.url == coloringPage.url -%}{%- assign isActivity = true -%}{%- endif -%}
 {%- for key in gameKeys -%}
     {%- assign parts = key | split: ":" -%}
     {%- if page.translation_key == parts[0] -%}{%- assign isGame = true -%}{%- endif -%}
@@ -28,7 +29,8 @@ On a computer they open on the side, on a phone under their title: js/scripts.js
             <details class="sub-menu"{% if isActivity %} open{% endif %}>
                 <summary class="dropdown-item{% if isActivity %} active{% endif %}"><i class="bi bi-palette"></i> {{ labels.kids_coloring[page.lang] }}</summary>
                 <ul class="list-unstyled">
-                    <li><a class="dropdown-item" href="{{ activitiesPage.url }}"{% if isActivity %} aria-current="page"{% endif %}>{{ labels.kids_activities[page.lang] }}</a></li>
+                    <li><a class="dropdown-item" href="{{ activitiesPage.url }}"{% if page.url == activitiesPage.url %} aria-current="page"{% endif %}>{{ labels.kids_activities[page.lang] }}</a></li>
+                    <li><a class="dropdown-item" href="{{ coloringPage.url }}"{% if page.url == coloringPage.url %} aria-current="page"{% endif %}>{{ coloringPage.short }}</a></li>
                     <li><hr class="dropdown-divider"></li>
                     {%- for item in site.data.activities.list -%}
                         {%- assign texts = item[page.lang] -%}

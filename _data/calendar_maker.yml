@@ -84,6 +84,7 @@ calendar:
     numbers: "أرقام مهمة"
 
 groups:
+  zellige:  { fr: "Zellige marocain", en: "Moroccan zellige", ar: "الزليج المغربي" }
   culture:  { fr: "Culture marocaine", en: "Moroccan culture", ar: "الثقافة المغربية" }
   amazigh:  { fr: "Culture amazighe", en: "Amazigh (Berber)", ar: "الثقافة الأمازيغية" }
   food:     { fr: "Restaurants et cafés", en: "Restaurants and cafés", ar: "مطاعم ومقاه" }
@@ -94,7 +95,6 @@ groups:
   services: { fr: "Services et bureaux", en: "Services and offices", ar: "الخدمات والمكاتب" }
 
 designs:
-  zellige:     { group: culture, fr: "Zellige de Fès", en: "Fez zellige", ar: "زليج فاس" }
   gate:        { group: culture, fr: "Grande porte", en: "The great gate", ar: "الباب الكبير" }
   chefchaouen: { group: culture, fr: "Chefchaouen", en: "Chefchaouen", ar: "شفشاون" }
   sahara:      { group: culture, fr: "Sahara", en: "Sahara", ar: "الصحراء" }
@@ -103,6 +103,20 @@ designs:
   lanterns:    { group: culture, fr: "Nuit de lanternes", en: "Night of lanterns", ar: "ليلة الفوانيس" }
   tea:         { group: culture, fr: "Thé à la menthe", en: "Mint tea", ar: "أتاي بالنعناع" }
   embroidery:  { group: culture, fr: "Broderie de Fès", en: "Fez embroidery", ar: "الطرز الفاسي" }
+  zellige:     { group: zellige, fr: "Zellige de Fès", en: "Fez zellige", ar: "زليج فاس" }
+  zsuns:       { group: zellige, fr: "Soleils de Marrakech", en: "Suns of Marrakech", ar: "شموس مراكش" }
+  zpetals:     { group: zellige, fr: "Bleu de Bab Boujloud", en: "Bab Boujloud blue", ar: "أزرق باب بوجلود" }
+  zktaf:       { group: zellige, fr: "Darj ou ktaf de Meknès", en: "Darj ou ktaf of Meknes", ar: "درج وكتف من مكناس" }
+  zcourt:      { group: zellige, fr: "Patio émeraude", en: "Emerald courtyard", ar: "وسط الدار الزمردي" }
+  znight:      { group: zellige, fr: "Étoiles bleues", en: "Blue stars", ar: "نجوم زرقاء" }
+  zmidnight:   { group: zellige, fr: "Grandes rosaces", en: "Great rosettes", ar: "الشمسات الكبيرة" }
+  zorange:     { group: zellige, fr: "Cour des orangers", en: "Orange tree courtyard", ar: "رياض الليمون" }
+  zspring:     { group: zellige, fr: "Fontaine du riad", en: "Riad fountain", ar: "سقاية الرياض" }
+  zwhite:      { group: zellige, fr: "Bleu et blanc", en: "Blue and white", ar: "أزرق وأبيض" }
+  zrose:       { group: zellige, fr: "Rouge caftan", en: "Caftan red", ar: "أحمر القفطان" }
+  zscales:     { group: zellige, fr: "Écailles du bassin", en: "Pool scales", ar: "قشور الصهريج" }
+  zwheat:      { group: zellige, fr: "Bejmat couleur miel", en: "Honey bejmat", ar: "بجماط عسلي" }
+  ztetouan:    { group: zellige, fr: "Zellige de Tétouan", en: "Tetouan zellige", ar: "الزليج التطواني" }
   rug:         { group: amazigh, fr: "Tapis amazigh", en: "Amazigh rug", ar: "الزربية الأمازيغية" }
   beniourain:  { group: amazigh, fr: "Tapis Beni Ouarain", en: "Beni Ourain rug", ar: "زربية بني وراين" }
   azilal:      { group: amazigh, fr: "Tapis d'Azilal", en: "Azilal rug", ar: "زربية أزيلال" }

@@ -1,0 +1,29 @@
+---
+lang: ar
+layout: default
+title: "رسوم للتلوين عن المغرب: 8 أوراق مجانية للطباعة"
+description: "رسوم مجانية للتلوين عن المغرب بصيغة PDF: زليج وزربية حسب الأرقام، حيوانات، جني الزيتون، أتاي، القفطان، المدينة القديمة والبحر، مع متاهات وألعاب."
+permalink: /ar/coloriages-maroc.html
+translation_key: coloring
+image: morocco-coloring-pages.jpg
+short: "المغرب للتلوين"
+---
+{%- assign activities = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
+{%- assign zellige = site.pages | where: "translation_key", "zellige-game" | where: "lang", page.lang | first -%}
+{%- assign rug = site.pages | where: "translation_key", "rug-game" | where: "lang", page.lang | first -%}
+{%- assign olive = site.pages | where: "translation_key", "olive-game" | where: "lang", page.lang | first -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead">ثمانية رسوم عن الحياة في المغرب للطباعة والتلوين مجانا. اثنان منها نلونهما حسب الأرقام. وفي كل ورقة صفحة ثانية للألعاب: متاهة، أو نقط نصل بينها، أو أشياء نعدها، أو رسم نكمله.</p>
+{%- include activities.html family="themes" -%}
+<h2>كيف نطبع الأوراق؟</h2>
+<ul>
+    <li><strong>الشكل:</strong> صفحتان بحجم A4 بالأبيض والأسود في ملف PDF، بدون أي تسجيل.</li>
+    <li><strong>التلوين حسب الأرقام:</strong> في الزليج والزربية، الألوان مكتوبة تحت الرسم. ويمكن للطفل أيضا أن ينسى الأرقام ويختار ألوانه.</li>
+    <li><strong>العمر:</strong> الرسوم مناسبة ابتداء من 4 سنوات تقريبا. أما الأرقام والمتاهات وألعاب القراءة فهي أسهل ابتداء من 6 سنوات.</li>
+    <li><strong>اللغات:</strong> كل ورقة متوفرة بالعربية والفرنسية والإنجليزية.</li>
+    <li><strong>في القسم:</strong> يمكن للأساتذة نسخ الأوراق لتلاميذهم.</li>
+</ul>
+<h2>رسوم الأعياد</h2>
+<p>رمضان والعيد والمسيرة الخضراء وعيد العرش وغيرها: في <a href="{{ activities.url }}">أوراق أعياد المغرب الخمسة عشر</a> حكاية وأنشطة للقسم وتمارين.</p>
+<h2>العبوا على الشاشة أيضا</h2>
+<p>اصنعوا جدارا من الزليج في <a href="{{ zellige.url }}">الزلايجي الصغير</a>، أو أصلحوا الزرابي في <a href="{{ rug.url }}">أحجية الزرابي المغربية</a>، أو دغدغوا الشجرة العجوز في <a href="{{ olive.url }}">لعبة الزيتون</a>.</p>

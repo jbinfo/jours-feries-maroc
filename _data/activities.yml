@@ -1,5 +1,5 @@
 # School activities about the public holidays: the page (activities.html in each language) and the printable sheets.
-# After a change in "sheet", "exercises", "ui" or "drawing", rebuild the PDF files: bundle exec ruby scripts/activity_sheets.rb
+# After a change in "sheet", "key", "exercises", "ui" or "drawing", rebuild the PDF files: bundle exec ruby scripts/activity_sheets.rb
 # The sheets carry no year, so they can be used every year. Facts come from our own holiday pages.
 ui:
   fr:
@@ -20,6 +20,8 @@ ui:
     wrong: "Faux"
     footer: "www.feries.ma · fiche gratuite, photocopie autorisée pour la classe"
     fold: "Plier ici. Écris ton message à l'intérieur."
+    idea: "Activité à faire ensemble"
+    game: "Jouer au jeu"
     cut: "Découper"
   en:
     little: "Preschool (ages 3 to 5)"
@@ -39,6 +41,8 @@ ui:
     wrong: "False"
     footer: "www.feries.ma · free sheet, photocopies allowed for the class"
     fold: "Fold here. Write your message inside."
+    idea: "An activity to do together"
+    game: "Play the game"
     cut: "Cut out"
   ar:
     little: "التعليم الأولي (من 3 إلى 5 سنوات)"
@@ -58,9 +62,47 @@ ui:
     wrong: "خطأ"
     footer: "www.feries.ma · ورقة مجانية، يسمح بنسخها للقسم"
     fold: "اطو الورقة هنا، ثم اكتب رسالتك في الداخل."
+    idea: "نشاط نقوم به معا"
+    game: "العبوا اللعبة"
     cut: "قص هنا"
 
 list:
+  - ref: new-year
+    file: { fr: coloriage-nouvel-an, en: new-year-coloring-page }
+    fr:
+      day: "1er janvier"
+      tell: "Le 1er janvier, une nouvelle année commence. Au Maroc, on fête même trois Nouvel An : le 1er janvier, le 14 janvier pour l'année amazighe et le 1er Moharram pour l'année de l'hégire."
+      little: { title: "La couronne de l'année", text: "Chaque enfant décore une bande de papier avec des étoiles et des ronds. Fermez-la autour de sa tête. Puis comptez tous ensemble à l'envers, de dix à zéro." }
+      big: { title: "La boîte à souvenirs", text: "Chaque élève écrit ou dessine son meilleur souvenir de l'année. Mettez les feuilles dans une boîte, que la classe ouvrira en juin." }
+      sheet: "Colorie l'horloge, le gâteau et le feu d'artifice."
+      exercises:
+        - { type: match, title: "Relie chaque date à son Nouvel An.", left: ["1er janvier", "14 janvier", "1er Moharram"], right: ["Nouvel An de l'hégire", "Nouvel An du calendrier grégorien", "Nouvel An amazigh"] }
+        - { type: dots, title: "Relie les points de 1 à 16, puis reviens au 1. Que vois-tu ?", shape: star }
+        - { type: draw, title: "Dessine ton meilleur souvenir de l'année." }
+      answers: "1er janvier : calendrier grégorien ; 14 janvier : Nouvel An amazigh ; 1er Moharram : Nouvel An de l'hégire. Les points : une étoile à huit branches."
+    en:
+      day: "January 1"
+      tell: "On January 1, a new year begins. Morocco even celebrates three New Years: January 1, January 14 for the Amazigh year, and 1 Moharram for the Islamic year."
+      little: { title: "The crown of the year", text: "Each child decorates a strip of paper with stars and circles. Close it around the child's head. Then count down together, from ten to zero." }
+      big: { title: "The memory box", text: "Each pupil writes or draws the best memory of the year. Put the sheets in a box, which the class opens in June." }
+      sheet: "Color the clock, the cake and the fireworks."
+      exercises:
+        - { type: match, title: "Match each date with its New Year.", left: ["January 1", "January 14", "1 Moharram"], right: ["Islamic New Year", "New Year of the Gregorian calendar", "Amazigh New Year"] }
+        - { type: dots, title: "Join the dots from 1 to 16, then go back to 1. What do you see?", shape: star }
+        - { type: draw, title: "Draw your best memory of the year." }
+      answers: "January 1: Gregorian calendar; January 14: Amazigh New Year; 1 Moharram: Islamic New Year. The dots: an eight-pointed star."
+    ar:
+      day: "فاتح يناير"
+      tell: "في فاتح يناير تبدأ سنة جديدة. وفي المغرب نحتفل بثلاث رؤوس سنة: فاتح يناير، و14 يناير للسنة الأمازيغية، وفاتح محرم للسنة الهجرية."
+      little: { title: "تاج السنة", text: "يزين كل طفل شريطا من الورق بالنجوم والدوائر، ثم نغلقه حول رأسه. وبعدها نعد معا بالمقلوب من عشرة إلى صفر." }
+      big: { title: "صندوق الذكريات", text: "يكتب كل تلميذ أو يرسم أجمل ذكرى له في السنة. نضع الأوراق في صندوق يفتحه القسم في شهر يونيو." }
+      sheet: "لوّن الساعة والحلوى والشهب الاصطناعية."
+      exercises:
+        - { type: match, title: "صل كل تاريخ برأس السنة المناسب.", left: ["فاتح يناير", "14 يناير", "فاتح محرم"], right: ["رأس السنة الهجرية", "رأس السنة الميلادية", "رأس السنة الأمازيغية"] }
+        - { type: dots, title: "صل النقط من 1 إلى 16، ثم ارجع إلى 1. ماذا ترى؟", shape: star }
+        - { type: draw, title: "ارسم أجمل ذكرى لك في السنة." }
+      answers: "فاتح يناير: السنة الميلادية؛ 14 يناير: السنة الأمازيغية؛ فاتح محرم: السنة الهجرية. النقط: نجمة بثمانية رؤوس."
+
   - ref: independence-manifesto
     file: { fr: coloriage-manifeste-independance, en: independence-manifesto-coloring-page }
     fr:
@@ -282,6 +324,78 @@ list:
         - { type: lines, title: "اكتب ثلاث أمنيات للسنة الجديدة.", count: 3, numbers: true }
       answers: "محرم، ربيع الأول، رمضان، شوال، ذو الحجة؛ 11 و22 و33 يوما."
 
+  - ref: throne-day
+    file: { fr: coloriage-fete-du-trone, en: throne-day-coloring-page }
+    fr:
+      day: "30 juillet"
+      tell: "La Fête du Trône rappelle le jour où le Roi est monté sur le trône. Le Roi Mohammed VI règne depuis juillet 1999. Ce jour-là, les rues sont décorées de drapeaux et de lumières."
+      little: { title: "La guirlande de la rue", text: "Les enfants colorient des triangles de papier et les collent sur une ficelle. Accrochez la guirlande à l'entrée de la classe ou du centre de vacances." }
+      big: { title: "La grande porte", text: "Montrez des photos des portes de Fès, Meknès et Rabat. Les élèves cherchent les étoiles, les arcs et les tuiles vertes, puis dessinent leur propre porte." }
+      sheet: "Colorie la porte du palais, les drapeaux et le feu d'artifice."
+      exercises:
+        - { type: truefalse, title: "Vrai ou faux ? Coche la bonne case.", items: ["La Fête du Trône est le 30 juillet.", "Le Roi Mohammed VI règne depuis 1999.", "La date est la même pour tous les rois.", "Le Roi fait un discours pour cette fête."] }
+        - { type: mirror, title: "Colorie l'autre côté de la porte, comme dans un miroir.", rows: ["....XX", "...XXX", "..XXoo", ".XXooX", ".XooXX", "XXoXX.", "XooX..", "XooX..", "XXoXX.", "XXXXXX"] }
+        - { type: draw, title: "Dessine ta rue un jour de fête." }
+      answers: "vrai, vrai, faux (la date suit le roi qui règne), vrai."
+    en:
+      day: "July 30"
+      tell: "Throne Day marks the day the King came to the throne. King Mohammed VI has reigned since July 1999. On this day, the streets are decorated with flags and lights."
+      little: { title: "The garland of the street", text: "The children color paper triangles and glue them on a string. Hang the garland at the door of the classroom or the summer camp." }
+      big: { title: "The great gate", text: "Show pictures of the gates of Fez, Meknes and Rabat. The pupils look for stars, arches and green tiles, then draw a gate of their own." }
+      sheet: "Color the palace gate, the flags and the fireworks."
+      exercises:
+        - { type: truefalse, title: "True or false? Tick the right box.", items: ["Throne Day is on July 30.", "King Mohammed VI has reigned since 1999.", "The date is the same for every king.", "The King gives a speech for this holiday."] }
+        - { type: mirror, title: "Color the other side of the gate, as in a mirror.", rows: ["....XX", "...XXX", "..XXoo", ".XXooX", ".XooXX", "XXoXX.", "XooX..", "XooX..", "XXoXX.", "XXXXXX"] }
+        - { type: draw, title: "Draw your street on a holiday." }
+      answers: "true, true, false (the date follows the reigning king), true."
+    ar:
+      day: "30 يوليوز"
+      tell: "يذكرنا عيد العرش باليوم الذي جلس فيه الملك على العرش. الملك محمد السادس يحكم منذ يوليوز 1999. وفي هذا اليوم تتزين الشوارع بالأعلام والأضواء."
+      little: { title: "زينة الشارع", text: "يلون الأطفال مثلثات من الورق ويلصقونها على خيط. علقوا الزينة على باب القسم أو المخيم." }
+      big: { title: "الباب الكبير", text: "أروا التلاميذ صور أبواب فاس ومكناس والرباط. يبحثون عن النجوم والأقواس والقرمود الأخضر، ثم يرسم كل واحد بابه." }
+      sheet: "لوّن باب القصر والأعلام والشهب الاصطناعية."
+      exercises:
+        - { type: truefalse, title: "صحيح أم خطأ؟ ضع علامة في الخانة المناسبة.", items: ["عيد العرش هو يوم 30 يوليوز.", "الملك محمد السادس يحكم منذ 1999.", "التاريخ هو نفسه لجميع الملوك.", "يلقي الملك خطابا بمناسبة هذا العيد."] }
+        - { type: mirror, title: "لوّن الجهة الأخرى من الباب كأنها في مرآة.", rows: ["....XX", "...XXX", "..XXoo", ".XXooX", ".XooXX", "XXoXX.", "XooX..", "XooX..", "XXoXX.", "XXXXXX"] }
+        - { type: draw, title: "ارسم شارعكم في يوم العيد." }
+      answers: "صحيح، صحيح، خطأ (التاريخ يتبع الملك الحاكم)، صحيح."
+
+  - ref: oued-eddahab
+    file: { fr: coloriage-oued-eddahab-dakhla, en: oued-eddahab-dakhla-coloring-page }
+    fr:
+      day: "14 août"
+      tell: "Le 14 août 1979, des représentants de la région de Oued Eddahab sont venus à Rabat promettre leur fidélité au Roi Hassan II. Cette région du sud est au bord de l'océan Atlantique. Sa grande ville est Dakhla."
+      little: { title: "La lagune dans une boîte", text: "Mettez du sable d'un côté d'un bac et de l'eau de l'autre. Les enfants y placent des bateaux en papier, des coquillages et un petit chameau." }
+      big: { title: "L'air qui pousse", text: "À Dakhla, le vent fait avancer les planches tirées par une voile. Fabriquez un cerf-volant avec un sac léger et deux baguettes, puis essayez-le dehors." }
+      sheet: "Colorie la lagune de Dakhla, les flamants roses et le dromadaire."
+      exercises:
+        - { type: fill, title: "Complète les phrases.", words: ["Dakhla", "1979", "or", "océan"], text: "Le 14 août ___, des représentants de la région viennent à Rabat. La grande ville de la région est ___. Oued Eddahab veut dire « rivière d'___ ». La région est au bord de l'___ Atlantique." }
+        - { type: maze, title: "Aide le dromadaire à trouver la mer.", from: camel, to: sea, seed: 14, size: [16, 9] }
+        - { type: draw, title: "Dessine ce que tu ferais au bord de la lagune." }
+      answers: "1979, Dakhla, or, océan."
+    en:
+      day: "August 14"
+      tell: "On August 14, 1979, representatives of the Oued Eddahab region came to Rabat to pledge allegiance to King Hassan II. This southern region lies on the Atlantic Ocean. Its main city is Dakhla."
+      little: { title: "The lagoon in a box", text: "Put sand on one side of a tray and water on the other. The children add paper boats, shells and a small camel." }
+      big: { title: "The wind that pushes", text: "In Dakhla, the wind moves boards pulled by a kite. Make a kite with a light bag and two sticks, then try it outside." }
+      sheet: "Color the Dakhla lagoon, the flamingos and the camel."
+      exercises:
+        - { type: fill, title: "Complete the sentences.", words: ["Dakhla", "1979", "gold", "Ocean"], text: "On August 14, ___, representatives of the region come to Rabat. The main city of the region is ___. Oued Eddahab means \"river of ___\". The region lies on the Atlantic ___." }
+        - { type: maze, title: "Help the camel find the sea.", from: camel, to: sea, seed: 14, size: [16, 9] }
+        - { type: draw, title: "Draw what you would do by the lagoon." }
+      answers: "1979, Dakhla, gold, Ocean."
+    ar:
+      day: "14 غشت"
+      tell: "يوم 14 غشت 1979، جاء ممثلو جهة وادي الذهب إلى الرباط لتقديم البيعة للملك الحسن الثاني. تقع هذه الجهة في الجنوب على المحيط الأطلسي، ومدينتها الكبيرة هي الداخلة."
+      little: { title: "البحيرة في صندوق", text: "ضعوا الرمل في جهة من حوض والماء في الجهة الأخرى. يضيف الأطفال مراكب من الورق وأصدافا وجملا صغيرا." }
+      big: { title: "الريح التي تدفع", text: "في الداخلة تحرك الريح ألواحا يجرها شراع. اصنعوا طيارة ورقية بكيس خفيف وعودين، ثم جربوها في الخارج." }
+      sheet: "لوّن بحيرة الداخلة وطيور النحام الوردي والجمل."
+      exercises:
+        - { type: fill, title: "أكمل الجمل.", words: ["الداخلة", "1979", "الذهب", "المحيط"], text: "يوم 14 غشت ___، جاء ممثلو الجهة إلى الرباط. المدينة الكبيرة في الجهة هي ___. اسم الجهة هو وادي ___. وتقع الجهة على ___ الأطلسي." }
+        - { type: maze, title: "ساعد الجمل على الوصول إلى البحر.", from: camel, to: sea, seed: 14, size: [16, 9] }
+        - { type: draw, title: "ارسم ما تريد أن تفعله قرب البحيرة." }
+      answers: "1979، الداخلة، الذهب، المحيط."
+
   - ref: mawlid
     file: { fr: coloriage-aid-al-mawlid, en: mawlid-coloring-page }
     fr:
@@ -311,6 +425,78 @@ list:
         - { type: order, title: "العصيدة: رقّم المراحل من 1 إلى 5.", items: ["نصب السميد في الماء شيئا فشيئا.", "نصنع حفرة في الوسط ونضع فيها الزبدة والعسل.", "نغلي الماء مع قليل من الملح.", "نضع العصيدة في صحن كبير.", "نحرك طويلا بمساعدة شخص كبير."] }
         - { type: draw, title: "ارسم هيكل الشموع الذي تحب أن تحمله في سلا." }
       answers: "2، 5، 1، 4، 3."
+
+  - ref: revolution-day
+    file: { fr: coloriage-revolution-roi-et-peuple, en: revolution-king-people-coloring-page }
+    fr:
+      day: "20 août"
+      tell: "Le 20 août 1953, le Sultan Mohammed Ben Youssef et sa famille ont été envoyés en exil, loin du Maroc. Partout dans le pays, les Marocains ont demandé son retour. Il est revenu en novembre 1955."
+      little: { title: "Écoutons bien", text: "À cette époque, on écoutait les nouvelles à la radio. Cachez une petite radio ou un téléphone qui joue une chanson : les enfants le cherchent avec leurs oreilles." }
+      big: { title: "Les nouvelles à la radio", text: "Par groupes, les élèves écrivent trois phrases sur le retour du Sultan. Ils les lisent à la classe comme à la radio, avec une voix claire." }
+      sheet: "Colorie la famille qui écoute les nouvelles à la radio."
+      exercises:
+        - { type: order, title: "Mets l'histoire dans l'ordre, de 1 à 4.", items: ["Le Sultan revient au Maroc.", "Le Sultan et sa famille sont envoyés en exil.", "Le Sultan annonce la fin du protectorat.", "Partout, les Marocains demandent son retour."] }
+        - { type: lines, title: "Écris un message à une personne qui est loin de toi.", count: 4 }
+        - { type: draw, title: "Dessine comment ta famille écoute ou lit les nouvelles aujourd'hui." }
+      answers: "3, 1, 4, 2."
+    en:
+      day: "August 20"
+      tell: "On August 20, 1953, Sultan Mohammed Ben Youssef and his family were sent into exile, far from Morocco. All over the country, Moroccans asked for his return. He came back in November 1955."
+      little: { title: "Listen carefully", text: "At that time, people listened to the news on the radio. Hide a small radio or a phone playing a song: the children look for it with their ears." }
+      big: { title: "The news on the radio", text: "In groups, the pupils write three sentences about the return of the Sultan. They read them to the class as on the radio, with a clear voice." }
+      sheet: "Color the family listening to the news on the radio."
+      exercises:
+        - { type: order, title: "Put the story in order, from 1 to 4.", items: ["The Sultan comes back to Morocco.", "The Sultan and his family are sent into exile.", "The Sultan announces the end of the protectorate.", "Everywhere, Moroccans ask for his return."] }
+        - { type: lines, title: "Write a message to someone who is far from you.", count: 4 }
+        - { type: draw, title: "Draw how your family listens to or reads the news today." }
+      answers: "3, 1, 4, 2."
+    ar:
+      day: "20 غشت"
+      tell: "يوم 20 غشت 1953، نفي السلطان محمد بن يوسف وأسرته بعيدا عن المغرب. وفي كل أنحاء البلاد طالب المغاربة بعودته. وقد عاد في نونبر 1955."
+      little: { title: "لنسمع جيدا", text: "في ذلك الوقت كان الناس يسمعون الأخبار في الراديو. أخفوا راديو صغيرا أو هاتفا يشغل أغنية، والأطفال يبحثون عنه بآذانهم." }
+      big: { title: "أخبار الراديو", text: "يكتب التلاميذ في مجموعات ثلاث جمل عن عودة السلطان، ثم يقرؤونها للقسم كما في الراديو بصوت واضح." }
+      sheet: "لوّن الأسرة التي تسمع الأخبار في الراديو."
+      exercises:
+        - { type: order, title: "رتب القصة من 1 إلى 4.", items: ["السلطان يعود إلى المغرب.", "نفي السلطان وأسرته.", "السلطان يعلن نهاية الحماية.", "المغاربة في كل مكان يطالبون بعودته."] }
+        - { type: lines, title: "اكتب رسالة إلى شخص بعيد عنك.", count: 4 }
+        - { type: draw, title: "ارسم كيف تسمع أسرتك الأخبار أو تقرؤها اليوم." }
+      answers: "3، 1، 4، 2."
+
+  - ref: youth-day
+    file: { fr: coloriage-fete-de-la-jeunesse, en: youth-day-coloring-page }
+    fr:
+      day: "21 août"
+      tell: "Le 21 août est l'anniversaire du Roi Mohammed VI. C'est aussi la fête des jeunes : dans les villes et les camps de vacances, on fait du sport, de la musique et du dessin."
+      little: { title: "Je sais faire !", text: "Chaque enfant montre une chose qu'il sait faire : sauter, chanter, faire un nœud… Les autres l'applaudissent et essaient à leur tour." }
+      big: { title: "Le petit professeur", text: "Chaque élève apprend en cinq minutes une chose à un camarade : un jeu, un dessin, un mot dans une autre langue. Ensuite, on change de rôle." }
+      sheet: "Colorie les enfants. Et toi, à quoi aimes-tu jouer ?"
+      exercises:
+        - { type: count, title: "Compte les objets et écris le nombre.", seed: 3, things: { ball: 6, kite: 5, book: 4, balloon: 6 } }
+        - { type: lines, title: "Trois choses que je voudrais apprendre :", count: 3, numbers: true }
+        - { type: draw, title: "Dessine le camp de vacances de tes rêves." }
+      answers: "6 ballons de foot, 5 cerfs-volants, 4 livres, 6 ballons de fête."
+    en:
+      day: "August 21"
+      tell: "August 21 is the birthday of King Mohammed VI. It is also the holiday of young people: in cities and summer camps, they play sports, make music and draw."
+      little: { title: "I can do it!", text: "Each child shows something he or she can do: jump, sing, tie a knot… The others clap and try it too." }
+      big: { title: "The little teacher", text: "In five minutes, each pupil teaches something to a classmate: a game, a drawing, a word in another language. Then they switch roles." }
+      sheet: "Color the children. What do you like to play?"
+      exercises:
+        - { type: count, title: "Count the objects and write the number.", seed: 3, things: { ball: 6, kite: 5, book: 4, balloon: 6 } }
+        - { type: lines, title: "Three things I would like to learn:", count: 3, numbers: true }
+        - { type: draw, title: "Draw the summer camp of your dreams." }
+      answers: "6 soccer balls, 5 kites, 4 books, 6 balloons."
+    ar:
+      day: "21 غشت"
+      tell: "يوم 21 غشت هو عيد ميلاد الملك محمد السادس. وهو أيضا عيد الشباب: في المدن والمخيمات نمارس الرياضة والموسيقى والرسم."
+      little: { title: "أنا أعرف!", text: "يري كل طفل للآخرين شيئا يعرفه: القفز أو الغناء أو ربط عقدة… يصفق له الآخرون ثم يجربون بدورهم." }
+      big: { title: "الأستاذ الصغير", text: "يعلم كل تلميذ زميله شيئا في خمس دقائق: لعبة أو رسما أو كلمة بلغة أخرى. ثم يتبادلان الأدوار." }
+      sheet: "لوّن الأطفال. وأنت، ماذا تحب أن تلعب؟"
+      exercises:
+        - { type: count, title: "عد الأشياء واكتب العدد.", seed: 3, things: { ball: 6, kite: 5, book: 4, balloon: 6 } }
+        - { type: lines, title: "ثلاثة أشياء أريد أن أتعلمها:", count: 3, numbers: true }
+        - { type: draw, title: "ارسم المخيم الذي تحلم به." }
+      answers: "6 كرات، 5 طيارات ورقية، 4 كتب، 6 نفاخات."
 
   - ref: unity-day
     file: { fr: coloriage-aid-al-wahda-fete-unite, en: unity-day-coloring-page }
@@ -410,3 +596,258 @@ list:
         - { type: lines, title: "أسأل أحد أجدادي: كيف كنتم تحتفلون بهذا اليوم؟", count: 5 }
         - { type: draw, title: "ارسم كيف تزين شوارع مدينتك في عيد وطني." }
       answers: "1912: بداية الحماية؛ 1944: الوثيقة؛ 1953: النفي؛ 16 نونبر 1955: العودة؛ 18 نونبر 1955: الإعلان."
+
+# Family "Morocco to colour": page coloring.html in each language. game: translation_key of the game about the same subject.
+# key: names of the colours for the drawings to colour by number, from 1.
+themes:
+  - ref: zellige-pattern
+    file: { fr: coloriage-zellige-marocain, en: moroccan-zellige-coloring-page }
+    game: zellige-game
+    fr:
+      name: "Le zellige"
+      tell: "Le zellige est fait de petites pièces d'argile émaillée, taillées à la main avec un marteau. L'artisan les assemble comme un puzzle pour couvrir les murs et les fontaines."
+      idea: { title: "Le mur de la classe", text: "Chaque enfant colorie sa fiche avec d'autres couleurs. Collez ensuite les feuilles côte à côte sur un mur : vous avez un grand zellige." }
+      sheet: "Colorie avec les numéros. Les pièces sans numéro restent blanches."
+      key: ["jaune", "rouge", "vert", "bleu"]
+      exercises:
+        - { type: mirror, title: "Finis l'étoile de l'autre côté du miroir.", rows: [".....X", "....XX", "XXXXXo", "XXoooo", "X.XooX", "..XoXX", "..XoXX", "X.XooX", "XXoooo", "XXXXXo", "....XX", ".....X"] }
+        - { type: series, title: "Continue chaque ligne.", rows: [[star, diamond], [square, triangle, down], [star, star, moon]] }
+      answers: "ligne 1 : losange, étoile, losange ; ligne 2 : triangle à l'envers, carré, triangle ; ligne 3 : lune, étoile, étoile."
+    en:
+      name: "Zellige"
+      tell: "Zellige is made of small pieces of glazed clay, cut by hand with a hammer. The craftsman puts them together like a puzzle to cover walls and fountains."
+      idea: { title: "The wall of the class", text: "Each child colors the sheet with other colors. Then glue the sheets side by side on a wall: you get one large zellige." }
+      sheet: "Color by number. The pieces without a number stay white."
+      key: ["yellow", "red", "green", "blue"]
+      exercises:
+        - { type: mirror, title: "Finish the star on the other side of the mirror.", rows: [".....X", "....XX", "XXXXXo", "XXoooo", "X.XooX", "..XoXX", "..XoXX", "X.XooX", "XXoooo", "XXXXXo", "....XX", ".....X"] }
+        - { type: series, title: "Continue each line.", rows: [[star, diamond], [square, triangle, down], [star, star, moon]] }
+      answers: "line 1: diamond, star, diamond; line 2: upside-down triangle, square, triangle; line 3: moon, star, star."
+    ar:
+      name: "الزليج"
+      tell: "يصنع الزليج من قطع صغيرة من الطين المزجج تقطع باليد بواسطة المنقاش. يجمعها الصانع مثل أحجية ليغطي الجدران والسقايات."
+      idea: { title: "جدار القسم", text: "يلون كل طفل ورقته بألوان مختلفة. ثم ألصقوا الأوراق جنبا إلى جنب على الجدار، فتحصلون على زليج كبير." }
+      sheet: "لوّن حسب الأرقام. القطع التي لا تحمل رقما تبقى بيضاء."
+      key: ["أصفر", "أحمر", "أخضر", "أزرق"]
+      exercises:
+        - { type: mirror, title: "أكمل النجمة في الجهة الأخرى من المرآة.", rows: [".....X", "....XX", "XXXXXo", "XXoooo", "X.XooX", "..XoXX", "..XoXX", "X.XooX", "XXoooo", "XXXXXo", "....XX", ".....X"] }
+        - { type: series, title: "أكمل كل سطر.", rows: [[star, diamond], [square, triangle, down], [star, star, moon]] }
+      answers: "السطر 1: معين، نجمة، معين؛ السطر 2: مثلث مقلوب، مربع، مثلث؛ السطر 3: هلال، نجمة، نجمة."
+
+  - ref: amazigh-rug
+    file: { fr: coloriage-tapis-berbere, en: amazigh-rug-coloring-page }
+    game: rug-game
+    fr:
+      name: "Le tapis amazigh"
+      tell: "Dans les villages de l'Atlas, les femmes tissent des tapis de laine. Chaque région a ses couleurs et ses dessins : losanges, triangles, peignes ou zigzags."
+      idea: { title: "Le tapis en papier", text: "Faites des fentes dans une feuille épaisse. L'enfant glisse des bandes de papier de couleur, une fois dessus, une fois dessous : c'est le geste du tissage." }
+      sheet: "Colorie le tapis avec les numéros. Le fond garde la couleur de la laine."
+      key: ["rouge", "jaune", "vert", "orange", "noir"]
+      exercises:
+        - { type: trace, title: "Suis les fils avec ton crayon.", ways: [[zigzag, camel, gate], [steps, child, jar], [loops, goat, star]] }
+        - { type: mirror, title: "Tisse l'autre moitié du tapis.", rows: ["X.X.X.", ".X.X.X", "oo..XX", "o..XX.", "..XX.o", ".XX.oo", "..XX.o", "o..XX.", "oo..XX", ".X.X.X", "X.X.X."] }
+    en:
+      name: "The Amazigh rug"
+      tell: "In the villages of the Atlas, women weave wool rugs. Each region has its own colors and patterns: diamonds, triangles, combs or zigzags."
+      idea: { title: "The paper rug", text: "Cut slits in a thick sheet of paper. The child slides colored strips of paper through them, once over, once under: that is how weaving works." }
+      sheet: "Color the rug by number. The background keeps the color of the wool."
+      key: ["red", "yellow", "green", "orange", "black"]
+      exercises:
+        - { type: trace, title: "Follow the threads with your pencil.", ways: [[zigzag, camel, gate], [steps, child, jar], [loops, goat, star]] }
+        - { type: mirror, title: "Weave the other half of the rug.", rows: ["X.X.X.", ".X.X.X", "oo..XX", "o..XX.", "..XX.o", ".XX.oo", "..XX.o", "o..XX.", "oo..XX", ".X.X.X", "X.X.X."] }
+    ar:
+      name: "الزربية الأمازيغية"
+      tell: "في قرى الأطلس تنسج النساء زرابي من الصوف. ولكل منطقة ألوانها ورسومها: معينات ومثلثات وأمشاط وخطوط متعرجة."
+      idea: { title: "زربية من الورق", text: "قصوا شقوقا في ورقة سميكة. يمرر الطفل شرائط من الورق الملون، مرة من فوق ومرة من تحت: هكذا يكون النسيج." }
+      sheet: "لوّن الزربية حسب الأرقام. الخلفية تبقى بلون الصوف."
+      key: ["أحمر", "أصفر", "أخضر", "برتقالي", "أسود"]
+      exercises:
+        - { type: trace, title: "تتبع الخيوط بقلمك.", ways: [[zigzag, camel, gate], [steps, child, jar], [loops, goat, star]] }
+        - { type: mirror, title: "انسج النصف الآخر من الزربية.", rows: ["X.X.X.", ".X.X.X", "oo..XX", "o..XX.", "..XX.o", ".XX.oo", "..XX.o", "o..XX.", "oo..XX", ".X.X.X", "X.X.X."] }
+
+  - ref: moroccan-animals
+    file: { fr: coloriage-animaux-du-maroc, en: animals-of-morocco-coloring-page }
+    fr:
+      name: "Les animaux du Maroc"
+      tell: "Dans le Souss, les chèvres montent dans les arganiers pour manger les fruits. La cigogne fait son nid en haut des murs. Le macaque de Barbarie vit dans les forêts de cèdres, et le fennec dans le désert."
+      idea: { title: "Qui suis-je ?", text: "Un enfant imite un animal de la fiche : la cigogne sur une patte, la chèvre qui grimpe, la tortue qui avance doucement. Les autres devinent." }
+      sheet: "Colorie les animaux. Combien de chèvres vois-tu ?"
+      exercises:
+        - { type: maze, title: "Aide la chèvre à trouver l'arganier.", from: goat, to: argan, seed: 4, size: [16, 9] }
+        - { type: match, title: "Relie chaque animal à l'endroit où il vit.", left: ["La chèvre du Souss", "La cigogne", "Le macaque", "Le fennec", "Le flamant rose"], right: ["la forêt de cèdres", "la lagune", "l'arganier", "le désert", "un nid en haut d'un mur"] }
+        - { type: draw, title: "Dessine ton animal préféré." }
+      answers: "4 chèvres ; chèvre : arganier ; cigogne : nid ; macaque : cèdres ; fennec : désert ; flamant rose : lagune."
+    en:
+      name: "Animals of Morocco"
+      tell: "In the Souss, goats climb argan trees to eat the fruit. The stork builds its nest on top of walls. The Barbary macaque lives in cedar forests, and the fennec fox in the desert."
+      idea: { title: "Who am I?", text: "A child acts like an animal of the sheet: the stork on one leg, the goat that climbs, the tortoise that walks slowly. The others guess." }
+      sheet: "Color the animals. How many goats can you see?"
+      exercises:
+        - { type: maze, title: "Help the goat find the argan tree.", from: goat, to: argan, seed: 4, size: [16, 9] }
+        - { type: match, title: "Match each animal with the place where it lives.", left: ["The goat of the Souss", "The stork", "The macaque", "The fennec fox", "The flamingo"], right: ["the cedar forest", "the lagoon", "the argan tree", "the desert", "a nest on top of a wall"] }
+        - { type: draw, title: "Draw your favorite animal." }
+      answers: "4 goats; goat: argan tree; stork: nest; macaque: cedars; fennec fox: desert; flamingo: lagoon."
+    ar:
+      name: "حيوانات المغرب"
+      tell: "في سوس تتسلق الماعز أشجار أركان لتأكل ثمارها. ويبني بلارج عشه فوق الجدران العالية. ويعيش القرد زعطوط في غابات الأرز، والفنك في الصحراء."
+      idea: { title: "من أنا؟", text: "يقلد طفل حيوانا من الورقة: بلارج على رجل واحدة، أو المعزة وهي تتسلق، أو الفكرون وهو يمشي ببطء. والآخرون يخمنون." }
+      sheet: "لوّن الحيوانات. كم معزة ترى؟"
+      exercises:
+        - { type: maze, title: "ساعد المعزة على الوصول إلى شجرة أركان.", from: goat, to: argan, seed: 4, size: [16, 9] }
+        - { type: match, title: "صل كل حيوان بالمكان الذي يعيش فيه.", left: ["معزة سوس", "بلارج", "القرد زعطوط", "الفنك", "النحام الوردي"], right: ["غابة الأرز", "البحيرة", "شجرة أركان", "الصحراء", "عش فوق جدار"] }
+        - { type: draw, title: "ارسم حيوانك المفضل." }
+      answers: "4 معزات؛ المعزة: أركان؛ بلارج: العش؛ زعطوط: الأرز؛ الفنك: الصحراء؛ النحام: البحيرة."
+
+  - ref: olive-harvest
+    file: { fr: coloriage-recolte-des-olives, en: olive-harvest-coloring-page }
+    game: olive-game
+    fr:
+      name: "La récolte des olives"
+      tell: "En automne, toute la famille va aux oliviers. On étend un filet, on tape les branches avec une longue canne, et les olives tombent. Au moulin, elles deviennent de l'huile."
+      idea: { title: "La pluie d'olives", text: "Étendez un drap par terre. Les enfants lancent des boules de papier vert en l'air, puis les ramassent et les comptent par paquets de cinq." }
+      sheet: "Colorie l'arbre qui rit, le filet et l'âne."
+      exercises:
+        - { type: order, title: "De l'arbre à l'huile : numérote les étapes de 1 à 5.", items: ["On ramasse les olives dans un panier.", "On étend le filet sous l'arbre.", "On verse l'huile dans la jarre.", "On tape les branches avec la canne.", "Au moulin, la pierre écrase les olives."] }
+        - { type: count, title: "Compte et écris le nombre.", seed: 8, things: { olive: 9, jar: 5, goat: 3, star: 4 } }
+      answers: "3, 1, 5, 2, 4 ; 9 olives, 5 jarres, 3 chèvres, 4 étoiles."
+    en:
+      name: "The olive harvest"
+      tell: "In autumn the whole family goes to the olive trees. They spread a net, tap the branches with a long cane, and the olives fall. At the mill, they become oil."
+      idea: { title: "The olive rain", text: "Spread a sheet on the floor. The children throw balls of green paper in the air, then pick them up and count them in groups of five." }
+      sheet: "Color the laughing tree, the net and the donkey."
+      exercises:
+        - { type: order, title: "From the tree to the oil: number the steps from 1 to 5.", items: ["We gather the olives in a basket.", "We spread the net under the tree.", "We pour the oil into the jar.", "We tap the branches with the cane.", "At the mill, the stone crushes the olives."] }
+        - { type: count, title: "Count and write the number.", seed: 8, things: { olive: 9, jar: 5, goat: 3, star: 4 } }
+      answers: "3, 1, 5, 2, 4; 9 olives, 5 jars, 3 goats, 4 stars."
+    ar:
+      name: "جني الزيتون"
+      tell: "في الخريف تذهب العائلة كلها إلى الزيتون. نفرش الشبكة ونضرب الأغصان بالقصبة الطويلة فيسقط الزيتون. وفي المعصرة يصير زيتا."
+      idea: { title: "مطر الزيتون", text: "افرشوا إزارا على الأرض. يرمي الأطفال كرات من الورق الأخضر في الهواء، ثم يجمعونها ويعدونها خمسة خمسة." }
+      sheet: "لوّن الشجرة الضاحكة والشبكة والحمار."
+      exercises:
+        - { type: order, title: "من الشجرة إلى الزيت: رقم المراحل من 1 إلى 5.", items: ["نجمع الزيتون في السلة.", "نفرش الشبكة تحت الشجرة.", "نصب الزيت في الخابية.", "نضرب الأغصان بالقصبة.", "في المعصرة تطحن الرحى الزيتون."] }
+        - { type: count, title: "عد واكتب العدد.", seed: 8, things: { olive: 9, jar: 5, goat: 3, star: 4 } }
+      answers: "3، 1، 5، 2، 4؛ 9 حبات زيتون، 5 خواب، 3 معزات، 4 نجوم."
+
+  - ref: mint-tea
+    file: { fr: coloriage-the-a-la-menthe, en: moroccan-mint-tea-coloring-page }
+    fr:
+      name: "Le thé à la menthe"
+      tell: "Au Maroc, on offre le thé à la menthe aux invités. On le verse de haut pour faire de la mousse dans le verre. Avec le thé, on mange du pain, de l'huile d'olive ou des cornes de gazelle."
+      idea: { title: "Je verse comme un grand", text: "Avec une petite théière d'eau froide, les enfants s'entraînent à verser dans un verre, d'abord de près, puis d'un peu plus haut." }
+      sheet: "Colorie la théière, les verres et les gâteaux."
+      exercises:
+        - { type: dots, title: "Relie les points de 1 à 19. Que vois-tu ?", shape: teapot }
+        - { type: order, title: "Préparons le thé : numérote les étapes de 1 à 5.", items: ["On ajoute la menthe et le sucre.", "On met le thé vert dans la théière.", "On sert les invités.", "On verse de haut pour faire de la mousse.", "On verse l'eau bouillante, avec un adulte."] }
+      answers: "une théière ; 3, 1, 5, 4, 2."
+    en:
+      name: "Mint tea"
+      tell: "In Morocco, guests are offered mint tea. It is poured from high up to make foam in the glass. People eat it with bread, olive oil or gazelle horns, which are almond pastries."
+      idea: { title: "I pour like a grown-up", text: "With a small teapot of cold water, the children practice pouring into a glass, first from close up, then from a little higher." }
+      sheet: "Color the teapot, the glasses and the pastries."
+      exercises:
+        - { type: dots, title: "Join the dots from 1 to 19. What do you see?", shape: teapot }
+        - { type: order, title: "Let's make tea: number the steps from 1 to 5.", items: ["We add the mint and the sugar.", "We put the green tea in the teapot.", "We serve the guests.", "We pour from high up to make foam.", "We pour the boiling water, with an adult."] }
+      answers: "a teapot; 3, 1, 5, 4, 2."
+    ar:
+      name: "أتاي بالنعناع"
+      tell: "في المغرب نقدم أتاي بالنعناع للضيوف. نصبه من فوق لتظهر الرغوة في الكأس. ومعه نأكل الخبز وزيت الزيتون أو كعب الغزال."
+      idea: { title: "أصب مثل الكبار", text: "ببراد صغير فيه ماء بارد، يتعلم الأطفال الصب في الكأس، من قريب أولا ثم من مكان أعلى قليلا." }
+      sheet: "لوّن البراد والكؤوس والحلويات."
+      exercises:
+        - { type: dots, title: "صل النقط من 1 إلى 19. ماذا ترى؟", shape: teapot }
+        - { type: order, title: "لنحضر أتاي: رقم المراحل من 1 إلى 5.", items: ["نضيف النعناع والسكر.", "نضع الشاي الأخضر في البراد.", "نقدم أتاي للضيوف.", "نصب من فوق لتظهر الرغوة.", "نصب الماء المغلى مع شخص كبير."] }
+      answers: "براد؛ 3، 1، 5، 4، 2."
+
+  - ref: moroccan-clothes
+    file: { fr: coloriage-caftan-djellaba, en: caftan-djellaba-coloring-page }
+    fr:
+      name: "Le caftan et la djellaba"
+      tell: "La djellaba est une longue robe à capuche. Le caftan est brodé et se porte pour les fêtes. Avec, on met des babouches aux pieds, et parfois un tarbouch sur la tête."
+      idea: { title: "Le défilé", text: "Demandez aux familles une djellaba, un caftan ou des babouches. Les enfants défilent en musique et disent le nom de ce qu'ils portent." }
+      sheet: "Invente les couleurs du caftan et de la djellaba."
+      exercises:
+        - { type: match, title: "Relie chaque nom à sa description.", left: ["La djellaba", "Le caftan", "Les babouches", "Le tarbouch", "La fibule"], right: ["un chapeau rouge", "un bijou en argent", "une robe brodée pour les fêtes", "une longue robe à capuche", "des chaussures en cuir"] }
+        - { type: mirror, title: "Brode l'autre côté du caftan.", rows: ["...XXo", "..XX.o", ".XX..X", "XXo..o", "Xoo.Xo", "...XXo", "..XX.o", ".XXo.X", ".Xoo.o", "XXXXXX"] }
+        - { type: draw, title: "Dessine la tenue que tu mets pour l'Aïd." }
+      answers: "djellaba : robe à capuche ; caftan : robe brodée ; babouches : chaussures en cuir ; tarbouch : chapeau rouge ; fibule : bijou en argent."
+    en:
+      name: "The caftan and the djellaba"
+      tell: "The djellaba is a long robe with a hood. The caftan is embroidered and worn for celebrations. People wear leather slippers with them, and sometimes a red hat called a tarbouch."
+      idea: { title: "The fashion show", text: "Ask families for a djellaba, a caftan or leather slippers. The children parade to music and say the name of what they are wearing." }
+      sheet: "Invent the colors of the caftan and the djellaba."
+      exercises:
+        - { type: match, title: "Match each name with its description.", left: ["The djellaba", "The caftan", "The babouches", "The tarbouch", "The fibula"], right: ["a red hat", "a silver jewel", "an embroidered robe for celebrations", "a long robe with a hood", "leather slippers"] }
+        - { type: mirror, title: "Embroider the other side of the caftan.", rows: ["...XXo", "..XX.o", ".XX..X", "XXo..o", "Xoo.Xo", "...XXo", "..XX.o", ".XXo.X", ".Xoo.o", "XXXXXX"] }
+        - { type: draw, title: "Draw the clothes you wear for Eid." }
+      answers: "djellaba: robe with a hood; caftan: embroidered robe; babouches: leather slippers; tarbouch: red hat; fibula: silver jewel."
+    ar:
+      name: "القفطان والجلابة"
+      tell: "الجلابة لباس طويل له قب. والقفطان مطرز ونلبسه في الأفراح. ومعهما نلبس البلغة في القدمين، وأحيانا الطربوش على الرأس."
+      idea: { title: "عرض الأزياء", text: "اطلبوا من الأسر جلابة أو قفطانا أو بلغة. يمشي الأطفال على الموسيقى ويقول كل واحد اسم ما يلبسه." }
+      sheet: "اخترع ألوان القفطان والجلابة."
+      exercises:
+        - { type: match, title: "صل كل اسم بوصفه.", left: ["الجلابة", "القفطان", "البلغة", "الطربوش", "الخلالة"], right: ["قبعة حمراء", "حلية من الفضة", "لباس مطرز للأفراح", "لباس طويل له قب", "حذاء من الجلد"] }
+        - { type: mirror, title: "طرّز الجهة الأخرى من القفطان.", rows: ["...XXo", "..XX.o", ".XX..X", "XXo..o", "Xoo.Xo", "...XXo", "..XX.o", ".XXo.X", ".Xoo.o", "XXXXXX"] }
+        - { type: draw, title: "ارسم اللباس الذي تلبسه في العيد." }
+      answers: "الجلابة: لباس له قب؛ القفطان: لباس مطرز؛ البلغة: حذاء من الجلد؛ الطربوش: قبعة حمراء؛ الخلالة: حلية من الفضة."
+
+  - ref: medina
+    file: { fr: coloriage-medina-maroc, en: moroccan-medina-coloring-page }
+    fr:
+      name: "La médina"
+      tell: "La médina est la vieille ville, entourée de murs. On y entre par de grandes portes, comme Bab Boujloud à Fès. Dans ses rues étroites, on trouve des potiers, des lanternes et des tapis."
+      idea: { title: "Le petit souk", text: "Les enfants installent des boutiques avec leurs affaires : les livres, les jouets, les fruits en papier. L'un vend, l'autre achète et dit merci." }
+      sheet: "Colorie la grande porte, les boutiques et les enfants."
+      exercises:
+        - { type: maze, title: "Trouve le chemin jusqu'à la grande porte.", from: child, to: gate, seed: 21, size: [18, 11] }
+        - { type: ideas, title: "Cherche ces choses dans le dessin et coche-les.", boxes: true, items: ["un chat", "un âne", "trois lanternes", "un tajine", "un tapis", "deux enfants", "quatre poteries", "un minaret"] }
+        - { type: draw, title: "Dessine ta boutique dans la médina." }
+    en:
+      name: "The medina"
+      tell: "The medina is the old town, with walls around it. People enter through great gates, like Bab Boujloud in Fez. Its narrow streets have potters, lanterns and rugs."
+      idea: { title: "The little souk", text: "The children set up shops with their things: books, toys, paper fruit. One sells, the other buys and says thank you." }
+      sheet: "Color the great gate, the shops and the children."
+      exercises:
+        - { type: maze, title: "Find the way to the great gate.", from: child, to: gate, seed: 21, size: [18, 11] }
+        - { type: ideas, title: "Look for these things in the drawing and tick them.", boxes: true, items: ["a cat", "a donkey", "three lanterns", "a tagine", "a rug", "two children", "four pots", "a minaret"] }
+        - { type: draw, title: "Draw your shop in the medina." }
+    ar:
+      name: "المدينة القديمة"
+      tell: "المدينة القديمة تحيط بها الأسوار. ندخل إليها من أبواب كبيرة مثل باب بوجلود في فاس. وفي أزقتها الضيقة نجد الفخار والفوانيس والزرابي."
+      idea: { title: "السوق الصغير", text: "يفتح الأطفال دكاكين بأشيائهم: كتب وألعاب وفواكه من الورق. واحد يبيع، والآخر يشتري ويقول شكرا." }
+      sheet: "لوّن الباب الكبير والدكاكين والأطفال."
+      exercises:
+        - { type: maze, title: "ابحث عن الطريق إلى الباب الكبير.", from: child, to: gate, seed: 21, size: [18, 11] }
+        - { type: ideas, title: "ابحث عن هذه الأشياء في الرسم وضع عليها علامة.", boxes: true, items: ["قط", "حمار", "ثلاثة فوانيس", "طاجين", "زربية", "طفلان", "أربع أوان من الفخار", "صومعة"] }
+        - { type: draw, title: "ارسم دكانك في المدينة القديمة." }
+
+  - ref: essaouira
+    file: { fr: coloriage-port-essaouira, en: essaouira-harbor-coloring-page }
+    fr:
+      name: "La mer à Essaouira"
+      tell: "Essaouira est une ville au bord de l'Atlantique. Ses remparts regardent la mer, et ses barques bleues rapportent des sardines. Les mouettes suivent les pêcheurs."
+      idea: { title: "La pêche aux poissons", text: "Accrochez un trombone à des poissons en papier et un aimant au bout d'une ficelle. Chaque enfant pêche un poisson et dit sa couleur." }
+      sheet: "Colorie les barques, les remparts et les animaux de la mer."
+      exercises:
+        - { type: count, title: "Compte et écris le nombre.", seed: 6, things: { fish: 8, gull: 5, boat: 4, crab: 4 } }
+        - { type: dots, title: "Relie les points de 1 à 14, puis reviens au 1. Que vois-tu ?", shape: boat }
+      answers: "8 poissons, 5 mouettes, 4 barques, 4 crabes ; un bateau."
+    en:
+      name: "The sea in Essaouira"
+      tell: "Essaouira is a town on the Atlantic. Its ramparts look out to sea, and its blue boats bring back sardines. The gulls follow the fishermen."
+      idea: { title: "Going fishing", text: "Put a paper clip on paper fish and a magnet at the end of a string. Each child catches a fish and says its color." }
+      sheet: "Color the boats, the ramparts and the sea animals."
+      exercises:
+        - { type: count, title: "Count and write the number.", seed: 6, things: { fish: 8, gull: 5, boat: 4, crab: 4 } }
+        - { type: dots, title: "Join the dots from 1 to 14, then go back to 1. What do you see?", shape: boat }
+      answers: "8 fish, 5 gulls, 4 boats, 4 crabs; a boat."
+    ar:
+      name: "البحر في الصويرة"
+      tell: "الصويرة مدينة على المحيط الأطلسي. أسوارها تطل على البحر، وفلايكها الزرقاء ترجع بالسردين. والنوارس تتبع الصيادين."
+      idea: { title: "صيد السمك", text: "ثبتوا مشبكا معدنيا على أسماك من الورق ومغناطيسا في طرف خيط. يصطاد كل طفل حوتة ويقول لونها." }
+      sheet: "لوّن الفلايك والأسوار وحيوانات البحر."
+      exercises:
+        - { type: count, title: "عد واكتب العدد.", seed: 6, things: { fish: 8, gull: 5, boat: 4, crab: 4 } }
+        - { type: dots, title: "صل النقط من 1 إلى 14، ثم ارجع إلى 1. ماذا ترى؟", shape: boat }
+      answers: "8 حوتات، 5 نوارس، 4 فلايك، 4 سرطانات؛ فلوكة."

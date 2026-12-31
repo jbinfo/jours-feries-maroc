@@ -2,21 +2,22 @@
 lang: en
 layout: default
 title: "Moroccan Holiday Activities for Kids: Free Coloring Pages"
-description: "Preschool and primary school activities about Morocco's national and religious holidays: 10 free coloring pages, exercises and greeting cards to print (PDF)."
+description: "Preschool and primary school activities about Morocco's national and religious holidays: 15 free coloring pages, exercises and greeting cards to print (PDF)."
 permalink: /en/morocco-holiday-activities-for-kids.html
 translation_key: activities
 image: activities-morocco-holidays.jpg
 short: "School activities"
 ---
+{%- assign coloring = site.pages | where: "translation_key", "coloring" | where: "lang", page.lang | first -%}
 {%- assign school = site.pages | where: "translation_key", "school-holidays" | where: "lang", page.lang | first -%}
 <h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
-<p class="lead">Ten national and religious holidays of Morocco to explain to children. Each one comes with an activity for preschool, one for primary school, and a free printable sheet with a coloring page and exercises.</p>
+<p class="lead">All 15 public holidays of Morocco to explain to children. Each one comes with an activity for preschool, one for primary school, and a free printable sheet with a coloring page and exercises.</p>
 {%- include activities.html -%}
 <h2>How do you use the sheets?</h2>
 <ul>
     <li><strong>Printing:</strong> the sheets are in black and white, in A4 size. No sign-up is needed.</li>
     <li><strong>Page 1:</strong> a drawing to color, for younger and older children.</li>
-    <li><strong>Page 2:</strong> exercises for primary school. The answers are written upside down at the bottom of the page.</li>
+    <li><strong>Page 2:</strong> exercises for primary school: words, numbers, mazes, dots to join and drawings to finish. The answers are written upside down at the bottom of the page.</li>
     <li><strong>Page 3:</strong> for Eid al-Fitr and Eid al-Adha, a greeting card to color and fold.</li>
     <li><strong>Languages:</strong> every sheet exists in English, French and Arabic.</li>
     <li><strong>In class:</strong> you can photocopy them for your pupils. They show no year, so you can use them every year.</li>
@@ -24,5 +25,7 @@ short: "School activities"
 <h2>When should you plan the activity?</h2>
 <p>Schools are closed on the day of the holiday, so plan the activity for the week before. For religious holidays, keep one or two spare days, because the date depends on the moon. The pupils' days off are on the <a href="{{ school.url }}">{{ site.data.labels.school_holidays[page.lang] }}</a> page.</p>
 <h2>What about the summer holidays?</h2>
-<p>Four national holidays fall during the summer break: <a href="/en/feries/throne-day.html">Throne Day</a> (July 30), <a href="/en/feries/oued-eddahab.html">Oued Eddahab Day</a> (August 14), the <a href="/en/feries/revolution-day.html">Revolution of the King and the People</a> (August 20) and <a href="/en/feries/youth-day.html">Youth Day</a> (August 21). In 2027, Eid al-Mawlid is also in August: keep its sheet for summer camp or for the new school year.</p>
+<p>Four national holidays fall during the summer break: <a href="/en/feries/throne-day.html">Throne Day</a> (July 30), <a href="/en/feries/oued-eddahab.html">Oued Eddahab Day</a> (August 14), the <a href="/en/feries/revolution-day.html">Revolution of the King and the People</a> (August 20) and <a href="/en/feries/youth-day.html">Youth Day</a> (August 21). In 2027, Eid al-Mawlid is also in August. Use their sheets at home, at summer camp or for the new school year.</p>
+<h2>More free coloring pages</h2>
+<p>Zellige and a rug to color by number, animals, the olive harvest, mint tea, the caftan, the medina and the sea: see the <a href="{{ coloring.url }}">coloring pages about Morocco</a>.</p>
 {%- include calendar_download.html school="ministry" -%}

@@ -1,0 +1,29 @@
+---
+lang: en
+layout: default
+title: "Morocco Coloring Pages: 8 Free Printables for Kids"
+description: "Free Morocco coloring pages to print (PDF): zellige and rug to color by number, animals, olive harvest, mint tea, caftan, medina and sea, with mazes and games."
+permalink: /en/morocco-coloring-pages.html
+translation_key: coloring
+image: morocco-coloring-pages.jpg
+short: "Morocco to color"
+---
+{%- assign activities = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
+{%- assign zellige = site.pages | where: "translation_key", "zellige-game" | where: "lang", page.lang | first -%}
+{%- assign rug = site.pages | where: "translation_key", "rug-game" | where: "lang", page.lang | first -%}
+{%- assign olive = site.pages | where: "translation_key", "olive-game" | where: "lang", page.lang | first -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead">Eight drawings about life in Morocco, to print and color for free. Two of them are colored by number. Each sheet has a second page of games: mazes, dots to join, things to count or a drawing to finish.</p>
+{%- include activities.html family="themes" -%}
+<h2>How do you print the sheets?</h2>
+<ul>
+    <li><strong>Format:</strong> two pages in A4, in black and white, as a PDF file. No sign-up is needed.</li>
+    <li><strong>Color by number:</strong> on the zellige and the rug, the colors are written under the drawing. You can also ignore the numbers and choose your own colors.</li>
+    <li><strong>Age:</strong> the drawings suit children from about 4. For the numbers, the mazes and the reading games, 6 and up is easier.</li>
+    <li><strong>Languages:</strong> every sheet exists in English, French and Arabic.</li>
+    <li><strong>In class:</strong> teachers may photocopy the sheets for their pupils.</li>
+</ul>
+<h2>Coloring pages for the holidays</h2>
+<p>Ramadan, Eid, the Green March, Throne Day and the others: the <a href="{{ activities.url }}">sheets for the 15 public holidays of Morocco</a> have a story, activities for the class and exercises.</p>
+<h2>Play on the screen too</h2>
+<p>Make a wall of zellige in <a href="{{ zellige.url }}">Zellayji</a>, mend rugs in the <a href="{{ rug.url }}">Moroccan rug puzzle</a> or tickle the old tree in <a href="{{ olive.url }}">Zitoun, the olive harvest</a>.</p>
