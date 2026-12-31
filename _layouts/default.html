@@ -153,6 +153,26 @@
                 gtag('config', 'G-E1ZP7C5QDY');
             </script>
         {%- endif -%}
+        {%- comment -%}Meta Pixel (Facebook ads): published site only, and never on the pages for children: Meta does not allow data about children under 13{%- endcomment -%}
+        {%- assign meta_pixel = false -%}
+        {%- assign kids_pages = "activities,coloring,amazigh-game,olive-game,ramadan-game,rug-game,zellige-game" | split: "," -%}
+        {%- if jekyll.environment == "production" -%}{%- unless kids_pages contains page.translation_key -%}{%- assign meta_pixel = true -%}{%- endunless -%}{%- endif -%}
+        {%- if meta_pixel -%}
+            <!-- Meta Pixel Code -->
+            <script>
+                !function(f,b,e,v,n,t,s)
+                {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+                n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+                if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+                n.queue=[];t=b.createElement(e);t.async=!0;
+                t.src=v;s=b.getElementsByTagName(e)[0];
+                s.parentNode.insertBefore(t,s)}(window, document,'script',
+                'https://connect.facebook.net/en_US/fbevents.js');
+                fbq('init', '1884123717050683');
+                fbq('track', 'PageView');
+            </script>
+            <!-- End Meta Pixel Code -->
+        {%- endif -%}
         {%- if site.enable_ads == 1 -%}
             <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7172355326416262" crossorigin="anonymous"></script>
         {%- endif -%}
@@ -173,6 +193,7 @@
         </script>
     </head>
     <body id="page-top" class="d-flex flex-column min-vh-100 bg-light">
+        {%- if meta_pixel -%}<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1884123717050683&amp;ev=PageView&amp;noscript=1" /></noscript>{%- endif -%}
 
         <svg xmlns="http://www.w3.org/2000/svg"  class="d-none" id="flag-icons-fr">
             <symbol id="flag-fr" viewBox="0 0 640 640">

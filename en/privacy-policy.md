@@ -107,6 +107,10 @@ Using advertising cookies, Google and its partners customize the ads served to y
 
 Users can choose to disable personalized advertising in the Ads Settings. You can also suggest to your visitors to disable third-party cookies for personalized advertising by visiting [www.aboutads.info](http://www.aboutads.info).
 
+### Meta Pixel (Facebook and Instagram)
+
+This site uses the Meta Pixel to measure our ads on Facebook and Instagram and to show them to people who may be interested. When you open a page, Meta receives the address of the page, your IP address and information about your browser, and may use cookies. When you download a custom calendar, Meta also receives the category of the design and the type of file, never your details, your logo or your photo. The pixel is not on our pages for children (games, coloring pages and activities). You can manage the ads you see in the [Meta privacy center](https://www.facebook.com/privacy/center/){:target="_blank"}.
+
 ### We Have the Following Advertisers
 [Google Ad Exchange](https://policies.google.com/privacy){:target="_blank"}  
 [Google AdSense](https://policies.google.com/privacy){:target="_blank"}  

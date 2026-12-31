@@ -630,6 +630,8 @@
             made = true;
             remember('count', String((+remember('count') || 0) + 1));
             track('calendar_download', { design: state.design, category: currentDesign().group, format: state.format, paper: state.size, file: kind, calendar_lang: state.lang, hijri: state.hijri && page.hasHijri(state) ? 'yes' : 'no', period: state.from ? 'school_year' : 'year', school_dates: state.school ? state.kind : 'no', with_photo: state.photo ? 'yes' : 'no', with_logo: state.logo ? 'yes' : 'no' });
+            // Meta Pixel: a finished download is a "Lead", so the ads can look for people who really make a calendar. Nothing the visitor wrote
+            if (window.fbq) window.fbq('track', 'Lead', { content_name: 'calendar_download', content_category: currentDesign().group, file: kind });
         } catch (error) {
             status.textContent = ui.error;
             track('calendar_error', { design: state.design, format: state.format, paper: state.size, file: kind });

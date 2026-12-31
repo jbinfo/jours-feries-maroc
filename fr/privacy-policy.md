@@ -107,6 +107,10 @@ Grâce aux cookies publicitaires, Google et ses partenaires adaptent les annonce
 
 Les utilisateurs peuvent choisir de désactiver la publicité personnalisée dans les Paramètres des annonces. Vous pouvez également suggérer à vos visiteurs de désactiver les cookies d’un fournisseur tiers relatifs à la publicité personnalisée en consultant le site www.aboutads.info.
 
+### Pixel Meta (Facebook et Instagram)
+
+Ce site utilise le pixel Meta pour mesurer nos publicités sur Facebook et Instagram et les montrer aux personnes qu'elles peuvent intéresser. Quand vous ouvrez une page, Meta reçoit l'adresse de la page, votre adresse IP et des informations sur votre navigateur, et peut utiliser des cookies. Quand vous téléchargez un calendrier personnalisé, Meta reçoit aussi la catégorie du modèle et le type de fichier, jamais vos coordonnées, votre logo ou votre photo. Le pixel n'est pas présent sur nos pages pour enfants (jeux, coloriages et activités). Vous pouvez gérer les publicités que vous voyez dans le [centre de confidentialité de Meta](https://www.facebook.com/privacy/center/){:target="_blank"}.
+
 En poursuivant votre navigation sur ce site, vous acceptez l’utilisation de cookies pour vous proposer des services et offres adaptés à vos centres d’intérêts et réaliser des statistiques de visite.
 
 ## Annonceurs
