@@ -1,0 +1,15 @@
+{%- comment -%}The twelve designs in the manner of Marrakech, then three rooms. A design opens in the game (data-design, js/zellige-game.js). Pictures: assets/img/zellige/, made with the drawings of the game{%- endcomment -%}
+{%- assign texts = site.data.zellige_game[page.lang] -%}
+<ul class="zl-gallery">
+    {%- for design in texts.designs -%}
+        <li><a href="#zellige-game" data-design="{{ design[0] }}"><img src="/assets/img/zellige/zellige-marrakech-{{ design[0] }}.webp" width="480" height="480" loading="lazy" alt="{{ texts.ui.design_alt | replace: 'NAME', design[1][0] }}"><strong>{{ design[1][0] }}</strong><span>{{ design[1][1] }}</span></a></li>
+    {%- endfor -%}
+</ul>
+<div class="zl-rooms">
+    {%- assign rooms = "patio:suns,pool:scales,fountain:midnight" | split: "," -%}
+    {%- for room in rooms -%}
+        {%- assign pair = room | split: ":" -%}
+        {%- assign name = pair[0] -%}{%- assign design = pair[1] -%}
+        <figure><img src="/assets/img/zellige/riad-{{ name }}.webp" width="1200" height="750" loading="lazy" alt="{{ texts.ui.rooms[name] }} · {{ texts.designs[design][0] }}"><figcaption>{{ texts.ui.rooms[name] }} · {{ texts.designs[design][0] }}</figcaption></figure>
+    {%- endfor -%}
+</div>

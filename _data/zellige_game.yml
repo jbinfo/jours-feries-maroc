@@ -1,0 +1,641 @@
+# Texts of the zellige game (js/zellige-game.js). NAME, COUNT and TOTAL are replaced by the game. The names in Darija are in _data/zellige_names.yml.
+# steps: name, what to do. know: what to learn, for each town. shapes: what the name means, what the piece is for. works: name, where it goes.
+fr:
+  ui:
+    name: "Zellayji"
+    how: "On joue comment ?"
+    modes: { learn: "L'atelier", family: "En famille", free: "Je crée" }
+    mode_text:
+      learn: "Dix ouvrages à fabriquer, de l'argile jusqu'au mur. À la fin, tu deviens maâlem."
+      family: "Tout le monde fabrique le même zellige. Chacun fait une étape."
+      free: "24 dessins, dont 12 à la manière des riads de Marrakech. Peins avec 24 couleurs, choisis une ambiance, ouvre les étoiles, puis regarde ton zellige sur les murs d'un riad, sur Bab Boujloud ou sur Bab Mansour."
+    towns: { fes: "Zellige de Fès", tetouan: "Zellige de Tétouan" }
+    town_text: { fes: "On cuit, on colore, puis on taille au marteau.", tetouan: "On découpe l'argile crue, puis on peint chaque pièce." }
+    rank: "Ton rang"
+    ranks: [["متعلم", "metâallem", "apprenti"], ["صانع", "sanaâ", "artisan"], ["معلم", "maâlem", "maître"]]
+    cut: "Formes taillées : COUNT sur TOTAL"
+    all_shapes: "Voir toutes les formes"
+    little: "Je suis petit : plus facile"
+    small: "Petit : plus facile"
+    player: "Joueur COUNT"
+    first_name: "Prénom"
+    add: "Ajouter un joueur"
+    remove: "Retirer NAME"
+    start: "Jouer"
+    start_at: "Fabriquer : NAME"
+    origin: "Zellige 100 % marocain. Fès et Tétouan, patrimoine du Maroc."
+    private: "Les prénoms et les ouvrages restent sur cet appareil."
+    close: "Quitter (les ouvrages finis sont gardés)"
+    sound: "Tous les sons"
+    music: "Musique"
+    full: "Plein écran"
+    full_leave: "Quitter le plein écran"
+    noscript: "Ce jeu a besoin de JavaScript."
+    who: "Tu es un garçon ou une fille ?"
+    boy: "Un garçon"
+    girl: "Une fille"
+    step: "Étape COUNT sur TOTAL"
+    go: "C'est parti !"
+    stars: "COUNT étoiles sur 3"
+    won: "L'ouvrage est fini !"
+    new_rank: "Nouveau rang : NAME"
+    all_works: "Bravo, tu es un vrai maâlem ! Les dix ouvrages sont finis."
+    next: "Ouvrage suivant"
+    replay: "Rejouer"
+    quit: "Quitter"
+    picture: "Garder la photo"
+    picture_title: "La photo du zellige"
+    share: "Partager"
+    share_text: "Regarde mon zellige marocain ! À toi de fabriquer le tien :"
+    your_turn: "NAME, à toi !"
+    know: "Le savais-tu ?"
+    ready: "Au four !"
+    go_on: "Touche l'écran pour continuer"
+    surprise: "Surprise"
+    clear: "Effacer"
+    pattern: "Dessin COUNT"
+    colors: "Couleurs"
+    mood: "Ambiance"
+    moods: "Choisis une ambiance"
+    undo: "Annuler"
+    more: "Plus de couleurs"
+    less: "Les couleurs classiques"
+    riad: "Sur les murs"
+    riad_short: "Murs"
+    photo: "Photo"
+    riad_back: "Le dessin"
+    open_star: "Ouvre l'étoile"
+    manner: "À la manière de Marrakech"
+    manner_text: "Douze dessins inspirés des riads et des palais. Choisis-en un !"
+    drawing: "Dessin au trait (SVG)"
+    drawing_text: "À imprimer et colorier, ou à ouvrir dans un logiciel de dessin."
+    go_back: "Continuer"
+    design_alt: "Zellige marocain, dessin « NAME »"
+    rooms: { patio: "Le patio", fountain: "La seqqaya", salon: "Le salon", pool: "Le bassin", bath: "Le hammam", boujloud: "Bab Boujloud, à Fès", mansour: "Bab Mansour el-Aleuj, à Meknès" }
+    gates: { boujloud: "Construite en 1913 : bleue de ce côté, verte du côté de la médina.", mansour: "Terminée en 1732 : la grande porte de Meknès, sur la place el-Hedim." }
+    say:
+      color: "Trempe le carreau dans :"
+      shape: "Apporte-moi :"
+      not_color: "Ça, c'est NAME."
+      not_shape: "Ça, c'est NAME."
+      right: "Bravo !"
+    steps:
+      knead: ["L'argile", "Pétris l'argile avec tes pieds : touche à gauche, puis à droite. Saute sur les bulles d'air et enlève les cailloux !"]
+      fire: ["Le four", "Touche l'écran pour jeter des noyaux d'olives dans le feu. Garde l'aiguille dans le vert !"]
+      glaze: ["Les couleurs", "Le maâlem dit le nom d'une couleur en darija. Glisse le carreau dans le bon bol."]
+      cut: ["Le marteau", "Suis la ligne avec ton doigt : le menqach tape et la forme apparaît. Ne tape pas au milieu !"]
+      trace: ["Le couteau", "L'argile est encore molle. Suis la ligne avec ton doigt pour découper la forme."]
+      paint: ["Le pinceau", "Touche un bol, puis une pièce. C'est toi qui choisis les couleurs !"]
+      lay: ["L'assemblage", "Le maâlem demande une pièce par son nom. Pose-la une fois : toutes ses sœurs la suivent !"]
+    know_fes:
+      knead: "À Fès, l'argile vient de la carrière de Benjelliq. Elle trempe dans un bassin rond, la zouba, puis l'ajjane la pétrit avec les pieds."
+      fire: "Le feu du four est nourri avec du fitour, des noyaux d'olives broyés. Rien n'est perdu !"
+      glaze: "Les couleurs se préparent dans une pièce secrète de l'atelier : bit d liqama. Le carreau coloré retourne ensuite au four."
+      cut: "Le menqach est un lourd marteau de fer, aiguisé des deux côtés, avec un manche en bois d'abricotier."
+      lay: "À Fès, on pose les pièces à l'envers : l'artisan ne voit que leur dos. Le dessin apparaît seulement à la fin !"
+    know_tetouan:
+      knead: "À Tétouan, on ajoute un peu de cendre à l'argile avant de la pétrir avec les pieds."
+      trace: "À Tétouan, on découpe l'argile avant de la cuire. À Fès, on taille au marteau après la cuisson."
+      paint: "Le zellige de Tétouan a cinq couleurs : blanc, noir, vert, jaune et bleu. Chaque pièce est colorée une par une."
+      fire: "Pour la deuxième cuisson, le four monte à 950 degrés pendant 6 à 8 heures."
+      lay: "Pour couvrir un mètre carré de mur, il faut deux à trois heures de travail."
+    tips:
+      knead: "Un pied, puis l'autre !"
+      bubble: "Une bulle d'air ! Saute dessus."
+      stone: "Un caillou ! Enlève-le."
+      mould: "L'argile est douce : au moule !"
+      fire: "Jette des noyaux d'olives dans le feu."
+      cold: "Les carreaux ont froid : encore des noyaux !"
+      hot: "Trop chaud ! Attends un peu."
+      open: "C'est cuit. Ouvrez le four !"
+      blind: "Et maintenant, sans les noms sur les bols !"
+      cut: "Suis la ligne avec le marteau."
+      trace: "Pars du point jaune et suis la ligne."
+      crack: "Aïe ! Tape sur la ligne, pas au milieu."
+      paint: "Choisis un bol, puis touche une pièce."
+      dust: "Secoue le tamis : du plâtre partout !"
+      wipe: "Frotte avec l'éponge."
+      water: "De l'eau, et ça durcit…"
+      turn: "Retourne le panneau : glisse vers le haut !"
+      reveal: "Regarde ton zellige !"
+      stamp: "Zellige 100 % marocain !"
+      free: "Choisis une couleur et touche le dessin."
+      riad: "Touche l'image pour voir un autre lieu."
+      mood: "Choisis une ambiance : ton zellige change aussitôt."
+    did:
+      knead: "NAME a pétri l'argile"
+      fire: "NAME a gardé le feu"
+      glaze: "NAME a trouvé les couleurs"
+      cut: "NAME a taillé les pièces"
+      trace: "NAME a découpé l'argile"
+      paint: "NAME a peint les pièces"
+      lay: "NAME a posé le zellige"
+  stamp: ["زليج مغربي أصيل", "ZELLIGE MAROCAIN", "Fès · Tétouan"]
+  words: { many: ["Bravo !", "Quelle danse !", "Yallah !"], bubble: "Ploc !", stone: "Hop, dehors !", ouch: "Aïe !" }
+  moods: { old: "Traditionnel", saadi: "Palais saadien", boujloud: "Bab Boujloud", mansour: "Bab Mansour", sea: "Bleu et blanc", green: "Vert et blanc", ink: "Noir et blanc", night: "Nuit", emerald: "Émeraude", pool: "Eau", mint: "Thé à la menthe", palm: "Palmeraie", olive: "Olives", honey: "Miel", dunes: "Dunes", earth: "Terre rouge", caftan: "Caftan", roses: "Roses", lavender: "Lavande", orange: "Orangeraie", villa: "Villa moderne", royal: "Palais" }
+  # The surprises, and how the colors are spread (js/zellige-game-colors.js)
+  stories: { koutoubia: "Vert de la Koutoubia", courtyard: "La cour bleue", oudayas: "Kasbah des Oudayas", almondmilk: "Lait d'amande", nous: "Café nous-nous", sardines: "Sardines de Safi", clay: "Argile de Fès", veil: "Le voile bleu du désert", moon: "Pleine lune", tiznit: "Argent de Tiznit", rosewater: "Eau de rose", dakhla: "Baie de Dakhla", gold: "Noir et or", argan: "Huile d'argan", tea: "Un verre de thé", snow: "Neige de l'Atlas", jellaba: "La djellaba de laine", beni: "Tapis Beni Ouarain", honeycomb: "Le rayon de miel", fez: "Bleu de Fès", nejjarine: "La fontaine Nejjarine", boujloud: "Bab Boujloud", mansour: "Bab Mansour el-Aleuj", benyoussef: "La médersa Ben Youssef", tombs: "Les tombeaux saadiens", telouet: "Kasbah de Telouet", bahia: "Le palais de la Bahia", volubilis: "Mosaïques de Volubilis", tannery: "Les tanneurs de Fès", olives: "Saison des olives", cedar: "Forêt de cèdres", essaouira: "Mer d'Essaouira", dates: "Dattes d'Erfoud", kasbah: "Kasbahs du Sud", garden: "Jardin du riad", jewels: "Bijoux amazighs", caftan: "Le caftan", saffron: "Safran de Taliouine", chaouen: "Ruelles de Chefchaouen", roses: "Roses de Kelaat M'Gouna", henna: "Nuit du henné", merzouga: "Dunes de Merzouga", dyers: "Souk des teinturiers", pomegranate: "La grenade", stork: "La cigogne", poppies: "Coquelicots", clementine: "Clémentines de Berkane", peacock: "Le paon", jamaa: "Nuit à Jemaa el-Fna", ouzoud: "Cascades d'Ouzoud", almond: "Amandiers en fleur à Tafraout", ifrane: "Automne à Ifrane", spices: "Les épices", dawn: "Aube à Marrakech", tbourida: "Les cavaliers de la tbourida", gnaoua: "La musique gnaoua", agadir: "Coucher de soleil à Agadir", cherries: "Cerises de Sefrou", figs: "Les figues", eid: "La nuit de l'Aïd", wedding: "Jour de mariage", azilal: "Tapis d'Azilal", dove: "La colombe blanche", rif: "Montagnes du Rif", martil: "Mer de Martil", sun: "Soleil de Tétouan", medina: "Nuit dans la médina", feddan: "La place Feddan", dersa: "Le mont Dersa", sanaa: "L'école des métiers d'art de Tétouan" }
+  ways: { classic: "Chaque famille de pièces a sa couleur.", trade: "Les pièces échangent leurs couleurs.", each: "La même forme change de couleur d'un endroit à l'autre.", night: "Des pièces claires sur un fond sombre.", light: "Des pièces blanches sur un fond de couleur.", ribbon: "Des rubans de couleur et des pièces blanches, comme dans les palais saadiens.", split: "Ici blanc sur couleur, là couleur sur blanc.", duo: "Deux couleurs seulement.", turn: "Les couleurs tournent autour de l'étoile.", halo: "Les couleurs partent du centre.", rows: "Chaque rangée a sa couleur.", arches: "Chaque arc a sa couleur.", wave: "Du foncé au clair, rangée après rangée.", slant: "Les couleurs montent en biais.", chance: "Chaque pièce au hasard." }
+  designs:
+    suns: ["Les soleils saadiens", "Des soleils à 16 rayons, bleu ciel et miel, comme dans les vieux palais de Marrakech."]
+    night: ["Nuit de Marrakech", "Des étoiles sur un ciel bleu nuit, et un ruban blanc qui suit chaque ligne."]
+    ktaf: ["Darj ou ktaf", "« Marche et épaule » : des escaliers, des rubans courbes et une fleur, en vert et or."]
+    petals: ["Dix pétales", "Des roses à dix pétales, avec des petites étoiles à cinq branches."]
+    court: ["La cour des étoiles", "Des étoiles à huit branches nouées par un ruban blanc, sur fond émeraude."]
+    midnight: ["Soleil de minuit", "24 rayons, cercle après cercle : pour une table ou le fond d'une fontaine."]
+    orange: ["Le jardin d'orangers", "Des fleurs orange au milieu des feuilles vertes, et un ruban blanc autour de chaque pièce."]
+    spring: ["La source", "Une fleur de lumière au milieu, et les étoiles qui tournent autour."]
+    rose: ["Terre rose", "Les couleurs des murs de Marrakech au coucher du soleil."]
+    white: ["Bleu et blanc", "Peu de pièces, beaucoup de calme : pour un bassin ou un mur tranquille."]
+    scales: ["Les écailles", "Des pièces rondes, une rangée sur l'autre, comme un poisson."]
+    wheat: ["L'épi de blé", "De longs bejmat qui se croisent, comme les grains d'un épi."]
+  works:
+    wall: ["Le mur du riad", "En bas des murs, à la hauteur d'une personne."]
+    fountain: ["La seqqaya", "Autour d'une fontaine : l'eau ne traverse pas l'émail."]
+    floor: ["Le sol de la cour", "Des briquettes bejmat, faites pour marcher dessus."]
+    column: ["Les colonnes", "De petites pièces, pour suivre la forme ronde."]
+    table: ["La table ronde", "Une grande lampe à 24 rayons, le qendil."]
+    patio: ["Le mur du patio", "Des vases blancs et de petits carrés de couleur."]
+    stairs: ["L'escalier", "Des barres qui s'emboîtent, sur le devant des marches."]
+    bench: ["Le banc du salon", "Des carrés creux et des amandes, sous les coussins."]
+    source: ["La fontaine", "Des étoiles dans les coins, des octogones au milieu."]
+    medal: ["La rosace du patio", "Une étoile à 12 pointes et ses amandes, au sol."]
+  colors: { byed: "blanc", khabouri: "jaune d'or", zenjari: "vert", farouzi: "bleu", braya: "bleu foncé", tirkwa: "turquoise", zefzoufi: "rouge foncé", khel: "noir", ziti: "vert olive", qesbouri: "vert coriandre", qehwi: "brun café", fanidi: "rose bonbon", tin: "terre cuite", abyed: "blanc", sfer: "jaune", khder: "vert", zreq: "bleu", khel_t: "noir", bej: "beige", werdi: "rose pâle", asli: "miel", limouni: "orange", hmer: "rouge", mouf: "mauve", denjali: "aubergine", chibi: "bleu ciel", nanai: "vert menthe", khezzi: "vert foncé", rmadi: "gris" }
+  shapes:
+    khatem: ["La bague de Salomon", "Étoile à 8 branches, faite de deux carrés. C'est le cœur de presque tous les dessins."]
+    drihem: ["La petite pièce de monnaie", "Petite étoile qui tourne autour du centre des grandes rosaces."]
+    saft: ["La pièce qui relie", "Hexagone allongé. Il relie les khatems et forme le squelette du dessin."]
+    louza: ["L'amande", "Losange long. Deux par deux, les amandes entourent les étoiles."]
+    louiza: ["La petite amande", "Deux fois plus petite que la louza, pour les dessins fins."]
+    nzeq: ["Le losange", "Plus large que l'amande. Il tourne autour des grandes étoiles."]
+    mrabba: ["Le carré", "La pièce la plus simple : damiers des murs et des sols."]
+    mkhemmes: ["Celui qui a 5 côtés", "Il forme la couronne des étoiles à 12 branches."]
+    mseddes: ["Celui qui a 6 côtés", "Comme une alvéole d'abeille, il couvre un mur sans laisser de trou."]
+    msebbaa: ["Celui qui a 7 côtés", "Sept côtés égaux : très difficile à tailler au marteau !"]
+    mtemmen: ["Celui qui a 8 côtés", "Enlève les 8 pointes du khatem : il reste un mtemmen."]
+    qtib: ["Le petit bâton", "Bande fine qui encadre les panneaux."]
+    bejmat: ["La briquette", "Brique de 15 cm sur 5, pour les sols des cours."]
+    hilal: ["Le croissant de lune", "Une pièce toute ronde : le marteau doit être très précis."]
+    qendil: ["La lampe", "Au centre du dessin « rbâa ou âchrini » : une lampe à 24 rayons."]
+    cherrafa: ["Le créneau", "Tout en haut du mur, comme sur les remparts de la médina."]
+    khatem_kbira: ["La grande bague", "Étoile à 8 pointes, peinte de toutes les couleurs."]
+    tnachri: ["Celle qui en a douze", "Étoile à 12 pointes, au centre des rosaces."]
+    thmani: ["Celui qui en a huit", "Huit côtés : une pointe devant, un creux derrière. L'étoile entre dans le creux."]
+    sbai: ["Celui qui en a sept", "Une pièce difficile, de toutes les couleurs."]
+    fassi: ["Celui de Fès", "Un carré aux côtés creux, comme s'il rentrait le ventre."]
+    louza_t: ["L'amande", "Fine et ronde : quatre amandes font une fleur."]
+    tawalta: ["La pièce en T", "Onze côtés, de toutes les couleurs."]
+    zeghmi: ["La barre à dents", "La pointe d'une barre entre dans le creux de sa voisine."]
+    mzehriya: ["Le petit vase", "Octogone blanc des murs de patio."]
+    tarbia: ["Le petit carré", "Il remplit le trou entre quatre octogones."]
+    louiza_t: ["La petite amande", "Pointue comme un rayon, tout autour des étoiles."]
+    kemmouni: ["Comme le cumin", "Losange bleu, noir ou blanc."]
+    qtib_t: ["Le petit bâton", "Rectangle de 7,5 cm pour les bords : bleu, noir ou blanc."]
+    qrat: ["Le triangle", "Il est vert et ferme les bords du dessin."]
+    qratat: ["La flèche", "Une pointe en bas, un creux en haut : bleue, blanche ou jaune."]
+    cherrafa_t: ["Le créneau", "Blanc ou noir, 6,3 cm de haut. Il termine le mur, comme sur un château."]
+  nicknames: { duck: "le canard", bird: "le petit oiseau", cat: "le petit chat", bat: "la chauve-souris", lion: "les griffes du lion", worm: "le petit ver", hand: "la main", acorn: "le gland", drum: "le tambour", trousers: "le pantalon", ball: "la balle", wheel: "la grande roue" }
+  star_steps:
+    - "Tracez une grille : des polygones à 12 côtés qui se touchent, et un triangle entre trois polygones."
+    - "Marquez le milieu de chaque côté. De chaque point partent deux lignes, avec le même angle, jusqu'à la ligne voisine."
+    - "Dans les grands polygones, fermez les pétales autour d'une petite étoile. Puis effacez la grille."
+    - "Coloriez par famille : les pièces de la même forme prennent la même couleur, et une couleur claire laisse respirer le dessin."
+
+en:
+  ui:
+    name: "Zellayji"
+    how: "How do you want to play?"
+    modes: { learn: "The workshop", family: "With family", free: "I create" }
+    mode_text:
+      learn: "Ten works to make, from the clay to the wall. At the end, you become a maalem."
+      family: "Everyone makes the same zellige. Each player does one step."
+      free: "24 patterns, 12 of them in the manner of the riads of Marrakech. Paint with 24 colors, choose a mood, open the stars, then see your zellige on the walls of a riad, on Bab Boujloud or on Bab Mansour."
+    towns: { fes: "Zellige of Fez", tetouan: "Zellige of Tetouan" }
+    town_text: { fes: "Fire it, color it, then cut it with the hammer.", tetouan: "Cut the raw clay, then paint each piece." }
+    rank: "Your rank"
+    ranks: [["متعلم", "metâallem", "apprentice"], ["صانع", "sanaâ", "craftsman"], ["معلم", "maâlem", "master"]]
+    cut: "Shapes cut: COUNT of TOTAL"
+    all_shapes: "See all the shapes"
+    little: "I am little: easier"
+    small: "Little: easier"
+    player: "Player COUNT"
+    first_name: "First name"
+    add: "Add a player"
+    remove: "Remove NAME"
+    start: "Play"
+    start_at: "Make: NAME"
+    origin: "100% Moroccan zellige. Fez and Tetouan, heritage of Morocco."
+    private: "First names and works stay on this device."
+    close: "Quit (finished works are kept)"
+    sound: "All sounds"
+    music: "Music"
+    full: "Full screen"
+    full_leave: "Leave full screen"
+    noscript: "This game needs JavaScript."
+    who: "Are you a boy or a girl?"
+    boy: "A boy"
+    girl: "A girl"
+    step: "Step COUNT of TOTAL"
+    go: "Let's go!"
+    stars: "COUNT stars out of 3"
+    won: "The work is finished!"
+    new_rank: "New rank: NAME"
+    all_works: "Bravo, you are a real maalem! All ten works are finished."
+    next: "Next work"
+    replay: "Play again"
+    quit: "Quit"
+    picture: "Keep the picture"
+    picture_title: "The picture of the zellige"
+    share: "Share"
+    share_text: "Look at my Moroccan zellige! Now make yours:"
+    your_turn: "NAME, your turn!"
+    know: "Did you know?"
+    ready: "To the kiln!"
+    go_on: "Touch the screen to go on"
+    surprise: "Surprise"
+    clear: "Clear"
+    pattern: "Pattern COUNT"
+    colors: "Colors"
+    mood: "Mood"
+    moods: "Choose a mood"
+    undo: "Undo"
+    more: "More colors"
+    less: "The classic colors"
+    riad: "On the walls"
+    riad_short: "Walls"
+    photo: "Picture"
+    riad_back: "The pattern"
+    open_star: "Open the star"
+    manner: "In the manner of Marrakech"
+    manner_text: "Twelve designs inspired by riads and palaces. Choose one!"
+    drawing: "Line drawing (SVG)"
+    drawing_text: "To print and color, or to open in a drawing program."
+    go_back: "Continue"
+    design_alt: "Moroccan zellige, pattern “NAME”"
+    rooms: { patio: "The patio", fountain: "The seqqaya", salon: "The living room", pool: "The pool", bath: "The hammam", boujloud: "Bab Boujloud, in Fez", mansour: "Bab Mansour el-Aleuj, in Meknes" }
+    gates: { boujloud: "Built in 1913: blue on this side, green on the side of the medina.", mansour: "Finished in 1732: the great gate of Meknes, on el-Hedim square." }
+    say:
+      color: "Dip the tile in:"
+      shape: "Bring me:"
+      not_color: "That one is NAME."
+      not_shape: "That one is NAME."
+      right: "Bravo!"
+    steps:
+      knead: ["The clay", "Knead the clay with your feet: touch left, then right. Jump on the air bubbles and take out the stones!"]
+      fire: ["The kiln", "Touch the screen to throw olive stones into the fire. Keep the needle in the green!"]
+      glaze: ["The colors", "The maalem says the name of a color in Darija. Slide the tile into the right bowl."]
+      cut: ["The hammer", "Follow the line with your finger: the menqach taps and the shape appears. Don't hit the middle!"]
+      trace: ["The knife", "The clay is still soft. Follow the line with your finger to cut out the shape."]
+      paint: ["The brush", "Touch a bowl, then a piece. You choose the colors!"]
+      lay: ["Putting it together", "The maalem asks for a piece by its name. Lay it once: all its sisters follow!"]
+    know_fes:
+      knead: "In Fez, the clay comes from the Benjelliq quarry. It soaks in a round pit, the zouba, then the ajjane kneads it with his feet."
+      fire: "The kiln is fed with fitour: crushed olive stones. Nothing is wasted!"
+      glaze: "The colors are prepared in a special room of the workshop: bit d liqama. The colored tile then goes back to the kiln."
+      cut: "The menqach is a heavy iron hammer, sharp on both sides, with a handle of apricot wood."
+      lay: "In Fez, the pieces are laid face down: the craftsman only sees their backs. The pattern appears at the very end!"
+    know_tetouan:
+      knead: "In Tetouan, a little ash is added to the clay before it is kneaded with the feet."
+      trace: "In Tetouan, the clay is cut before it is fired. In Fez, it is cut with a hammer after firing."
+      paint: "Tetouan zellige has five colors: white, black, green, yellow and blue. Each piece is colored one by one."
+      fire: "For the second firing, the kiln reaches 950 °C for 6 to 8 hours."
+      lay: "Covering one square meter of wall takes two to three hours of work."
+    tips:
+      knead: "One foot, then the other!"
+      bubble: "An air bubble! Jump on it."
+      stone: "A stone! Take it out."
+      mould: "The clay is smooth: into the mold!"
+      fire: "Throw olive stones into the fire."
+      cold: "The tiles are cold: more olive stones!"
+      hot: "Too hot! Wait a little."
+      open: "It is ready. Open the kiln!"
+      blind: "And now, without the names on the bowls!"
+      cut: "Follow the line with the hammer."
+      trace: "Start at the yellow dot and follow the line."
+      crack: "Ouch! Hit the line, not the middle."
+      paint: "Choose a bowl, then touch a piece."
+      dust: "Shake the sieve: plaster everywhere!"
+      wipe: "Rub with the sponge."
+      water: "Some water, and it gets hard…"
+      turn: "Turn the panel over: slide up!"
+      reveal: "Look at your zellige!"
+      stamp: "100% Moroccan zellige!"
+      free: "Choose a color and touch the pattern."
+      riad: "Touch the picture to see another place."
+      mood: "Choose a mood: your zellige changes at once."
+    did:
+      knead: "NAME kneaded the clay"
+      fire: "NAME kept the fire"
+      glaze: "NAME found the colors"
+      cut: "NAME cut the pieces"
+      trace: "NAME cut the clay"
+      paint: "NAME painted the pieces"
+      lay: "NAME laid the zellige"
+  stamp: ["زليج مغربي أصيل", "MOROCCAN ZELLIGE", "Fez · Tetouan"]
+  words: { many: ["Bravo!", "What a dance!", "Yallah!"], bubble: "Pop!", stone: "Out you go!", ouch: "Ouch!" }
+  moods: { old: "Traditional", saadi: "Saadian palace", boujloud: "Bab Boujloud", mansour: "Bab Mansour", sea: "Blue and white", green: "Green and white", ink: "Black and white", night: "Night", emerald: "Emerald", pool: "Water", mint: "Mint tea", palm: "Palm grove", olive: "Olives", honey: "Honey", dunes: "Dunes", earth: "Red earth", caftan: "Caftan", roses: "Roses", lavender: "Lavender", orange: "Orange garden", villa: "Modern villa", royal: "Palace" }
+  # The surprises, and how the colors are spread (js/zellige-game-colors.js)
+  stories: { koutoubia: "Green of the Koutoubia", courtyard: "The blue courtyard", oudayas: "Kasbah of the Oudayas", almondmilk: "Almond milk", nous: "Nous-nous coffee", sardines: "Sardines of Safi", clay: "Clay of Fez", veil: "The blue veil of the desert", moon: "Full moon", tiznit: "Silver of Tiznit", rosewater: "Rose water", dakhla: "Bay of Dakhla", gold: "Black and gold", argan: "Argan oil", tea: "A glass of tea", snow: "Snow on the Atlas", jellaba: "The wool jellaba", beni: "Beni Ouarain rug", honeycomb: "The honeycomb", fez: "Fez blue", nejjarine: "The Nejjarine fountain", boujloud: "Bab Boujloud", mansour: "Bab Mansour el-Aleuj", benyoussef: "The Ben Youssef madrasa", tombs: "The Saadian tombs", telouet: "Kasbah of Telouet", bahia: "The Bahia palace", volubilis: "Mosaics of Volubilis", tannery: "The tanners of Fez", olives: "Olive season", cedar: "Cedar forest", essaouira: "Sea of Essaouira", dates: "Dates of Erfoud", kasbah: "Kasbahs of the South", garden: "Garden of the riad", jewels: "Amazigh jewels", caftan: "The caftan", saffron: "Saffron of Taliouine", chaouen: "Alleys of Chefchaouen", roses: "Roses of Kelaat M'Gouna", henna: "Henna night", merzouga: "Dunes of Merzouga", dyers: "The dyers' souk", pomegranate: "The pomegranate", stork: "The stork", poppies: "Poppies", clementine: "Clementines of Berkane", peacock: "The peacock", jamaa: "Night at Jemaa el-Fna", ouzoud: "Ouzoud waterfalls", almond: "Almond blossom in Tafraout", ifrane: "Autumn in Ifrane", spices: "The spices", dawn: "Dawn in Marrakech", tbourida: "The tbourida horsemen", gnaoua: "Gnaoua music", agadir: "Sunset in Agadir", cherries: "Cherries of Sefrou", figs: "The figs", eid: "Night of the Eid", wedding: "Wedding day", azilal: "Azilal rug", dove: "The white dove", rif: "Rif mountains", martil: "Sea of Martil", sun: "Sun of Tetouan", medina: "Night in the medina", feddan: "Feddan square", dersa: "Mount Dersa", sanaa: "The craft school of Tetouan" }
+  ways: { classic: "Each family of pieces has its own color.", trade: "The pieces trade their colors.", each: "The same shape changes color from place to place.", night: "Light pieces on a dark ground.", light: "White pieces on a colored ground.", ribbon: "Colored ribbons and white pieces, as in the Saadian palaces.", split: "White on color here, color on white there.", duo: "Only two colors.", turn: "The colors turn around the star.", halo: "The colors spread from the center.", rows: "Each row has its own color.", arches: "Each arch has its own color.", wave: "From dark to light, row after row.", slant: "The colors climb at an angle.", chance: "Each piece by chance." }
+  designs:
+    suns: ["The Saadian suns", "Suns with 16 rays, sky blue and honey, as in the old palaces of Marrakech."]
+    night: ["Marrakech night", "Stars on a night-blue sky, and a white ribbon that follows every line."]
+    ktaf: ["Darj ou ktaf", "“Step and shoulder”: stairs, curved ribbons and a flower, in green and gold."]
+    petals: ["Ten petals", "Roses with ten petals, and small five-pointed stars between them."]
+    court: ["The courtyard of stars", "Eight-pointed stars tied by a white ribbon, on emerald."]
+    midnight: ["Midnight sun", "24 rays, ring after ring: for a table or the bottom of a fountain."]
+    orange: ["The orange garden", "Orange flowers among green leaves, and a white ribbon around every piece."]
+    spring: ["The spring", "A flower of light in the middle, and the stars that turn around it."]
+    rose: ["Pink earth", "The colors of the walls of Marrakech at sunset."]
+    white: ["Blue and white", "Few pieces, a lot of calm: for a pool or a quiet wall."]
+    scales: ["The scales", "Round pieces, one row over the other, like a fish."]
+    wheat: ["The ear of wheat", "Long bejmat bricks that cross, like the grains of an ear."]
+  works:
+    wall: ["The riad wall", "On the lower part of the walls, as high as a person."]
+    fountain: ["The seqqaya", "Around a fountain: water does not go through the glaze."]
+    floor: ["The courtyard floor", "Small bejmat bricks, made to walk on."]
+    column: ["The columns", "Small pieces, to follow the round shape."]
+    table: ["The round table", "A big lamp with 24 rays, the qendil."]
+    patio: ["The patio wall", "White vases and small colored squares."]
+    stairs: ["The stairs", "Bars that fit together, on the front of the steps."]
+    bench: ["The living room bench", "Hollow squares and almonds, under the cushions."]
+    source: ["The fountain", "Stars in the corners, octagons in the middle."]
+    medal: ["The patio rosette", "A 12-pointed star and its almonds, on the floor."]
+  colors: { byed: "white", khabouri: "golden yellow", zenjari: "green", farouzi: "blue", braya: "dark blue", tirkwa: "turquoise", zefzoufi: "dark red", khel: "black", ziti: "olive green", qesbouri: "coriander green", qehwi: "coffee brown", fanidi: "candy pink", tin: "baked clay", abyed: "white", sfer: "yellow", khder: "green", zreq: "blue", khel_t: "black", bej: "beige", werdi: "pale pink", asli: "honey", limouni: "orange", hmer: "red", mouf: "mauve", denjali: "eggplant", chibi: "sky blue", nanai: "mint green", khezzi: "dark green", rmadi: "gray" }
+  shapes:
+    khatem: ["The ring of Solomon", "Eight-pointed star made of two squares. It is the heart of almost every pattern."]
+    drihem: ["The little coin", "Small star that turns around the center of the big rosettes."]
+    saft: ["The piece that links", "Long hexagon. It links the khatems and makes the skeleton of the pattern."]
+    louza: ["The almond", "Long lozenge. Two by two, the almonds surround the stars."]
+    louiza: ["The little almond", "Half the size of the louza, for fine patterns."]
+    nzeq: ["The lozenge", "Wider than the almond. It turns around the big stars."]
+    mrabba: ["The square", "The simplest piece: checkerboards on walls and floors."]
+    mkhemmes: ["The one with 5 sides", "It makes the crown of the 12-pointed stars."]
+    mseddes: ["The one with 6 sides", "Like a honeycomb, it covers a wall without any gap."]
+    msebbaa: ["The one with 7 sides", "Seven equal sides: very hard to cut with a hammer!"]
+    mtemmen: ["The one with 8 sides", "Take the 8 points off a khatem: a mtemmen is left."]
+    qtib: ["The little stick", "Thin strip that frames the panels."]
+    bejmat: ["The small brick", "Brick of 15 by 5 cm, for courtyard floors."]
+    hilal: ["The crescent moon", "A round piece: the hammer must be very precise."]
+    qendil: ["The lamp", "In the middle of the “rbâa ou âchrini” pattern: a lamp with 24 rays."]
+    cherrafa: ["The battlement", "At the very top of the wall, as on the ramparts of the medina."]
+    khatem_kbira: ["The big ring", "Eight-pointed star, painted in every color."]
+    tnachri: ["The one with twelve", "Star with 12 points, in the middle of the rosettes."]
+    thmani: ["The one with eight", "Eight sides: a point in front, a hollow behind. The star fits into the hollow."]
+    sbai: ["The one with seven", "A difficult piece, in every color."]
+    fassi: ["The one from Fez", "A square with hollow sides, as if it held its tummy in."]
+    louza_t: ["The almond", "Thin and round: four almonds make a flower."]
+    tawalta: ["The T-shaped piece", "Eleven sides, in every color."]
+    zeghmi: ["The bar with teeth", "The point of one bar fits into the hollow of the next."]
+    mzehriya: ["The little vase", "White octagon of the patio walls."]
+    tarbia: ["The little square", "It fills the hole between four octagons."]
+    louiza_t: ["The little almond", "Pointed like a ray, all around the stars."]
+    kemmouni: ["Like cumin", "Lozenge in blue, black or white."]
+    qtib_t: ["The little stick", "Rectangle of 7.5 cm for the edges: blue, black or white."]
+    qrat: ["The triangle", "It is green and closes the edges of the pattern."]
+    qratat: ["The arrow", "A point below, a hollow above: blue, white or yellow."]
+    cherrafa_t: ["The battlement", "White or black, 6.3 cm high. It finishes the wall, as on a castle."]
+  nicknames: { duck: "the duck", bird: "the little bird", cat: "the little cat", bat: "the bat", lion: "the lion's claws", worm: "the little worm", hand: "the hand", acorn: "the acorn", drum: "the drum", trousers: "the trousers", ball: "the ball", wheel: "the big wheel" }
+  star_steps:
+    - "Draw a grid: polygons with 12 sides that touch, and a triangle between three polygons."
+    - "Mark the middle of each side. From each dot, two lines leave with the same angle, up to the next line."
+    - "In the big polygons, close the petals around a small star. Then rub out the grid."
+    - "Color by family: pieces of the same shape get the same color, and one light color lets the pattern breathe."
+
+ar:
+  ui:
+    name: "الزلايجي"
+    how: "كيف نلعب؟"
+    modes: { learn: "الورشة", family: "مع العائلة", free: "أبدع زليجي" }
+    mode_text:
+      learn: "عشرة أعمال، من الطين إلى الجدار. وفي النهاية تصير معلما."
+      family: "الجميع يصنع نفس الزليج، وكل واحد ينجز مرحلة."
+      free: "24 رسما، منها 12 على طريقة رياضات مراكش. لون بـ24 لونا، واختر الأجواء، وافتح النجوم، ثم انظر إلى زليجك على جدران رياض، أو على باب بوجلود، أو على باب منصور."
+    towns: { fes: "الزليج الفاسي", tetouan: "الزليج التطواني" }
+    town_text: { fes: "نطبخ، ثم نلون، ثم نقطع بالمنقاش.", tetouan: "نقطع الطين وهو طري، ثم نصبغ كل قطعة وحدها." }
+    rank: "رتبتك"
+    ranks: [["متعلم", "", ""], ["صانع", "", ""], ["معلم", "", ""]]
+    cut: "الأشكال التي قطعتها: COUNT من TOTAL"
+    all_shapes: "شاهد كل الأشكال"
+    little: "أنا صغير: لعبة أسهل"
+    small: "صغير: أسهل"
+    player: "اللاعب COUNT"
+    first_name: "الاسم"
+    add: "أضف لاعبا"
+    remove: "احذف NAME"
+    start: "العب"
+    start_at: "اصنع: NAME"
+    origin: "زليج مغربي مئة في المئة. فاس وتطوان، تراث المغرب."
+    private: "الأسماء والأعمال تبقى على هذا الجهاز."
+    close: "خروج (تبقى الأعمال المنجزة محفوظة)"
+    sound: "كل الأصوات"
+    music: "الموسيقى"
+    full: "ملء الشاشة"
+    full_leave: "الخروج من ملء الشاشة"
+    noscript: "تحتاج هذه اللعبة إلى جافاسكريبت."
+    who: "هل أنت ولد أم بنت؟"
+    boy: "ولد"
+    girl: "بنت"
+    step: "المرحلة COUNT من TOTAL"
+    go: "هيا بنا!"
+    stars: "COUNT نجوم من 3"
+    won: "اكتمل العمل!"
+    new_rank: "رتبة جديدة: NAME"
+    all_works: "أحسنت، أنت الآن معلم حقيقي! أكملت الأعمال العشرة."
+    next: "العمل التالي"
+    replay: "العب مرة أخرى"
+    quit: "خروج"
+    picture: "احتفظ بالصورة"
+    picture_title: "صورة الزليج"
+    share: "شارك"
+    share_text: "انظروا إلى زليجي المغربي! اصنعوا زليجكم:"
+    your_turn: "NAME، دورك!"
+    know: "هل تعلم؟"
+    ready: "إلى الفرن!"
+    go_on: "المس الشاشة للمتابعة"
+    surprise: "مفاجأة"
+    clear: "امسح"
+    pattern: "الرسم COUNT"
+    colors: "الألوان"
+    mood: "الأجواء"
+    moods: "اختر الأجواء"
+    undo: "تراجع"
+    more: "ألوان أخرى"
+    less: "الألوان الأصيلة"
+    riad: "على الجدران"
+    riad_short: "الجدران"
+    photo: "الصورة"
+    riad_back: "الرسم"
+    open_star: "افتح النجمة"
+    manner: "على طريقة مراكش"
+    manner_text: "اثنا عشر رسما من وحي الرياضات والقصور. اختر واحدا!"
+    drawing: "الرسم بالخطوط (SVG)"
+    drawing_text: "للطباعة والتلوين، أو لفتحه في برنامج للرسم."
+    go_back: "متابعة"
+    design_alt: "زليج مغربي، رسم «NAME»"
+    rooms: { patio: "وسط الدار", fountain: "السقاية", salon: "الصالون", pool: "الصهريج", bath: "الحمام", boujloud: "باب بوجلود بفاس", mansour: "باب منصور العلج بمكناس" }
+    gates: { boujloud: "بني سنة 1913: أزرق من هذه الجهة، وأخضر من جهة المدينة العتيقة.", mansour: "اكتمل بناؤه سنة 1732: الباب الكبير لمكناس، على ساحة الهديم." }
+    say:
+      color: "اغمس الزليجة في:"
+      shape: "أعطني:"
+      not_color: "هذا NAME."
+      not_shape: "هذه NAME."
+      right: "أحسنت!"
+    steps:
+      knead: ["الطين", "اعجن الطين بقدميك: المس يسارا ثم يمينا. اقفز على فقاعات الهواء وأخرج الحجارة!"]
+      fire: ["الفرن", "المس الشاشة لترمي عظم الزيتون في النار. حافظ على الإبرة في اللون الأخضر!"]
+      glaze: ["الألوان", "المعلم يقول اسم اللون بالدارجة. ضع الزليجة في الزلافة الصحيحة."]
+      cut: ["المنقاش", "اتبع الخط بإصبعك: المنقاش يضرب والشكل يظهر. لا تضرب في الوسط!"]
+      trace: ["السكين", "الطين ما زال طريا. اتبع الخط بإصبعك لتقطع الشكل."]
+      paint: ["الصباغة", "المس زلافة ثم قطعة. أنت تختار الألوان!"]
+      lay: ["الفراش", "المعلم يطلب القطعة باسمها. ضعها مرة واحدة، وكل أخواتها تتبعها!"]
+    know_fes:
+      knead: "في فاس يأتي الطين من مقلع بنجليق. ينقع في حفرة دائرية اسمها الزوبة، ثم يعجنه العجان برجليه."
+      fire: "نار الفرن تشتعل بالفيتور، وهو عظم الزيتون المطحون. لا شيء يضيع!"
+      glaze: "تحضر الألوان في غرفة خاصة من الورشة اسمها «بيت د لقامة». وبعد التلوين ترجع الزليجة إلى الفرن."
+      cut: "المنقاش مطرقة ثقيلة من حديد، حادة من الجهتين، ومقبضها من خشب المشماش."
+      lay: "في فاس توضع القطع مقلوبة: لا يرى المعلم إلا ظهرها، ولا يظهر الرسم إلا في النهاية!"
+    know_tetouan:
+      knead: "في تطوان يضاف قليل من الرماد إلى الطين قبل أن يعجن بالأرجل."
+      trace: "في تطوان يقطع الطين قبل الطبخ. وفي فاس يقطع الزليج بالمنقاش بعد الطبخ."
+      paint: "للزليج التطواني خمسة ألوان: الأبيض والأسود والأخضر والأصفر والأزرق. وتصبغ كل قطعة وحدها."
+      fire: "في الطبخ الثاني تصل حرارة الفرن إلى 950 درجة، من 6 إلى 8 ساعات."
+      lay: "يحتاج المتر المربع من الجدار إلى ساعتين أو ثلاث ساعات من العمل."
+    tips:
+      knead: "رجل ثم الأخرى!"
+      bubble: "فقاعة هواء! اقفز عليها."
+      stone: "حجرة! أخرجها."
+      mould: "الطين صار أملس: إلى القالب!"
+      fire: "ارم عظم الزيتون في النار."
+      cold: "الزليج بردان: زد عظم الزيتون!"
+      hot: "سخون بزاف! انتظر قليلا."
+      open: "طاب الزليج. افتحوا الفرن!"
+      blind: "والآن بدون أسماء على الزلايف!"
+      cut: "اتبع الخط بالمنقاش."
+      trace: "ابدأ من النقطة الصفراء واتبع الخط."
+      crack: "آي! اضرب على الخط، لا في الوسط."
+      paint: "اختر زلافة ثم المس قطعة."
+      dust: "حرك الغربال: الجبص في كل مكان!"
+      wipe: "امسح بالإسفنجة."
+      water: "قليل من الماء، ويصير صلبا…"
+      turn: "اقلب الزليج: مرر إصبعك إلى الأعلى!"
+      reveal: "انظر إلى زليجك!"
+      stamp: "زليج مغربي مئة في المئة!"
+      free: "اختر لونا والمس الرسم."
+      riad: "المس الصورة لترى مكانا آخر."
+      mood: "اختر جوا: يتغير زليجك في الحال."
+    did:
+      knead: "عجن الطين: NAME"
+      fire: "حرس النار: NAME"
+      glaze: "وجد الألوان: NAME"
+      cut: "قطع الأشكال: NAME"
+      trace: "قطع الطين: NAME"
+      paint: "صبغ القطع: NAME"
+      lay: "وضع الزليج: NAME"
+  stamp: ["زليج مغربي أصيل", "MOROCCAN ZELLIGE", "فاس · تطوان"]
+  words: { many: ["أحسنت!", "يا سلام!", "يالاه!"], bubble: "بوم!", stone: "إلى الخارج!", ouch: "آي!" }
+  moods: { old: "الأصيل", saadi: "قصر السعديين", boujloud: "باب بوجلود", mansour: "باب منصور", sea: "الأزرق والأبيض", green: "الأخضر والأبيض", ink: "الأبيض والأسود", night: "الليل", emerald: "الزمرد", pool: "الماء", mint: "أتاي بالنعناع", palm: "النخيل", olive: "الزيتون", honey: "العسل", dunes: "الكثبان", earth: "الأرض الحمراء", caftan: "القفطان", roses: "الورد", lavender: "الخزامى", orange: "جنان الليمون", villa: "فيلا عصرية", royal: "القصر" }
+  # The surprises, and how the colors are spread (js/zellige-game-colors.js)
+  stories: { koutoubia: "أخضر الكتبية", courtyard: "وسط الدار الأزرق", oudayas: "قصبة الأوداية", almondmilk: "عصير اللوز", nous: "قهوة نص نص", sardines: "سردين آسفي", clay: "طين فاس", veil: "لثام الصحراء الأزرق", moon: "قمر أربعة عشر", tiznit: "فضة تزنيت", rosewater: "ماء الورد", dakhla: "خليج الداخلة", gold: "الأسود والذهبي", argan: "زيت أركان", tea: "كاس أتاي", snow: "ثلج الأطلس", jellaba: "جلابة الصوف", beni: "زربية بني وراين", honeycomb: "شهدة العسل", fez: "الأزرق الفاسي", nejjarine: "سقاية النجارين", boujloud: "باب بوجلود", mansour: "باب منصور العلج", benyoussef: "مدرسة ابن يوسف", tombs: "قبور السعديين", telouet: "قصبة تلوات", bahia: "قصر الباهية", volubilis: "فسيفساء وليلي", tannery: "دار الدباغ بفاس", olives: "موسم الزيتون", cedar: "غابة الأرز", essaouira: "بحر الصويرة", dates: "تمر أرفود", kasbah: "قصبات الجنوب", garden: "حديقة الرياض", jewels: "الحلي الأمازيغية", caftan: "القفطان", saffron: "زعفران تاليوين", chaouen: "أزقة شفشاون", roses: "ورد قلعة مكونة", henna: "ليلة الحناء", merzouga: "كثبان مرزوكة", dyers: "سوق الصباغين", pomegranate: "الرمان", stork: "بلارج", poppies: "بلعمان", clementine: "كليمانتين بركان", peacock: "الطاووس", jamaa: "ليل جامع الفنا", ouzoud: "شلالات أوزود", almond: "زهر اللوز بتافراوت", ifrane: "خريف إفران", spices: "التوابل", dawn: "فجر مراكش", tbourida: "التبوريدة", gnaoua: "كناوة", agadir: "غروب أكادير", cherries: "حب الملوك بصفرو", figs: "الكرموس", eid: "ليلة العيد", wedding: "يوم العرس", azilal: "زربية أزيلال", dove: "الحمامة البيضاء", rif: "جبال الريف", martil: "بحر مرتيل", sun: "شمس تطوان", medina: "ليل المدينة العتيقة", feddan: "ساحة الفدان", dersa: "جبل درسة", sanaa: "دار الصنعة بتطوان" }
+  ways: { classic: "لكل عائلة من القطع لونها.", trade: "القطع تتبادل ألوانها.", each: "الشكل نفسه يغير لونه من مكان إلى آخر.", night: "قطع فاتحة على خلفية غامقة.", light: "قطع بيضاء على خلفية ملونة.", ribbon: "أشرطة ملونة وقطع بيضاء، كما في قصور السعديين.", split: "هنا أبيض على اللون، وهناك اللون على الأبيض.", duo: "لونان فقط.", turn: "الألوان تدور حول النجمة.", halo: "الألوان تنطلق من الوسط.", rows: "لكل صف لونه.", arches: "لكل قوس لونه.", wave: "من الغامق إلى الفاتح، صفا بعد صف.", slant: "الألوان تصعد مائلة.", chance: "كل قطعة بالصدفة." }
+  designs:
+    suns: ["شموس السعديين", "شموس من 16 شعاعا، بالأزرق السماوي ولون العسل، كما في قصور مراكش القديمة."]
+    night: ["ليل مراكش", "نجوم على سماء زرقاء كالليل، وشريط أبيض يتبع كل خط."]
+    ktaf: ["درج وكتف", "درج، وشرائط مقوسة كالكتف، ووردة، بالأخضر والذهبي."]
+    petals: ["عشر ورقات", "ورود من عشر ورقات، وبينها نجوم صغيرة من خمسة رؤوس."]
+    court: ["ساحة النجوم", "نجوم من ثمانية رؤوس يربطها شريط أبيض، على لون الزمرد."]
+    midnight: ["شمس منتصف الليل", "24 شعاعا، دائرة بعد دائرة: لمائدة أو لقاع نافورة."]
+    orange: ["عرصة الليمون", "زهور برتقالية وسط أوراق خضراء، وشريط أبيض حول كل قطعة."]
+    spring: ["العين", "وردة من نور في الوسط، والنجوم تدور حولها."]
+    rose: ["الأرض الوردية", "ألوان أسوار مراكش عند الغروب."]
+    white: ["الأزرق والأبيض", "قطع قليلة وهدوء كبير: لصهريج أو لجدار هادئ."]
+    scales: ["قشور الحوت", "قطع مدورة، صف فوق صف، كالحوتة."]
+    wheat: ["السبولة", "بجمات طويل يتقاطع كحبات السبولة."]
+  works:
+    wall: ["جدار الرياض", "في أسفل الجدران، على علو الإنسان."]
+    fountain: ["السقاية", "حول الماء: الزليج لا يتسرب منه الماء."]
+    floor: ["أرض وسط الدار", "بجماط صغير نمشي عليه."]
+    column: ["السواري", "قطع صغيرة تتبع الشكل الدائري."]
+    table: ["الطبلة", "قنديل كبير له 24 شعاعا."]
+    patio: ["جدار وسط الدار", "مزهريات بيضاء ومربعات صغيرة ملونة."]
+    stairs: ["الدروج", "قطع طويلة تتداخل، على واجهة الدروج."]
+    bench: ["دكانة البيت", "مربعات مجوفة ولوز، تحت المخدات."]
+    source: ["الخصة", "خواتم في الأركان، ومثمنات في الوسط."]
+    medal: ["نجمة وسط الدار", "نجمة لها 12 رأسا وحولها اللوز، على الأرض."]
+  colors: { byed: "أبيض", khabouri: "أصفر ذهبي", zenjari: "أخضر", farouzi: "أزرق", braya: "أزرق غامق", tirkwa: "فيروزي", zefzoufi: "أحمر غامق", khel: "أسود", ziti: "لون الزيتون", qesbouri: "لون القصبور", qehwi: "بني", fanidi: "وردي", tin: "لون الطين", abyed: "أبيض", sfer: "أصفر", khder: "أخضر", zreq: "أزرق", khel_t: "أسود", bej: "بيج", werdi: "وردي فاتح", asli: "لون العسل", limouni: "برتقالي", hmer: "أحمر", mouf: "بنفسجي فاتح", denjali: "لون الدنجال", chibi: "أزرق فاتح", nanai: "لون النعناع", khezzi: "أخضر غامق", rmadi: "رمادي" }
+  shapes:
+    khatem: ["خاتم سيدنا سليمان", "نجمة لها 8 رؤوس، من مربعين. هي قلب أغلب الرسوم."]
+    drihem: ["درهم صغير", "نجمة صغيرة تدور حول وسط الرسوم الكبيرة."]
+    saft: ["القطعة التي تربط", "سداسي طويل. يربط بين الخواتم ويصنع هيكل الرسم."]
+    louza: ["حبة لوز", "معين طويل. كل لوزتين تحيطان بالنجمة."]
+    louiza: ["لوزة صغيرة", "نصف حجم اللوزة، للرسوم الدقيقة."]
+    nzeq: ["المعين", "أعرض من اللوزة. يدور حول النجوم الكبيرة."]
+    mrabba: ["له 4 أضلاع", "أبسط قطعة: للجدران والأرض."]
+    mkhemmes: ["له 5 أضلاع", "يصنع تاج النجوم التي لها 12 رأسا."]
+    mseddes: ["له 6 أضلاع", "مثل بيت النحل، يغطي الجدار بلا فراغ."]
+    msebbaa: ["له 7 أضلاع", "سبعة أضلاع متساوية: صعب جدا بالمنقاش!"]
+    mtemmen: ["له 8 أضلاع", "انزع رؤوس الخاتم الثمانية: يبقى المتمن."]
+    qtib: ["عود صغير", "شريط رقيق يحيط باللوحات."]
+    bejmat: ["ياجورة صغيرة", "طولها 15 سنتيمترا وعرضها 5، لأرض وسط الدار."]
+    hilal: ["هلال القمر", "قطعة مدورة: يحتاج المنقاش إلى دقة كبيرة."]
+    qendil: ["المصباح", "في وسط رسم «رباعة وعشريني»: قنديل له 24 شعاعا."]
+    cherrafa: ["شرافة السور", "في أعلى الجدار، مثل أسوار المدينة القديمة."]
+    khatem_kbira: ["خاتم كبيرة", "نجمة لها 8 رؤوس، تصبغ بكل الألوان."]
+    tnachri: ["لها 12 رأسا", "نجمة في وسط الرسوم الدائرية."]
+    thmani: ["له 8 أضلاع", "رأس من جهة، وتجويف من الجهة الأخرى. رأس النجمة يدخل في التجويف."]
+    sbai: ["من العدد سبعة", "قطعة صعبة، بكل الألوان."]
+    fassi: ["نسبة إلى فاس", "مربع أضلاعه مجوفة، كأنه يدخل بطنه."]
+    louza_t: ["حبة لوز", "رقيقة ومدورة: أربع لوزات تصنع وردة."]
+    tawalta: ["قطعة لها ذراعان", "لها 11 ضلعا، بكل الألوان."]
+    zeghmi: ["عارضة بأسنان", "رأس القطعة يدخل في تجويف جارتها."]
+    mzehriya: ["مزهرية صغيرة", "مثمن أبيض لجدران وسط الدار."]
+    tarbia: ["مربع صغير", "يملأ الفراغ بين أربعة مثمنات."]
+    louiza_t: ["لوزة صغيرة", "رأسها حاد مثل الشعاع، حول النجوم."]
+    kemmouni: ["مثل الكمون", "معين أزرق أو أسود أو أبيض."]
+    qtib_t: ["عود صغير", "مستطيل طوله 7,5 سنتيمترات للأطراف: أزرق أو أسود أو أبيض."]
+    qrat: ["المثلث", "لونه أخضر، ويغلق أطراف الرسم."]
+    qratat: ["مثل السهم", "رأس في الأسفل وتجويف في الأعلى: أزرق أو أبيض أو أصفر."]
+    cherrafa_t: ["شرافة السور", "بيضاء أو سوداء، علوها 6,3 سنتيمترات. تختم أعلى الجدار مثل القصور."]
+  nicknames: { duck: "بطة", bird: "طائر صغير", cat: "قطة صغيرة", bat: "خفاش", lion: "أظافر الأسد", worm: "دودة صغيرة", hand: "يد", acorn: "بلوط", drum: "طبل", trousers: "سروال", ball: "كرة", wheel: "ناعورة الماء" }
+  star_steps:
+    - "ارسموا شبكة: مضلعات من 12 ضلعا يلمس بعضها بعضا، ومثلث بين كل ثلاثة مضلعات."
+    - "ضعوا نقطة في وسط كل ضلع. من كل نقطة يخرج خطان بنفس الزاوية، إلى الخط المجاور."
+    - "داخل المضلعات الكبيرة، أغلقوا الورقات حول نجمة صغيرة. ثم امسحوا الشبكة."
+    - "لونوا كل عائلة وحدها: القطع التي لها نفس الشكل تأخذ نفس اللون، ولون فاتح يريح العين."
+  girl:
+    little: "أنا صغيرة: لعبة أسهل"
+    small: "صغيرة: أسهل"
+    all_works: "أحسنت، أنت الآن معلمة حقيقية! أكملت الأعمال العشرة."
+    replay: "العبي مرة أخرى"
+    picture: "احتفظي بالصورة"
+    open_star: "افتحي النجمة"
+    share_text: "انظروا إلى زليجي المغربي! اصنعوا زليجكم:"
+    know: "هل تعلمين؟"
+    go_on: "المسي الشاشة للمتابعة"
+    ranks: [["متعلمة", "", ""], ["صانعة", "", ""], ["معلمة", "", ""]]
+    say: { color: "اغمسي الزليجة في:", shape: "أعطيني:" }
+    steps:
+      knead: "اعجني الطين بقدميك: المسي يسارا ثم يمينا. اقفزي على فقاعات الهواء وأخرجي الحجارة!"
+      fire: "المسي الشاشة لترمي عظم الزيتون في النار. حافظي على الإبرة في اللون الأخضر!"
+      glaze: "المعلم يقول اسم اللون بالدارجة. ضعي الزليجة في الزلافة الصحيحة."
+      cut: "اتبعي الخط بإصبعك: المنقاش يضرب والشكل يظهر. لا تضربي في الوسط!"
+      trace: "الطين ما زال طريا. اتبعي الخط بإصبعك لتقطعي الشكل."
+      paint: "المسي زلافة ثم قطعة. أنت تختارين الألوان!"
+      lay: "المعلم يطلب القطعة باسمها. ضعيها مرة واحدة، وكل أخواتها تتبعها!"
+    tips:
+      bubble: "فقاعة هواء! اقفزي عليها."
+      stone: "حجرة! أخرجيها."
+      fire: "ارمي عظم الزيتون في النار."
+      cold: "الزليج بردان: زيدي عظم الزيتون!"
+      hot: "سخون بزاف! انتظري قليلا."
+      cut: "اتبعي الخط بالمنقاش."
+      trace: "ابدئي من النقطة الصفراء واتبعي الخط."
+      crack: "آي! اضربي على الخط، لا في الوسط."
+      paint: "اختاري زلافة ثم المسي قطعة."
+      dust: "حركي الغربال: الجبص في كل مكان!"
+      wipe: "امسحي بالإسفنجة."
+      turn: "اقلبي الزليج: مرري إصبعك إلى الأعلى!"
+      reveal: "انظري إلى زليجك!"
+      free: "اختاري لونا والمسي الرسم."
+      riad: "المسي الصورة لتري مكانا آخر."
+      mood: "اختاري جوا: يتغير زليجك في الحال."

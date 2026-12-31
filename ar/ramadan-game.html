@@ -13,6 +13,7 @@ short: "لعبة شرارات رمضان"
 {%- assign activities = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
 {%- assign amazigh = site.pages | where: "translation_key", "amazigh-game" | where: "lang", page.lang | first -%}
 {%- assign rug = site.pages | where: "translation_key", "rug-game" | where: "lang", page.lang | first -%}
+{%- assign zellige = site.pages | where: "translation_key", "zellige-game" | where: "lang", page.lang | first -%}
 <h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
 <p class="lead">بعد الفطور، كان أولاد الدرب يديرون الجيكس، ذلك السلك الذي يطلق الشرارات في الليل. ها هي هذه الذكرى في لعبة مجانية وبلا حروق: أديروه بسرعة، أطلقوه، وتضيء السماء.</p>
 {%- include ramadan_game.html -%}
@@ -50,4 +51,4 @@ short: "لعبة شرارات رمضان"
 <h3 class="h5">هل يجب التسجيل أو تثبيت شيء؟</h3>
 <p>لا. تعمل اللعبة في متصفح الهاتف أو اللوحة أو الحاسوب. الأسماء والليالي التي ربحتموها تبقى على جهازكم.</p>
 <h3 class="h5">ماذا نفعل أيضا في رمضان؟</h3>
-<p>شاهدوا <a href="{{ ftour.url }}">وقت الفطور في مدينتكم</a>، أو اطبعوا <a href="{{ activities.url }}">رسوم الأعياد للتلوين</a>، أو العبوا <a href="{{ rug.url }}">أحجية الزرابي المغربية</a> و<a href="{{ olive.url }}">لعبة الزيتون</a> و<a href="{{ amazigh.url }}">لعبة رأس السنة الأمازيغية</a>.</p>
+<p>شاهدوا <a href="{{ ftour.url }}">وقت الفطور في مدينتكم</a>، أو اطبعوا <a href="{{ activities.url }}">رسوم الأعياد للتلوين</a>، أو العبوا <a href="{{ rug.url }}">أحجية الزرابي المغربية</a> و<a href="{{ zellige.url }}">الزلايجي الصغير</a> و<a href="{{ olive.url }}">لعبة الزيتون</a> و<a href="{{ amazigh.url }}">لعبة رأس السنة الأمازيغية</a>.</p>

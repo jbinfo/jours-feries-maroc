@@ -1,0 +1,14 @@
+{%- comment -%}The shapes of a town with their drawing, their name in Darija, what it means and what the piece is for. city: fes or tetouan. The green mark comes from js/zellige-game.js{%- endcomment -%}
+{%- assign texts = site.data.zellige_game[page.lang] -%}
+<ul class="zl-pieces">
+    {%- for name in site.data.zellige_names.shapes[include.city] -%}
+        {%- assign id = name[0] -%}
+        {%- assign drawing = site.data.zellige_shapes[id] -%}
+        <li data-shape="{{ id }}">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="{{ drawing.fill }}" d="{{ drawing.d }}"/></svg>
+            <h4><span lang="ar" dir="rtl">{{ name[1][0] }}</span>{% unless page.lang == 'ar' %} {{ name[1][1] }}{% endunless %}</h4>
+            <p><strong>{{ texts.shapes[id][0] }}</strong></p>
+            <p>{{ texts.shapes[id][1] }}</p>
+        </li>
+    {%- endfor -%}
+</ul>

@@ -1,0 +1,21 @@
+{%- comment -%}Zellige game. Texts: _data/zellige_game.yml, names in Darija: _data/zellige_names.yml, scripts: js/zellige-game*.js, people: js/ramadan-game-people.js, music: js/zellige-game-music.js, style: css/zellige-game.css over css/amazigh-game.css{%- endcomment -%}
+{%- assign texts = site.data.zellige_game[page.lang] -%}
+<link rel="stylesheet" href="/css/amazigh-game.css">
+<link rel="stylesheet" href="/css/zellige-game.css">
+<noscript><p class="alert alert-warning">{{ texts.ui.noscript }}</p></noscript>
+<div class="ag zl" id="zellige-game" data-url="{{ site.url }}{{ page.url }}"></div>
+<script type="application/json" id="zellige-game-data">{"texts": {{ texts | jsonify }}, "names": {{ site.data.zellige_names | jsonify }} }</script>
+<script src="/js/ramadan-game-art.js" defer></script>
+<script src="/js/ramadan-game-people.js" defer></script>
+<script src="/js/olive-game-art.js" defer></script>
+<script src="/js/zellige-game-shapes.js" defer></script>
+<script src="/js/zellige-game-designs.js" defer></script>
+<script src="/js/zellige-game-colors.js" defer></script>
+<script src="/js/zellige-game-art.js" defer></script>
+<script src="/js/zellige-game-riad.js" defer></script>
+<script src="/js/zellige-game-gates.js" defer></script>
+<script src="/js/zellige-game-engine.js" defer></script>
+<script src="/js/zellige-game-steps.js" defer></script>
+<script src="/js/zellige-game-sound.js" defer></script>
+<script src="/js/zellige-game-music.js" defer></script>
+<script src="/js/zellige-game.js" defer></script>

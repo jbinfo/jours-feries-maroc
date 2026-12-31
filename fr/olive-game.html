@@ -12,6 +12,7 @@ short: "Zitoun, la récolte des olives"
 {%- assign sparks = site.pages | where: "translation_key", "ramadan-game" | where: "lang", page.lang | first -%}
 {%- assign amazigh = site.pages | where: "translation_key", "amazigh-game" | where: "lang", page.lang | first -%}
 {%- assign activities = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
+{%- assign zellige = site.pages | where: "translation_key", "zellige-game" | where: "lang", page.lang | first -%}
 <h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
 <p class="lead">En automne, toute la famille part aux oliviers : on étend le filet, on prend la longue canne et on fait tomber les olives. Dans ce jeu, le vieil arbre est chatouilleux. Faites-le rire, et il donne tout !</p>
 {%- include olive_game.html -%}
@@ -57,4 +58,4 @@ short: "Zitoun, la récolte des olives"
 <h3 class="h5">Faut-il s'inscrire ou installer quelque chose ?</h3>
 <p>Non. Le jeu fonctionne dans le navigateur du téléphone, de la tablette ou de l'ordinateur. Les prénoms et les jarres gagnées restent sur votre appareil.</p>
 <h3 class="h5">À quoi jouer ensuite ?</h3>
-<p>Essayez le <a href="{{ rug.url }}">puzzle des tapis marocains</a>, les <a href="{{ sparks.url }}">Étincelles de Ramadan</a>, le <a href="{{ amazigh.url }}">jeu du Nouvel An amazigh</a> ou <a href="{{ activities.url }}">les coloriages des fêtes</a>.</p>
+<p>Essayez <a href="{{ zellige.url }}">Zellayji, le zellige marocain</a>, le <a href="{{ rug.url }}">puzzle des tapis marocains</a>, les <a href="{{ sparks.url }}">Étincelles de Ramadan</a>, le <a href="{{ amazigh.url }}">jeu du Nouvel An amazigh</a> ou <a href="{{ activities.url }}">les coloriages des fêtes</a>.</p>

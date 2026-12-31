@@ -12,6 +12,7 @@ short: "Rug puzzle"
 {%- assign sparks = site.pages | where: "translation_key", "ramadan-game" | where: "lang", page.lang | first -%}
 {%- assign olive = site.pages | where: "translation_key", "olive-game" | where: "lang", page.lang | first -%}
 {%- assign activities = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
+{%- assign zellige = site.pages | where: "translation_key", "zellige-game" | where: "lang", page.lang | first -%}
 <h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
 <p class="lead">The moths, the wind, the cat: everyone has been at Grandma's rugs! Mend all 20, each in the style of a region of Morocco. As soon as a rug is finished, it flies away.</p>
 {%- include rug_game.html -%}
@@ -44,4 +45,4 @@ short: "Rug puzzle"
 <h3 class="h5">Do you need to sign up or install anything?</h3>
 <p>No. The game runs in the browser of your phone, tablet or computer. Names and finished rugs stay on your device. If you send your rug, the word written on it is part of the link.</p>
 <h3 class="h5">What to play next?</h3>
-<p>Try <a href="{{ olive.url }}">Zitoun, the olive harvest</a>, <a href="{{ sparks.url }}">Ramadan Sparks</a>, the <a href="{{ amazigh.url }}">Amazigh New Year game</a> or <a href="{{ activities.url }}">the holiday coloring pages</a>.</p>
+<p>Try <a href="{{ zellige.url }}">Zellayji, the Moroccan zellige game</a>, <a href="{{ olive.url }}">Zitoun, the olive harvest</a>, <a href="{{ sparks.url }}">Ramadan Sparks</a>, the <a href="{{ amazigh.url }}">Amazigh New Year game</a> or <a href="{{ activities.url }}">the holiday coloring pages</a>.</p>

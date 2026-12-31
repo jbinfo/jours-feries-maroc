@@ -1,0 +1,8 @@
+{%- comment -%}Pieces of zellige named after an animal or a thing{%- endcomment -%}
+{%- assign texts = site.data.zellige_game[page.lang] -%}
+<ul class="zl-things">
+    {%- for thing in site.data.zellige_names.nicknames -%}
+        {%- assign id = thing[0] -%}
+        <li><i aria-hidden="true">{{ thing[1][2] }}</i><span><strong><span lang="ar" dir="rtl">{{ thing[1][0] }}</span>{% unless page.lang == 'ar' %} {{ thing[1][1] }}{% endunless %}</strong>{% unless page.lang == 'ar' %}<br>{{ texts.nicknames[id] }}{% endunless %}</span></li>
+    {%- endfor -%}
+</ul>

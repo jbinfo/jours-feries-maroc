@@ -12,6 +12,7 @@ short: "لعبة الزرابي"
 {%- assign sparks = site.pages | where: "translation_key", "ramadan-game" | where: "lang", page.lang | first -%}
 {%- assign olive = site.pages | where: "translation_key", "olive-game" | where: "lang", page.lang | first -%}
 {%- assign activities = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
+{%- assign zellige = site.pages | where: "translation_key", "zellige-game" | where: "lang", page.lang | first -%}
 <h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
 <p class="lead">العثة والريح والقط: الكل لعب بزرابي الجدة! أصلحوا الزرابي العشرين، كل واحدة بأسلوب منطقة من المغرب. وعندما تكتمل الزربية، تطير.</p>
 {%- include rug_game.html -%}
@@ -44,4 +45,4 @@ short: "لعبة الزرابي"
 <h3 class="h5">هل يجب التسجيل أو تثبيت شيء؟</h3>
 <p>لا. تعمل اللعبة في متصفح الهاتف أو اللوحة أو الحاسوب. الأسماء والزرابي المكتملة تبقى على جهازكم. وإذا أرسلتم زربيتكم، فالكلمة المكتوبة عليها توجد في الرابط.</p>
 <h3 class="h5">ماذا نلعب بعدها؟</h3>
-<p>جربوا <a href="{{ olive.url }}">لعبة الزيتون</a>، أو <a href="{{ sparks.url }}">شرارات رمضان</a>، أو <a href="{{ amazigh.url }}">لعبة رأس السنة الأمازيغية</a>، أو <a href="{{ activities.url }}">رسوم التلوين الخاصة بالأعياد</a>.</p>
+<p>جربوا <a href="{{ zellige.url }}">الزلايجي الصغير</a>، أو <a href="{{ olive.url }}">لعبة الزيتون</a>، أو <a href="{{ sparks.url }}">شرارات رمضان</a>، أو <a href="{{ amazigh.url }}">لعبة رأس السنة الأمازيغية</a>، أو <a href="{{ activities.url }}">رسوم التلوين الخاصة بالأعياد</a>.</p>

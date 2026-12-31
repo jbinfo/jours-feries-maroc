@@ -1,0 +1,8 @@
+{%- comment -%}The colour moods of "I create", each one as a small band of stars. A mood opens in the game on the last pattern (data-wear, js/zellige-game.js). Colours: _data/zellige_shapes.yml{%- endcomment -%}
+{%- assign texts = site.data.zellige_game[page.lang] -%}
+<ul class="zl-wear">
+    {%- for mood in site.data.zellige_shapes.moods -%}
+        {%- assign name = mood[0] -%}
+        <li><a href="#zellige-game" data-wear="{{ name }}"><span aria-hidden="true">{% for color in mood[1] %}<i style="background:{{ color }}"></i>{% endfor %}</span><strong>{{ texts.moods[name] }}</strong></a></li>
+    {%- endfor -%}
+</ul>

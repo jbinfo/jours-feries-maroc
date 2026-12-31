@@ -1,0 +1,7 @@
+{%- comment -%}How to draw a star pattern, in four drawings made by scripts/zellige_how.mjs{%- endcomment -%}
+{%- assign texts = site.data.zellige_game[page.lang] -%}
+<ol class="zl-star">
+    {%- for text in texts.star_steps -%}
+        <li><img src="/assets/img/zellige/star-{{ forloop.index }}.svg" width="300" height="300" loading="lazy" alt=""><span>{{ text }}</span></li>
+    {%- endfor -%}
+</ol>

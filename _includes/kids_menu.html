@@ -1,7 +1,7 @@
 {%- comment -%}Activities menu of the header: two sub menus, the games and the coloring pages of each holiday (_data/activities.yml).
 On a computer they open on the side, on a phone under their title: js/scripts.js and css/styles-bis.css{%- endcomment -%}
 {%- assign activitiesPage = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
-{%- assign gameKeys = "olive-game:tree,rug-game:puzzle,ramadan-game:stars,amazigh-game:dice-5" | split: "," -%}
+{%- assign gameKeys = "zellige-game:grid-3x3-gap-fill,olive-game:tree,rug-game:puzzle,ramadan-game:stars,amazigh-game:dice-5" | split: "," -%}
 {%- assign isGame = false -%}
 {%- assign isActivity = false -%}
 {%- if page.url == activitiesPage.url -%}{%- assign isActivity = true -%}{%- endif -%}

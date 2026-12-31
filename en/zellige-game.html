@@ -1,0 +1,112 @@
+---
+lang: en
+layout: default
+title: "Zellayji: the Moroccan zellige game, shapes and names in Darija"
+description: "Free game: cut and lay the zellige of Fez and Tetouan, learn 32 shapes in Darija, and create your own designs, as in the riads of Marrakech."
+permalink: /en/moroccan-zellige-game.html
+translation_key: zellige-game
+image: zellige-game-morocco.jpg
+short: "Zellayji, the Moroccan zellige"
+---
+{%- assign rug = site.pages | where: "translation_key", "rug-game" | where: "lang", page.lang | first -%}
+{%- assign olive = site.pages | where: "translation_key", "olive-game" | where: "lang", page.lang | first -%}
+{%- assign sparks = site.pages | where: "translation_key", "ramadan-game" | where: "lang", page.lang | first -%}
+{%- assign activities = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead">In Morocco, the zellige craftsman is called the <strong>zellayji</strong> (الزلايجي). In this game you take his place: clay under your feet, a hammer in your hand, and a maalem who asks for every piece by its name.</p>
+{%- include zellige_game.html -%}
+<h2 id="zellige-marrakech">Twelve zellige designs in the manner of Marrakech</h2>
+<p>In the riads and palaces of Marrakech, big rosettes, white ribbons and light grounds make the colors sing. Here are twelve designs to change as you like. Touch one: it opens in the game.</p>
+{%- include zellige_designs.html -%}
+<p>In “I create”, choose a color mood, open or close the stars, then see your zellige in a patio, a living room, a hammam or a pool. The picture button gives your picture, signed with the flag of Morocco in zellige. It also gives the <strong>line drawing</strong> (SVG): to print, to color, or to continue in a drawing program.</p>
+<h2 id="zellige-gates">Your zellige on Bab Boujloud and Bab Mansour el-Aleuj</h2>
+<p>In the game, the “Walls” button also puts your zellige on two famous gates of Morocco. Touch a gate to try it.</p>
+{%- include zellige_gates.html -%}
+<ul>
+    <li><strong>Bab Boujloud, in Fez:</strong> the gate with three arches was built in 1913. It is blue on the outside and green on the side of the medina. The older gate still stands next to it.</li>
+    <li><strong>Bab Mansour el-Aleuj, in Meknes:</strong> it was begun under Moulay Ismail and finished in 1732 by his son Moulay Abdallah. It carries the name of its architect. Its walls wear the “darj ou ktaf” pattern, filled with zellige: you can color this pattern in the game.</li>
+</ul>
+<h2 id="zellige-star">How to draw a star pattern</h2>
+<p>For students and craftspeople: four steps are enough, with a ruler, a compass and a protractor.</p>
+{%- include zellige_star.html -%}
+<p>The whole secret is the angle: when it changes, the stars open or close and the pattern becomes another one. That is what the “Open the star” slider does in the game. Researchers call this method <a href="https://cs.uwaterloo.ca/~csk/publications/Papers/kaplan_2005.pdf" rel="noopener" target="_blank">“polygons in contact” (paper by Craig Kaplan)</a>.</p>
+<h2>How is Moroccan zellige made?</h2>
+<p>There are two schools. In Fez, the tile is fired first and cut afterwards, with a hammer. In Tetouan, the clay is cut while it is still soft, then fired. In the game, each work follows the real method of its city.</p>
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead><tr><th></th><th>Zellige of Fez</th><th>Zellige of Tetouan</th></tr></thead>
+        <tbody>
+            <tr><th>1</th><td><strong>The clay</strong> soaks, then the ajjane kneads it with his feet.</td><td><strong>The clay</strong> gets a little ash, then it is kneaded with the feet.</td></tr>
+            <tr><th>2</th><td><strong>The kiln</strong> fires the tiles. It is fed with fitour: crushed olive stones.</td><td><strong>The knife</strong> cuts each shape out of the raw clay.</td></tr>
+            <tr><th>3</th><td><strong>The colors:</strong> the tile is glazed, then goes back to the kiln.</td><td><strong>The brush:</strong> each piece is colored one by one.</td></tr>
+            <tr><th>4</th><td><strong>The hammer:</strong> the menqach cuts the pieces out of the tile.</td><td><strong>The kiln</strong> fixes the colors, at 950 °C.</td></tr>
+            <tr><th>5</th><td><strong>Putting it together:</strong> the pieces are laid face down, then plaster or cement is poured. The pattern appears at the end.</td><td><strong>Putting it together:</strong> the pieces go on the wall, joint after joint.</td></tr>
+            <tr><th>Colors</th><td>A dozen and more</td><td>Five: white, black, green, yellow, blue</td></tr>
+            <tr><th>Shapes</th><td>More than 60</td><td>27 at most</td></tr>
+        </tbody>
+    </table>
+</div>
+<h2 id="zellige-shapes">The shapes of zellige and their real names in Darija</h2>
+<p>The pieces you have already cut in the game carry a green mark. The name of a piece can change from one workshop to another.</p>
+<h3>Zellige of Fez</h3>
+{%- include zellige_shapes.html city="fes" -%}
+<h3>Zellige of Tetouan</h3>
+{%- include zellige_shapes.html city="tetouan" -%}
+<h2>The duck, the bat and the trousers</h2>
+<p>The craftsmen of Fez also name pieces after animals and objects. The studies we read give these names without a drawing. In a workshop, ask the maalem to show you the piece!</p>
+{%- include zellige_things.html -%}
+<h2>The patterns have names too</h2>
+<ul>
+    <li><strong>Rbâa ou âchrini</strong> (رباعة وعشريني): the pattern built around a lamp with 24 rays. It is the round table of the game.</li>
+    <li><strong>Khamsini</strong> (خمسيني) and <strong>miâini</strong> (مئيني): the very big stars, with 48 and 96 rays.</li>
+    <li><strong>Ankaboutiya</strong> (عنكبوتية): the spider web.</li>
+    <li><strong>Yeddou f yedd khouh</strong> (يدو فيد خوه): “his hand in his brother's hand”. The pieces hold on to each other.</li>
+    <li><strong>Qayem ou nayem</strong> (قايم ونايم): “standing and lying down”.</li>
+    <li><strong>Darj ou ktaf</strong> (درج وكتف): “step and shoulder”, stairs and curves that answer each other. It is one of the twelve designs of Marrakech.</li>
+    <li><strong>Dfira</strong> (ضفيرة): the braid.</li>
+</ul>
+<h2>The colors</h2>
+<h3>In Fez</h3>
+{%- include zellige_colors.html city="fes" -%}
+<h3>In Tetouan</h3>
+{%- include zellige_colors.html city="tetouan" -%}
+<h3>More colors for “I create”</h3>
+<p>Twelve colors of today, with their everyday names in Darija.</p>
+{%- include zellige_colors.html city="more" -%}
+<h2 id="zellige-moods">Color moods: which one is yours?</h2>
+<p>A mood chooses the colors for you and spreads them in its own way: rays, halos, ribbons, waves… Touch one to try it on your pattern. And the “Surprise” button dresses your zellige in a new way each time, as in the villas and palaces of Morocco.</p>
+{%- include zellige_moods.html -%}
+<div class="zl-mark">
+    <span lang="ar" dir="rtl">زليج مغربي أصيل</span>
+    <strong>100% Moroccan zellige</strong>
+    <p>The zellige of Fez and the zellige of Tetouan are heritage of Morocco. <a href="https://maroc.ma/es/noticias/zellige-marroqui-el-gobierno-hara-frente-todos-los-intentos-de-apropiacion-del-autentico-producto-0" rel="noopener" target="_blank">According to the Moroccan government (maroc.ma, in Spanish)</a>, their names and marks are registered at the World Intellectual Property Organization (WIPO).</p>
+    <p>© {{ site.time | date: "%Y" }} Feries.ma for the drawings, the texts and the game.</p>
+</div>
+<h2>Three ways to play</h2>
+<ul>
+    <li><strong>The workshop:</strong> five works of Fez and five of Tetouan. From apprentice (metâallem) you become a craftsman (sanaâ), then a master (maâlem).</li>
+    <li><strong>With family:</strong> 2 to 5 players, each one does a step of the same zellige.</li>
+    <li><strong>I create:</strong> 24 patterns to color, 12 of them in the manner of Marrakech, with 24 colors and 22 moods. One touch, and the color repeats all around.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<h3 class="h5">What does “khatem” mean?</h3>
+<p>The ring. The khatem soulaymani, the ring of Solomon, is the eight-pointed star made of two squares. It is the heart of almost every pattern.</p>
+<h3 class="h5">What is the difference between zellige from Fez and from Tetouan?</h3>
+<p>In Fez, a tile that is already fired and glazed is cut with a hammer. In Tetouan, the shape is cut out of raw clay, then each piece is colored and fired.</p>
+<h3 class="h5">Why are the pieces laid face down?</h3>
+<p>So that the visible side is perfectly flat. The craftsman only sees the backs of the pieces: he knows the pattern by heart.</p>
+<h3 class="h5">From what age?</h3>
+<p>From 4 years old with “I create”. The workshop suits children from 5 or 6, with an easier option. You cannot lose.</p>
+<h3 class="h5">Do I need an account or an app?</h3>
+<p>No. The game runs in the browser of your phone, tablet or computer. First names and works stay on your device.</p>
+<h3 class="h5">What to play next?</h3>
+<p>Try <a href="{{ olive.url }}">the olive harvest</a>, the <a href="{{ rug.url }}">Moroccan rug puzzle</a>, <a href="{{ sparks.url }}">Ramadan Sparks</a> or <a href="{{ activities.url }}">the holiday coloring pages</a>.</p>
+<h2>Our sources</h2>
+<ul>
+    <li>F. Z. Tazi and F. Brigui, <a href="https://revues.imist.ma/index.php/EALAA/fr_CA/article/download/18419/10057" rel="noopener" target="_blank">Éléments de terminologie du zellige traditionnel au Maroc : cas de la ville de Fès</a> (2019, in French)</li>
+    <li>C. Hoummad, <a href="https://revues.imist.ma/index.php/LCS/article/view/14147" rel="noopener" target="_blank">Le technolecte du zellige au Maroc</a> (2018, in French)</li>
+    <li>H. Akdi and N. Achboun, <a href="https://josooor.com/pdfs/four/10.pdf" rel="noopener" target="_blank">study of the zellige of Tetouan</a> (2023, in Arabic)</li>
+    <li><a href="https://en.wikipedia.org/wiki/Sebka" rel="noopener" target="_blank">Sebka, Wikipedia</a>, for the name “darj ou ktaf”</li>
+    <li>For the two gates: Bab Boujloud (<a href="https://en.wikipedia.org/wiki/Bab_Bou_Jeloud" rel="noopener" target="_blank">Wikipedia</a>, <a href="https://archnet.org/sites/6356" rel="noopener" target="_blank">Archnet</a>) and Bab Mansour el-Aleuj (<a href="https://en.wikipedia.org/wiki/Bab_Mansur_al-%27Alj" rel="noopener" target="_blank">Wikipedia</a>, <a href="https://archnet.org/sites/3775" rel="noopener" target="_blank">Archnet</a>). The drawings are ours and simplified.</li>
+    <li>For the colors and designs of Marrakech, we looked at photos of the <a href="https://commons.wikimedia.org/wiki/Category:Zellij_on_Saadian_Tombs" rel="noopener" target="_blank">Saadian Tombs</a>, of <a href="https://commons.wikimedia.org/wiki/Category:Zellij_in_Dar_el_Bacha" rel="noopener" target="_blank">Dar el Bacha</a> and of <a href="https://zellige.info/" rel="noopener" target="_blank">zellige.info</a>. Our designs are our own drawings: no photo is copied.</li>
+</ul>

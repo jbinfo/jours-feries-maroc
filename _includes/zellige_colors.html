@@ -1,0 +1,8 @@
+{%- comment -%}The colours of a town with their name in Darija. city: fes, tetouan or more (the twelve others of "I create"); fills: their colours, as in js/zellige-game-shapes.js{%- endcomment -%}
+{%- assign texts = site.data.zellige_game[page.lang] -%}
+{%- if include.city == 'fes' -%}{%- assign ids = "byed khabouri zenjari farouzi braya tirkwa zefzoufi khel ziti qesbouri qehwi fanidi" | split: " " -%}{%- elsif include.city == 'more' -%}{%- assign ids = "bej werdi asli tin limouni hmer mouf denjali chibi nanai khezzi rmadi" | split: " " -%}{%- else -%}{%- assign ids = "abyed sfer khder zreq khel_t" | split: " " -%}{%- endif -%}
+<ul class="zl-paints">
+    {%- for id in ids -%}
+        <li><i style="background:{{ site.data.zellige_shapes.colors[id] }}"></i><span><strong><span lang="ar" dir="rtl">{{ site.data.zellige_names.colors[id][0] }}</span>{% unless page.lang == 'ar' %} {{ site.data.zellige_names.colors[id][1] }}{% endunless %}</strong>{% unless page.lang == 'ar' %} ({{ texts.colors[id] }}){% endunless %}</span></li>
+    {%- endfor -%}
+</ul>

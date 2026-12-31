@@ -1,0 +1,112 @@
+---
+lang: fr
+layout: default
+title: "Zellayji : le jeu du zellige marocain, formes et noms en darija"
+description: "Jeu gratuit : taillez et posez le zellige de Fès et de Tétouan, apprenez 32 formes en darija et créez vos dessins comme dans les riads de Marrakech."
+permalink: /fr/jeu-zellige-maroc.html
+translation_key: zellige-game
+image: zellige-game-morocco.jpg
+short: "Zellayji, le zellige marocain"
+---
+{%- assign rug = site.pages | where: "translation_key", "rug-game" | where: "lang", page.lang | first -%}
+{%- assign olive = site.pages | where: "translation_key", "olive-game" | where: "lang", page.lang | first -%}
+{%- assign sparks = site.pages | where: "translation_key", "ramadan-game" | where: "lang", page.lang | first -%}
+{%- assign activities = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
+<h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
+<p class="lead">Au Maroc, l'artisan du zellige s'appelle le <strong>zellayji</strong> (الزلايجي). Dans ce jeu, vous prenez sa place : l'argile sous les pieds, le marteau à la main, et un maâlem qui vous demande chaque pièce par son nom.</p>
+{%- include zellige_game.html -%}
+<h2 id="zellige-marrakech">Douze dessins de zellige, à la manière de Marrakech</h2>
+<p>Dans les riads et les palais de Marrakech, les grandes rosaces, les rubans blancs et les fonds clairs font chanter les couleurs. Voici douze dessins à changer comme vous voulez. Touchez-en un : il s'ouvre dans le jeu.</p>
+{%- include zellige_designs.html -%}
+<p>Dans « Je crée », choisissez une ambiance de couleurs, ouvrez ou fermez les étoiles, puis regardez votre zellige dans un patio, un salon, un hammam ou un bassin. Le bouton « Photo » donne votre image, signée du drapeau du Maroc en zellige. Il donne aussi le <strong>dessin au trait</strong> (SVG) : à imprimer, à colorier, ou à reprendre dans un logiciel de dessin.</p>
+<h2 id="zellige-gates">Votre zellige sur Bab Boujloud et Bab Mansour el-Aleuj</h2>
+<p>Dans le jeu, le bouton « Murs » pose aussi votre zellige sur deux portes célèbres du Maroc. Touchez une porte pour essayer.</p>
+{%- include zellige_gates.html -%}
+<ul>
+    <li><strong>Bab Boujloud, à Fès :</strong> la porte aux trois arcs a été construite en 1913. Elle est bleue à l'extérieur et verte du côté de la médina. L'ancienne porte est toujours debout, juste à côté.</li>
+    <li><strong>Bab Mansour el-Aleuj, à Meknès :</strong> commencée sous Moulay Ismaïl, elle a été terminée en 1732 par son fils Moulay Abdallah. Elle porte le nom de son architecte. Ses murs sont couverts du motif « darj ou ktaf », rempli de zellige : vous pouvez colorier ce motif dans le jeu.</li>
+</ul>
+<h2 id="zellige-star">Comment dessiner un motif en étoiles ?</h2>
+<p>Pour les élèves et les artisans : quatre étapes suffisent, avec une règle, un compas et un rapporteur.</p>
+{%- include zellige_star.html -%}
+<p>Tout le secret est dans l'angle : quand il change, les étoiles s'ouvrent ou se ferment et le dessin devient un autre. C'est ce que fait le curseur « Ouvre l'étoile » du jeu. Les chercheurs appellent cette méthode <a href="https://cs.uwaterloo.ca/~csk/publications/Papers/kaplan_2005.pdf" rel="noopener" target="_blank">« polygones en contact » (étude de Craig Kaplan, en anglais)</a>.</p>
+<h2>Comment fabrique-t-on le zellige marocain ?</h2>
+<p>Il y a deux écoles. À Fès, on cuit d'abord et on taille ensuite, au marteau. À Tétouan, on découpe l'argile encore molle, puis on cuit. Dans le jeu, chaque ouvrage suit la vraie façon de faire de sa ville.</p>
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead><tr><th></th><th>Zellige de Fès</th><th>Zellige de Tétouan</th></tr></thead>
+        <tbody>
+            <tr><th>1</th><td><strong>L'argile</strong> trempe, puis l'ajjane la pétrit avec les pieds.</td><td><strong>L'argile</strong> reçoit un peu de cendre, puis on la pétrit avec les pieds.</td></tr>
+            <tr><th>2</th><td><strong>Le four</strong> cuit les carreaux. On le nourrit de fitour, des noyaux d'olives broyés.</td><td><strong>Le couteau</strong> découpe chaque forme dans l'argile crue.</td></tr>
+            <tr><th>3</th><td><strong>Les couleurs :</strong> le carreau est émaillé, puis retourne au four.</td><td><strong>Le pinceau :</strong> chaque pièce est colorée une par une.</td></tr>
+            <tr><th>4</th><td><strong>Le marteau :</strong> le menqach taille les pièces dans le carreau.</td><td><strong>Le four</strong> fixe les couleurs, à 950 degrés.</td></tr>
+            <tr><th>5</th><td><strong>L'assemblage :</strong> les pièces sont posées à l'envers, puis on coule le plâtre ou le ciment. Le dessin apparaît à la fin.</td><td><strong>L'assemblage</strong> des pièces sur le mur, joint après joint.</td></tr>
+            <tr><th>Couleurs</th><td>Une douzaine et plus</td><td>Cinq : blanc, noir, vert, jaune, bleu</td></tr>
+            <tr><th>Formes</th><td>Plus de 60</td><td>27 au plus</td></tr>
+        </tbody>
+    </table>
+</div>
+<h2 id="zellige-shapes">Les formes du zellige et leurs vrais noms en darija</h2>
+<p>Les pièces que vous avez déjà taillées dans le jeu portent une marque verte. Le nom d'une pièce change parfois d'un atelier à l'autre.</p>
+<h3>Zellige de Fès</h3>
+{%- include zellige_shapes.html city="fes" -%}
+<h3>Zellige de Tétouan</h3>
+{%- include zellige_shapes.html city="tetouan" -%}
+<h2>Le canard, la chauve-souris et le pantalon</h2>
+<p>Les artisans de Fès donnent aussi aux pièces des noms d'animaux et d'objets. Les études que nous avons lues donnent ces noms sans le dessin. Dans un atelier, demandez au maâlem de vous montrer la pièce !</p>
+{%- include zellige_things.html -%}
+<h2>Les dessins ont aussi un nom</h2>
+<ul>
+    <li><strong>Rbâa ou âchrini</strong> (رباعة وعشريني) : le dessin construit autour d'une lampe à 24 rayons. C'est celui de la table ronde du jeu.</li>
+    <li><strong>Khamsini</strong> (خمسيني) et <strong>miâini</strong> (مئيني) : les très grandes étoiles, à 48 et 96 rayons.</li>
+    <li><strong>Ankaboutiya</strong> (عنكبوتية) : la toile d'araignée.</li>
+    <li><strong>Yeddou f yedd khouh</strong> (يدو فيد خوه) : « sa main dans la main de son frère ». Les pièces se tiennent l'une à l'autre.</li>
+    <li><strong>Qayem ou nayem</strong> (قايم ونايم) : « debout et couché ».</li>
+    <li><strong>Darj ou ktaf</strong> (درج وكتف) : « marche et épaule », des escaliers et des courbes qui se répondent. C'est l'un des douze dessins de Marrakech.</li>
+    <li><strong>Dfira</strong> (ضفيرة) : la tresse.</li>
+</ul>
+<h2>Les couleurs</h2>
+<h3>À Fès</h3>
+{%- include zellige_colors.html city="fes" -%}
+<h3>À Tétouan</h3>
+{%- include zellige_colors.html city="tetouan" -%}
+<h3>D'autres couleurs pour « Je crée »</h3>
+<p>Douze couleurs d'aujourd'hui, avec leur nom de tous les jours en darija.</p>
+{%- include zellige_colors.html city="more" -%}
+<h2 id="zellige-moods">Les ambiances : laquelle est la vôtre ?</h2>
+<p>Une ambiance choisit les couleurs pour vous et les pose à sa façon : en rayons, en halos, en rubans, en vagues… Touchez-en une pour l'essayer sur votre dessin. Et le bouton « Surprise » habille votre zellige autrement à chaque fois, comme dans les villas et les palais du Maroc.</p>
+{%- include zellige_moods.html -%}
+<div class="zl-mark">
+    <span lang="ar" dir="rtl">زليج مغربي أصيل</span>
+    <strong>Zellige 100 % marocain</strong>
+    <p>Le zellige de Fès et le zellige de Tétouan sont un patrimoine du Maroc. <a href="https://maroc.ma/es/noticias/zellige-marroqui-el-gobierno-hara-frente-todos-los-intentos-de-apropiacion-del-autentico-producto-0" rel="noopener" target="_blank">Selon le gouvernement marocain (maroc.ma, en espagnol)</a>, leurs noms et leurs marques sont enregistrés à l'Organisation mondiale de la propriété intellectuelle (OMPI).</p>
+    <p>© {{ site.time | date: "%Y" }} Feries.ma pour les dessins, les textes et le jeu.</p>
+</div>
+<h2>Trois façons de jouer</h2>
+<ul>
+    <li><strong>L'atelier :</strong> cinq ouvrages de Fès et cinq de Tétouan. D'apprenti (metâallem), vous devenez artisan (sanaâ), puis maître (maâlem).</li>
+    <li><strong>En famille :</strong> de 2 à 5 joueurs, chacun fait une étape du même zellige.</li>
+    <li><strong>Je crée :</strong> 24 dessins à colorier, dont 12 à la manière de Marrakech, avec 24 couleurs et 22 ambiances. Une touche, et la couleur se répète tout autour.</li>
+</ul>
+<h2>Questions fréquentes</h2>
+<h3 class="h5">Que veut dire « khatem » ?</h3>
+<p>La bague. Le khatem soulaymani, la bague de Salomon, est l'étoile à 8 branches faite de deux carrés. C'est le cœur de presque tous les dessins.</p>
+<h3 class="h5">Quelle est la différence entre le zellige de Fès et celui de Tétouan ?</h3>
+<p>À Fès, on taille au marteau un carreau déjà cuit et émaillé. À Tétouan, on découpe la forme dans l'argile crue, puis on colore et on cuit chaque pièce.</p>
+<h3 class="h5">Pourquoi pose-t-on les pièces à l'envers ?</h3>
+<p>Pour que la face visible soit bien plate. L'artisan ne voit que le dos des pièces : il connaît le dessin par cœur.</p>
+<h3 class="h5">À partir de quel âge ?</h3>
+<p>Dès 4 ans avec « Je crée ». L'atelier convient à partir de 5 ou 6 ans, avec une option plus facile. On ne peut pas perdre.</p>
+<h3 class="h5">Faut-il s'inscrire ou installer quelque chose ?</h3>
+<p>Non. Le jeu fonctionne dans le navigateur du téléphone, de la tablette ou de l'ordinateur. Les prénoms et les ouvrages restent sur votre appareil.</p>
+<h3 class="h5">À quoi jouer ensuite ?</h3>
+<p>Essayez <a href="{{ olive.url }}">la récolte des olives</a>, le <a href="{{ rug.url }}">puzzle des tapis marocains</a>, les <a href="{{ sparks.url }}">Étincelles de Ramadan</a> ou <a href="{{ activities.url }}">les coloriages des fêtes</a>.</p>
+<h2>Nos sources</h2>
+<ul>
+    <li>F. Z. Tazi et F. Brigui, <a href="https://revues.imist.ma/index.php/EALAA/fr_CA/article/download/18419/10057" rel="noopener" target="_blank">Éléments de terminologie du zellige traditionnel au Maroc : cas de la ville de Fès</a> (2019)</li>
+    <li>C. Hoummad, <a href="https://revues.imist.ma/index.php/LCS/article/view/14147" rel="noopener" target="_blank">Le technolecte du zellige au Maroc</a> (2018)</li>
+    <li>H. Akdi et N. Achboun, <a href="https://josooor.com/pdfs/four/10.pdf" rel="noopener" target="_blank">étude sur le zellige de Tétouan, en arabe</a> (2023)</li>
+    <li><a href="https://en.wikipedia.org/wiki/Sebka" rel="noopener" target="_blank">Sebka, Wikipédia, en anglais</a>, pour le nom « darj ou ktaf »</li>
+    <li>Pour les deux portes : Bab Boujloud (<a href="https://en.wikipedia.org/wiki/Bab_Bou_Jeloud" rel="noopener" target="_blank">Wikipédia</a>, <a href="https://archnet.org/sites/6356" rel="noopener" target="_blank">Archnet</a>) et Bab Mansour el-Aleuj (<a href="https://en.wikipedia.org/wiki/Bab_Mansur_al-%27Alj" rel="noopener" target="_blank">Wikipédia</a>, <a href="https://archnet.org/sites/3775" rel="noopener" target="_blank">Archnet</a>), en anglais. Les dessins sont les nôtres, simplifiés.</li>
+    <li>Pour les couleurs et les dessins de Marrakech, nous avons regardé des photos des <a href="https://commons.wikimedia.org/wiki/Category:Zellij_on_Saadian_Tombs" rel="noopener" target="_blank">tombeaux saadiens</a>, du <a href="https://commons.wikimedia.org/wiki/Category:Zellij_in_Dar_el_Bacha" rel="noopener" target="_blank">Dar el Bacha</a> et du site <a href="https://zellige.info/" rel="noopener" target="_blank">zellige.info</a>. Nos dessins sont des créations : aucune photo n'est copiée.</li>
+</ul>

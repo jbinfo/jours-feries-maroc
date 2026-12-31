@@ -1,0 +1,319 @@
+/* Zellige game (js/zellige-game.js) and its page. Loaded after css/amazigh-game.css, with the blue, the white and the gold of the zellige */
+.zl, .zl-play { --red: #1d3a86; --gold: #eaa81f; --cream: #fdfaf2; --ink: #1c2440; --line: #b9c5e2; --soft: #e8edf8; }
+.zl .ag-small, .zl-play .ag-small { color: #55608a; }
+.zl .ag-setup { border-color: #1d3a86; }
+.zl-demo { display: block; width: 100%; height: clamp(320px, 50vw, 430px); background: #e9dcc3; }
+.zl .ag-form { gap: .9rem; }
+.zl .ag-segments span, .zl .ag-name { border-color: var(--line); }
+.zl .ag-segments input:checked + span { border-color: var(--red); }
+.zl .ag-button, .zl-play .ag-button { background: #d5def3; }
+.zl .ag-button.is-main, .zl-play .ag-button.is-main { background: #1a7a45; box-shadow: 0 4px 0 #0e4f2b; }
+.zl .ag-button.is-main:active, .zl-play .ag-button.is-main:active { box-shadow: 0 1px 0 #0e4f2b; }
+.zl .ag-add { border-color: #7d8fc2 !important; }
+/* The icon font of the site has no flame */
+.zl .bi-fire::before, .zl-play .bi-fire::before, .zl-how .bi-fire::before { content: ""; width: 1em; height: 1em; background: currentColor; -webkit-mask: var(--flame) center / contain no-repeat; mask: var(--flame) center / contain no-repeat; }
+.zl, .zl-play, .zl-how { --flame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 16c3.4 0 5.6-2.3 5.6-5.4 0-3.3-2.5-4.4-3-7.8C9.3 3.7 8.6 5 8.7 6.6 7.3 5.3 7 2.8 7.4 0 4.2 2 2.4 6.4 2.4 10.2 2.4 13.6 4.6 16 8 16zm.2-1.5c-1.7 0-2.7-1.1-2.7-2.6 0-1.6 1.2-2.3 1.9-3.9.9 1.7 3.3 2.1 3.3 4 0 1.5-1 2.5-2.5 2.5z'/%3E%3C/svg%3E"); }
+
+/* The works, five in a row for each town (three on a phone) */
+.zl-town { display: grid; gap: .3rem; padding: .7rem; border-radius: 18px; background: var(--soft); }
+.zl-town.is-tetouan { background: #fdf0cd; }
+.zl-town.is-riad { background: linear-gradient(160deg, #f6dccb, #f3e7cf); }
+.zl-town h3 { margin: 0; color: var(--red); font: 700 1.2rem/1.25 "El Messiri", Cairo, serif; }
+.zl-town p { font-size: .95rem; }
+.zl-shelf { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: .2rem; }
+.zl-shelf label { position: relative; display: block; flex: 0 0 calc(20% - .4rem); min-width: 0; cursor: pointer; }
+.zl-shelf input { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.zl-shelf label > span { display: grid; justify-items: center; align-content: start; gap: 2px; height: 100%; padding: .35rem .2rem .3rem; border: 3px solid transparent; border-radius: 14px; background: rgba(255, 255, 255, .6); text-align: center; }
+.zl-shelf input:checked + span { border-color: var(--red); background: #fff; }
+.zl-shelf canvas { width: 100%; max-width: 104px; height: auto; }
+.zl-shelf b { font-size: .9rem; line-height: 1.2; }
+.zl-shelf small { min-height: 1.1em; color: #97690a; font-size: .85rem; line-height: 1.1; letter-spacing: 1px; }
+/* The designs of Marrakech, four in a row (three on a phone) */
+.zl-shelf.is-designs label { flex-basis: calc(25% - .4rem); }
+.zl-shelf.is-designs canvas { max-width: 150px; border-radius: 6px; }
+.zl-rank { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1.2rem; font-size: 1rem; }
+.zl-origin { display: flex; align-items: center; justify-content: center; gap: .5rem; padding: .5rem .8rem; border-radius: 12px; background: #16305f; color: #fff; font-weight: 700 !important; line-height: 1.3; }
+.zl-origin .bi { flex: none; color: #ffd25e; font-size: 1.3rem; }
+.zl .ag-players li { grid-template-columns: 34px 1fr 40px; background: var(--soft); }
+.zl-check { display: flex; align-items: center; gap: .5rem; min-height: 32px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+.zl .ag-players .zl-check { grid-column: 2 / -1; font-size: .95rem; }
+.zl-check input { width: 22px; height: 22px; accent-color: #1d3a86; }
+/* An eight-pointed star: two squares */
+.zl-dot { flex: none; position: relative; display: inline-block; width: 24px; height: 24px; margin: 5px; background: var(--c); }
+.zl-dot::before { content: ""; position: absolute; inset: 0; background: inherit; transform: rotate(45deg); }
+
+/* The game */
+.zl-play { background: #e9dcc3; outline: 0; }
+.zl-area, .zl-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.zl-canvas { display: block; touch-action: none; cursor: pointer; -webkit-touch-callout: none; }
+.zl-hud { position: absolute; inset: 0 0 auto; display: grid; justify-items: center; gap: 8px; pointer-events: none; }
+.zl-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; width: 100%; padding: max(6px, env(safe-area-inset-top)) 8px 0; }
+.zl-title { flex: 1 1 0; min-width: 90px; overflow: hidden; color: #fff; font: 700 1.4rem/1.2 "El Messiri", Cairo, serif; text-overflow: ellipsis; text-shadow: 0 0 3px #101b3c, 0 1px 6px #101b3c, 0 0 10px #101b3c; white-space: nowrap; }
+.zl-title small { display: block; overflow: hidden; color: #ffe19a; font: 700 .95rem/1.25 Cairo, sans-serif; text-overflow: ellipsis; }
+.zl-buttons { display: flex; gap: 6px; margin-inline-start: auto; }
+.zl-buttons .ag-icon { background: rgba(24, 44, 100, .92); pointer-events: auto; }
+.zl-buttons .ag-icon.is-off { background: rgba(104, 110, 130, .92); }
+.zl-steps { display: flex; align-items: center; gap: 5px; min-height: 22px; padding: 0 .7rem; border-radius: 20px; background: rgba(18, 30, 66, .84); }
+.zl-steps i { display: block; overflow: hidden; width: 20px; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .28); }
+.zl-steps b { display: block; width: 0; height: 100%; background: #ffd25e; }
+.zl-steps .is-now { width: 60px; }
+@media (max-width: 480px) { .zl-title { font-size: 1.1rem; line-height: 1.08; white-space: normal; } }
+/* The words of the master. The names of the shapes and of the colours are big */
+.zl-call { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 .6rem; max-width: calc(100% - 16px); min-height: 48px; max-height: 70px; padding: .15rem 1.1rem; border: 3px solid #eaa81f; border-radius: 18px; background: #fffdf5; box-shadow: 0 3px 10px rgba(20, 30, 60, .3); font-size: 1.05rem; font-weight: 700; line-height: 1.25; text-align: center; text-wrap: balance; }
+.zl-call .bi { color: #1a7a45; font-size: 1.4rem; }
+.zl-name { color: #1d3a86; font-weight: 700; white-space: nowrap; }
+.zl-name [dir="rtl"] { font: 700 1.35em/1.3 "El Messiri", Cairo, serif; }
+.zl-name .zl-latin { color: var(--ink); }
+.zl-call .zl-name { font-size: 1.12rem; }
+.zl-call small { color: #6a5a30; font-size: .92rem; font-weight: 600; }
+.zl-lesson { position: absolute; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); display: grid; justify-items: center; gap: .15rem; width: min(460px, calc(100% - 20px)); padding: .6rem 1rem .7rem; border: 4px solid #1d3a86; border-radius: 22px; background: #fffdf5; box-shadow: 0 6px 20px rgba(20, 30, 60, .35); text-align: center; transform: translateX(-50%); pointer-events: none; animation: zl-rise .35s; }
+.zl-lesson .zl-name { font-size: 1.4rem; line-height: 1.2; }
+.zl-lesson strong { color: #97620a; font-size: 1.1rem; }
+.zl-lesson p { font-size: 1.05rem; text-wrap: pretty; }
+.zl-lesson small { color: #55608a; font-size: .85rem; }
+@keyframes zl-rise { from { opacity: 0; transform: translate(-50%, 24px); } }
+.zl-ready { position: absolute; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); width: 210px; transform: translateX(-50%); animation: ag-pop .5s; }
+.zl-ready:active { transform: translate(-50%, 3px) !important; }
+/* Free creation: colours and tools at the bottom */
+.zl-bar { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 8px; padding: 8px 8px max(10px, env(safe-area-inset-bottom)); background: rgba(253, 250, 242, .96); box-shadow: 0 -3px 12px rgba(20, 30, 60, .25); }
+.zl-colors { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 7px; width: 100%; }
+.zl-colors.is-many { display: grid; grid-template-columns: repeat(12, minmax(0, 46px)); }
+.zl-color { position: relative; width: 46px; height: 40px; border: 3px solid #fff !important; border-radius: 10px; background: var(--c); box-shadow: 0 0 0 2px #8f9bc0; }
+.is-many .zl-color { width: auto; }
+.zl-color[aria-pressed="true"] { box-shadow: 0 0 0 4px #1d3a86; transform: translateY(-3px); }
+/* A colour that the zellige wears */
+.zl-color.is-used::after { position: absolute; right: 0; bottom: 3px; left: 0; width: 8px; height: 8px; margin: auto; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #16305f; content: ""; }
+/* The other dozen, on phones */
+.zl-other { display: none; border: 3px solid #fff !important; border-radius: 50%; background: radial-gradient(circle, #fffdf5 34%, transparent 36%), var(--c); box-shadow: 0 0 0 2px #1d3a86; }
+/* The moods: the pattern in small, on one line that slides, as high as the colours */
+.zl-moods { display: none; gap: 4px; width: 100%; height: 87px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; mask-image: linear-gradient(90deg, transparent, #000 14px, #000 97%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 97%, transparent); }
+.zl-moods::-webkit-scrollbar { display: none; }
+.has-moods .zl-moods { display: flex; }
+.has-moods .zl-colors { display: none; }
+.zl-mood { flex: 0 0 76px; padding: 4px 2px 0; border: 0; background: none; color: #16305f; line-height: 1; text-align: center; }
+.zl-mood span { display: block; font-size: .74rem; font-weight: 700; line-height: 1.05; text-wrap: balance; }
+.zl-mood:first-child { margin-inline-start: 10px; }
+.zl-mood:last-child { margin-inline-end: 14px; }
+.zl-mood canvas { display: block; width: 54px; height: 54px; margin: 0 auto 4px; border: 2px solid #fff; border-radius: 10px; background: #dccdb4; box-shadow: 0 0 0 2px #8f9bc0; }
+.zl-mood[aria-pressed="true"] canvas { box-shadow: 0 0 0 4px #1d3a86; }
+.zl-tools { display: flex; align-items: center; justify-content: center; gap: 7px; width: 100%; max-width: 640px; }
+.zl-tools .ag-button[aria-pressed="true"] { background: #16305f; color: #fff; }
+.zl-tools .ag-button small { display: none; font-size: .72rem; font-weight: 700; line-height: 1; white-space: nowrap; }
+/* Opens the star */
+.zl-open { display: flex; align-items: center; gap: .5rem; min-width: 0; margin: 0; margin-inline-start: .4rem; font-size: .95rem; font-weight: 700; line-height: 1.15; }
+.zl-open input { flex: 1 1 100px; width: 100px; min-width: 60px; height: 40px; margin: 0; accent-color: #1d3a86; cursor: pointer; }
+.zl-pattern { min-width: 52px; font-weight: 700; white-space: nowrap; text-align: center; direction: ltr; }
+.zl-tools .ag-button { flex: 0 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: 48px; min-height: 44px; padding: .2rem .7rem; font-size: .95rem !important; }
+.zl-tools .ag-button:disabled { opacity: .4; }
+
+/* Cards */
+.zl-play .ag-veil { background: rgba(16, 24, 54, .45); }
+.zl-card { max-width: 480px; border-color: #1d3a86; text-align: center; }
+.zl-card .ag-text { font-size: 1.12rem; text-wrap: pretty; }
+.zl-place { display: flex; align-items: center; justify-content: center; gap: .9rem; text-align: start; }
+.zl-place canvas { flex: none; width: 84px; height: 84px; }
+.zl-place b { color: #97620a; }
+.zl-road { display: flex; justify-content: center; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+.zl-road li { display: grid; place-items: center; width: 44px; height: 44px; border: 3px solid var(--line); border-radius: 12px; background: #fff; color: #7180ab; font-size: 1.25rem; line-height: 1; }
+.zl-road .is-done { border-color: #1a7a45; background: #1a7a45; color: #fff; }
+.zl-road .is-now { border-color: #eaa81f; background: #ffe6a0; color: #5a3d05; transform: scale(1.18); }
+.zl-know { display: grid; gap: .1rem; width: 100%; padding: .55rem .9rem; border-radius: 14px; background: #fff0c4; font-size: 1rem; }
+.zl-know strong { color: #7a5200; }
+.zl-ask { font-weight: 700 !important; }
+.zl-who { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+.zl-kid { display: grid; justify-items: center; gap: .3rem; padding: .6rem .4rem .7rem; border: 4px solid var(--line) !important; border-radius: 20px; background: radial-gradient(circle at 50% 40%, #fff, #cbd8f2); font-size: 1.25rem !important; font-weight: 700 !important; line-height: 1.2 !important; }
+.zl-kid canvas { width: auto; max-width: 100%; height: clamp(104px, 28vh, 230px); object-fit: contain; transform-origin: 50% 100%; transition: transform .2s; }
+.zl-kid:hover, .zl-kid.is-mine { border-color: #eaa81f !important; }
+.zl-kid:hover canvas, .zl-kid:focus-visible canvas { transform: scale(1.05) rotate(-2deg); }
+.zl-stars { display: flex; justify-content: center; gap: .6rem; font-size: 2.6rem; line-height: 1; }
+.zl-stars .bi { color: #cdd3e4; }
+.zl-stars .is-won { color: #eaa81f; filter: drop-shadow(0 2px 0 #8a5c00); animation: ag-pop .5s backwards; }
+.zl-new { display: flex; align-items: center; justify-content: center; gap: .4rem; font-weight: 700 !important; }
+.zl-new .bi { color: #b57a08; font-size: 1.4rem; }
+.zl-team { display: grid; gap: .25rem; width: 100%; margin: 0; padding: 0; list-style: none; text-align: start; }
+.zl-team li { display: flex; align-items: center; gap: .7rem; padding: .2rem .8rem; border-radius: 12px; background: var(--soft); font-weight: 600 !important; }
+.zl-team .bi { color: #1d3a86; font-size: 1.2rem; }
+.zl-photo canvas { width: auto; max-width: 100%; max-height: 38vh; box-shadow: 0 0 0 5px #fff, 0 0 0 7px var(--line); }
+.zl-team ~ .zl-photo canvas { max-height: 24vh; }
+.zl-drawing { display: grid; justify-items: center; gap: .3rem; width: 100%; }
+.zl-drawing .ag-button { min-height: 42px; padding: .3rem 1rem; font-size: 1rem !important; }
+.zl-drawing small { color: #55608a; font-size: .9rem; line-height: 1.3; }
+/* The way out of a card is always in sight, also on a small screen */
+.zl-card .ag-actions:last-child .ag-button { flex: 1 1 130px; }
+.zl-card .ag-actions:last-child { position: sticky; z-index: 1; bottom: -10px; margin: 0 -.4rem -.4rem; padding: .6rem .4rem; border-radius: 0 0 16px 16px; background: var(--cream); }
+.zl-keep { flex-wrap: nowrap; }
+.zl-keep .ag-button { flex: 1 1 0; min-height: 46px; padding: .4rem .5rem; font-size: 1rem !important; }
+
+/* The page: every shape with its name */
+.zl-pieces { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: .8rem; margin: 1rem 0 2rem; padding: 0; list-style: none; }
+.zl-pieces li { position: relative; display: grid; grid-template-columns: 76px 1fr; align-items: start; align-content: start; gap: .2rem .8rem; padding: .8rem; border: 1px solid #ccd5ea; border-radius: 14px; background: #fff; }
+.zl-pieces svg { grid-row: 1 / 3; width: 76px; height: 76px; }
+.zl-pieces path { stroke: rgba(0, 0, 0, .35); stroke-width: 1.5; stroke-linejoin: round; }
+.zl-pieces h4 { margin: 0; color: #1d3a86; font-size: 1.05rem; line-height: 1.3; }
+.zl-pieces h4 [lang="ar"] { display: block; font: 700 1.35rem/1.3 "El Messiri", Cairo, serif; text-align: left; }
+[dir="rtl"] .zl-pieces h4 [lang="ar"] { text-align: right; }
+.zl-pieces .is-cut h4 { padding-inline-end: 24px; }
+.zl-pieces p { margin: 0; font-size: .95rem; line-height: 1.4; }
+.zl-pieces p + p { grid-column: 1 / -1; }
+.zl-pieces .is-cut::after { content: "\2713"; position: absolute; top: 6px; inset-inline-end: 8px; width: 24px; height: 24px; border-radius: 50%; background: #1a7a45; color: #fff; font: 700 15px/24px Cairo, sans-serif; text-align: center; }
+/* The designs of Marrakech, three rooms, and the lesson */
+.zl-gallery, .zl-star { display: grid; grid-template-columns: repeat(4, 1fr); gap: .9rem; margin: 1rem 0 1.5rem; padding: 0; list-style: none; }
+.zl-gallery a { display: grid; align-content: start; gap: .25rem; height: 100%; padding: .5rem .5rem .7rem; border: 1px solid #e3cfb4; border-radius: 14px; background: #fff; color: var(--ink, #1c2440); line-height: 1.35; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.zl-gallery a:hover, .zl-gallery a:focus-visible { box-shadow: 0 6px 18px rgba(110, 70, 48, .3); transform: translateY(-3px); }
+.zl-gallery img, .zl-star img, .zl-rooms img { display: block; width: 100%; height: auto; border-radius: 9px; }
+.zl-gallery strong { margin-top: .2rem; color: #1d3a86; font: 700 1.15rem/1.25 "El Messiri", Cairo, serif; }
+.zl-gallery span { font-size: .93rem; }
+.zl-rooms { display: grid; grid-template-columns: 2fr 1fr; gap: .9rem; margin: 0 0 1.5rem; }
+.zl-rooms figure { position: relative; margin: 0; }
+.zl-rooms figure:first-child { grid-row: 1 / 3; }
+.zl-rooms img { height: 100%; object-fit: cover; }
+.zl-rooms.is-gates { grid-template-columns: 1fr 1fr; }
+.zl-rooms.is-gates figure:first-child { grid-row: auto; }
+.zl-rooms a { display: block; }
+.zl-rooms.is-gates img { height: auto; }
+.zl-rooms.is-gates figcaption { position: static; padding: .4rem 0 0; background: none; color: #1d3a86; font: 700 1.1rem/1.3 "El Messiri", Cairo, serif; text-align: center; }
+.zl-rooms figcaption { position: absolute; inset: auto 0 0; padding: .4rem .7rem; border-radius: 0 0 9px 9px; background: rgba(22, 30, 60, .74); color: #fff; font-size: .92rem; font-weight: 600; line-height: 1.3; }
+.zl-star { counter-reset: star; }
+.zl-star li { counter-increment: star; display: grid; align-content: start; gap: .5rem; font-size: .97rem; line-height: 1.4; }
+.zl-star img { border: 1px solid #d9cdb4; }
+.zl-star span::before { content: counter(star) ". "; color: #97620a; font-weight: 700; }
+.zl-things { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; margin: 1rem 0 2rem; padding: 0; list-style: none; }
+.zl-things li { display: flex; align-items: center; gap: .6rem; padding: .5rem .7rem; border-radius: 12px; background: #f1f4fb; line-height: 1.3; }
+.zl-things i { font-size: 1.9rem; font-style: normal; line-height: 1; }
+.zl-paints { display: flex; flex-wrap: wrap; gap: .5rem .9rem; margin: .5rem 0 1.5rem; padding: 0; list-style: none; }
+.zl-paints li { display: flex; align-items: center; gap: .45rem; }
+.zl-paints i { width: 26px; height: 26px; border: 1px solid #8f9bc0; border-radius: 6px; }
+/* The moods: their colours as small stars. The filter draws the outline, so that the white star is seen too */
+.zl-wear { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: .6rem; margin: 1rem 0 2rem; padding: 0; list-style: none; }
+.zl-wear a { display: grid; grid-template-columns: minmax(0, 1fr); gap: .3rem; height: 100%; padding: .55rem .4rem .45rem; border: 1px solid #e3cfb4; border-radius: 12px; background: #fff; color: #1d3a86; text-align: center; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.zl-wear a:hover, .zl-wear a:focus-visible { box-shadow: 0 6px 18px rgba(110, 70, 48, .3); transform: translateY(-3px); }
+.zl-wear a > span { display: flex; justify-content: center; gap: 2px; filter: drop-shadow(0 0 .5px #14142b) drop-shadow(0 0 .5px #14142b); }
+.zl-wear i { flex: 0 1 26px; aspect-ratio: 1; clip-path: polygon(50% 0, 64.6% 14.6%, 85.4% 14.6%, 85.4% 35.4%, 100% 50%, 85.4% 64.6%, 85.4% 85.4%, 64.6% 85.4%, 50% 100%, 35.4% 85.4%, 14.6% 85.4%, 14.6% 64.6%, 0 50%, 14.6% 35.4%, 14.6% 14.6%, 35.4% 14.6%); }
+.zl-wear strong { font: 700 1.02rem/1.3 "El Messiri", Cairo, serif; }
+.zl-mark { display: grid; justify-items: center; gap: .3rem; margin: 1.5rem 0 2rem; padding: 1.2rem 1rem; border: 6px double #eaa81f; border-radius: 18px; background: #16305f; color: #fff; text-align: center; }
+.zl-mark [lang="ar"] { color: #ffd25e; font: 700 1.9rem/1.35 "El Messiri", Cairo, serif; }
+.zl-mark strong { font-size: 1.15rem; }
+.zl-mark a { color: #ffe19a; text-decoration: underline; }
+.zl-mark p { margin: 0; max-width: 62ch; }
+
+@media (max-width: 480px) {
+    .zl-shelf { gap: .4rem; }
+    .zl-shelf label, .zl-shelf.is-designs label { flex-basis: calc(33% - .3rem); }
+    .zl-open { font-size: .85rem; }
+    .zl-shelf b { font-size: .84rem; }
+    .zl-tools { gap: 5px; }
+    .zl-tools .ag-button span { display: none; }
+    .zl-tools .ag-button { flex: 1 1 0; flex-direction: column; gap: 3px; min-width: 0; min-height: 50px; padding: .25rem 0; font-size: 1.2rem !important; line-height: 1 !important; }
+    .zl-tools .ag-button small { display: block; }
+    /* Seven in a line, the wheel at the end shows the other dozen */
+    .zl-colors.is-many { display: flex; }
+    .is-many .zl-color, .zl-other { flex: 0 0 12.4%; max-width: 46px; height: 40px; }
+    .zl-other { display: block; border-radius: 12px; }
+    .zl-colors:not(.is-more) .is-new, .is-more .zl-color:not(.is-new), .has-moods .zl-colors { display: none; }
+    .zl-pieces { grid-template-columns: 1fr; }
+    .zl-things, .zl-wear { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 767px) {
+    .zl-gallery, .zl-star { grid-template-columns: 1fr 1fr; gap: .7rem; }
+    .zl-rooms { grid-template-columns: 1fr 1fr; }
+    .zl-rooms.is-gates { grid-template-columns: minmax(0, 1fr); }
+    .zl-rooms figure:first-child { grid-row: auto; grid-column: 1 / -1; }
+    .zl-rooms figcaption { font-size: .82rem; }
+}
+@media (min-width: 992px) {
+    .zl-top { gap: 16px; padding: 12px 16px 0; flex-wrap: nowrap; justify-content: flex-start; }
+    .zl-title { flex: 0 1 auto; font-size: 1.7rem; }
+    .zl-steps { order: 1; min-height: 30px; }
+    .zl-buttons { order: 2; }
+    .zl-call { font-size: 1.15rem; }
+    .zl-bar { grid-template-columns: auto auto; justify-content: center; gap: 8px 22px; }
+    .zl-colors, .zl-moods { grid-column: 1 / -1; }
+    .zl-colors.is-many { justify-content: center; }
+    .zl-tools { width: auto; max-width: none; }
+}
+/* A wide screen: everything on one line, and more room for the zellige */
+@media (min-width: 1180px) {
+    .zl-bar { grid-template-columns: minmax(0, 640px) auto auto; align-items: center; gap: 0 20px; padding: 8px 12px; }
+    .zl-colors, .zl-moods { grid-column: auto; }
+    .has-moods .zl-open { display: none; }
+    .zl-color { height: 32px; }
+    .zl-colors { gap: 6px; }
+    .zl-moods { height: 74px; }
+    .zl-mood { flex-basis: 70px; padding-top: 3px; }
+    .zl-mood canvas { width: 44px; height: 44px; margin-bottom: 3px; }
+    .zl-mood span { font-size: .7rem; }
+    .zl-tools { gap: 6px; }
+    .zl-tools .ag-button { flex-direction: column; gap: 4px; min-width: 70px; min-height: 58px; padding: .3rem .4rem; font-size: 1.25rem !important; line-height: 1 !important; }
+    .zl-tools .ag-button span { display: none; }
+    .zl-tools .ag-button small { display: block; font-size: .8rem; }
+}
+@media (max-height: 620px) {
+    .zl-kid canvas { height: 21vh; }
+    .zl-photo canvas { max-height: 24vh; }
+    .zl-drawing small { display: none; }
+    .zl-place canvas { width: 64px; height: 64px; }
+}
+/* A phone held sideways: the master speaks on the left */
+@media (max-height: 460px) {
+    .zl-top { flex-wrap: nowrap; }
+    .zl-title { flex: 0 1 auto; font-size: 1.2rem; }
+    .zl-steps { order: 1; }
+    .zl-buttons { order: 2; }
+    .zl-call { position: absolute; top: 60px; left: max(8px, env(safe-area-inset-left)); flex-direction: column; flex-wrap: nowrap; max-width: 196px; max-height: none; padding: .4rem .7rem; font-size: .98rem; }
+    .zl-lesson { left: auto; right: max(10px, env(safe-area-inset-right)); bottom: 10px; width: 270px; transform: none; animation: none; }
+    .zl-lesson .zl-name { font-size: 1.15rem; white-space: normal; }
+    .zl-lesson p { font-size: .95rem; }
+    .zl-ready { left: auto; right: max(12px, env(safe-area-inset-right)); transform: none; }
+    .zl-ready:active { transform: translateY(3px) !important; }
+    .zl-bar { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 5px 8px; }
+    .zl-bar { gap: 4px 10px; }
+    .zl-colors, .zl-colors.is-many { display: flex; grid-column: auto; flex-wrap: nowrap; gap: 5px; }
+    .zl-color, .is-many .zl-color, .zl-other { flex: 0 1 34px; width: 34px; min-width: 0; height: 34px; }
+    .zl-other { display: block; border-radius: 10px; }
+    .zl-colors:not(.is-more) .is-new, .is-more .zl-color:not(.is-new), .has-moods .zl-colors { display: none; }
+    /* The moods take both lines */
+    .has-moods .is-pattern { display: none; }
+    .zl-moods { grid-column: 1; grid-row: 1 / 3; height: 76px; }
+    .zl-mood { flex-basis: 70px; padding-top: 3px; }
+    .zl-mood canvas { width: 44px; height: 44px; margin-bottom: 3px; }
+    .zl-mood span { font-size: .7rem; }
+    .zl-tools { width: auto; }
+    .zl-tools.is-pattern { grid-column: 1 / 2; grid-row: 2; justify-content: flex-start; }
+    .zl-tools:last-child { display: grid; grid-column: 2; grid-row: 1 / 3; grid-template-columns: repeat(3, 50px); gap: 4px 6px; }
+    .zl-tools .ag-icon, .zl-tools .ag-button { min-width: 0; min-height: 38px; height: 38px; }
+    .zl-open input { height: 30px; }
+    .zl-tools .ag-button span { display: none; }
+    .zl-card { max-width: 640px; padding: .6rem 1rem; }
+    .zl-card .ag-body { gap: .45rem; margin-top: .3rem; }
+    .zl-place canvas { width: 40px; height: 40px; }
+    .zl-road li { width: 34px; height: 34px; font-size: 1rem; }
+    .zl-kid { padding: .3rem; gap: 0; }
+    .zl-kid canvas { height: clamp(62px, 18vh, 90px); }
+    .zl-photo canvas { max-height: 60vh; }
+    /* The picture on one side, all the buttons on the other */
+    .is-picture { display: grid; grid-template-columns: 56vh 1fr; align-items: center; gap: .4rem 1.2rem !important; }
+    .is-picture .zl-photo { grid-column: 1; grid-row: 1 / span var(--rows); }
+    .is-picture .zl-team ~ .zl-photo { align-self: start; }
+    .is-picture .zl-team ~ .zl-photo canvas { max-height: 60vh; }
+    .is-picture .zl-team li { padding: 0 .6rem; font-size: .92rem; line-height: 1.35; }
+    .is-picture .zl-stars { font-size: 1.7rem; }
+    .is-picture .zl-know { padding: .35rem .7rem; font-size: .9rem; line-height: 1.35; }
+    .is-picture > :not(.zl-photo) { grid-column: 2; min-width: 0; }
+    .is-picture .zl-origin { justify-self: center; font-size: .92rem; line-height: 1.3; }
+    .is-picture .ag-actions .ag-button { min-height: 44px; }
+    .zl-card .is-picture .ag-actions:last-child { margin: 0; padding: .2rem 0; }
+}
+@media (max-width: 345px) {
+    .zl-bar { gap: 6px; }
+    .zl-colors { gap: 6px; }
+    .zl-color { width: 44px; height: 34px; }
+    .is-many .zl-color, .zl-other { height: 34px; }
+    .zl-moods { height: 74px; }
+    .zl-mood { flex-basis: 70px; padding-top: 3px; }
+    .zl-mood canvas { width: 44px; height: 44px; margin-bottom: 3px; }
+    .zl-mood span { font-size: .7rem; }
+    .zl-tools .ag-icon { width: 40px; height: 40px; }
+    .zl-pattern { min-width: 40px; }
+    .zl-tools { gap: 4px; }
+    .zl-tools .ag-button small { font-size: .62rem; }
+}

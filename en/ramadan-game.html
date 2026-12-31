@@ -13,6 +13,7 @@ short: "Ramadan Sparks"
 {%- assign activities = site.pages | where: "translation_key", "activities" | where: "lang", page.lang | first -%}
 {%- assign amazigh = site.pages | where: "translation_key", "amazigh-game" | where: "lang", page.lang | first -%}
 {%- assign rug = site.pages | where: "translation_key", "rug-game" | where: "lang", page.lang | first -%}
+{%- assign zellige = site.pages | where: "translation_key", "zellige-game" | where: "lang", page.lang | first -%}
 <h1 class="titre my-4 mt-4 mt-lg-5">{{ page.title }}</h1>
 <p class="lead">After iftar, children in Moroccan streets used to spin the jex, steel wool that throws sparks into the night. Here is that memory as a free game, with no burns: draw circles to spin it, let go, and the sky lights up.</p>
 {%- include ramadan_game.html -%}
@@ -50,4 +51,4 @@ short: "Ramadan Sparks"
 <h3 class="h5">Do I need to sign up or install anything?</h3>
 <p>No. The game runs in the browser of your phone, tablet or computer. Names and nights won stay on your device.</p>
 <h3 class="h5">What else can we do during Ramadan?</h3>
-<p>See <a href="{{ ftour.url }}">the iftar time in your city</a>, print <a href="{{ activities.url }}">the holiday coloring pages</a> or play the <a href="{{ rug.url }}">Moroccan rug puzzle</a>, <a href="{{ olive.url }}">the olive harvest game</a> and the <a href="{{ amazigh.url }}">Amazigh New Year game</a>.</p>
+<p>See <a href="{{ ftour.url }}">the iftar time in your city</a>, print <a href="{{ activities.url }}">the holiday coloring pages</a> or play the <a href="{{ rug.url }}">Moroccan rug puzzle</a>, <a href="{{ zellige.url }}">the Moroccan zellige game</a>, <a href="{{ olive.url }}">the olive harvest game</a> and the <a href="{{ amazigh.url }}">Amazigh New Year game</a>.</p>

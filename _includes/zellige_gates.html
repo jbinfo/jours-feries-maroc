@@ -1,0 +1,10 @@
+{%- comment -%}The zellige of the player on two great gates, drawn by js/zellige-game-gates.js. A picture opens the game on its gate (data-design and data-room, js/zellige-game.js){%- endcomment -%}
+{%- assign texts = site.data.zellige_game[page.lang] -%}
+<div class="zl-rooms is-gates">
+    {%- assign gates = "boujloud:petals,mansour:ktaf" | split: "," -%}
+    {%- for gate in gates -%}
+        {%- assign pair = gate | split: ":" -%}
+        {%- assign name = pair[0] -%}{%- assign design = pair[1] -%}
+        <figure><a href="#zellige-game" data-design="{{ design }}" data-room="{{ name }}"><img src="/assets/img/zellige/zellige-{{ name }}.webp" width="1200" height="750" loading="lazy" alt="{{ texts.ui.rooms[name] }} · {{ texts.designs[design][0] }}"></a><figcaption>{{ texts.ui.rooms[name] }} · {{ texts.designs[design][0] }}</figcaption></figure>
+    {%- endfor -%}
+</div>
