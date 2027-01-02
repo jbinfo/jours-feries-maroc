@@ -157,7 +157,25 @@
         {%- assign meta_pixel = false -%}
         {%- assign kids_pages = "activities,coloring,amazigh-game,olive-game,ramadan-game,rug-game,zellige-game" | split: "," -%}
         {%- if jekyll.environment == "production" -%}{%- unless kids_pages contains page.translation_key -%}{%- assign meta_pixel = true -%}{%- endunless -%}{%- endif -%}
-        {%- if meta_pixel -%}
+        {%- if meta_pixel and page.translation_key == "custom-calendar" -%}
+            {%- comment -%}This page has a form with an email and phones. Meta's script looks for emails in the fields of a page and sends a code made from them,
+            even with "automatic advanced matching" off. So the script is not used here: a picture of Meta is asked with only the page, the event and its values{%- endcomment -%}
+            <script>
+                const arrived = Date.now();
+                window.fbq = function (what, name, values) {
+                    const send = new URLSearchParams({ id: '1884123717050683', ev: name, dl: location.href.split('#')[0], rl: document.referrer, if: 'false', ts: Date.now() });
+                    Object.keys(values || {}).forEach(function (key) { send.set('cd[' + key + ']', values[key]); });
+                    // The visitor of an ad: the number of the click is in the address, or kept by Meta on another page of the site
+                    const kept = function (key) { const found = document.cookie.match('(?:^|; )' + key + '=([^;]*)'); return found && found[1]; }, click = new URLSearchParams(location.search).get('fbclid');
+                    const from = click ? 'fb.1.' + arrived + '.' + click : kept('_fbc');
+                    if (from) send.set('fbc', from);
+                    if (kept('_fbp')) send.set('fbp', kept('_fbp'));
+                    send.set('noscript', '1');
+                    (window.metaPictures = window.metaPictures || []).push(Object.assign(new Image(1, 1), { src: 'https://www.facebook.com/tr?' + send }));
+                };
+                fbq('track', 'PageView');
+            </script>
+        {%- elsif meta_pixel -%}
             <!-- Meta Pixel Code -->
             <script>
                 !function(f,b,e,v,n,t,s)
@@ -168,6 +186,8 @@
                 t.src=v;s=b.getElementsByTagName(e)[0];
                 s.parentNode.insertBefore(t,s)}(window, document,'script',
                 'https://connect.facebook.net/en_US/fbevents.js');
+                // Only the events of the site, not each button touched
+                fbq('set', 'autoConfig', false, '1884123717050683');
                 fbq('init', '1884123717050683');
                 fbq('track', 'PageView');
             </script>
